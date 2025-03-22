@@ -74,7 +74,7 @@ function isUserLoggedIn() {
 }
 
 // Breadcrumbs component
-function Breadcrumbs({ breadcrumbs }) {
+function Breadcrumbs({ breadcrumbs, attractionName }) {
   return (
     <nav aria-label="Breadcrumb">
       <ol
@@ -104,13 +104,9 @@ function Breadcrumbs({ breadcrumbs }) {
           </li>
         ))}
         <li className="text-sm">
-          <a
-            href="#"
-            aria-current="page"
-            className="font-medium text-gray-500 hover:text-gray-600"
-          >
-            {breadcrumbs[breadcrumbs.length - 1].name}
-          </a>
+          <span className="font-medium text-gray-500" aria-current="page">
+            {attractionName}
+          </span>
         </li>
       </ol>
     </nav>
@@ -247,7 +243,10 @@ function Attraction({ attraction, relatedAttractions }) {
           </svg>
         </div>
         <div className="pt-6">
-          <Breadcrumbs breadcrumbs={breadcrumbs.breadcrumbs} />
+          <Breadcrumbs
+            breadcrumbs={breadcrumbs.breadcrumbs}
+            attractionName={attraction.attractionName}
+          />
 
           {/* Attraction Image gallery */}
           <div className="mx-auto mt-6 max-w-2xl sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:gap-x-8 lg:px-8">
