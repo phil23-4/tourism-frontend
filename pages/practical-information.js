@@ -8,6 +8,7 @@ import {
   PhoneIcon,
   LightningBoltIcon,
   ShieldCheckIcon,
+  UsersIcon, // Add this import
 } from '@heroicons/react/outline';
 import Image from 'next/image';
 
@@ -31,6 +32,24 @@ const InfoCard = ({ title, icon: Icon, description }) => (
       <p className="text-gray-200 mt-2 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
         {description}
       </p>
+    </div>
+  </div>
+);
+
+const QuickFact = ({ title, value, subtitle, icon: Icon }) => (
+  <div
+    className="group bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 
+                  hover:bg-neutral-700 transition-all duration-300 
+                  hover:shadow-xl hover:shadow-yellow-500/5 
+                  border border-transparent hover:border-yellow-500/10"
+  >
+    <div className="flex items-center gap-3 mb-4">
+      <Icon className="h-6 w-6 text-yellow-500 group-hover:scale-110 transition-transform duration-300" />
+      <h3 className="text-lg font-medium text-gray-200">{title}</h3>
+    </div>
+    <div className="space-y-2">
+      <p className="text-2xl font-bold text-yellow-500">{value}</p>
+      <p className="text-sm text-gray-400">{subtitle}</p>
     </div>
   </div>
 );
@@ -80,6 +99,33 @@ export default function PracticalInformation() {
     },
   ];
 
+  const quickFacts = [
+    {
+      title: 'Time Zone',
+      value: 'UTC+2',
+      subtitle: 'Central African Time (CAT)',
+      icon: ClockIcon,
+    },
+    {
+      title: 'Currency',
+      value: 'USD',
+      subtitle: 'US Dollar widely accepted',
+      icon: CurrencyDollarIcon,
+    },
+    {
+      title: 'Languages',
+      value: '16',
+      subtitle: 'English, Shona & Ndebele primary',
+      icon: GlobeIcon,
+    },
+    {
+      title: 'Population',
+      value: '14.8M',
+      subtitle: '2023 estimate',
+      icon: UsersIcon, // Add this to imports
+    },
+  ];
+
   return (
     <PageTemplate
       title="Practical Information | Visit Zimbabwe"
@@ -106,7 +152,28 @@ export default function PracticalInformation() {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Quick Facts Section */}
+        <div className="py-16">
+          <div className="text-center mb-12">
+            <span className="inline-block px-4 py-1 rounded-full bg-yellow-500/10 text-yellow-500 text-sm font-medium mb-4">
+              At a Glance
+            </span>
+            <h2 className="text-4xl font-bold text-gray-200 mb-4">
+              Quick Facts
+            </h2>
+            <p className="text-gray-400 max-w-2xl mx-auto">
+              Essential information about Zimbabwe at your fingertips
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+            {quickFacts.map((fact) => (
+              <QuickFact key={fact.title} {...fact} />
+            ))}
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {infoCards.map((card) => (
             <InfoCard key={card.title} {...card} />

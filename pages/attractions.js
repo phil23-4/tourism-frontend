@@ -13,7 +13,7 @@ import {
 } from '@heroicons/react/solid';
 import Layout from '../components/common/Layout/layout';
 import { loadDestinations, loadAttraction } from '../lib/data';
-import Pagination from '../components/Pagination';
+import Pagination from '../components/Page';
 import AttractionCard from '../components/attractions/AttractionCard';
 import SearchBar from '../components/common/SearchBar';
 
@@ -124,7 +124,7 @@ const filters = [
       { value: '25', label: 'Within 25 km', checked: false },
       { value: '50', label: 'Within 50 km', checked: false },
       { value: '100', label: 'Within 100 km', checked: false },
-      { value: '10000', label: 'Within 10 000 km', checked: false },
+      { value: '1000', label: 'Within 1000 km', checked: false },
     ],
   },
 ];
@@ -173,6 +173,8 @@ export default function Attractions({ initialAttractions }) {
 
   const [userLocation, setUserLocation] = useState(null);
   const [locationError, setLocationError] = useState(null);
+  // const [displayedAttractions, setDisplayedAttractions] =
+  // useState(initialAttractions);
   const [searchQuery, setSearchQuery] = useState('');
 
   const hasActiveFilters = (filters) => {
@@ -516,22 +518,25 @@ export default function Attractions({ initialAttractions }) {
 
   const clearAllFilters = () => {
     setIsLoading(true);
-    setActiveFilters({
-      location: {}, // Initialize all filters to empty objects
-      category: {},
-      rating: {},
-      distance: {},
-    });
-    setActiveSort('');
-    setSearchQuery(''); // Clear search
-    setAttractions(initialAttractions);
-    setCurrentPage(1);
-    // Uncheck all checkboxes
-    checkboxRefs.current.forEach((checkbox) => {
-      if (checkbox) checkbox.checked = false;
-    });
+    try {
+      setActiveFilters({
+        location: {},
+        category: {},
+        rating: {},
+        distance: {},
+      });
+      setActiveSort('');
+      setSearchQuery('');
+      setAttractions(initialAttractions);
+      setCurrentPage(1);
 
-    setIsLoading(false);
+      // Clear all checkboxes
+      checkboxRefs.current.forEach((checkbox) => {
+        if (checkbox) checkbox.checked = false;
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const itemsPerPage = 9;
@@ -543,22 +548,30 @@ export default function Attractions({ initialAttractions }) {
 
   const handleSearch = (value) => {
     setSearchQuery(value);
-    setIsLoading(true);
-
-    const filteredResults = initialAttractions.filter((attraction) => {
-      const searchStr = value.toLowerCase();
-      return (
-        attraction.attractionName.toLowerCase().includes(searchStr) ||
-        attraction.description.toLowerCase().includes(searchStr) ||
-        attraction.category.toLowerCase().includes(searchStr) ||
-        attraction.destination.name.toLowerCase().includes(searchStr)
-      );
-    });
-
-    setAttractions(filteredResults);
-    setCurrentPage(1);
-    setIsLoading(false);
+    setCurrentPage(1); // Reset to first page when searching
   };
+
+  useEffect(() => {
+    let results = [...initialAttractions];
+
+    // Apply search filter first
+    if (searchQuery) {
+      results = results.filter((attraction) => {
+        const searchStr = searchQuery.toLowerCase();
+        return (
+          attraction.attractionName.toLowerCase().includes(searchStr) ||
+          attraction.description.toLowerCase().includes(searchStr) ||
+          attraction.category.toLowerCase().includes(searchStr) ||
+          attraction.destination.name.toLowerCase().includes(searchStr)
+        );
+      });
+    }
+
+    // Then apply other filters and sort
+    results = applyFiltersAndSort(results, activeFilters, activeSort);
+
+    setAttractions(results);
+  }, [searchQuery, activeFilters, activeSort, initialAttractions]);
 
   useEffect(() => {
     const totalPages = Math.ceil(attractions.length / itemsPerPage);
@@ -738,12 +751,14 @@ export default function Attractions({ initialAttractions }) {
                     />
 
                     <div className="flex items-center gap-x-4 w-full">
-                      {(hasActiveFilters(activeFilters) || activeSort) && (
+                      {(hasActiveFilters(activeFilters) ||
+                        activeSort ||
+                        searchQuery) && (
                         <button
                           onClick={clearAllFilters}
                           className="text-sm text-gray-200 hover:text-gray-400"
                         >
-                          Clear
+                          Clear all
                         </button>
                       )}
 
