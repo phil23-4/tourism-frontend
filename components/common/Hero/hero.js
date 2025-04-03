@@ -8,7 +8,7 @@ const Hero = () => {
         <div className="grid items-center grid-cols-1 gap-y-12 lg:grid-cols-2 gap-x-16">
           <div>
             <h1 className="text-4xl font-normal text-gray-100 sm:text-5xl lg:text-6xl xl:text-7xl">
-              Welcome to Zimbabwe
+              Discover Zimbabwe
             </h1>
             <p className="mt-4 text-lg font-normal text-gray-400 sm:mt-8">
               A World of Wonders! The epitome of african beauty and perfect

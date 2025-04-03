@@ -1,6 +1,6 @@
 // components/layout.js
 import Head from 'next/head';
-import Navbar from '../Navbar/navbars';
+import Navbar from '../Navbar/nav';
 import Footer from '../Footer/footer';
 
 export default function Layout({ children }) {
