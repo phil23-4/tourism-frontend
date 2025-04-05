@@ -41,8 +41,8 @@ const sortOptions = [
 
 const filters = [
   {
-    id: 'location',
-    name: 'Location',
+    id: 'destination',
+    name: 'Destination',
     options: [
       {
         value: 'Harare',
