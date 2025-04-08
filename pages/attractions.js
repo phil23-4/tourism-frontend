@@ -25,20 +25,21 @@ const sortOptions = [
   {
     name: 'Most Popular',
     value: '-ratingsAverage',
-    href: '?sortBy=-ratingsAverage',
     current: false,
   },
-  { name: 'Name (A-Z)', value: 'name', href: '?sortBy=name', current: false },
   {
-    name: 'Rating: High to Low',
-    value: '-ratingsAverage',
-    href: '?sortBy=-ratingsAverage',
+    name: 'Name (A-Z)',
+    value: 'name',
+    current: false,
+  },
+  {
+    name: 'Name (Z-A)',
+    value: '-name',
     current: false,
   },
   {
     name: 'Rating: Low to High',
     value: 'ratingsAverage',
-    href: '?sortBy=ratingsAverage',
     current: false,
   },
 ];
@@ -286,17 +287,22 @@ export default function Attractions({ initialAttractions }) {
           a.attractionName.localeCompare(b.attractionName)
         );
         break;
-      case 'category':
-        sortedAttractions.sort((a, b) => a.category.localeCompare(b.category));
+      case '-name':
+        sortedAttractions.sort((a, b) =>
+          b.attractionName.localeCompare(a.attractionName)
+        );
         break;
       case 'ratingsAverage':
-        sortedAttractions.sort((a, b) => a.ratingsAverage - b.ratingsAverage);
+        sortedAttractions.sort(
+          (a, b) => (a.ratingsAverage || 0) - (b.ratingsAverage || 0)
+        );
         break;
       case '-ratingsAverage':
-        sortedAttractions.sort((a, b) => b.ratingsAverage - a.ratingsAverage);
+        sortedAttractions.sort(
+          (a, b) => (b.ratingsAverage || 0) - (a.ratingsAverage || 0)
+        );
         break;
       default:
-        // If no sort is selected, return the original order
         return sortedAttractions;
     }
 
@@ -623,36 +629,54 @@ export default function Attractions({ initialAttractions }) {
       <Head>
         <title>Attractions | Visit Zimbabwe</title>
       </Head>
-      <div className="relative bg-neutral-900 mb-8">
-        <div className="absolute inset-0 overflow-hidden">
-          <Image
-            src="/images/attractions-hero.jpg"
-            alt="Zimbabwe Attractions"
-            layout="fill"
-            objectFit="cover"
-            quality={100}
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 to-neutral-900" />
-        </div>
+      <div className="relative bg-neutral-900">
+        {/* Hero Background */}
+        <div className="relative h-[40vh] lg:h-[50vh]">
+          <div className="absolute inset-0 overflow-hidden">
+            <Image
+              src="/images/attractions-hero.jpg"
+              alt="Zimbabwe Attractions"
+              layout="fill"
+              objectFit="cover"
+              quality={100}
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/60 to-neutral-900" />
+          </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 py-24 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-            Discover Zimbabwe&apos;s Attractions
-          </h1>
-          <p className="text-xl text-gray-200 max-w-2xl mx-auto mb-8">
-            From majestic waterfalls to pristine national parks, explore the
-            natural wonders and cultural heritage sites.
-          </p>
-          <SearchBar
-            onSearch={handleSearch}
-            className="max-w-2xl mx-auto"
-            placeholder="Search attractions by name, category, or location..."
-          />
+          <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-center h-full text-center">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
+                Discover Zimbabwe&apos;s Attractions
+              </h1>
+              <p className="text-xl text-gray-200 max-w-2xl mx-auto">
+                From majestic waterfalls to pristine national parks, explore the
+                natural wonders and cultural heritage sites.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
       <div>
         <div className=" px-4 py-10 sm:px-6 lg:py-14 mx-auto">
+          {/* Sticky Search Container */}
+          <div className="sticky top-16 z-40 transition-all duration-200">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+              <SearchBar
+                query={searchQuery}
+                onSearch={(value) => {
+                  setSearchQuery(value);
+                  setCurrentPage(1);
+                }}
+                onClear={() => {
+                  setSearchQuery('');
+                  setCurrentPage(1);
+                }}
+                className="max-w-2xl mx-auto transform transition-all duration-200 hover:scale-[1.01]"
+                placeholder="Search attractions by name, category, or location..."
+              />
+            </div>
+          </div>
           {/* Other top attractions grid */}
           <div className="">
             <div>
