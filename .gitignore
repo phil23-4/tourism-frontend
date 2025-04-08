@@ -31,3 +31,6 @@ yarn-error.log*
 
 public/icons
 public/images/tours
+pages/attractions.js
+pages/aatra.js
+public/images/attractions-hero.jpg
