@@ -301,7 +301,6 @@ export default function Attractions({ initialAttractions }) {
                 throw new Error('Failed to fetch nearby attractions');
 
               const data = await response.json();
-              console.log(data);
 
               setAttractions(data.data.attractions || []);
             }
@@ -592,7 +591,7 @@ export default function Attractions({ initialAttractions }) {
       <div>
         {/* <!-- Title --> */}
         <div class="mx-auto max-w-2xl mb-8 lg:mb-14 text-center">
-          <h1 class="text-3xl leading-tight font-bold md:text-4xl md:leading-tight lg:text-5xl lg:leading-relaxed bg-clip-text bg-gradient-to-r from-red-600 to-green-700 via-yellow-500 text-gray-200/60">
+          <h1 className="text-3xl leading-tight font-bold md:text-4xl md:leading-tight lg:text-5xl lg:leading-relaxed bg-clip-text bg-gradient-to-r from-red-600 to-green-700 via-yellow-500 text-gray-200/60">
             <span className="underline underline-offset-[16px] decoration-yellow-100">
               Attractions
             </span>{' '}
@@ -860,6 +859,9 @@ export default function Attractions({ initialAttractions }) {
                     {/* Filters */}
                     <form className="hidden lg:block">
                       <h3 className="sr-only">Filters</h3>
+                      <h3 className="text-gray-100 border-b-2 border-b-gray-800 pb-2">
+                        Filter by:
+                      </h3>
 
                       {filters.map((section) => (
                         <Disclosure
