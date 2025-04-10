@@ -34,3 +34,4 @@ public/images/tours
 pages/attractions.js
 pages/aatra.js
 public/images/attractions-hero.jpg
+components/attractions/AttCard.js
