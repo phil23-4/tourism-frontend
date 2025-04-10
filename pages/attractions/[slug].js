@@ -16,6 +16,9 @@ import AttractionDetails from '../../components/attractions/Details/AttractionDe
 import AttractionMap from '../../components/attractions/Map/AttractionMap';
 import HighlightSpots from '../../components/attractions/HighlightSpots';
 import Breadcrumbs from '../../components/common/BreadCrumbs';
+import Tours from '../../components/attractions/Tours/Tour';
+import Reviews from '../../components/attractions/Reviews/Review';
+import Recommendations from '../../components/attractions/Recommend/Recommendations';
 
 // Breadcrumbs data
 const breadcrumbs = {
@@ -251,104 +254,7 @@ function Attraction({ attraction, relatedAttractions }) {
             <h2 className="text-2xl font-extrabold tracking-tight text-gray-200 sm:text-3xl">
               Available Tours
             </h2>
-            <div className="mt-6 space-y-4">
-              {attraction.tours && attraction.tours.length > 0 ? (
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-                  {attraction.tours.map((tour) => (
-                    <div
-                      key={tour._id}
-                      className="bg-gray-800/50 p-6 rounded-lg"
-                    >
-                      <div className="aspect-w-3 aspect-h-2 mb-4">
-                        <Image
-                          src={tour.mainImage.url}
-                          alt={tour.name}
-                          layout="fill"
-                          objectFit="cover"
-                          className="rounded-lg"
-                        />
-                      </div>
-                      <h3 className="text-lg font-medium text-gray-200 mb-2">
-                        {tour.name}
-                      </h3>
-                      <p className="text-sm text-gray-400 mb-4">
-                        {tour.summary}
-                      </p>
-                      <div className="grid grid-cols-2 gap-4 mb-4">
-                        <div>
-                          <p className="text-xs text-gray-400">Duration</p>
-                          <p className="text-sm text-gray-200">
-                            {tour.duration} days
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-xs text-gray-400">Group Size</p>
-                          <p className="text-sm text-gray-200">
-                            Max {tour.maxGroupSize} people
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-xs text-gray-400">Difficulty</p>
-                          <p className="text-sm text-gray-200 capitalize">
-                            {tour.difficulty}
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-xs text-gray-400">Rating</p>
-                          <div className="flex items-center">
-                            <SolidStarIcon className="h-4 w-4 text-yellow-600" />
-                            <span className="text-sm text-gray-200 ml-1">
-                              {tour.ratingsAverage} ({tour.ratingsQuantity})
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="text-xs text-gray-400">From</p>
-                          <p className="text-lg font-bold text-gray-200">
-                            ${tour.price}
-                            {tour.priceDiscount && (
-                              <span className="text-sm text-gray-400 line-through ml-2">
-                                ${tour.price + tour.priceDiscount}
-                              </span>
-                            )}
-                          </p>
-                        </div>
-                        <Link href={`/tours/${tour.slug}`}>
-                          <a className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-black bg-yellow-600 hover:bg-yellow-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500">
-                            View Details
-                          </a>
-                        </Link>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="text-center py-12 bg-gray-800/50 rounded-lg">
-                  <svg
-                    className="mx-auto h-12 w-12 text-gray-400"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                    />
-                  </svg>
-                  <h3 className="mt-2 text-sm font-medium text-gray-200">
-                    No tours available
-                  </h3>
-                  <p className="mt-1 text-sm text-gray-400">
-                    There are currently no tours available for this attraction.
-                  </p>
-                </div>
-              )}
-            </div>
+            <Tours tours={attraction.tours} attraction={attraction} />
           </div>
           {/* Reviews Section */}
           <div
@@ -360,72 +266,14 @@ function Attraction({ attraction, relatedAttractions }) {
             </h2>
             <div className="mt-6 space-y-4">
               {reviews.length > 0 ? (
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-                  {reviews.map((review, index) => (
-                    <div key={index} className="bg-gray-800/50 p-6 rounded-lg">
-                      {/* Review content */}
-                      <div className="sm:-ms-4 py-6 sm:px-4">
-                        <blockquote className="relative">
-                          <svg
-                            className="absolute top-0 start-0 transform -translate-x-4 -translate-y-2 size-12 text-gray-200 dark:text-neutral-400"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                            aria-hidden="true"
-                          >
-                            <path
-                              d="M7.39762 10.3C7.39762 11.0733 7.14888 11.7 6.6514 12.18C6.15392 12.6333 5.52552 12.86 4.76621 12.86C3.84979 12.86 3.09047 12.5533 2.48825 11.94C1.91222 11.3266 1.62421 10.4467 1.62421 9.29999C1.62421 8.07332 1.96459 6.87332 2.64535 5.69999C3.35231 4.49999 4.33418 3.55332 5.59098 2.85999L6.4943 4.25999C5.81354 4.73999 5.26369 5.27332 4.84476 5.85999C4.45201 6.44666 4.19017 7.12666 4.05926 7.89999C4.29491 7.79332 4.56983 7.73999 4.88403 7.73999C5.61716 7.73999 6.21938 7.97999 6.69067 8.45999C7.16197 8.93999 7.39762 9.55333 7.39762 10.3ZM14.6242 10.3C14.6242 11.0733 14.3755 11.7 13.878 12.18C13.3805 12.6333 12.7521 12.86 11.9928 12.86C11.0764 12.86 10.3171 12.5533 9.71484 11.94C9.13881 11.3266 8.85079 10.4467 8.85079 9.29999C8.85079 8.07332 9.19117 6.87332 9.87194 5.69999C10.5789 4.49999 11.5608 3.55332 12.8176 2.85999L13.7209 4.25999C13.0401 4.73999 12.4903 5.27332 12.0713 5.85999C11.6786 6.44666 11.4168 7.12666 11.2858 7.89999C11.5215 7.79332 11.7964 7.73999 12.1106 7.73999C12.8437 7.73999 13.446 7.97999 13.9173 8.45999C14.3886 8.93999 14.6242 9.55333 14.6242 10.3Z"
-                              fill="currentColor"
-                            />
-                          </svg>
-                          <div className="relative z-10">
-                            <p className="text-sm italic text-gray-800 dark:text-gray-200">
-                              {review.review}
-                            </p>
-                          </div>
-                          <div className="mt-2 flex items-center">
-                            {[...Array(review.rating)].map((_, index) => (
-                              <SolidStarIcon
-                                key={`review-full-${index}`}
-                                className="text-yellow-600 h-5 w-5 flex-shrink-0"
-                                aria-hidden="true"
-                              />
-                            ))}
-                            {[...Array(5 - review.rating)].map((_, index) => (
-                              <OutlineStarIcon
-                                key={`review-empty-${index}`}
-                                className="text-yellow-50 h-5 w-5 flex-shrink-0"
-                                aria-hidden="true"
-                              />
-                            ))}
-                          </div>
-                        </blockquote>
-                        <footer className="mt-4">
-                          <div className="flex items-center gap-x-2">
-                            <Image
-                              src={review.user.profile.photo.url}
-                              alt={`${review.user.profile.personal_info.firstName} `}
-                              width={40}
-                              height={40}
-                              loading="lazy"
-                              className="rounded-full size-12"
-                            />
-                            <div className="grow">
-                              <div className="text-sm font-semibold text-gray-800 dark:text-neutral-200">
-                                {review.user.profile.personal_info.firstName}{' '}
-                                {review.user.profile.personal_info.lastName}
-                              </div>
-                            </div>
-                          </div>
-                        </footer>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <Reviews reviews={reviews} attraction={attraction} />
               ) : (
-                <p className="text-gray-200 text-center">No reviews yet.</p>
+                <div className="text-center py-12 bg-gray-800/50 rounded-lg">
+                  <p className="text-gray-200">
+                    No reviews yet for{' '}
+                    {attraction?.attractionName || 'this attraction'}.
+                  </p>
+                </div>
               )}
             </div>
             {/* Reviews */}
@@ -437,67 +285,10 @@ function Attraction({ attraction, relatedAttractions }) {
             </h2>
             <div className="mt-10 space-y-4">
               {relatedAttractions.length > 0 ? (
-                <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
-                  {relatedAttractions.map((relatedAttraction) => (
-                    <Link
-                      key={relatedAttraction.id}
-                      href={`/attractions/${relatedAttraction.slug}`}
-                      shallow={false} // to ensure full page refresh
-                      className="group"
-                    >
-                      <div className="relative group hover:cursor-pointer">
-                        <div className="aspect-h-3 aspect-w-4 overflow-hidden rounded-lg">
-                          <Image
-                            src={relatedAttraction.mainImage.url}
-                            alt={relatedAttraction.attractionName}
-                            layout="fill"
-                            objectFit="cover"
-                            className="image-hover"
-                          />
-                        </div>
-                        <div className="mt-4 space-y-2">
-                          <div className="lg:col-span-2  lg:pr-8">
-                            <h1 className="text-sm font-semibold tracking-tight text-gray-200 ">
-                              {relatedAttraction.attractionName}
-                            </h1>
-                            <div className="flex items-center mt-4">
-                              <div className="flex items-center">
-                                <span className="mr-3 text-xs font-medium text-gray-400 hover:text-yellow-200 border-r border-gray-200 pr-3">
-                                  {relatedAttraction.category}{' '}
-                                </span>
-                                {[...Array(fullStars)].map((_, index) => (
-                                  <SolidStarIcon
-                                    key={`full-${index}`}
-                                    className="text-yellow-600 h-4 w-4 flex-shrink-0"
-                                    aria-hidden="true"
-                                  />
-                                ))}
-                                {halfStars === 1 && (
-                                  <OutlineStarIcon
-                                    key="half"
-                                    className="text-yellow-600 h-4 w-4 flex-shrink-0"
-                                    aria-hidden="true"
-                                  />
-                                )}
-                                {[...Array(emptyStars)].map((_, index) => (
-                                  <OutlineStarIcon
-                                    key={`empty-${index}`}
-                                    className="text-yellow-50 h-4 w-4 flex-shrink-0"
-                                    aria-hidden="true"
-                                  />
-                                ))}
-                              </div>
-                              <p className="sr-only">
-                                {relatedAttraction.ratingsAverage} out of 5
-                                stars
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
+                <Recommendations
+                  relatedAttractions={relatedAttractions}
+                  attraction={attraction}
+                />
               ) : (
                 <p className="text-gray-200 text-center">
                   No related attractions found.
