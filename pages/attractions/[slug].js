@@ -4,17 +4,18 @@ import Image from 'next/image';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { StarIcon as SolidStarIcon } from '@heroicons/react/solid';
 import { StarIcon as OutlineStarIcon } from '@heroicons/react/outline';
-import { LocationMarkerIcon } from '@heroicons/react/solid';
 import Layout from '../../components/common/Layout/layout';
-import Map, { Marker, Popup } from 'react-map-gl/mapbox';
 import Cookies from 'js-cookie';
 import { useRouter } from 'next/router';
 
 import 'mapbox-gl/dist/mapbox-gl.css';
 import LoadingSpinner from '../../components/common/LoadingSpinner/LoadingSpinner';
 import AttractionGallery from '../../components/attractions/AttractionGallery';
+import AttractionHeader from '../../components/attractions/AttractionHeader';
 import AttractionDetails from '../../components/attractions/Details/AttractionDetails';
-import RatingStars from '../../components/common/RatingStars';
+import AttractionMap from '../../components/attractions/Map/AttractionMap';
+import HighlightSpots from '../../components/attractions/HighlightSpots';
+import Breadcrumbs from '../../components/common/BreadCrumbs';
 
 // Breadcrumbs data
 const breadcrumbs = {
@@ -76,61 +77,6 @@ function isUserLoggedIn() {
   return !!token;
 }
 
-// Breadcrumbs component
-function Breadcrumbs({ breadcrumbs, attractionName }) {
-  return (
-    <nav aria-label="Breadcrumb">
-      <ol
-        role="list"
-        className="max-w-2xl mx-auto px-4 flex items-center space-x-2 sm:px-6 lg:max-w-7xl lg:px-8"
-      >
-        {breadcrumbs.map((breadcrumb) => (
-          <li key={breadcrumb.id}>
-            <div className="flex items-center">
-              <Link href={breadcrumb.href}>
-                <a className="mr-2 text-sm font-medium text-gray-200">
-                  {breadcrumb.name}
-                </a>
-              </Link>
-              <svg
-                width={16}
-                height={20}
-                viewBox="0 0 16 20"
-                fill="currentColor"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-                className="w-4 h-5 text-gray-300"
-              >
-                <path d="M5.697 4.34L8.98 16.532h1.327L7.025 4.341H5.697z" />
-              </svg>
-            </div>
-          </li>
-        ))}
-        <li className="text-sm">
-          <span className="font-medium text-gray-500" aria-current="page">
-            {attractionName}
-          </span>
-        </li>
-      </ol>
-    </nav>
-  );
-}
-
-// CustomMarker component
-function CustomMarker({ type, onClick, children }) {
-  return (
-    <div
-      onClick={onClick}
-      className={`cursor-pointer transition-transform hover:scale-110 ${
-        type === 'main' ? 'text-green-500' : 'text-yellow-500'
-      }`}
-    >
-      <LocationMarkerIcon className="h-8 w-8" />
-      {children}
-    </div>
-  );
-}
-
 // Attraction component
 function Attraction({ attraction, relatedAttractions }) {
   const router = useRouter();
@@ -159,10 +105,7 @@ function Attraction({ attraction, relatedAttractions }) {
     () => 5 - fullStars - halfStars,
     [fullStars, halfStars]
   );
-  const descriptionParts = useMemo(
-    () => attraction.description.split('\n').filter(Boolean),
-    [attraction.description]
-  );
+
   const reviews = useMemo(() => attraction.reviews, [attraction.reviews]);
 
   // Effects
@@ -248,7 +191,7 @@ function Attraction({ attraction, relatedAttractions }) {
         <div className="pt-6">
           <Breadcrumbs
             breadcrumbs={breadcrumbs.breadcrumbs}
-            attractionName={attraction.attractionName}
+            name={attraction.attractionName}
           />
 
           {/* Attraction Image gallery */}
@@ -256,98 +199,20 @@ function Attraction({ attraction, relatedAttractions }) {
 
           {/* Attraction info */}
           <div className="max-w-2xl mx-auto pt-10 pb-16 px-4 sm:px-6 lg:max-w-7xl lg:pt-16 lg:pb-24 lg:px-8 lg:grid lg:grid-cols-3 lg:grid-rows-[auto,auto,1fr] lg:gap-x-8">
-            <div className="lg:col-span-2 lg:border-r lg:border-gray-200 lg:pr-8">
-              <h1 className="text-2xl font-extrabold tracking-tight text-gray-200 sm:text-3xl">
-                {attraction.attractionName}
-              </h1>
-              <div className="flex items-center mt-4">
-                <div className="flex items-center">
-                  <span className="mr-3 text-sm font-medium text-gray-200 hover:text-yellow-200 border-r border-gray-200 pr-3">
-                    {attraction.category}{' '}
-                  </span>
-                  <RatingStars
-                    rating={attraction.ratingsAverage}
-                    reviews={attraction.ratingsQuantity}
-                  />
-                </div>
-              </div>
-            </div>
+            <AttractionHeader attraction={attraction} />
 
             {/* Options */}
             <div className="mt-4 lg:mt-0 lg:row-span-3">
               <h2 className="sr-only">Attraction information</h2>
               <p className="text-3xl text-gray-200"></p>
-              {/* Highlight Spots */}
+
+              {/* Highlight Spots Section */}
               <div className="mt-10">
                 <h3 className="text-sm font-medium text-white">
                   Highlight Spots
                 </h3>
-                <div className="mt-10 space-y-4">
-                  {attraction.highlightSpots.length > 0 ? (
-                    <div className="">
-                      {attraction.highlightSpots.map((highlight, index) => (
-                        <div className="mt-4" key={index}>
-                          <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-12">
-                            <div className="md:col-span-1 lg:col-span-7">
-                              <div>
-                                <div className="grid grid-cols-1">
-                                  <div className="col-span-1">
-                                    <Image
-                                      className="w-full h-full object-cover lg:hover:scale-105 transition-transform duration-500 ease-in-out"
-                                      src="/images/tours/SkyLine.jpg"
-                                      height={700}
-                                      width={1060}
-                                      priority={true}
-                                      alt="Image Description"
-                                    />
-                                  </div>
-                                </div>
-
-                                <div className="grid grid-cols-2">
-                                  <Image
-                                    className="lg:hover:scale-105 transition-transform duration-500 ease-in-out"
-                                    src="/images/tours/Bike-Tour-Victoria-Falls.jpg"
-                                    height={300}
-                                    width={400}
-                                    alt="Image Description"
-                                  />
-                                  <Image
-                                    className="lg:hover:scale-105 transition-transform duration-500 ease-in-out"
-                                    src="/images/tours/mountain-climbing.jpg"
-                                    height={300}
-                                    width={400}
-                                    alt="Image Description"
-                                  />
-                                </div>
-                              </div>
-                            </div>
-                            <div className="md:col-span-1 lg:col-span-5 bg-gray-900/80">
-                              <div className="pt-6 px-6 lg:px-8">
-                                <span className="text-gray-100 text-xs font-bold">
-                                  Highlight
-                                </span>
-                                <h3 className="text-gray-200 text-xs py-2">
-                                  {highlight.name}
-                                </h3>
-                              </div>
-                              <div className="pt-6 px-6 lg:px-8">
-                                <p className="text-gray-200 text-xs line-clamp-5">
-                                  {highlight.description}
-                                </p>
-                                <button className="text-yellow-600 text-xs font-bold hover:text-yellow-700">
-                                  Read More
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <p className="text-gray-200 text-center">
-                      No highlight spots found.
-                    </p>
-                  )}
+                <div className="mt-10">
+                  <HighlightSpots spots={attraction.highlightSpots} />
                 </div>
               </div>
             </div>
@@ -355,127 +220,22 @@ function Attraction({ attraction, relatedAttractions }) {
             {/* Attraction Details */}
             <div className="py-10 lg:pt-6 lg:pb-16 lg:col-start-1 lg:col-span-2 lg:border-r lg:border-gray-200 lg:pr-8">
               {/* Description and details */}
-              <div className="mt-10">
-                <h3 className="sr-only">Description</h3>
-
-                <div className="mt-4 space-y-6">
-                  {descriptionParts.map((part, index) => (
-                    <p
-                      key={index}
-                      className={classNames(
-                        'prose lg:prose-sm text-gray-200 whitespace-pre-line',
-                        index === 0
-                          ? 'first-letter:text-5xl first-letter:font-bold first-letter:mr-2 first-letter:float-left'
-                          : 'indent-4'
-                      )}
-                    >
-                      {part}
-                    </p>
-                  ))}
-                </div>
-              </div>
+              <AttractionDetails description={attraction.description} />
               <div className="mt-4 lg:mt-10 lg:row-span-3">
                 <h2 className="sr-only">Attraction information</h2>
                 <p className="text-3xl text-gray-200"></p>
                 <div className="">
                   <div className="mt-4">
+                    {/* Map Section */}
                     {!mapError ? (
-                      <div className="relative">
-                        <Map
-                          {...viewState}
-                          onMove={(evt) => setViewState(evt.viewState)}
-                          style={{ width: '100%', height: 400 }}
-                          mapStyle="mapbox://styles/philfrancis-map/cm7pdfg9d005h01s85m6x2sq2"
-                          mapboxAccessToken={
-                            process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN
-                          }
-                          attributionControl={true}
-                          reuseMaps
-                          onError={(e) => {
-                            console.error('Map error:', e);
-                            setMapError(true);
-                          }}
-                        >
-                          {/* Main attraction marker */}
-                          <Marker
-                            longitude={attraction.location.coordinates[1]}
-                            latitude={attraction.location.coordinates[0]}
-                          >
-                            <CustomMarker type="main">
-                              <div className="absolute bottom-full mb-2 w-32 p-2 bg-white rounded-lg shadow-lg text-center">
-                                <p className="text-sm font-semibold text-gray-900">
-                                  {attraction.attractionName}
-                                </p>
-                              </div>
-                            </CustomMarker>
-                          </Marker>
-
-                          {/* Highlight spots markers */}
-                          {attraction.highlightSpots.map((spot, index) => (
-                            <Marker
-                              key={index}
-                              longitude={spot.coordinates[1]}
-                              latitude={spot.coordinates[0]}
-                            >
-                              <CustomMarker
-                                type="highlight"
-                                onClick={() => setSelectedSpot(spot)}
-                              />
-                            </Marker>
-                          ))}
-
-                          {/* Popup for highlight spots */}
-                          {selectedSpot && (
-                            <Popup
-                              longitude={selectedSpot.coordinates[1]}
-                              latitude={selectedSpot.coordinates[0]}
-                              anchor="bottom"
-                              onClose={() => setSelectedSpot(null)}
-                              closeOnClick={false}
-                              offset={25}
-                            >
-                              <div className="p-2 max-w-xs">
-                                <h4 className="font-semibold text-gray-900">
-                                  {selectedSpot.name}
-                                </h4>
-                                <p className="text-sm text-gray-600 mt-1 line-clamp-2">
-                                  {selectedSpot.description}
-                                </p>
-                                <button
-                                  onClick={() => {
-                                    const element = document.getElementById(
-                                      `highlight-${selectedSpot.id}`
-                                    );
-                                    if (element)
-                                      element.scrollIntoView({
-                                        behavior: 'smooth',
-                                      });
-                                  }}
-                                  className="mt-2 text-xs text-yellow-600 hover:text-yellow-700 font-semibold"
-                                >
-                                  Read More
-                                </button>
-                              </div>
-                            </Popup>
-                          )}
-                        </Map>
-
-                        {/* Map legend */}
-                        <div className="absolute bottom-4 right-4 bg-white/90 p-2 rounded-lg shadow">
-                          <div className="flex items-center space-x-2">
-                            <LocationMarkerIcon className="h-5 w-5 text-green-500" />
-                            <span className="text-xs text-gray-700">
-                              Main Attraction
-                            </span>
-                          </div>
-                          <div className="flex items-center space-x-2 mt-1">
-                            <LocationMarkerIcon className="h-5 w-5 text-yellow-500" />
-                            <span className="text-xs text-gray-700">
-                              Highlight Spots
-                            </span>
-                          </div>
-                        </div>
-                      </div>
+                      <AttractionMap
+                        attraction={attraction}
+                        viewState={viewState}
+                        onViewStateChange={setViewState}
+                        selectedSpot={selectedSpot}
+                        onSpotSelect={setSelectedSpot}
+                        onSpotClose={() => setSelectedSpot(null)}
+                      />
                     ) : (
                       <div className="bg-gray-800 rounded-lg p-4 text-center text-gray-200">
                         Unable to load map
