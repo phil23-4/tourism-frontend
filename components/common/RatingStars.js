@@ -9,10 +9,6 @@ export default function RatingStars({ rating, reviews, size = 'small' }) {
     large: 'h-6 w-6',
   };
 
-  // const fullStars = Math.floor(rating);
-  // const halfStars = rating % 1 >= 0.5 ? 1 : 0;
-  // const emptyStars = 5 - fullStars - halfStars;
-
   // Memoized values
   const fullStars = useMemo(() => Math.floor(rating), [rating]);
   const halfStars = useMemo(() => (rating % 1 >= 0.5 ? 1 : 0), [rating]);
