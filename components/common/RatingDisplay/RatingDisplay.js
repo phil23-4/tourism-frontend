@@ -9,7 +9,7 @@ export default function RatingDisplay({
   reviews,
 }) {
   return (
-    <div className="flex items-center mt-4">
+    <div className="flex items-center">
       <div className="flex items-center">
         <span className="mr-3 text-sm font-medium text-gray-200 hover:text-yellow-200 border-r border-gray-200 pr-3">
           {reviews.category}{' '}
