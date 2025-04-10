@@ -737,7 +737,7 @@ export default function Attractions({ initialAttractions }) {
                          text-gray-200 rounded-lg transition-colors gap-2"
                             >
                               <XIcon className="h-4 w-4" />
-                              Clear all filters
+                              Clear all
                             </button>
                           </div>
                         )}
@@ -1066,7 +1066,7 @@ export default function Attractions({ initialAttractions }) {
                  text-gray-200 rounded-lg transition-colors gap-2"
                               >
                                 <XIcon className="h-4 w-4" />
-                                Clear all filters
+                                Clear all
                               </button>
                             )}
 
@@ -1217,19 +1217,32 @@ export default function Attractions({ initialAttractions }) {
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             className={classNames(
-                              'grid gap-6 relative z-10',
+                              'relative z-10',
                               layoutView === 'grid'
-                                ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-                                : 'grid-cols-1'
+                                ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'
+                                : 'space-y-4' // Changed to vertical spacing for list view
                             )}
                           >
                             {displayedAttractions.map((attraction) => (
-                              <AttractionCard
+                              <motion.div
                                 key={attraction._id}
-                                attraction={attraction}
-                                userLocation={userLocation}
-                                viewType={layoutView}
-                              />
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className={classNames(
+                                  layoutView === 'list' &&
+                                    'bg-neutral-800/50 backdrop-blur-sm rounded-xl overflow-hidden'
+                                )}
+                              >
+                                <AttractionCard
+                                  attraction={attraction}
+                                  userLocation={userLocation}
+                                  viewType={layoutView}
+                                  className={classNames(
+                                    layoutView === 'list' &&
+                                      'flex flex-col md:flex-row md:h-48'
+                                  )}
+                                />
+                              </motion.div>
                             ))}
                           </motion.div>
                         )}
