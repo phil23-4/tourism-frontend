@@ -1,26 +1,50 @@
-import { StarIcon } from '@heroicons/react/solid';
+import { StarIcon as SolidStarIcon } from '@heroicons/react/solid';
+import { StarIcon as OutlineStarIcon } from '@heroicons/react/outline';
 
-export default function RatingStars({ rating, size = 'small' }) {
+export default function RatingStars({ rating, reviews, size = 'small' }) {
   const starSizes = {
     small: 'h-4 w-4',
     medium: 'h-5 w-5',
     large: 'h-6 w-6',
   };
 
+  const fullStars = Math.floor(rating);
+  const halfStars = rating % 1 >= 0.5 ? 1 : 0;
+  const emptyStars = 5 - fullStars - halfStars;
+
   return (
     <div className="flex items-center">
       <div className="flex items-center">
-        {[0, 1, 2, 3, 4].map((index) => (
-          <StarIcon
-            key={index}
-            className={`${starSizes[size]} flex-shrink-0 ${
-              Math.round(rating) > index ? 'text-yellow-300' : 'text-gray-500'
-            }`}
+        {/* Full stars */}
+        {[...Array(fullStars)].map((_, index) => (
+          <SolidStarIcon
+            key={`full-${index}`}
+            className={`${starSizes[size]} flex-shrink-0 text-yellow-500`}
+            aria-hidden="true"
+          />
+        ))}
+
+        {/* Half star */}
+        {halfStars === 1 && (
+          <OutlineStarIcon
+            key="half"
+            className={`${starSizes[size]} flex-shrink-0 text-yellow-500`}
+            aria-hidden="true"
+          />
+        )}
+
+        {/* Empty stars */}
+        {[...Array(emptyStars)].map((_, index) => (
+          <OutlineStarIcon
+            key={`empty-${index}`}
+            className={`${starSizes[size]} flex-shrink-0 text-gray-500`}
             aria-hidden="true"
           />
         ))}
       </div>
-      <span className="ml-2 text-xs text-gray-400">({rating.toFixed(1)})</span>
+      <span className="ml-2 text-xs  text-gray-400">
+        {reviews} review{reviews !== 1 ? 's' : ''}
+      </span>
     </div>
   );
 }
