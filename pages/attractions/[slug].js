@@ -12,6 +12,9 @@ import { useRouter } from 'next/router';
 
 import 'mapbox-gl/dist/mapbox-gl.css';
 import LoadingSpinner from '../../components/common/LoadingSpinner/LoadingSpinner';
+import AttractionGallery from '../../components/attractions/AttractionGallery';
+import AttractionDetails from '../../components/attractions/Details/AttractionDetails';
+import RatingStars from '../../components/common/RatingStars';
 
 // Breadcrumbs data
 const breadcrumbs = {
@@ -249,52 +252,7 @@ function Attraction({ attraction, relatedAttractions }) {
           />
 
           {/* Attraction Image gallery */}
-          <div className="mx-auto mt-6 max-w-2xl sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-3 lg:gap-x-8 lg:px-8">
-            {/* Main image - visible on mobile and desktop */}
-            <div className="aspect-h-2 aspect-w-3 overflow-hidden rounded-lg lg:block">
-              <Image
-                alt={attraction.attractionName}
-                src={attraction.mainImage.url}
-                layout="fill"
-                objectFit="cover"
-                priority
-                className="h-full w-full image-hover"
-              />
-            </div>
-
-            {/* Secondary images - hidden on mobile */}
-            <div className="hidden lg:grid lg:grid-cols-1 lg:gap-y-8">
-              <div className="aspect-h-2 aspect-w-3 overflow-hidden rounded-lg">
-                <Image
-                  alt={attraction.attractionName}
-                  src={attraction.images[0].url}
-                  layout="fill"
-                  objectFit="cover"
-                  className="image-hover"
-                />
-              </div>
-              <div className="aspect-h-2 aspect-w-3 overflow-hidden rounded-lg">
-                <Image
-                  alt={attraction.attractionName}
-                  src={attraction.images[1].url}
-                  layout="fill"
-                  objectFit="cover"
-                  className="image-hover"
-                />
-              </div>
-            </div>
-
-            {/* Third image - hidden on mobile */}
-            <div className="hidden lg:block aspect-h-5 aspect-w-4 lg:overflow-hidden lg:rounded-lg">
-              <Image
-                alt={attraction.attractionName}
-                src={attraction.images[2].url}
-                layout="fill"
-                objectFit="cover"
-                className="image-hover"
-              />
-            </div>
-          </div>
+          <AttractionGallery attraction={attraction} />
 
           {/* Attraction info */}
           <div className="max-w-2xl mx-auto pt-10 pb-16 px-4 sm:px-6 lg:max-w-7xl lg:pt-16 lg:pb-24 lg:px-8 lg:grid lg:grid-cols-3 lg:grid-rows-[auto,auto,1fr] lg:gap-x-8">
@@ -307,35 +265,11 @@ function Attraction({ attraction, relatedAttractions }) {
                   <span className="mr-3 text-sm font-medium text-gray-200 hover:text-yellow-200 border-r border-gray-200 pr-3">
                     {attraction.category}{' '}
                   </span>
-                  {[...Array(fullStars)].map((_, index) => (
-                    <SolidStarIcon
-                      key={`full-${index}`}
-                      className="text-yellow-600 h-5 w-5 flex-shrink-0"
-                      aria-hidden="true"
-                    />
-                  ))}
-                  {halfStars === 1 && (
-                    <OutlineStarIcon
-                      key="half"
-                      className="text-yellow-600 h-5 w-5 flex-shrink-0"
-                      aria-hidden="true"
-                    />
-                  )}
-                  {[...Array(emptyStars)].map((_, index) => (
-                    <OutlineStarIcon
-                      key={`empty-${index}`}
-                      className="text-yellow-50 h-5 w-5 flex-shrink-0"
-                      aria-hidden="true"
-                    />
-                  ))}
+                  <RatingStars
+                    rating={attraction.ratingsAverage}
+                    reviews={attraction.ratingsQuantity}
+                  />
                 </div>
-                <p className="sr-only">
-                  {attraction.ratingsAverage} out of 5 stars
-                </p>
-                <span className="ml-3 text-sm font-medium text-gray-200 hover:text-yellow-200">
-                  {attraction.reviews.length}{' '}
-                  {attraction.reviews.length > 1 ? 'reviews' : 'review'}
-                </span>
               </div>
             </div>
 
@@ -418,6 +352,7 @@ function Attraction({ attraction, relatedAttractions }) {
               </div>
             </div>
 
+            {/* Attraction Details */}
             <div className="py-10 lg:pt-6 lg:pb-16 lg:col-start-1 lg:col-span-2 lg:border-r lg:border-gray-200 lg:pr-8">
               {/* Description and details */}
               <div className="mt-10">
