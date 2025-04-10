@@ -11,13 +11,21 @@ export default function AttractionHeader({ attraction }) {
       <h1 className="text-2xl font-extrabold tracking-tight text-gray-200 sm:text-3xl">
         {attraction.attractionName}
       </h1>
-      <RatingDisplay
-        fullStars={fullStars}
-        halfStars={halfStars}
-        emptyStars={emptyStars}
-        rating={attraction.ratingsAverage}
-        reviews={attraction.reviews}
-      />
+
+      <div className="flex items-center mt-4">
+        <div className="flex items-center">
+          <span className="mr-3 text-sm font-medium text-gray-200 hover:text-yellow-200 border-r border-gray-200 pr-3">
+            {attraction.category}{' '}
+          </span>
+          <RatingDisplay
+            fullStars={fullStars}
+            halfStars={halfStars}
+            emptyStars={emptyStars}
+            rating={attraction.ratingsAverage}
+            reviews={attraction.reviews}
+          />
+        </div>
+      </div>
     </div>
   );
 }
