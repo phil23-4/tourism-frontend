@@ -1,3 +1,4 @@
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { StarIcon as SolidStarIcon } from '@heroicons/react/solid';
 import { StarIcon as OutlineStarIcon } from '@heroicons/react/outline';
 
@@ -8,9 +9,17 @@ export default function RatingStars({ rating, reviews, size = 'small' }) {
     large: 'h-6 w-6',
   };
 
-  const fullStars = Math.floor(rating);
-  const halfStars = rating % 1 >= 0.5 ? 1 : 0;
-  const emptyStars = 5 - fullStars - halfStars;
+  // const fullStars = Math.floor(rating);
+  // const halfStars = rating % 1 >= 0.5 ? 1 : 0;
+  // const emptyStars = 5 - fullStars - halfStars;
+
+  // Memoized values
+  const fullStars = useMemo(() => Math.floor(rating), [rating]);
+  const halfStars = useMemo(() => (rating % 1 >= 0.5 ? 1 : 0), [rating]);
+  const emptyStars = useMemo(
+    () => 5 - fullStars - halfStars,
+    [fullStars, halfStars]
+  );
 
   return (
     <div className="flex items-center">
@@ -42,6 +51,7 @@ export default function RatingStars({ rating, reviews, size = 'small' }) {
           />
         ))}
       </div>
+      <p className="sr-only">{rating} out of 5 stars</p>
       <span className="ml-2 text-xs  text-gray-400">
         {reviews} review{reviews !== 1 ? 's' : ''}
       </span>
