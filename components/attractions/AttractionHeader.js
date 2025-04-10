@@ -23,6 +23,7 @@ export default function AttractionHeader({ attraction }) {
             emptyStars={emptyStars}
             rating={attraction.ratingsAverage}
             reviews={attraction.reviews}
+            size="medium"
           />
         </div>
       </div>
