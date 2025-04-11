@@ -43,13 +43,13 @@ export default function HeroCarousel() {
   }, []);
 
   const slideVariants = {
-    enter: { opacity: 0 },
-    center: { opacity: 1 },
-    exit: { opacity: 0 },
+    enter: { y: '100%', opacity: 0 },
+    center: { y: 0, opacity: 1 },
+    exit: { y: '-100%', opacity: 0 },
   };
 
   return (
-    <div className="absolute inset-0">
+    <div className="absolute inset-0 overflow-hidden">
       <AnimatePresence mode="wait">
         <motion.div
           key={currentSlide}
@@ -57,7 +57,10 @@ export default function HeroCarousel() {
           initial="enter"
           animate="center"
           exit="exit"
-          transition={{ duration: 0.7 }}
+          transition={{
+            duration: 0.8,
+            ease: 'easeInOut',
+          }}
           className="absolute inset-0"
         >
           {slides[currentSlide].type === 'video' ? (
