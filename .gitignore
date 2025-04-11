@@ -29,8 +29,4 @@ yarn-error.log*
 .env.test.local
 .env.production.local
 
-public/icons
-public/images/tours
-pages/aatra.js
-public/images/attractions-hero.jpg
-components/attractions/AttCard.js
+public/*
