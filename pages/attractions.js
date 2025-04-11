@@ -15,7 +15,7 @@ import {
 } from '@heroicons/react/solid';
 import Layout from '../components/common/Layout/layout';
 import { loadDestinations, loadAttraction } from '../lib/data';
-import Pagination from '../components/Page';
+import Pagination from '../components/Pagination';
 import AttractionCard from '../components/attractions/AttractionCard';
 import SearchBar from '../components/common/SearchBar';
 import Image from 'next/image';
