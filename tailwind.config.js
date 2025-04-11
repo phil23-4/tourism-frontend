@@ -20,6 +20,8 @@ module.exports = {
       },
       blur: { xs: '1px' },
       colors: {
+        'zimbabwe-green': '#1A5F7A',
+        'zimbabwe-gold': '#FFC107',
         primary: {
           50: '#f8fafc',
           100: '#f1f5f9',
@@ -340,6 +342,10 @@ module.exports = {
       },
       boxShadow: {
         outline: '0 0 0 3px rgba(101, 31, 255, 0.4)',
+      },
+      aspectRatio: {
+        'w-3': 3,
+        'h-4': 4,
       },
     },
   },
