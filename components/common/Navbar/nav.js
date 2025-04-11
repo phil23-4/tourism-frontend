@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-key */
 'use-client';
-import { MenuIcon, XIcon } from '@heroicons/react/outline';
+import { MenuIcon, XIcon, ArrowRightIcon } from '@heroicons/react/outline';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
@@ -701,7 +701,7 @@ export default function Navbar({ isTransparent = false }) {
 
             <div className="hidden text-sm font-medium lg:ml-8 lg:flex lg:items-center">
               <Link href={`/login`}>
-                <a className="flex items-center gap-x-2  text-gray-100 hover:text-yellow-200 sm:border-l sm:border-gray-300 sm:my-6 sm:pl-6 dark:border-gray-700 dark:text-gray-400 dark:hover:text-blue-500">
+                <a className="flex items-center gap-x-2  text-gray-100 hover:text-yellow-200 sm:border-l sm:border-gray-300 sm:my-6 sm:pl-6">
                   <svg
                     className="w-4 h-4"
                     xmlns="http://www.w3.org/2000/svg"
@@ -715,17 +715,12 @@ export default function Navbar({ isTransparent = false }) {
                   Sign in
                 </a>
               </Link>
-              <Link href="/#">
-                <a className="inline-flex justify-center rounded-lg py-2.5 px-4 bg-slate-900 text-white hover:bg-slate-700 -my-2.5 ml-8">
-                  <span>
-                    Get in-touch{' '}
-                    <span
-                      aria-hidden="true"
-                      className="transition ease-in-out hover:translate-x-1"
-                    >
-                      →
-                    </span>
+              <Link href="/contact">
+                <a className="group inline-flex justify-center rounded-lg py-2.5 px-4 bg-yellow-300 text-black hover:bg-yellow-200  gap-2 -my-2.5 ml-8">
+                  <span className="transform transition-transform duration-300 group-hover:translate-x-1">
+                    Contact us
                   </span>
+                  <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
                 </a>
               </Link>
             </div>
@@ -845,12 +840,15 @@ export default function Navbar({ isTransparent = false }) {
                     Sign in
                   </a>
                 </Link>
-                <Link href="/#">
+                <Link href="/tours">
                   <a
-                    className="flex items-center justify-center rounded-lg border border-transparent bg-yellow-500 px-4 py-2 text-base font-medium text-black hover:bg-yellow-600"
+                    className="group flex items-center gap-2 justify-center rounded-lg border border-transparent bg-yellow-300 px-4 py-2 text-base font-medium text-black hover:bg-yellow-200"
                     onClick={handleMobileMenuClose}
                   >
-                    Get in-touch
+                    <span className="transform transition-transform duration-300 group-hover:translate-x-1">
+                      Contact us
+                    </span>
+                    <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
                   </a>
                 </Link>
               </div>
