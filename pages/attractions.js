@@ -625,7 +625,7 @@ export default function Attractions({ initialAttractions }) {
   const displayedAttractions = paginateResults(attractions, currentPage);
 
   return (
-    <Layout>
+    <Layout isTransparent={true}>
       <Head>
         <title>Attractions | Visit Zimbabwe</title>
       </Head>
