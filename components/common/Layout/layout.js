@@ -3,11 +3,16 @@ import Head from 'next/head';
 import Navbar from '../Navbar/nav';
 import Footer from '../Footer/footer';
 
-export default function Layout({ children }) {
+export default function Layout({ children, isTransparent = false }) {
   return (
     <>
       <Head>
-        <title>Visit Zimbabwe</title>
+        <title>Visit Zimbabwe - Discover the Beauty of Africa</title>
+        <meta
+          name="description"
+          content="Explore the breathtaking attractions and tours in Zimbabwe"
+        />
+
         <meta
           name="description"
           content="Discover Zimbabwe's natural wonders, rich culture, and unforgettable experiences"
@@ -27,9 +32,9 @@ export default function Layout({ children }) {
         <link rel="manifest" href="/manifest.json" />
       </Head>
       <div className="min-h-screen flex flex-col bg-dark">
-        <Navbar />
+        <Navbar isTransparent={isTransparent} />
         <main
-          className="flex-grow relative pt-16 sm:pt-20"
+          className="flex-grow relative"
           id="content"
           role="main"
           tabIndex="-1"
