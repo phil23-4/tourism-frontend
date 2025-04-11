@@ -401,17 +401,27 @@ const navigation = {
   ],
 };
 
-export default function Navbar() {
+export default function Navbar({ isTransparent = false }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   // Handle scroll effect
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 0);
+      const isScrolled = window.scrollY > 0;
+      setScrolled(isScrolled);
     };
+
+    // Add scroll event listener
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    // Initialize scroll state
+    handleScroll();
+
+    // Clean up
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   // Add function to close menu when clicking a link
@@ -435,14 +445,20 @@ export default function Navbar() {
   function classNames(...classes) {
     return classes.filter(Boolean).join(' ');
   }
+
+  // Modify the nav className to conditionally apply background styles
+  const navClassNames = classNames(
+    'transition-all duration-300 fixed w-full z-[100]',
+    scrolled
+      ? 'bg-dark/95 backdrop-blur-lg shadow-lg'
+      : isTransparent
+      ? 'bg-transparent'
+      : 'bg-dark'
+  );
+
   return (
     <header className="fixed w-full z-[100]">
-      <nav
-        className={`transition-all duration-300 ${
-          scrolled ? 'bg-dark/95 backdrop-blur-lg shadow-lg' : 'bg-transparent'
-        } relative`}
-        aria-label="Main navigation"
-      >
+      <nav className={navClassNames} aria-label="Main navigation">
         <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
