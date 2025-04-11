@@ -58,7 +58,7 @@ export default function HeroCarousel() {
           animate="center"
           exit="exit"
           transition={{
-            duration: 0.8,
+            duration: 0.7,
             ease: 'easeInOut',
           }}
           className="absolute inset-0"
