@@ -4,7 +4,11 @@ import Hero from '../components/common/Hero/hero';
 
 export default function Home() {
   return (
-    <Layout>
+    <Layout isTransparent={true}>
+      <Head>
+        <title>Visit Zimbabwe - Discover the Beauty of Africa</title>
+        <meta name="description" content="Experience the wonders of Zimbabwe" />
+      </Head>
       <main>
         <Hero />
       </main>
