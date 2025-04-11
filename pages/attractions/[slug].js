@@ -155,7 +155,7 @@ function Attraction({ attraction, relatedAttractions }) {
   }
 
   return (
-    <Layout key={attraction.id}>
+    <Layout key={attraction.id} isTransparent={false}>
       <Head>
         <title>{attraction.attractionName} | Visit Zimbabwe</title>
       </Head>
@@ -191,7 +191,7 @@ function Attraction({ attraction, relatedAttractions }) {
             />
           </svg>
         </div>
-        <div className="pt-6">
+        <div className="pt-24">
           <Breadcrumbs
             breadcrumbs={breadcrumbs.breadcrumbs}
             name={attraction.attractionName}
