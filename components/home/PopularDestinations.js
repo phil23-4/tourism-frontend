@@ -1,103 +1,89 @@
+import { ArrowRightIcon } from '@heroicons/react/outline';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 
 const destinations = [
   {
+    id: 1,
     name: 'Victoria Falls',
+    description: "Experience one of the world's largest waterfalls",
     image: '/images/tours/victoria-falls.jpg',
-    description: 'Experience the world&apos;s largest waterfall',
-    attractions: 12,
-    rating: 4.9,
+    href: '/attractions/victoria-falls-zimbabwe',
   },
   {
+    id: 2,
     name: 'Hwange National Park',
+    description: 'Home to over 100 species of mammals',
     image: '/images/tours/Hwange.jpg',
-    description: 'Home to vast elephant herds',
-    attractions: 8,
-    rating: 4.8,
+    href: '/attractions/hwange',
   },
   {
+    id: 3,
     name: 'Great Zimbabwe',
+    description: 'Ancient ruins of a remarkable civilization',
     image: '/images/tours/Great-Zimbabwe.jpg',
-    description: 'Ancient ruins of a great civilization',
-    attractions: 6,
-    rating: 4.7,
+    href: '/attractions/great-zimbabwe',
   },
 ];
 
 export default function PopularDestinations() {
   return (
-    <section className="py-24 bg-gray-800">
+    <section className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <h2 className="text-3xl font-extrabold text-gray-200 sm:text-4xl">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold text-gray-300 mb-4">
             Popular Destinations
           </h2>
-          <p className="mt-4 max-w-2xl mx-auto text-xl text-gray-400">
-            Discover Zimbabwe&apos;s most beloved tourist destinations
+          <p className="text-xl text-gray-200">
+            Explore our hand-picked destinations across Zimbabwe
           </p>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {destinations.map((destination) => (
-            <Link
-              key={destination.name}
-              href={`/destinations/${destination.name
-                .toLowerCase()
-                .replace(/\s+/g, '-')}`}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {destinations.map((destination, index) => (
+            <motion.div
+              key={destination.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.2 }}
+              className="group relative overflow-hidden rounded-2xl"
             >
-              <a className="group relative block bg-gray-900 rounded-lg overflow-hidden">
-                <div className="aspect-w-3 aspect-h-2">
-                  <Image
-                    src={destination.image}
-                    alt={destination.name}
-                    layout="fill"
-                    objectFit="cover"
-                    className="transform transition-transform duration-300 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40" />
-                </div>
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xl font-semibold text-white">
-                      {destination.name}
-                    </h3>
-                    <div className="flex items-center space-x-1">
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-sm font-medium text-white">
-                        {destination.rating}
-                      </span>
-                    </div>
-                  </div>
-                  <p className="mt-2 text-sm text-gray-300">
-                    {destination.description}
-                  </p>
-                  <div className="mt-4 text-sm text-gray-300">
-                    {destination.attractions} attractions
-                  </div>
-                </div>
-              </a>
-            </Link>
+              <div className="aspect-w-3 aspect-h-4">
+                <Image
+                  src={destination.image}
+                  alt={destination.name}
+                  layout="fill"
+                  objectFit="cover"
+                  className="transition-transform duration-300 group-hover:scale-110"
+                />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-6">
+                <h3 className="text-2xl font-bold text-white mb-2">
+                  {destination.name}
+                </h3>
+                <p className="text-gray-200 mb-4">{destination.description}</p>
+                <Link href={destination.href}>
+                  <a className="inline-flex gap-2 items-center text-white font-medium">
+                    Explore
+                    <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
+                  </a>
+                </Link>
+              </div>
+            </motion.div>
           ))}
         </div>
-
-        <div className="mt-12 text-center">
-          <Link href="/destinations">
-            <a className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-black bg-yellow-500 hover:bg-yellow-600 transition-colors">
-              View All Destinations
-              <svg
-                className="ml-2 w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
+        <div className="flex justify-between">
+          <p className="text-gray-200 my-12 text-xl font-medium">
+            Not find what you looking for?
+          </p>
+          <Link href="/attractions">
+            <a className="group px-8 py-4 my-12  bg-yellow-300 text-black rounded-lg font-medium hover:bg-yellow-200  transition-all duration-300 flex items-center gap-2 overflow-hidden">
+              <span className="transform transition-transform duration-300 group-hover:translate-x-1">
+                Discover More
+              </span>
+              <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
             </a>
           </Link>
         </div>
