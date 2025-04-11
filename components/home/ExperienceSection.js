@@ -3,40 +3,47 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowRightIcon, CalendarIcon, XIcon } from '@heroicons/react/outline';
+import {
+  LocationMarkerIcon,
+  ClockIcon,
+  CurrencyDollarIcon,
+  UserGroupIcon,
+  StarIcon,
+} from '@heroicons/react/solid';
 
 const experiences = [
   {
     title: 'Wildlife Safaris',
     description: "Get up close with Africa's Big Five in their natural habitat",
     icon: '/icons/wildlife.svg',
-    images: [
-      '/images/safari.jpg',
-      '/images/safari-2.jpg',
-      '/images/safari-3.jpg',
+    media: [
+      { type: 'video', src: '/videos/wildlife-safari.mp4' },
+      { type: 'image', src: '/images/safari.jpg' },
+      { type: 'image', src: '/images/safari-2.jpg' },
+      { type: 'image', src: '/images/safari-3.jpg' },
     ],
-    features: [
-      'Game drives',
-      'Bird watching',
-      'Night safaris',
-      'Photography sessions',
-    ],
+    location: 'Hwange National Park',
+    duration: '5 days',
+    price: 2500,
+    maxGroupSize: 8,
+    rating: 4.9,
     href: '/tours?type=wildlife',
   },
   {
     title: 'Cultural Experience',
     description: "Immerse yourself in Zimbabwe's rich cultural heritage",
     icon: '/icons/culture.svg',
-    images: [
-      '/images/culture.jpg',
-      '/images/culture-2.jpg',
-      '/images/culture-3.jpg',
+    media: [
+      { type: 'video', src: '/videos/cultural-tour.mp4' },
+      { type: 'image', src: '/images/culture.jpg' },
+      { type: 'image', src: '/images/culture-2.jpg' },
+      { type: 'image', src: '/images/culture-3.jpg' },
     ],
-    features: [
-      'Village visits',
-      'Traditional ceremonies',
-      'Craft workshops',
-      'Local cuisine',
-    ],
+    location: 'Great Zimbabwe',
+    duration: '3 days',
+    price: 1500,
+    maxGroupSize: 12,
+    rating: 4.8,
     href: '/tours?type=cultural',
   },
   {
@@ -44,187 +51,184 @@ const experiences = [
     description:
       'Experience thrilling activities from rafting to bungee jumping',
     icon: '/icons/adventure.svg',
-    images: [
-      '/images/adventure.jpg',
-      '/images/adventure-2.jpg',
-      '/images/adventure-3.jpg',
+    media: [
+      { type: 'video', src: '/videos/adventure-sports.mp4' },
+      { type: 'image', src: '/images/adventure.jpg' },
+      { type: 'image', src: '/images/adventure-2.jpg' },
+      { type: 'image', src: '/images/adventure-3.jpg' },
     ],
-    features: [
-      'White water rafting',
-      'Bungee jumping',
-      'Zip lining',
-      'Rock climbing',
-    ],
+    location: 'Victoria Falls',
+    duration: '4 days',
+    price: 2000,
+    maxGroupSize: 6,
+    rating: 4.7,
     href: '/tours?type=adventure',
   },
 ];
 
 function ExperienceCard({ experience, index }) {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <Link href={experience.href}>
-      <>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: index * 0.2 }}
-          className="group relative h-[500px] overflow-hidden rounded-2xl bg-neutral-800/50 backdrop-blur-sm"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
-          {/* Image Carousel */}
-          <div className="absolute inset-0">
-            {experience.images.map((image, idx) => (
-              <div
-                key={idx}
-                className={`absolute inset-0 transition-opacity duration-500 ${
-                  idx === currentImageIndex
-                    ? 'opacity-100 z-10'
-                    : 'opacity-0 z-0'
-                }`}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.2 }}
+      className="group relative h-[500px] overflow-hidden rounded-2xl bg-neutral-800/50 backdrop-blur-sm"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {/* Media Carousel */}
+      <div className="absolute inset-0">
+        {experience.media.map((item, idx) => (
+          <div
+            key={idx}
+            className={`absolute inset-0 transition-opacity duration-500 ${
+              idx === currentMediaIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
+            }`}
+          >
+            {item.type === 'video' ? (
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover"
               >
-                <Image
-                  src={image}
-                  alt={`${experience.title} ${idx + 1}`}
-                  layout="fill"
-                  objectFit="cover"
-                  className="transition-transform duration-700 group-hover:scale-110"
-                />
-              </div>
-            ))}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-black/90 z-20" />
+                <source src={item.src} type="video/mp4" />
+              </video>
+            ) : (
+              <Image
+                src={item.src}
+                alt={`${experience.title} ${idx + 1}`}
+                layout="fill"
+                objectFit="cover"
+                className="transition-transform duration-700 group-hover:scale-110"
+              />
+            )}
+          </div>
+        ))}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-black/90 z-20" />
+      </div>
+
+      {/* Carousel Controls */}
+      {isHovered && (
+        <div className="absolute top-1/2 left-0 right-0 flex justify-between px-4 z-30 -translate-y-1/2">
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              setCurrentMediaIndex((prev) =>
+                prev === 0 ? experience.media.length - 1 : prev - 1
+              );
+            }}
+            className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center backdrop-blur-sm transition-all"
+          >
+            <svg
+              className="w-6 h-6 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M15 19l-7-7 7-7"
+              />
+            </svg>
+          </button>
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              setCurrentMediaIndex((prev) =>
+                prev === experience.media.length - 1 ? 0 : prev + 1
+              );
+            }}
+            className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center backdrop-blur-sm transition-all"
+          >
+            <svg
+              className="w-6 h-6 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </button>
+        </div>
+      )}
+
+      {/* Content */}
+      <div className="absolute bottom-0 left-0 right-0 p-8 z-30">
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center gap-4">
+            <h3 className="text-xl font-bold text-white">{experience.title}</h3>
           </div>
 
-          {/* Carousel Controls - Only visible on hover */}
-          {isHovered && (
-            <div className="absolute top-1/2 left-0 right-0 flex justify-between px-4 z-30">
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  setCurrentImageIndex((prev) =>
-                    prev === 0 ? experience.images.length - 1 : prev - 1
-                  );
-                }}
-                className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center backdrop-blur-sm transition-all"
+          <div className="space-y-4 text-sm">
+            {isHovered ? (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className="grid grid-cols-2 gap-4"
               >
-                <svg
-                  className="w-6 h-6 text-white"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M15 19l-7-7 7-7"
-                  />
-                </svg>
-              </button>
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  setCurrentImageIndex((prev) =>
-                    prev === experience.images.length - 1 ? 0 : prev + 1
-                  );
-                }}
-                className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center backdrop-blur-sm transition-all"
-              >
-                <svg
-                  className="w-6 h-6 text-white"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5l7 7-7 7"
-                  />
-                </svg>
-              </button>
-            </div>
-          )}
-
-          {/* Content */}
-          <div className="absolute bottom-0 left-0 right-0 p-8 z-30">
-            <div className="flex flex-col gap-4 mb-4">
-              <h3 className="text-xl font-bold text-white">
-                {experience.title}
-              </h3>
-              {/* Dynamic Footer Content */}
-              <div className="overflow-hidden">
-                {isHovered ? (
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="grid grid-cols-2 gap-2"
-                  >
-                    {experience.features.map((feature, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-center text-sm gap-2 text-gray-300"
-                      >
-                        <svg
-                          className="w-4 h-4 text-yellow-500"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M5 13l4 4L19 7"
-                          />
-                        </svg>
-                        {feature}
-                      </div>
-                    ))}
-                  </motion.div>
-                ) : (
-                  <p className="text-gray-300 text-sm mb-4">
-                    {experience.description}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Explore Link - Only visible on hover */}
-            {/* {isHovered && ( */}
-            <div className="flex items-center text-yellow-500 font-medium mt-4">
-              <span className="mr-2">Explore</span>
+                <div className="flex items-center gap-2 text-gray-300">
+                  <LocationMarkerIcon className="w-4 h-4 text-yellow-500" />
+                  <span>{experience.location}</span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-300">
+                  <ClockIcon className="w-4 h-4 text-yellow-500" />
+                  <span>{experience.duration}</span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-300">
+                  <CurrencyDollarIcon className="w-4 h-4 text-yellow-500" />
+                  <span>${experience.price}</span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-300">
+                  <UserGroupIcon className="w-4 h-4 text-yellow-500" />
+                  <span>Max {experience.maxGroupSize} people</span>
+                </div>
+              </motion.div>
+            ) : (
+              <p className="text-gray-300 text-sm">{experience.description}</p>
+            )}
+          </div>
+          <Link href={experience.href}>
+            <div className="flex items-center cursor-pointer text-yellow-500 mb-4 font-medium">
+              <span className="mr-2">Explore Experience</span>
               <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
             </div>
-            {/* )} */}
-          </div>
+          </Link>
+        </div>
+      </div>
 
-          {/* Carousel Indicators only visible on hover*/}
-          {isHovered && (
-            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 z-30">
-              {experience.images.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setCurrentImageIndex(idx);
-                  }}
-                  className={`w-2 h-2 rounded-full transition-all ${
-                    idx === currentImageIndex
-                      ? 'w-6 bg-yellow-500'
-                      : 'bg-white/50 hover:bg-white/80'
-                  }`}
-                />
-              ))}
-            </div>
-          )}
-        </motion.div>
-      </>
-    </Link>
+      {/* Carousel Indicators */}
+      {isHovered && (
+        <div className="absolute bottom-4 mt-2 left-1/2 transform -translate-x-1/2 flex gap-2 z-30">
+          {experience.media.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={(e) => {
+                e.preventDefault();
+                setCurrentMediaIndex(idx);
+              }}
+              className={`w-3 h-3 rounded-full transition-all ${
+                idx === currentMediaIndex
+                  ? 'w-6 bg-yellow-500'
+                  : 'bg-white/50 hover:bg-white/80'
+              }`}
+            />
+          ))}
+        </div>
+      )}
+    </motion.div>
   );
 }
 
