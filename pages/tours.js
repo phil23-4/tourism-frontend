@@ -411,12 +411,12 @@ export default function Tours({ initialTours, totalPages = 1 }) {
   }, [tours, currentPage]);
 
   return (
-    <Layout>
+    <Layout isTransparent>
       <Head>
         <title>Tours | Visit Zimbabwe</title>
       </Head>
       <div className="relative bg-neutral-900">
-        <div className="relative h-[40vh] lg:h-[50vh]">
+        <div className="relative h-[200px] md:h-[250px] lg:h-[300px] xl:h-[350px]  overflow-hidden">
           <div className="absolute inset-0 overflow-hidden">
             <Image
               src="/images/big_five.png"
@@ -429,10 +429,10 @@ export default function Tours({ initialTours, totalPages = 1 }) {
             <div className="absolute inset-0 bg-gradient-to-b from-black/60 to-neutral-900" />
           </div>
 
-          <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative h-full my-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-center h-full text-center">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-                Discover Zimbabwe Tours
+                Discover Zimbabwean Tours
               </h1>
               <p className="text-xl text-gray-200 max-w-2xl mx-auto">
                 Experience the best guided tours and safaris across
