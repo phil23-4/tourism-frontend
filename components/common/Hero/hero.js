@@ -4,7 +4,19 @@ import bg from '../../../public/images/animals@2x.png';
 const Hero = () => {
   return (
     <section className="relative py-12 overflow-hidden sm:pb-16 lg:pb-20 xl:pb-24">
-      <div className="px-4 mx-auto relative sm:px-6 lg:px-8 max-w-7xl">
+      {/* Background Video/Image */}
+      <div className="absolute inset-0 opacity-30">
+        <Image
+          src="/images/rock_painting.jpg"
+          alt="Zimbabwe landscape"
+          layout="fill"
+          objectFit="cover"
+          quality={100}
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-gray-900/80 via-gray-900/60 to-gray-900/80" />
+      </div>
+      <div className="px-4 mx-auto relative mt-16 sm:mt-20 sm:px-6 lg:px-8 max-w-7xl">
         <div className="grid items-center grid-cols-1 gap-y-12 lg:grid-cols-2 gap-x-16">
           <div>
             <h1 className="text-4xl font-normal text-gray-100 sm:text-5xl lg:text-6xl xl:text-7xl">
