@@ -1,0 +1,48 @@
+import { ArrowRightIcon, CalendarIcon } from '@heroicons/react/outline';
+import { motion } from 'framer-motion';
+import Link from 'next/link';
+
+export default function HeroHeader() {
+  return (
+    <div className="relative max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="max-w-2xl lg:ml-16" // Added left margin for larger screens
+      >
+        <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 text-left">
+          {' '}
+          {/* Added text-left */}
+          Discover Zimbabwe&apos;s Hidden Treasures
+        </h1>
+        <p className="text-xl text-gray-200 mb-8 text-left">
+          {' '}
+          {/* Added text-left */}
+          Plan your perfect adventure with local experts and create memories
+          that last a lifetime.
+        </p>
+        <div className="flex flex-wrap gap-4 justify-start">
+          {' '}
+          {/* Added justify-start */}
+          <Link href="/tours">
+            <a className="group px-8 py-4 bg-yellow-300 text-black rounded-lg font-medium hover:bg-gray-100 transition-all duration-300 flex items-center gap-2 overflow-hidden">
+              <span className="transform transition-transform duration-300 group-hover:translate-x-1">
+                Explore Tours
+              </span>
+              <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
+            </a>
+          </Link>
+          <Link href="/contact">
+            <a className="group px-8 py-4 border-2 border-yellow-300 text-white rounded-lg font-medium hover:bg-white hover:text-black transition-all duration-300 flex items-center gap-2 overflow-hidden">
+              <span className="transform transition-transform duration-300 group-hover:translate-x-1">
+                Plan Your Trip
+              </span>
+              <CalendarIcon className="w-5 h-5 transform transition-all duration-300 group-hover:rotate-12" />
+            </a>
+          </Link>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
