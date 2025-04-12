@@ -51,11 +51,31 @@ export default function Home() {
             </motion.div>
           </div>
         </section>
-
-        {/* Featured Destinations */}
-        <PopularDestinations />
-
-        <ExperienceSection />
+        <section className="bg-gray-900 py-16">
+          <div className="text-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="text-yellow-500 font-medium mb-4 block">
+                EXPLORE ZIMBABWE
+              </span>
+              <h2 className="text-4xl font-bold text-white mb-4">Tourism</h2>
+              <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+                Immerse yourself in the warmth and beauty of Zimbabwe! Discover
+                majestic Victoria Falls, stunning national parks, and vibrant
+                culture. From adventure seekers to nature lovers,
+                Zimbabwe&apos;s got it all. Come for the scenery, stay for the
+                hospitality.
+              </p>
+            </motion.div>
+          </div>
+          {/* Propular Destinations */}
+          <PopularDestinations />
+          {/* Featured Experiences */}
+          <ExperienceSection />
+        </section>
       </main>
     </Layout>
   );
