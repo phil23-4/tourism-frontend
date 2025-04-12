@@ -17,7 +17,10 @@ const experiences = [
     description: "Get up close with Africa's Big Five in their natural habitat",
     icon: '/icons/wildlife.svg',
     media: [
-      { type: 'video', src: '/videos/wildlife-safari.mp4' },
+      {
+        type: 'video',
+        src: 'https://res.cloudinary.com/deqtri7ja/video/upload/v1744445990/16680519-uhd_3840_2160_24fps_2_zdrtie.mp4',
+      },
       { type: 'image', src: '/images/safari.jpg' },
       { type: 'image', src: '/images/safari-2.jpg' },
       { type: 'image', src: '/images/safari-3.jpg' },
@@ -34,7 +37,10 @@ const experiences = [
     description: "Immerse yourself in Zimbabwe's rich cultural heritage",
     icon: '/icons/culture.svg',
     media: [
-      { type: 'video', src: '/videos/cultural-tour.mp4' },
+      {
+        type: 'video',
+        src: 'https://res.cloudinary.com/deqtri7ja/video/upload/v1744445858/The_Boma_Dinner_Drum_Show_k7abkk.mp4',
+      },
       { type: 'image', src: '/images/culture.jpg' },
       { type: 'image', src: '/images/culture-2.jpg' },
       { type: 'image', src: '/images/culture-3.jpg' },
@@ -114,7 +120,7 @@ function ExperienceCard({ experience, index }) {
 
       {/* Carousel Controls */}
       {isHovered && (
-        <div className="absolute top-1/2 left-0 right-0 flex justify-between px-4 z-30 -translate-y-1/2">
+        <div className="absolute top-1/2 left-0 right-0 flex justify-between px-4 z-40 -translate-y-1/2">
           <button
             onClick={(e) => {
               e.preventDefault();
