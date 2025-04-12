@@ -74,7 +74,7 @@ export default function PopularDestinations() {
             </motion.div>
           ))}
         </div>
-        <div className="flex justify-between">
+        <div className="flex items-center justify-between">
           <p className="text-gray-200 my-12 text-xl font-medium">
             Not find what you looking for?
           </p>
