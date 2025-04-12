@@ -33,7 +33,7 @@ export default function HeroHeader() {
             </a>
           </Link>
           <Link href="/contact">
-            <a className="group px-8 py-4 border-2 border-yellow-300 text-white rounded-lg font-medium hover:bg-yellow-200 hover:border-yellow-200 hover:text-black transition-all duration-300 flex items-center gap-2 overflow-hidden">
+            <a className="group px-8 py-4 border-2 border-yellow-300 text-yellow-300 rounded-lg font-medium hover:bg-yellow-200 hover:border-yellow-200 hover:text-black transition-all duration-300 flex items-center gap-2 overflow-hidden">
               <span className="transform transition-transform duration-300 group-hover:translate-x-1">
                 Plan Your Trip
               </span>
