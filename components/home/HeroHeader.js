@@ -26,7 +26,7 @@ export default function HeroHeader() {
           {' '}
           {/* Added justify-start */}
           <Link href="/tours">
-            <a className="group px-8 py-4 bg-yellow-300 text-black rounded-lg font-medium hover:bg-gray-100 transition-all duration-300 flex items-center gap-2 overflow-hidden">
+            <a className="group px-8 py-4 bg-yellow-300 text-black rounded-lg font-medium hover:bg-yellow-200 transition-all duration-300 flex items-center gap-2 overflow-hidden">
               <span className="transform transition-transform duration-300 group-hover:translate-x-1">
                 Explore Tours
               </span>
@@ -34,7 +34,7 @@ export default function HeroHeader() {
             </a>
           </Link>
           <Link href="/contact">
-            <a className="group px-8 py-4 border-2 border-yellow-300 text-white rounded-lg font-medium hover:bg-white hover:text-black transition-all duration-300 flex items-center gap-2 overflow-hidden">
+            <a className="group px-8 py-4 border-2 border-yellow-300 text-white rounded-lg font-medium hover:bg-yellow-200 hover:border-yellow-200 hover:text-black transition-all duration-300 flex items-center gap-2 overflow-hidden">
               <span className="transform transition-transform duration-300 group-hover:translate-x-1">
                 Plan Your Trip
               </span>
