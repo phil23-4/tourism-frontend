@@ -31,8 +31,8 @@ export default function PopularDestinations() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex justify-between items-center">
-        <p className="text-gray-200 tracking-wide mt-12 text-lg lg:text-2xl font-bold">
-          Popular Destinations
+        <p className="text-gray-200 tracking-wide mt-12 text-lg lg:text-4xl font-bold">
+          Where to go
         </p>
       </div>
 
@@ -72,7 +72,7 @@ export default function PopularDestinations() {
       </div>
       <div className="flex items-center justify-between">
         <p className="text-gray-200 my-12 text-sm lg:text-xl font-medium">
-          Not finding what you looking for?
+          Not finding what you&apos;re looking for?
         </p>
         <Link href="/attractions">
           <a className="group px-8 py-4 my-12  bg-yellow-300 text-xs lg:text-base text-black rounded-lg font-medium hover:bg-yellow-200  transition-all duration-300 flex items-center gap-2 overflow-hidden">

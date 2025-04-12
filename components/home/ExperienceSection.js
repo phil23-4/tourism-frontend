@@ -284,8 +284,8 @@ export default function ExperienceSection() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex justify-between items-center">
-        <p className="text-gray-200 tracking-wide mt-12 text-lg lg:text-2xl font-bold">
-          Featured Tours
+        <p className="text-gray-200 tracking-wide mt-12 text-lg lg:text-4xl font-bold">
+          What to do
         </p>
         <Link href="/attractions">
           <a className="group px-8 py-4 mt-12  text-white text-sm hover:text-yellow-300 rounded-lg font-medium transition-all duration-300 flex items-center gap-2 overflow-hidden">
