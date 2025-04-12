@@ -25,7 +25,7 @@ export default function SocialIcons() {
         href="https://www.instagram.com/tourismzimbabweofficial/"
         target="_blank"
         rel="noopener noreferrer"
-        className="w-10 h-10 rounded-full bg-black/40 hover:bg-pink-800/80 flex justify-center items-center transition-all duration-300"
+        className="w-10 h-10 rounded-full bg-black/40 hover:bg-pink-600/80 flex justify-center items-center transition-all duration-300"
       >
         <svg
           className="w-[1.25rem] h-[1.125rem] text-white"
@@ -61,7 +61,7 @@ export default function SocialIcons() {
         href="https://www.youtube.com/channel/UCDgYA-UfPO0971wST4hmmeA/featured"
         target="_blank"
         rel="noopener noreferrer"
-        className="w-10 h-10 rounded-full bg-black/40 hover:bg-rose-600/80 flex justify-center items-center transition-all duration-300"
+        className="w-10 h-10 rounded-full bg-black/40 hover:bg-red-accent-700/80 flex justify-center items-center transition-all duration-300"
       >
         <svg
           className="w-[1.25rem] h-[0.875rem] text-white"
