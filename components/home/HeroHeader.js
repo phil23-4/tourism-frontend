@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 export default function HeroHeader() {
   return (
-    <div className="relative max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+    <div className="absolute left-4 flex flex-col max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -18,9 +18,8 @@ export default function HeroHeader() {
         </h1>
         <p className="text-xl text-gray-200 mb-8 text-left">
           {' '}
-          {/* Added text-left */}
-          Plan your perfect adventure with local experts and create memories
-          that last a lifetime.
+          {/* Added text-left */}A World of Wonders! The epitome of African
+          beauty and perfect destination for an unforgettable trip!
         </p>
         <div className="flex flex-wrap gap-4 justify-start">
           {' '}
