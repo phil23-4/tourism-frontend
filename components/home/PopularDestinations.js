@@ -24,8 +24,8 @@ const destinations = [
     id: 3,
     name: 'Great Zimbabwe',
     description: 'Ancient ruins of a remarkable civilization',
-    image: '/images/tours/Great-Zimbabwe.jpg',
-    href: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744446813/great-zimbabwe_uhtbrd.jpg',
+    image: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744446813/great-zimbabwe_uhtbrd.jpg',
+    href: '/attractions/great-zimbabwe',
   },
 ];
 
