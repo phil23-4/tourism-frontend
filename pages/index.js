@@ -7,7 +7,27 @@ import SocialIcons from '../components/common/SocialIcons';
 import HeroHeader from '../components/home/HeroHeader';
 import PopularDestinations from '../components/home/PopularDestinations';
 import Investment from '../components/home/InvestmentSection';
+import Header from '../components/home/SectionHeader';
 
+const headerData = [
+  {
+    title: 'Tourism',
+    subtitle: 'Explore Zimbabwe',
+    description: `Immerse yourself in the warmth and beauty of Zimbabwe! Discover majestic Victoria Falls, stunning national parks, and vibrant culture. From adventure seekers to nature lovers, Zimbabwe's got it all. Come for the scenery, stay for the hospitality.`,
+  },
+  {
+    title: 'Investment',
+    subtitle: 'Investment Opportunities',
+    description:
+      'A land of opportunities with abundant resources and strategic advantages',
+  },
+  {
+    title: 'Meet in Zim',
+    subtitle: 'Meet in Zimbabwe',
+    description:
+      'A land of opportunities with abundant resources and strategic advantages',
+  },
+];
 export default function Home() {
   return (
     <Layout isTransparent={true}>
@@ -124,47 +144,34 @@ export default function Home() {
           </div>
         </section>
         <section id="tourism-section" className="bg-gray-900 py-16">
-          <div className="text-center mb-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <span className="text-yellow-500 font-medium mb-4 block">
-                EXPLORE ZIMBABWE
-              </span>
-              <h2 className="text-4xl font-bold text-white mb-4">Tourism</h2>
-              <p className="text-xl text-gray-400 max-w-3xl mx-auto text-center">
-                Immerse yourself in the warmth and beauty of Zimbabwe! Discover
-                majestic Victoria Falls, stunning national parks, and vibrant
-                culture. From adventure seekers to nature lovers,
-                Zimbabwe&apos;s got it all. Come for the scenery, stay for the
-                hospitality.
-              </p>
-            </motion.div>
-          </div>
+          <Header
+            title={headerData[0].title}
+            subtitle={headerData[0].subtitle}
+            description={headerData[0].description}
+          />
           {/* Popular Destinations */}
           <PopularDestinations />
           {/* Featured Experiences */}
           <ExperienceSection />
+          {/* Where to Stay */}
         </section>
         <section id="investment-section" className="py-16">
-          <div className="text-center mb-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <span className="text-yellow-500 font-medium mb-4 block">
-                INVESTMENT OPPORTUNITIES
-              </span>
-              <h2 className="text-4xl font-bold text-white mb-4">Investment</h2>
-              <p className="text-xl text-gray-400 max-w-3xl mx-auto text-center">
-                A land of opportunities with abundant resources and strategic
-                advantages
-              </p>
-            </motion.div>
+          <div className="mb-16">
+            <Header
+              title={headerData[1].title}
+              subtitle={headerData[1].subtitle}
+              description={headerData[1].description}
+            />
             <Investment />
+          </div>
+        </section>
+        <section id="meet-in-zim" className="py-16 bg-gray-900">
+          <div className="mb-16">
+            <Header
+              title={headerData[2].title}
+              subtitle={headerData[2].subtitle}
+              description={headerData[2].description}
+            />
           </div>
         </section>
       </main>
