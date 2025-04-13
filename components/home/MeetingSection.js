@@ -11,33 +11,30 @@ import { useState, useEffect } from 'react';
 const meetingInfoSlides = [
   {
     id: 1,
-    title: 'General Investment (GI) License',
-    subtitle: 'Private Business',
-    description:
-      'This is where you wish to start a private business in Zimbabwe. You can own 100% of your business to get your investment off the ground. The license is issued by the Zimbabwe Investment Development Agency (ZIDA).',
+    title: 'Harare International Conference Centre',
+    subtitle: 'Premier Conference Venue',
+    description: `Zimbabwe's largest convention center, offering world-class facilities for up to 4,500 delegates. Perfect for international conferences, exhibitions, and corporate events with state-of-the-art amenities and professional services.`,
     image:
       'https://res.cloudinary.com/deqtri7ja/image/upload/v1744503818/white-paper-texture-background_xhboec_reecnv.png',
-    href: 'https://zidainvest.com/general-investment-license/',
+    href: '#',
   },
   {
     id: 2,
-    title: 'Public Private Partnerships',
-    subtitle: 'Investment Opportunities',
-    description:
-      'This is where you wish to partner with the Government, a local authority, or a state-owned enterprise to run a business. You can own 100% of your business to get your investment off the ground. The license is issued by the Zimbabwe Investment Development Agency (ZIDA).',
+    title: 'Victoria Falls Carnival',
+    subtitle: 'Annual Festival',
+    description: `Southern Africa's biggest New Year's Eve celebration. A 3-day festival featuring international and local artists, adventure activities, and cultural experiences set against the backdrop of Victoria Falls.`,
     image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744503818/white-paper-texture-background_xhboec_reecnv.png',
-    href: 'https://zidainvest.com/public-private-partnerships/',
+      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744550480/vic_falls_carnival_mmdnpv.webp',
+    href: '#',
   },
   {
     id: 3,
-    title: 'Special Economic Zones',
-    subtitle: 'Incentives',
-    description:
-      'ZIDA designates and regulates Special Economic Zones (SEZs). You can apply to develop an SEZ, operate an SEZ, or run a business in an SEZ. The SEZ license is issued by the Zimbabwe Investment Development Agency (ZIDA).',
+    title: 'Sanganai/Hlanganani World Tourism Expo',
+    subtitle: 'Tourism Trade Fair',
+    description: `Zimbabwe's premier business-to-business tourism expo, showcasing the best of African tourism products, and facilitating meaningful partnerships between international buyers and African exhibitors.`,
     image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744503818/white-paper-texture-background_xhboec_reecnv.png',
-    href: 'https://zidainvest.com/special-economic-zone/',
+      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744552258/sanganai_1_ffkabo.webp',
+    href: '#',
   },
 ];
 
@@ -209,7 +206,7 @@ export default function MeetindSection() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.2 }}
             className={`group relative h-[350px]  overflow-hidden rounded-lg ${
-              index === 1 ? 'md:col-span-2' : 'col-span-1'
+              index === 0 ? 'md:col-span-2' : 'col-span-1'
             }`}
           >
             <div className="aspect-w-3 aspect-h-3">
@@ -225,14 +222,14 @@ export default function MeetindSection() {
             <div className="absolute bottom-0 left-0 right-0 p-6 transition">
               <span
                 className={`text-gray-100 ${
-                  index === 1 ? 'text-sm' : 'sm:text-sm lg:text-xs'
+                  index === 0 ? 'text-sm' : 'sm:text-sm lg:text-xs'
                 }`}
               >
                 {item.subtitle}
               </span>
               <h3
                 className={`text-gray-200 py-2 ${
-                  index === 1 ? 'text-lg' : 'text-lg md:text-sm'
+                  index === 0 ? 'text-lg' : 'text-lg md:text-sm'
                 }`}
               >
                 {item.title}
