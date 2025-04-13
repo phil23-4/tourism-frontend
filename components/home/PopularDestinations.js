@@ -8,21 +8,23 @@ const destinations = [
     id: 1,
     name: 'Victoria Falls',
     description: "Experience one of the world's largest waterfalls",
-    image: '/images/tours/victoria-falls.jpg',
+    image:
+      'https://res.cloudinary.com/deqtri7ja/image/upload/v1740931326/tourism/attractions/njmwkkfxblqx9osfungb.jpg',
     href: '/attractions/victoria-falls-zimbabwe',
   },
   {
     id: 2,
     name: 'Hwange National Park',
     description: 'Home to over 100 species of mammals',
-    image: '/images/tours/Hwange.jpg',
+    image:
+      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457638/safari-5_na4lgc.jpg',
     href: '/attractions/hwange',
   },
   {
     id: 3,
     name: 'Great Zimbabwe',
     description: 'Ancient ruins of a remarkable civilization',
-    image: '/images/tours/Great-Zimbabwe.jpg',
+    image: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744446813/great-zimbabwe_uhtbrd.jpg',
     href: '/attractions/great-zimbabwe',
   },
 ];
