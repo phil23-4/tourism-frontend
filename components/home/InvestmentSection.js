@@ -156,7 +156,7 @@ export default function Investment() {
             className="absolute group inset-0"
           >
             <div className="h-full w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 bg-gray-900/90">
-              <div className="p-8 md:p-12 flex flex-col col-span-5 justify-center text-center lg:text-left">
+              <div className="p-8 md:p-12 flex flex-col col-span-5 justify-center text-center lg:text-left relative">
                 <span className="text-yellow-400 text-[15px] font-bold tracking-wider">
                   {investmentInfoSlides[currentSlide].subtitle}
                 </span>
@@ -176,6 +176,23 @@ export default function Investment() {
                     <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
                   </a>
                 </Link>
+
+                {/* Centered Indicators */}
+                <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-3">
+                  {investmentInfoSlides.map((_, index) => (
+                    <button
+                      key={index}
+                      onClick={() => setCurrentSlide(index)}
+                      className={`h-2 rounded-full transition-all duration-300 
+                        ${
+                          index === currentSlide
+                            ? 'w-8 bg-yellow-400'
+                            : 'w-2 bg-white hover:bg-yellow-400/50'
+                        }`}
+                      aria-label={`Go to slide ${index + 1}`}
+                    />
+                  ))}
+                </div>
               </div>
               <div className="relative hidden md:block col-span-7">
                 <Image
@@ -190,23 +207,6 @@ export default function Investment() {
             </div>
           </motion.div>
         </AnimatePresence>
-
-        {/* Updated Slide Indicators */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-3 z-50">
-          {investmentInfoSlides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentSlide(index)}
-              className={`h-2 rounded-full transition-all duration-300 
-                ${
-                  index === currentSlide
-                    ? 'w-8 bg-yellow-400'
-                    : 'w-2 bg-white hover:bg-yellow-400/50'
-                }`}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
-        </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
         {investmentInfo.map((item, index) => (
