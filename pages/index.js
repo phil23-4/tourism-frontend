@@ -1,25 +1,97 @@
 import { motion } from 'framer-motion';
 import Head from 'next/head';
-import Image from 'next/image';
-import Link from 'next/link';
 import Layout from '../components/common/Layout/layout';
-import { ArrowRightIcon, CalendarIcon, XIcon } from '@heroicons/react/outline';
 import HeroCarousel from '../components/home/HeroCarousel';
 import ExperienceSection from '../components/home/ExperienceSection';
 import SocialIcons from '../components/common/SocialIcons';
 import HeroHeader from '../components/home/HeroHeader';
 import PopularDestinations from '../components/home/PopularDestinations';
+import Investment from '../components/home/InvestmentSection';
 
 export default function Home() {
   return (
     <Layout isTransparent={true}>
       <Head>
+        {/* Primary Meta Tags */}
         <title>Visit Zimbabwe | Your Ultimate Travel Companion</title>
+        <meta
+          name="title"
+          content="Visit Zimbabwe | Your Ultimate Travel Companion"
+        />
+        <meta
+          name="description"
+          content="Discover Zimbabwe's hidden treasures - from the majestic Victoria Falls to stunning safaris, rich cultural heritage, and thrilling adventures. Plan your perfect African journey today!"
+        />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=1"
+        />
+        <meta
+          name="keywords"
+          content="Zimbabwe tourism, Victoria Falls, safari, African wildlife, adventure travel, cultural tours, Zimbabwe attractions, travel guide"
+        />
+        <meta name="author" content="Zimbabwe Tourism Authority" />
+
+        {/* Open Graph / Facebook */}
+        <meta property="og:type" content="website" />
+        <meta
+          property="og:url"
+          content="https://toursism-frontend.vercel.app/"
+        />
+        <meta
+          property="og:title"
+          content="Visit Zimbabwe | Experience Africa's Paradise"
+        />
+        <meta
+          property="og:description"
+          content="Explore Zimbabwe's diverse attractions - from World Heritage sites to wildlife safaris. Create unforgettable memories in the heart of Africa."
+        />
+        <meta
+          property="og:image"
+          content="https://toursism-frontend.vercel.app/images/og-image.jpg"
+        />
+
+        {/* Twitter */}
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta
+          property="twitter:url"
+          content="https://toursism-frontend.vercel.app/"
+        />
+        <meta
+          property="twitter:title"
+          content="Visit Zimbabwe | Experience Africa's Paradise"
+        />
+        <meta
+          property="twitter:description"
+          content="Explore Zimbabwe's diverse attractions - from World Heritage sites to wildlife safaris. Create unforgettable memories in the heart of Africa."
+        />
+        <meta
+          property="twitter:image"
+          content="https://toursism-frontend.vercel.app/images/twitter-image.jpg"
+        />
+
+        <meta name="twitter:site" content="@ZimbabweTourism" />
+        <meta name="twitter:creator" content="@ZimbabweTourism" />
+        <meta name="twitter:image:alt" content="Zimbabwe Tourism" />
+        <meta name="twitter:label1" content="Written by" />
+
+        {/* Additional SEO Tags */}
+        <meta name="robots" content="index, follow" />
+        <meta name="language" content="English" />
+        <meta name="revisit-after" content="7 days" />
+        <meta name="generator" content="Next.js" />
+        <link rel="canonical" href="https://toursism-frontend.vercel.app/" />
+
+        {/* Theme Color for Mobile Browsers */}
+        <meta name="theme-color" content="#EAB308" />
       </Head>
 
       <main>
         {/* Hero Section */}
-        <section className="relative h-screen flex items-center">
+        <section
+          id="hero-section"
+          className="relative h-screen flex items-center"
+        >
           <HeroCarousel />
 
           {/* Add social media icons */}
@@ -51,7 +123,7 @@ export default function Home() {
             </motion.div>
           </div>
         </section>
-        <section className="bg-gray-900 py-16">
+        <section id="tourism-section" className="bg-gray-900 py-16">
           <div className="text-center mb-16">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -62,7 +134,7 @@ export default function Home() {
                 EXPLORE ZIMBABWE
               </span>
               <h2 className="text-4xl font-bold text-white mb-4">Tourism</h2>
-              <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-400 max-w-3xl mx-auto text-center">
                 Immerse yourself in the warmth and beauty of Zimbabwe! Discover
                 majestic Victoria Falls, stunning national parks, and vibrant
                 culture. From adventure seekers to nature lovers,
@@ -71,10 +143,29 @@ export default function Home() {
               </p>
             </motion.div>
           </div>
-          {/* Propular Destinations */}
+          {/* Popular Destinations */}
           <PopularDestinations />
           {/* Featured Experiences */}
           <ExperienceSection />
+        </section>
+        <section id="investment-section" className="py-16">
+          <div className="text-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="text-yellow-500 font-medium mb-4 block">
+                INVESTMENT OPPORTUNITIES
+              </span>
+              <h2 className="text-4xl font-bold text-white mb-4">Investment</h2>
+              <p className="text-xl text-gray-400 max-w-3xl mx-auto text-center">
+                A land of opportunities with abundant resources and strategic
+                advantages
+              </p>
+            </motion.div>
+            <Investment />
+          </div>
         </section>
       </main>
     </Layout>
