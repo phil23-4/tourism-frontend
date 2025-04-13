@@ -22,8 +22,8 @@ const headerData = [
       'A land of opportunities with abundant resources and strategic advantages',
   },
   {
-    title: 'Meet in Zim',
-    subtitle: 'Meet in Zimbabwe',
+    title: 'Meet in Zimbabwe',
+    subtitle: 'Meet in Zim',
     description:
       'A land of opportunities with abundant resources and strategic advantages',
   },
