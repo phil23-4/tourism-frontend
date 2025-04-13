@@ -15,11 +15,17 @@ export default function ExperienceCard({ experience, index }) {
   const [isHovered, setIsHovered] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
 
-  // Add this function to handle mute toggle
+  // Improved mute toggle handler with video reference
   const handleMuteToggle = (e) => {
-    e.stopPropagation(); // Prevent event bubbling
+    e.preventDefault();
+    e.stopPropagation();
     setIsMuted((prev) => !prev);
   };
+
+  // Improve hover handling for better accessibility
+  const handleMouseEnter = () => setIsHovered(true);
+  const handleMouseLeave = () => setIsHovered(false);
+  const handleFocus = () => setIsHovered(true);
 
   return (
     <AnimatePresence mode="wait">
@@ -28,41 +34,53 @@ export default function ExperienceCard({ experience, index }) {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ delay: index * 0.2 }}
         className="group relative h-[500px] overflow-hidden rounded-2xl bg-neutral-800/50 backdrop-blur-sm"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onFocus={handleFocus}
+        role="article"
+        tabIndex={0}
       >
-        {/* Media Carousel */}
         <div className="absolute inset-0">
           {/* Featured Tag */}
           <div className="absolute top-6 left-6 z-30">
-            <div className="flex items-center gap-2 bg-white backdrop-blur-sm px-3 py-1.5 rounded-lg">
+            <div
+              className="flex items-center gap-2 bg-white backdrop-blur-sm px-3 py-1.5 rounded-lg"
+              role="banner"
+            >
               <span className="text-xs font-medium text-black">Featured</span>
             </div>
           </div>
+
+          {/* Media Content */}
           {experience.media.map((item, idx) => (
             <div
               key={idx}
               className={`absolute inset-0 transition-opacity duration-500 ${
                 idx === currentMediaIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
               }`}
+              role="img"
+              aria-label={`Slide ${idx + 1} of ${experience.media.length}`}
             >
               {item.type === 'video' ? (
-                <>
+                <div className="relative w-full h-full">
                   <video
-                    key={`video-${idx}`} // Add key to force remount when source changes
+                    key={`video-${idx}`}
                     autoPlay
                     muted={isMuted}
                     loop
                     playsInline
                     className="w-full h-full object-cover"
+                    aria-label={`Video of ${experience.title}`}
                   >
                     <source src={item.src} type="video/mp4" />
+                    <track kind="captions" />
                   </video>
-                  {/* Sound Control Button */}
                   <button
+                    role="button"
                     onClick={handleMuteToggle}
-                    className="absolute top-6 right-6 z-50 p-2 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm transition-all"
+                    className="absolute top-6 right-6 z-80 p-2.5 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm transition-all focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2"
                     aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                    type="button"
                   >
                     {isMuted ? (
                       <svg
@@ -70,6 +88,7 @@ export default function ExperienceCard({ experience, index }) {
                         className="h-5 w-5 text-white"
                         viewBox="0 0 20 20"
                         fill="currentColor"
+                        aria-hidden="true"
                       >
                         <path
                           fillRule="evenodd"
@@ -83,6 +102,7 @@ export default function ExperienceCard({ experience, index }) {
                         className="h-5 w-5 text-white"
                         viewBox="0 0 20 20"
                         fill="currentColor"
+                        aria-hidden="true"
                       >
                         <path
                           fillRule="evenodd"
@@ -92,7 +112,7 @@ export default function ExperienceCard({ experience, index }) {
                       </svg>
                     )}
                   </button>
-                </>
+                </div>
               ) : (
                 <Image
                   src={item.src}
@@ -100,6 +120,7 @@ export default function ExperienceCard({ experience, index }) {
                   layout="fill"
                   objectFit="cover"
                   className="transition-transform duration-700 group-hover:scale-110"
+                  priority={idx === 0}
                 />
               )}
             </div>
