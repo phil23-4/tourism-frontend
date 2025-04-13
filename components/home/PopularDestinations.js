@@ -71,15 +71,15 @@ export default function PopularDestinations() {
         ))}
       </div>
       <div className="flex items-center justify-between">
-        <p className="text-gray-200 my-12 text-sm lg:text-xl font-medium">
+        <p className="text-gray-200 my-12 text-xs lg:text-xl font-medium">
           Not finding what you&apos;re looking for?
         </p>
         <Link href="/attractions">
-          <a className="group px-8 py-4 my-12  bg-yellow-300 text-xs lg:text-base text-black rounded-lg font-medium hover:bg-yellow-200  transition-all duration-300 flex items-center gap-2 overflow-hidden">
+          <a className="group px-4 lg:px-8 py-2 lg:py-4 my-12 bg-yellow-300 text-sm lg:text-base text-black rounded-lg font-medium hover:bg-yellow-200 transition-all duration-300 flex items-center gap-1 lg:gap-2 overflow-hidden">
             <span className="transform transition-transform duration-300 group-hover:translate-x-1">
               Discover More
             </span>
-            <ArrowRightIcon className="w-3 h-3 lg:w-5 lg:h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
+            <ArrowRightIcon className="w-4 h-4 lg:w-5 lg:h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
           </a>
         </Link>
       </div>
