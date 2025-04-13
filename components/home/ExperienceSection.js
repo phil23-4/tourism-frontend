@@ -258,7 +258,7 @@ function ExperienceCard({ experience, index }) {
 
         {/* Carousel Indicators */}
         {isHovered && (
-          <div className="absolute bottom-4 mt-2 left-1/2 transform -translate-x-1/2 flex gap-2 z-30">
+          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-3 z-50">
             {experience.media.map((_, idx) => (
               <button
                 key={idx}
@@ -266,11 +266,13 @@ function ExperienceCard({ experience, index }) {
                   e.preventDefault();
                   setCurrentMediaIndex(idx);
                 }}
-                className={`w-3 h-3 rounded-full transition-all ${
-                  idx === currentMediaIndex
-                    ? 'w-6 bg-yellow-500'
-                    : 'bg-white/50 hover:bg-white/80'
-                }`}
+                className={`h-2 rounded-full transition-all duration-300 
+                  ${
+                    idx === currentMediaIndex
+                      ? 'w-8 bg-yellow-400'
+                      : 'w-2 bg-white hover:bg-yellow-400/50'
+                  }`}
+                aria-label={`Go to slide ${idx + 1}`}
               />
             ))}
           </div>
