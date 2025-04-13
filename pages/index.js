@@ -8,6 +8,7 @@ import HeroHeader from '../components/home/HeroHeader';
 import PopularDestinations from '../components/home/PopularDestinations';
 import Investment from '../components/home/InvestmentSection';
 import Header from '../components/home/SectionHeader';
+import MeetingSection from '../components/home/MeetingSection';
 
 const headerData = [
   {
@@ -22,10 +23,9 @@ const headerData = [
       'A land of opportunities with abundant resources and strategic advantages',
   },
   {
-    title: 'Meet in Zimbabwe',
-    subtitle: 'Meet in Zim',
-    description:
-      'A land of opportunities with abundant resources and strategic advantages',
+    title: '#MeetInZim',
+    subtitle: 'Meet in Zimbabwe',
+    description: 'Your Ideal Destination for Business Events and Conferences',
   },
 ];
 export default function Home() {
@@ -173,6 +173,7 @@ export default function Home() {
               description={headerData[2].description}
             />
           </div>
+          <MeetingSection />
         </section>
       </main>
     </Layout>
