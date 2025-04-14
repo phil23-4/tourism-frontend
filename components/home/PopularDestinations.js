@@ -1,6 +1,6 @@
 import { ArrowRightIcon } from '@heroicons/react/outline';
 import Link from 'next/link';
-import DestinationCard from './cards/DestinationCard';
+import ImageOverlayCard from './cards/ImageOverlayCard';
 
 const destinations = [
   {
@@ -40,7 +40,7 @@ export default function PopularDestinations() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
         {destinations.map((destination, index) => (
-          <DestinationCard destination={destination} index={index} />
+          <ImageOverlayCard item={destination} index={index} />
         ))}
       </div>
       <div className="flex items-center justify-between">
