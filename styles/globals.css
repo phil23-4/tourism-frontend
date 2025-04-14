@@ -1,5 +1,0 @@
-@layer components {
-  .nav-link {
-    @apply text-gray-200 hover:text-yellow-500 transition-colors duration-300;
-  }
-}
