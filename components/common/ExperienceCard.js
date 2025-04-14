@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { ArrowRightIcon } from '@heroicons/react/outline';
 import {
   LocationMarkerIcon,
@@ -14,15 +14,31 @@ export default function ExperienceCard({ experience, index }) {
   const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef(null);
 
-  // Improved mute toggle handler with video reference
+  const goToNextSlide = () => {
+    setCurrentMediaIndex((prev) =>
+      prev === experience.media.length - 1 ? 0 : prev + 1
+    );
+  };
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.addEventListener('ended', goToNextSlide);
+      return () => {
+        if (videoRef.current) {
+          videoRef.current.removeEventListener('ended', goToNextSlide);
+        }
+      };
+    }
+  }, [currentMediaIndex]);
+
   const handleMuteToggle = (e) => {
     e.preventDefault();
     e.stopPropagation();
     setIsMuted((prev) => !prev);
   };
 
-  // Improve hover handling for better accessibility
   const handleMouseEnter = () => setIsHovered(true);
   const handleMouseLeave = () => setIsHovered(false);
   const handleFocus = () => setIsHovered(true);
@@ -64,6 +80,7 @@ export default function ExperienceCard({ experience, index }) {
               {item.type === 'video' ? (
                 <div className="relative w-full h-full">
                   <video
+                    ref={idx === currentMediaIndex ? videoRef : null}
                     key={`video-${idx}`}
                     autoPlay
                     poster="https://res.cloudinary.com/deqtri7ja/image/upload/v1744503818/white-paper-texture-background_xhboec_reecnv.png"
@@ -158,9 +175,7 @@ export default function ExperienceCard({ experience, index }) {
             <button
               onClick={(e) => {
                 e.preventDefault();
-                setCurrentMediaIndex((prev) =>
-                  prev === experience.media.length - 1 ? 0 : prev + 1
-                );
+                goToNextSlide();
               }}
               className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center backdrop-blur-sm transition-all"
             >
