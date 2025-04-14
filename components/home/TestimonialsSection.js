@@ -7,37 +7,37 @@ const testimonials = [
       "An incredible journey through Zimbabwe's wilderness. The guides were knowledgeable and the experience was unforgettable.",
     author: 'Sarah Johnson',
     role: 'Adventure Traveler',
-    image: '/images/testimonials/sarah.jpg',
+    image: '/images/profile.jpg',
   },
   {
     content:
       "The cultural tours gave us deep insights into Zimbabwe's rich heritage. A truly authentic experience.",
     author: 'Michael Chen',
     role: 'Cultural Explorer',
-    image: '/images/testimonials/michael.jpg',
+    image: '/images/profile.jpg',
   },
   {
     content:
       'From Victoria Falls to Hwange National Park, every moment was magical. Highly recommend!',
     author: 'Emma Williams',
     role: 'Nature Photographer',
-    image: '/images/testimonials/emma.jpg',
+    image: '/images/profile.jpg',
   },
 ];
 
 export default function TestimonialsSection() {
   return (
-    <section className="py-20 bg-gray-50">
+    <section className="py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl font-bold text-gray-200 mb-4">
             What Our Travelers Say
           </h2>
-          <p className="text-xl text-gray-600">
+          <p className="text-xl text-300-600">
             Real experiences from real adventure seekers
           </p>
         </motion.div>

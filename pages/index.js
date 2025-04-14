@@ -9,6 +9,7 @@ import PopularDestinations from '../components/home/PopularDestinations';
 import Investment from '../components/home/InvestmentSection';
 import Header from '../components/home/SectionHeader';
 import MeetingSection from '../components/home/MeetingSection';
+import NewsletterSection from '../components/home/NewsletterSection';
 
 const headerData = [
   {
@@ -175,6 +176,7 @@ export default function Home() {
           </div>
           <MeetingSection />
         </section>
+        <NewsletterSection />
       </main>
     </Layout>
   );

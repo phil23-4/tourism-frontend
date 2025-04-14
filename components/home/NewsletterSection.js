@@ -21,11 +21,11 @@ export default function NewsletterSection() {
             <input
               type="email"
               placeholder="Enter your email"
-              className="flex-1 px-6 py-4 rounded-full bg-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-500"
+              className="flex-1 px-6 py-4 rounded-lg bg-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-500"
             />
             <button
               type="submit"
-              className="px-8 py-4 bg-yellow-500 text-black rounded-full font-medium hover:bg-yellow-400 transition-colors"
+              className="px-8 py-4 bg-yellow-500 text-black rounded-lg font-medium hover:bg-yellow-400 transition-colors"
             >
               Subscribe
             </button>
