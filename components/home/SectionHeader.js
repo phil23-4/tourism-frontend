@@ -12,9 +12,6 @@ export default function Header({ title, subtitle, description }) {
           {subtitle}
         </span>
         <h2 className="text-4xl font-bold text-white mb-4">{title}</h2>
-        <p className="text-xl text-gray-400 max-w-3xl mx-auto text-center">
-          {description}
-        </p>
       </motion.div>
     </div>
   );
