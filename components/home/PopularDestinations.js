@@ -40,7 +40,7 @@ export default function PopularDestinations() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
         {destinations.map((destination, index) => (
-          <ImageOverlayCard item={destination} index={index} />
+          <ImageOverlayCard item={destination} index={index} tag={'Popular'} />
         ))}
       </div>
       <div className="flex items-center justify-between">
