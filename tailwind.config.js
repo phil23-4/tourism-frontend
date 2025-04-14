@@ -124,5 +124,6 @@ module.exports = {
     require('@tailwindcss/line-clamp'),
     require('@tailwindcss/aspect-ratio'),
     require('tailwindcss-elevation'),
+    require('preline/plugin'),
   ],
 };

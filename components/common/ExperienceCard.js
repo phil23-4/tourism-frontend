@@ -66,8 +66,9 @@ export default function ExperienceCard({ experience, index }) {
                   <video
                     key={`video-${idx}`}
                     autoPlay
+                    poster="https://res.cloudinary.com/deqtri7ja/image/upload/v1744503818/white-paper-texture-background_xhboec_reecnv.png"
+                    preload="none"
                     muted={isMuted}
-                    loop
                     playsInline
                     className="w-full h-full object-cover"
                     aria-label={`Video of ${experience.title}`}

@@ -18,6 +18,7 @@ export default function ImageOverlayCard({ item, index }) {
           alt={item.name}
           layout="fill"
           objectFit="cover"
+          loading="lazy"
           className="transition-transform duration-300 group-hover:scale-110"
         />
       </div>
