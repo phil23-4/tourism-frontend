@@ -10,6 +10,7 @@ import Investment from '../components/home/InvestmentSection';
 import Header from '../components/home/SectionHeader';
 import MeetingSection from '../components/home/MeetingSection';
 import NewsletterSection from '../components/home/NewsletterSection';
+import PopularStays from '../components/home/AccomodationSection';
 
 const headerData = [
   {
@@ -155,6 +156,7 @@ export default function Home() {
           {/* Featured Experiences */}
           <ExperienceSection />
           {/* Where to Stay */}
+          <PopularStays />
         </section>
         <section id="investment-section" className="py-16">
           <div className="mb-16">
