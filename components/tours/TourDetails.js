@@ -1,9 +1,3 @@
-// import {
-//   CloudUploadIcon,
-//   LockClosedIcon,
-//   ServerIcon,
-// } from '@heroicons/react/24/solid';
-
 import {
   CloudUploadIcon,
   LockClosedIcon,
