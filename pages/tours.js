@@ -15,9 +15,9 @@ import {
 import { Dialog, Disclosure, Menu, Transition } from '@headlessui/react';
 import Layout from '../components/common/Layout/layout';
 import { loadTours } from '../lib/data';
-import TourCard from '../components/tours/TourCard';
 import Pagination from '../components/Pagination';
 import SearchBar from '../components/common/SearchBar';
+import TourCard from '../components/tours/TourCards';
 
 const sortOptions = [
   { name: 'Name', value: 'name', href: '?sortBy=name', current: false },
@@ -668,6 +668,7 @@ export default function Tours({ initialTours, totalPages = 1 }) {
 
                   {/* Tours grid */}
                   <div className="lg:col-span-3 space-y-8">
+                    {/* Toolbar */}
                     <div className="flex flex-col gap-4 bg-neutral-800/50 backdrop-blur-sm rounded-xl p-4 relative z-20">
                       {/* Mobile toolbar */}
                       <div className="flex flex-wrap items-center justify-between gap-4 lg:hidden">
@@ -938,11 +939,16 @@ export default function Tours({ initialTours, totalPages = 1 }) {
                           </div>
                         </div>
                       ) : displayedTours && displayedTours.length > 0 ? (
-                        displayedTours.map((tour) => (
+                        displayedTours.map((tour, index) => (
+                          // <TourCard
+                          //   key={tour._id}
+                          //   tour={tour}
+                          //   userLocation={userLocation}
+                          // />
                           <TourCard
                             key={tour._id}
-                            tour={tour}
-                            userLocation={userLocation}
+                            experience={tour}
+                            index={index}
                           />
                         ))
                       ) : (
