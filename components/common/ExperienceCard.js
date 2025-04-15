@@ -237,7 +237,7 @@ export default function ExperienceCard({ experience, index }) {
               )}
             </div>
             <Link href={experience.href}>
-              <div className="flex items-center cursor-pointer text-yellow-500 mb-4 font-medium">
+              <div className="flex items-center cursor-pointer text-white group-hover:text-yellow-500 mb-4 font-medium">
                 <span className="mr-2">Explore Experience</span>
                 <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
               </div>
