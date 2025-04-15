@@ -6,6 +6,8 @@ import { StarIcon as SolidStarIcon } from '@heroicons/react/solid';
 import Layout from '../../components/common/Layout/layout';
 import Map, { Marker, Popup } from 'react-map-gl/mapbox';
 import 'mapbox-gl/dist/mapbox-gl.css';
+import Breadcrumbs from '../../components/common/BreadCrumbs';
+import TourDetailss from '../../components/tours/TourDetails';
 
 // Fetch tour paths for static generation
 export async function getStaticPaths() {
@@ -56,72 +58,10 @@ export async function getStaticProps({ params }) {
 // Update breadcrumbs data
 const breadcrumbs = {
   breadcrumbs: [
-    { id: 1, name: 'Tourism', href: '/tourism' },
+    { id: 1, name: 'Home', href: '/' },
     { id: 2, name: 'Attractions', href: '/attractions' },
   ],
 };
-
-// Update Breadcrumbs component to include attraction
-function Breadcrumbs({ breadcrumbs, tourName, attraction }) {
-  return (
-    <nav aria-label="Breadcrumb">
-      <ol
-        role="list"
-        className="max-w-2xl mx-auto px-4 flex items-center space-x-2 sm:px-6 lg:max-w-7xl lg:px-8"
-      >
-        {breadcrumbs.map((breadcrumb) => (
-          <li key={breadcrumb.id}>
-            <div className="flex items-center">
-              <Link href={breadcrumb.href}>
-                <a className="mr-2 text-sm font-medium text-gray-200">
-                  {breadcrumb.name}
-                </a>
-              </Link>
-              <svg
-                width={16}
-                height={20}
-                viewBox="0 0 16 20"
-                fill="currentColor"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-                className="w-4 h-5 text-gray-300"
-              >
-                <path d="M5.697 4.34L8.98 16.532h1.327L7.025 4.341H5.697z" />
-              </svg>
-            </div>
-          </li>
-        ))}
-        {attraction && (
-          <li>
-            <div className="flex items-center">
-              <Link href={`/attractions/${attraction.slug}`}>
-                <a className="mr-2 text-sm font-medium text-gray-200">
-                  {attraction.attractionName}
-                </a>
-              </Link>
-              <svg
-                width={16}
-                height={20}
-                viewBox="0 0 16 20"
-                fill="currentColor"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-                className="w-4 h-5 text-gray-300"
-              >
-                <path d="M5.697 4.34L8.98 16.532h1.327L7.025 4.341H5.697z" />
-              </svg>
-            </div>
-          </li>
-        )}
-        <li className="text-sm">
-          <span className="font-medium text-gray-500" aria-current="page">
-            {tourName}
-          </span>
-        </li>
-      </ol>
-    </nav>
-  );
-}
 
 // Update TourDetails component props and breadcrumbs usage
 function TourDetails({ tour, attraction }) {
@@ -158,16 +98,16 @@ function TourDetails({ tour, attraction }) {
   }
 
   return (
-    <Layout>
+    <Layout isTransparent>
       <Head>
         <title>{tour.name} | Visit Zimbabwe</title>
       </Head>
 
-      <div className="max-w-2xl lg:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-2xl lg:max-w-7xl mt-12 mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <Breadcrumbs
-          breadcrumbs={breadcrumbs.breadcrumbs}
-          tourName={tour.name}
-          attraction={attraction}
+          items={breadcrumbs.breadcrumbs}
+          additionalItem={attraction}
+          currentName={tour.name}
         />
         <div className="lg:grid lg:grid-cols-2 lg:gap-x-8 mt-6">
           {/* Image gallery */}
@@ -368,6 +308,7 @@ function TourDetails({ tour, attraction }) {
           </div>
         </div>
       </div>
+      <TourDetailss />
     </Layout>
   );
 }
