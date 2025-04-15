@@ -23,7 +23,7 @@ import Recommendations from '../../components/attractions/Recommend/Recommendati
 // Breadcrumbs data
 const breadcrumbs = {
   breadcrumbs: [
-    { id: 1, name: 'Tourism', href: '/tourism' },
+    { id: 1, name: 'Home', href: '/' },
     { id: 2, name: 'Attractions', href: '/attractions' },
   ],
 };
@@ -193,8 +193,9 @@ function Attraction({ attraction, relatedAttractions }) {
         </div>
         <div className="pt-24">
           <Breadcrumbs
-            breadcrumbs={breadcrumbs.breadcrumbs}
-            name={attraction.attractionName}
+            key={`breadcrumbs-${attraction.id}`}
+            items={breadcrumbs.breadcrumbs}
+            currentName={attraction.attractionName}
           />
 
           {/* Attraction Image gallery */}
