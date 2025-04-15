@@ -1,9 +1,5 @@
 import Head from 'next/head';
-import Link from 'next/link';
-import Image from 'next/image';
-import { useState, useEffect, useMemo, useCallback } from 'react';
-import { StarIcon as SolidStarIcon } from '@heroicons/react/solid';
-import { StarIcon as OutlineStarIcon } from '@heroicons/react/outline';
+import { useState, useEffect, useMemo } from 'react';
 import Layout from '../../components/common/Layout/layout';
 import Cookies from 'js-cookie';
 import { useRouter } from 'next/router';
@@ -69,11 +65,6 @@ export async function getStaticProps({ params }) {
   }
 }
 
-// Utility function to concatenate class names
-function classNames(...classes) {
-  return classes.filter(Boolean).join(' ');
-}
-
 // Check if the user is logged in
 function isUserLoggedIn() {
   const token = Cookies.get('jwt');
@@ -96,18 +87,6 @@ function Attraction({ attraction, relatedAttractions }) {
   });
 
   // Memoized values
-  const fullStars = useMemo(
-    () => Math.floor(attraction.ratingsAverage),
-    [attraction.ratingsAverage]
-  );
-  const halfStars = useMemo(
-    () => (attraction.ratingsAverage % 1 >= 0.5 ? 1 : 0),
-    [attraction.ratingsAverage]
-  );
-  const emptyStars = useMemo(
-    () => 5 - fullStars - halfStars,
-    [fullStars, halfStars]
-  );
 
   const reviews = useMemo(() => attraction.reviews, [attraction.reviews]);
 
@@ -158,6 +137,54 @@ function Attraction({ attraction, relatedAttractions }) {
     <Layout key={attraction.id} isTransparent={false}>
       <Head>
         <title>{attraction.attractionName} | Visit Zimbabwe</title>
+        <meta name="description" content={attraction.description} />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta property="og:title" content={attraction.attractionName} />
+        <meta property="og:description" content={attraction.description} />
+        <meta property="og:image" content={attraction.images[0].url} />
+        <meta
+          property="og:url"
+          content={`https://visit-zimbabwe.com/attractions/${attraction.slug}`}
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Visit Zimbabwe" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={attraction.attractionName} />
+        <meta name="twitter:description" content={attraction.description} />
+        <meta name="twitter:image" content={attraction.images[0].url} />
+        <meta name="twitter:site" content="@VisitZimbabwe" />
+        <meta name="twitter:creator" content="@VisitZimbabwe" />
+        <meta
+          name="twitter:url"
+          content={`https://visit-zimbabwe.com/attractions/${attraction.slug}`}
+        />
+        <link
+          rel="canonical"
+          href={`https://visit-zimbabwe.com/attractions/${attraction.slug}`}
+        />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="theme-color" content="#000000" />
+        <meta
+          name="google-site-verification"
+          content="your-google-site-verification-code"
+        />
+        <meta name="robots" content="index, follow" />
+        <meta
+          name="keywords"
+          content="Zimbabwe, attractions, travel, tourism"
+        />
+        <meta name="author" content="Visit Zimbabwe" />
+        <meta name="copyright" content="Visit Zimbabwe" />
+        <meta name="language" content="English" />
+        <meta name="rating" content="General" />
+        <meta name="revisit-after" content="7 days" />
+        <meta name="distribution" content="global" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="Visit Zimbabwe" />
+        <meta name="application-name" content="Visit Zimbabwe" />
       </Head>
       <div className="relative isolate overflow-hidden lg:overflow-visible lg:px-0">
         <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -250,6 +277,7 @@ function Attraction({ attraction, relatedAttractions }) {
               </div>
             </div>
           </div>
+
           {/* Tours Section */}
           <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 mt-10">
             <h2 className="text-2xl font-extrabold tracking-tight text-gray-200 sm:text-3xl">
