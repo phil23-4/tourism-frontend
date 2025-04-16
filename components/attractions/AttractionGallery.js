@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 export default function AttractionGallery({ attraction }) {
   return (
-    <div className="mx-auto mt-6 max-w-2xl sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-4 lg:gap-x-8 lg:px-8 cursor-pointer">
+    <div className="mx-auto mt-6 max-w-2xl h-[600px] sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-4 lg:gap-x-4 lg:px-8 cursor-pointer">
       <div className="col-span-2 aspect-h-2 aspect-w-3 overflow-hidden rounded-2xl lg:block">
         <Image
           alt={attraction.attractionName}
@@ -14,7 +14,7 @@ export default function AttractionGallery({ attraction }) {
         />
       </div>
       {/* Secondary and tertiary images - hidden on mobile */}
-      <div className="hidden lg:grid lg:grid-cols-1 lg:gap-y-8">
+      <div className="hidden lg:grid lg:grid-cols-1 lg:gap-y-4">
         <div className="aspect-h-2 aspect-w-3 overflow-hidden rounded-2xl">
           <Image
             alt={attraction.attractionName}
