@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import Map, { Marker, Popup } from 'react-map-gl/mapbox';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import Image from 'next/image';
+import { LocationMarkerIcon } from '@heroicons/react/solid';
+import { ChatAlt2Icon, BadgeCheckIcon } from '@heroicons/react/outline';
 
 const amenitiesData = [
   {
@@ -40,7 +42,45 @@ const amenitiesData = [
 
 const tourGuides = [
   {
-    name: 'John Doe',
+    name: 'John Wick',
+    language: 'English',
+    experience: 'Guided since 2012',
+    image: '/images/profile.jpg',
+    description:
+      'John is a seasoned tour guide with over a decade of experience. He is passionate about sharing his knowledge and love for travel with others.',
+
+    info: [
+      {
+        name: 'Reviews',
+        description:
+          'John is an amazing guide! He made our trip unforgettable.',
+      },
+      {
+        name: 'Cancellation Policy',
+        description:
+          'Free cancellation available 24 hours before the start time',
+      },
+    ],
+  },
+  {
+    name: 'Jane Doe',
+    language: 'Spanish',
+    experience: 'Guided since 2015',
+    image: '/images/profile2.jpg',
+    description:
+      'Jane is an enthusiastic guide who loves to share the beauty of the region with her guests.',
+    info: [
+      {
+        name: 'Reviews',
+        description:
+          'Jane provided an incredible experience, full of insights and fun!',
+      },
+      {
+        name: 'Cancellation Policy',
+        description:
+          'Free cancellation available 24 hours before the start time',
+      },
+    ],
   },
 ];
 function Information({ item, index }) {
@@ -158,13 +198,57 @@ export default function TourDetails({ tour }) {
               </div>
 
               {/* Tour Guide Information */}
-              <div className="mt-4">
+              <div className="mt-4 border-b pb-12 border-gray-700">
                 <h2 className="text-xl font-bold tracking-tight text-gray-300">
                   Tour Guide Information
                 </h2>
-                <div className="mt-8 text-base/7 text-gray-200 border-b pb-12 border-gray-700">
-                  {tour.description}
-                </div>
+
+                {tourGuides.map((item, index) => (
+                  <div>
+                    <div
+                      key={index}
+                      className="flex mt-6 gap-4 border-b pb-4 border-gray-700"
+                    >
+                      <div className="flex">
+                        <Image
+                          src={'/images/profile.jpg'}
+                          alt="Profile"
+                          width={60}
+                          height={60}
+                          className="rounded-2xl bg-slate-500"
+                        />
+                        <div className="mx-4">
+                          <h3 className="text-xl text-gray-200 font-medium">
+                            Lead Guide:{' '}
+                            <span className="font-normal"> John Wick </span>
+                          </h3>
+                          <div className="flex mt-1 flex-row gap-8">
+                            <div className="flex flex-row gap-1">
+                              <ChatAlt2Icon className="h-5 w-5 text-gray-200" />
+                              <p className="text-sm text-gray-200 ">
+                                Guides in English
+                              </p>
+                            </div>
+                            <div className="flex flex-row gap-1">
+                              <BadgeCheckIcon className="h-5 w-5 text-gray-200" />
+                              <p className="text-sm text-gray-200 ">
+                                Guided since 2012
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="mt-4 text-gray-200">
+                      <p>Some description about the tour guide </p>
+                      <div className="flex flex-row gap-4 mt-6">
+                        {item.info.map((info, index) => (
+                          <Information item={info} index={index} />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
 
               {/* Map Section */}
@@ -232,13 +316,13 @@ export default function TourDetails({ tour }) {
                         offsetTop={-10}
                       >
                         <div className="p-2">
-                          <h3 className="text-lg font-medium text-gray-200">
+                          <h3 className="text-lg font-medium text-gray-900">
                             Day {selectedLocation.day}
                           </h3>
-                          <p className="mt-1 text-gray-400">
+                          <p className="mt-1 text-gray-800">
                             {selectedLocation.description}
                           </p>
-                          <p className="mt-2 text-sm text-gray-500">
+                          <p className="mt-2 text-sm text-gray-900">
                             {selectedLocation.address}
                           </p>
                         </div>
@@ -253,14 +337,14 @@ export default function TourDetails({ tour }) {
                 <h2 className="text-xl font-bold tracking-tight text-gray-300">
                   Photo Gallery
                 </h2>
-                <div className="grid mt-12 grid-cols-1 gap-4">
+                <div className="grid mt-12 grid-cols-1 md:grid-cols-2 gap-4">
                   {tour.images.map((image, index) => (
                     <div
                       key={index}
                       className="group block relative overflow-hidden rounded-lg"
                     >
                       <Image
-                        className="w-full size-40 object-cover rounded-2xl bg-neutral-800"
+                        className="w-full size-40 object-cover group-hover:scale-105 transition-all duration-300 rounded-2xl bg-neutral-800"
                         src={image.url}
                         alt={`Tour Image ${index + 1}`}
                         layout="responsive"
@@ -279,7 +363,7 @@ export default function TourDetails({ tour }) {
         <div className="lg:sticky lg:top-20 lg:h-fit">
           <div className="rounded-2xl bg-gray-900/5 border border-gray-700 p-8">
             <div className="grid grid-cols-1 gap-4">
-              <div className="border-b pb-8 border-gray-700">
+              <div className="border-b pb-4 border-gray-700">
                 <h3 className="text-xl font-medium text-gray-400">From</h3>
                 <p className="mt-4 text-4xl font-bold tracking-wider text-white">
                   ${tour.price}
@@ -293,30 +377,35 @@ export default function TourDetails({ tour }) {
                   </span>
                 </p>
               </div>
-              <div className="flex justify-between border-b pb-8 border-gray-700">
+              <div className="flex justify-between border-b pb-4 border-gray-700">
                 <div>
-                  <h3 className="text-sm text-gray-400">Group Size</h3>
-                  <p className="mt-1 text-lg font-medium text-gray-200">
+                  <h3 className="text-sm lg:text-xs text-gray-400">
+                    Group Size
+                  </h3>
+                  <p className="mt-1 font-medium text-gray-200">
                     Max {tour.maxGroupSize} people
                   </p>
                 </div>
                 <div>
-                  <h3 className="text-sm text-gray-400">Difficulty</h3>
-                  <p className="mt-1 text-lg font-medium text-gray-200 capitalize">
+                  <h3 className="text-sm lg:text-xs text-gray-400">
+                    Difficulty
+                  </h3>
+                  <p className="mt-1 font-medium text-gray-200 capitalize">
                     {tour.difficulty}
                   </p>
                 </div>
               </div>
-              <div className="">
-                <h3 className="text-lg font-medium mt-4 text-gray-100">
+              <div>
+                <h3 className="text-lg font-medium mt-2 text-gray-100">
                   Schedule a Tour
                 </h3>
-                <p className="mt-4 text-base text-gray-400">
+                <p className="mt-2 text-sm text-gray-400">
                   Reach out us to see if our schedule works for you this week to
                   start your journey experience and tour with us!
                 </p>
+
                 <form>
-                  <div className="mt-8 mb-4 sm:mb-8">
+                  <div className="mt-4 mb-2 sm:mb-4">
                     <label
                       htmlFor="hs-tour-registration-name-1"
                       className="block mb-2 text-sm font-medium dark:text-white"
@@ -330,7 +419,7 @@ export default function TourDetails({ tour }) {
                       placeholder="Full name"
                     />
                   </div>
-                  <div className="mb-4 sm:mb-8">
+                  <div className="mb-2 sm:mb-4">
                     <label
                       htmlFor="hs-tour-registration-guests-1"
                       className="block mb-2 text-sm font-medium dark:text-white"
@@ -345,7 +434,7 @@ export default function TourDetails({ tour }) {
                     />
                   </div>
 
-                  <div className="mb-4 sm:mb-8">
+                  <div className="mb-2 sm:mb-4">
                     <label
                       htmlFor="hs-tour-registration-email-1"
                       className="block mb-2 text-sm font-medium dark:text-white"
@@ -366,7 +455,7 @@ export default function TourDetails({ tour }) {
                     </p>
                   </div>
 
-                  <div>
+                  <div className="-mt-2">
                     <label
                       htmlFor="hs-tour-registration-start-date-1"
                       className="block mb-2 text-sm font-medium dark:text-white"

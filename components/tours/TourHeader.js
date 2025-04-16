@@ -29,10 +29,10 @@ export default function TourHeader({ tour }) {
             />
           </svg>
         </div>
-        <span className="ml-2 text-sm lg:text-xl font-medium text-gray-300 border-r border-gray-200 pr-3">
+        <span className="ml-2 text-sm lg:text-xl font-medium text-gray-300  pr-3">
           {tour.duration} days
         </span>
-        <div className="flex items-center ml-3">
+        <div className="hidden lg:block pl-3 border-l border-gray-200  items-center">
           <RatingStars
             rating={tour.ratingsAverage}
             reviews={tour.reviews.length}
