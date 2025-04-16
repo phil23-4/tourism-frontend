@@ -14,9 +14,7 @@ module.exports = {
         'hero-pattern': "url('/images/topography.svg')",
         'hero-bg': "url('/images/tours/White-water-rafting.jpg')",
       },
-      fontFamily: {
-        sans: ['Montserrat', ...defaultTheme.fontFamily.sans],
-      },
+
       blur: { xs: '1px' },
       colors: {
         primary: {
