@@ -1,5 +1,5 @@
 import { useRatingStars } from '../../hooks/useRatingStars';
-import RatingDisplay from '../common/RatingDisplay/RatingDisplay';
+import RatingStars from '../common/RatingStars';
 
 export default function AttractionHeader({ attraction }) {
   const { fullStars, halfStars, emptyStars } = useRatingStars(
@@ -17,12 +17,12 @@ export default function AttractionHeader({ attraction }) {
           <span className="mr-3 text-sm font-medium text-gray-200 hover:text-yellow-200 border-r border-gray-200 pr-3">
             {attraction.category}{' '}
           </span>
-          <RatingDisplay
+          <RatingStars
             fullStars={fullStars}
             halfStars={halfStars}
             emptyStars={emptyStars}
             rating={attraction.ratingsAverage}
-            reviews={attraction.reviews}
+            reviews={attraction.reviews.length}
             size="medium"
           />
         </div>
