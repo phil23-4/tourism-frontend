@@ -43,6 +43,45 @@ const tourGuides = [
     name: 'John Doe',
   },
 ];
+function Information({ item, index }) {
+  return (
+    <a
+      key={index}
+      className="group flex flex-col bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
+      href="#"
+    >
+      <div class="p-4 md:p-5">
+        <div class="flex gap-x-5">
+          <svg
+            class="mt-1 shrink-0 size-5 text-gray-800 dark:text-neutral-200"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <path d="M12 17h.01" />
+          </svg>
+
+          <div class="grow">
+            <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-neutral-400 dark:text-neutral-200">
+              {item.name}
+            </h3>
+            <p class="text-sm text-gray-500 dark:text-neutral-500">
+              {item.description}
+            </p>
+          </div>
+        </div>
+      </div>
+    </a>
+  );
+}
 export default function TourDetails({ tour }) {
   const fullStars = useMemo(
     () => Math.floor(tour.ratingsAverage),
@@ -91,24 +130,15 @@ export default function TourDetails({ tour }) {
                 </h2>
                 {/* Timeline */}
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 mt-6 gap-4">
+                <div className="grid grid-cols-1 lg:grid-cols-3 mt-6 gap-4">
                   {tour.locations.map((location, index) => (
-                    <div
-                      key={index}
-                      className="group flex flex-col bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
-                    >
-                      <div className="p-6">
-                        <h3 className="text-lg font-medium text-gray-200">
-                          Day {location.day}
-                        </h3>
-                        <p className="mt-1 text-gray-400">
-                          {location.description}
-                        </p>
-                        <p className="mt-2 text-sm text-gray-500">
-                          {location.address}
-                        </p>
-                      </div>
-                    </div>
+                    <Information
+                      index={index}
+                      item={{
+                        name: location.day,
+                        description: location.description,
+                      }}
+                    />
                   ))}
                 </div>
 
@@ -122,41 +152,7 @@ export default function TourDetails({ tour }) {
                 </h2>
                 <div className="grid grid-cols-1 lg:grid-cols-2 mt-6 gap-4">
                   {amenitiesData.map((amenity, index) => (
-                    <a
-                      key={index}
-                      className="group flex flex-col bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
-                      href="#"
-                    >
-                      <div class="p-4 md:p-5">
-                        <div class="flex gap-x-5">
-                          <svg
-                            class="mt-1 shrink-0 size-5 text-gray-800 dark:text-neutral-200"
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                          >
-                            <circle cx="12" cy="12" r="10" />
-                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-                            <path d="M12 17h.01" />
-                          </svg>
-
-                          <div class="grow">
-                            <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-neutral-400 dark:text-neutral-200">
-                              {amenity.name}
-                            </h3>
-                            <p class="text-sm text-gray-500 dark:text-neutral-500">
-                              {amenity.description}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </a>
+                    <Information index={index} item={amenity} />
                   ))}
                 </div>
               </div>
