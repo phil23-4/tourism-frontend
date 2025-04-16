@@ -2,11 +2,21 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { StarIcon as SolidStarIcon } from '@heroicons/react/solid';
 import { StarIcon as OutlineStarIcon } from '@heroicons/react/outline';
 
-export default function RatingStars({ rating, reviews, size = 'small' }) {
+export default function RatingStars({
+  rating,
+  reviews,
+  size = 'small',
+  font = 'small',
+}) {
   const starSizes = {
     small: 'h-4 w-4',
     medium: 'h-5 w-5',
     large: 'h-6 w-6',
+  };
+  const fontOptions = {
+    xs: 'text-xs',
+    small: 'text-sm font-medium',
+    large: 'text-lg font-semibold',
   };
 
   // Memoized values
@@ -48,7 +58,7 @@ export default function RatingStars({ rating, reviews, size = 'small' }) {
         ))}
       </div>
       <p className="sr-only">{rating} out of 5 stars</p>
-      <span className="ml-2 text-xs  text-gray-400">
+      <span className={`ml-2  ${fontOptions[font]} text-gray-400`}>
         {reviews} review{reviews !== 1 ? 's' : ''}
       </span>
     </div>
