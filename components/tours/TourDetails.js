@@ -3,7 +3,8 @@ import Map, { Marker, Popup } from 'react-map-gl/mapbox';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import Image from 'next/image';
 import { LocationMarkerIcon } from '@heroicons/react/solid';
-import { ChatAlt2Icon, BadgeCheckIcon } from '@heroicons/react/outline';
+import Information from './InformationCard';
+import TourGuidesInfo from './TourGuidesInfo';
 
 const amenitiesData = [
   {
@@ -44,6 +45,7 @@ const tourGuides = [
   {
     name: 'John Wick',
     language: 'English',
+    role: 'Lead Guide',
     experience: 'Guided since 2012',
     image: '/images/profile.jpg',
     description:
@@ -65,8 +67,9 @@ const tourGuides = [
   {
     name: 'Jane Doe',
     language: 'Spanish',
+    role: 'Tour Guide',
     experience: 'Guided since 2015',
-    image: '/images/profile2.jpg',
+    image: '/images/profile.jpg',
     description:
       'Jane is an enthusiastic guide who loves to share the beauty of the region with her guests.',
     info: [
@@ -83,45 +86,7 @@ const tourGuides = [
     ],
   },
 ];
-function Information({ item, index }) {
-  return (
-    <a
-      key={index}
-      className="group flex flex-col bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
-      href="#"
-    >
-      <div class="p-4 md:p-5">
-        <div class="flex gap-x-5">
-          <svg
-            class="mt-1 shrink-0 size-5 text-gray-800 dark:text-neutral-200"
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-            <path d="M12 17h.01" />
-          </svg>
 
-          <div class="grow">
-            <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-neutral-400 dark:text-neutral-200">
-              {item.name}
-            </h3>
-            <p class="text-sm text-gray-500 dark:text-neutral-500">
-              {item.description}
-            </p>
-          </div>
-        </div>
-      </div>
-    </a>
-  );
-}
 export default function TourDetails({ tour }) {
   const fullStars = useMemo(
     () => Math.floor(tour.ratingsAverage),
@@ -203,51 +168,8 @@ export default function TourDetails({ tour }) {
                   Tour Guide Information
                 </h2>
 
-                {tourGuides.map((item, index) => (
-                  <div>
-                    <div
-                      key={index}
-                      className="flex mt-6 gap-4 border-b pb-4 border-gray-700"
-                    >
-                      <div className="flex">
-                        <Image
-                          src={'/images/profile.jpg'}
-                          alt="Profile"
-                          width={60}
-                          height={60}
-                          className="rounded-2xl bg-slate-500"
-                        />
-                        <div className="mx-4">
-                          <h3 className="text-xl text-gray-200 font-medium">
-                            Lead Guide:{' '}
-                            <span className="font-normal"> John Wick </span>
-                          </h3>
-                          <div className="flex mt-1 flex-row gap-8">
-                            <div className="flex flex-row gap-1">
-                              <ChatAlt2Icon className="h-5 w-5 text-gray-200" />
-                              <p className="text-sm text-gray-200 ">
-                                Guides in English
-                              </p>
-                            </div>
-                            <div className="flex flex-row gap-1">
-                              <BadgeCheckIcon className="h-5 w-5 text-gray-200" />
-                              <p className="text-sm text-gray-200 ">
-                                Guided since 2012
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="mt-4 text-gray-200">
-                      <p>Some description about the tour guide </p>
-                      <div className="flex flex-row gap-4 mt-6">
-                        {item.info.map((info, index) => (
-                          <Information item={info} index={index} />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                {tourGuides.map((guide, index) => (
+                  <TourGuidesInfo guide={guide} index={index} key={index} />
                 ))}
               </div>
 
