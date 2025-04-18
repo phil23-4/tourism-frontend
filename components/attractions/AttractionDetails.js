@@ -8,6 +8,7 @@ import ExperienceCard from '../common/ExperienceCard';
 import Link from 'next/link';
 import { ArrowRightIcon } from '@heroicons/react/outline';
 import { StarIcon } from '@heroicons/react/solid';
+import Activity from './Tours/Activities';
 
 const amenitiesData = [
     {
@@ -127,16 +128,30 @@ export default function AttractionDetails({ attraction }) {
                                 </h2>
                                 {/* Timeline */}
 
-                                <div className="grid grid-cols-1 lg:grid-cols-2 mt-6 gap-4">
+                                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10 mt-10 lg:mb-14">
                                     {attraction.highlightSpots.map((location, index) => (
-                                        <Information
-                                            index={index}
-                                            item={{
-                                                name: location.name,
-                                                description: location.description,
+                                        <a class="group focus:outline-hidden  rounded-xl p-5 transition hover:bg-white/10 focus:bg-white/10" href="#">
+                                            <div class="relative pt-[50%] sm:pt-[70%] rounded-xl overflow-hidden">
+                                                <img class="size-full absolute top-0 start-0  object-cover group-hover:scale-125 group-focus:scale-105 group-hover:grayscale transition-transform duration-500 ease-in-out rounded-xl" src={location.image[0].url} alt="Blog Image" />
+                                                <span class="absolute top-0  right-0 rounded-bl-xl rounded-tr-xl  text-xs font-medium bg-gray-800 text-white py-1.5 px-3 dark:bg-neutral-900">
+                                                    Highlight
+                                                </span>
+                                            </div>
 
-                                            }}
-                                        />
+                                            <div class="mt-7">
+                                                <h3 class="text-xl font-semibold text-gray-800 group-hover:text-gray-600 dark:text-neutral-300 dark:group-hover:text-white">
+                                                    {location.name}
+                                                </h3>
+                                                <p class="mt-3 text-gray-800 dark:text-neutral-200 line-clamp-3">
+                                                    {location.description}
+                                                </p>
+                                                <div className="flex mt-5 gap-x-1 items-center cursor-pointer text-white group-hover:text-yellow-500 mb-4 font-medium">
+                                                    <span className="mr-2">Explore Spot</span>
+                                                    <ArrowRightIcon className="w-4 h-4 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
+                                                </div>
+                                            </div>
+                                        </a>
+
                                     ))}
                                 </div>
 
@@ -164,8 +179,8 @@ export default function AttractionDetails({ attraction }) {
                                 <div className="mt-6">
                                     <Map
                                         initialViewState={{
-                                            longitude: attraction.location.coordinates[0],
-                                            latitude: attraction.location.coordinates[1],
+                                            longitude: attraction.highlightSpots[0].coordinates[0],
+                                            latitude: attraction.highlightSpots[0].coordinates[1],
                                             zoom: 12,
                                         }}
                                         style={{
@@ -266,52 +281,53 @@ export default function AttractionDetails({ attraction }) {
                                 {/* List of Avtivities */}
 
                                 {attraction.tours && attraction.tours.length > 0 ? (<div className='mt-8 grid grid-cols-1 gap-4'>{attraction.tours.map((tour, index) => (
-                                    // <ExperienceCard experience={tour} index={index} tag={tour.difficulty} height='small' key={tour._id} />
-                                    <motion.div
-                                        key={tour.id}
-                                        initial={{ opacity: 0, y: 20 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        transition={{ delay: index * 0.2 }}
-                                        className="group relative overflow-hidden rounded-lg"
-                                    >
-                                        <div className="aspect-w-3 aspect-h-3">
-                                            <Image
-                                                src={tour.mainImage.url}
-                                                alt={tour.name}
-                                                layout="fill"
-                                                objectFit="cover"
-                                                className="transition-transform duration-300 group-hover:scale-110"
-                                            />
-                                        </div>
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                                        <div className="absolute top-6 left-6 z-30">
-                                            <div
-                                                className="flex items-center gap-2 bg-white backdrop-blur-sm px-3 py-1.5 rounded-lg"
-                                                role="banner"
-                                            >
-                                                <span className="text-xs flex font-medium text-black">
-                                                    <StarIcon className="w-4 h-4 mr-1 text-yellow-700" />{' '}
-                                                    {tour.ratingsAverage}
-                                                </span>
+                                    <><Activity key={index} tour={tour} index={index} tag={tour.difficulty} height='small' />
+                                        <ExperienceCard experience={tour} index={index} tag={tour.difficulty} height='small' key={tour._id} />
+                                        <motion.div
+                                            key={tour.id}
+                                            initial={{ opacity: 0, y: 20 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
+                                            transition={{ delay: index * 0.2 }}
+                                            className="group relative overflow-hidden rounded-lg"
+                                        >
+                                            <div className="aspect-w-3 aspect-h-3">
+                                                <Image
+                                                    src={tour.mainImage.url}
+                                                    alt={tour.name}
+                                                    layout="fill"
+                                                    objectFit="cover"
+                                                    className="transition-transform duration-300 group-hover:scale-110"
+                                                />
                                             </div>
-                                        </div>
-                                        <div className="absolute bottom-0 left-0 right-0 p-6 group-hover:bg-dark/90 transition">
-                                            <span className="text-gray-100 text-sm font-bold capitalize">
-                                                Difficulty:   {tour.difficulty}
-                                            </span>
-                                            <h3 className="text-gray-200 text-lg py-2">{tour.name}</h3>
-                                            <Link href={`/tours/${tour.slug}`} passHref>
-                                                <a
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="inline-flex gap-2 items-center text-sm  text-white group-hover:text-yellow-300 font-medium"
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                                            <div className="absolute top-6 left-6 z-30">
+                                                <div
+                                                    className="flex items-center gap-2 bg-white backdrop-blur-sm px-3 py-1.5 rounded-lg"
+                                                    role="banner"
                                                 >
-                                                    Explore
-                                                    <ArrowRightIcon className="w-4 h-4 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                                                </a>
-                                            </Link>
-                                        </div>
-                                    </motion.div>
+                                                    <span className="text-xs flex font-medium text-black">
+                                                        <StarIcon className="w-4 h-4 mr-1 text-yellow-700" />{' '}
+                                                        {tour.ratingsAverage}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div className="absolute bottom-0 left-0 right-0 p-6 group-hover:bg-dark/90 transition">
+                                                <span className="text-gray-100 text-sm font-bold capitalize">
+                                                    Difficulty:   {tour.difficulty}
+                                                </span>
+                                                <h3 className="text-gray-200 text-lg py-2">{tour.name}</h3>
+                                                <Link href={`/tours/${tour.slug}`} passHref>
+                                                    <a
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="inline-flex gap-2 items-center text-sm  text-white group-hover:text-yellow-300 font-medium"
+                                                    >
+                                                        Explore
+                                                        <ArrowRightIcon className="w-4 h-4 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
+                                                    </a>
+                                                </Link>
+                                            </div>
+                                        </motion.div></>
                                 ))}</div>) : (<div className="text-center mt-4 py-12 bg-gray-800/50 rounded-lg">
                                     <svg
                                         className="mx-auto h-12 w-12 text-gray-400"
