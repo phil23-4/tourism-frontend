@@ -5,6 +5,9 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import Information from '../tours/InformationCard';
 import ExperienceCard from '../common/ExperienceCard';
+import Link from 'next/link';
+import { ArrowRightIcon } from '@heroicons/react/outline';
+import { StarIcon } from '@heroicons/react/solid';
 
 const amenitiesData = [
     {
@@ -263,7 +266,52 @@ export default function AttractionDetails({ attraction }) {
                                 {/* List of Avtivities */}
 
                                 {attraction.tours && attraction.tours.length > 0 ? (<div className='mt-8 grid grid-cols-1 gap-4'>{attraction.tours.map((tour, index) => (
-                                    <ExperienceCard experience={tour} index={index} tag={tour.difficulty} height='small' key={tour._id} />
+                                    // <ExperienceCard experience={tour} index={index} tag={tour.difficulty} height='small' key={tour._id} />
+                                    <motion.div
+                                        key={tour.id}
+                                        initial={{ opacity: 0, y: 20 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        transition={{ delay: index * 0.2 }}
+                                        className="group relative overflow-hidden rounded-lg"
+                                    >
+                                        <div className="aspect-w-3 aspect-h-3">
+                                            <Image
+                                                src={tour.mainImage.url}
+                                                alt={tour.name}
+                                                layout="fill"
+                                                objectFit="cover"
+                                                className="transition-transform duration-300 group-hover:scale-110"
+                                            />
+                                        </div>
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                                        <div className="absolute top-6 left-6 z-30">
+                                            <div
+                                                className="flex items-center gap-2 bg-white backdrop-blur-sm px-3 py-1.5 rounded-lg"
+                                                role="banner"
+                                            >
+                                                <span className="text-xs flex font-medium text-black">
+                                                    <StarIcon className="w-4 h-4 mr-1 text-yellow-700" />{' '}
+                                                    {tour.ratingsAverage}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div className="absolute bottom-0 left-0 right-0 p-6 group-hover:bg-dark/90 transition">
+                                            <span className="text-gray-100 text-sm font-bold capitalize">
+                                                Difficulty:   {tour.difficulty}
+                                            </span>
+                                            <h3 className="text-gray-200 text-lg py-2">{tour.name}</h3>
+                                            <Link href={`/tours/${tour.slug}`} passHref>
+                                                <a
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex gap-2 items-center text-sm  text-white group-hover:text-yellow-300 font-medium"
+                                                >
+                                                    Explore
+                                                    <ArrowRightIcon className="w-4 h-4 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
+                                                </a>
+                                            </Link>
+                                        </div>
+                                    </motion.div>
                                 ))}</div>) : (<div className="text-center mt-4 py-12 bg-gray-800/50 rounded-lg">
                                     <svg
                                         className="mx-auto h-12 w-12 text-gray-400"
