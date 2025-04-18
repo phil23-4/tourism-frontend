@@ -8,13 +8,12 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import LoadingSpinner from '../../components/common/LoadingSpinner/LoadingSpinner';
 import AttractionGallery from '../../components/attractions/AttractionGallery';
 import AttractionHeader from '../../components/attractions/AttractionHeader';
-import AttractionDetails from '../../components/attractions/Details/AttractionDetails';
-import AttractionMap from '../../components/attractions/Map/AttractionMap';
-import HighlightSpots from '../../components/attractions/HighlightSpots';
+import AttractionDetails from '../../components/attractions/AttractionDetails';
 import Breadcrumbs from '../../components/common/BreadCrumbs';
 import Tours from '../../components/attractions/Tours/Tour';
 import Reviews from '../../components/attractions/Reviews/Review';
 import Recommendations from '../../components/attractions/Recommend/Recommendations';
+import ImageOverlayCard from '../../components/home/cards/ImageOverlayCard';
 
 // Breadcrumbs data
 const breadcrumbs = {
@@ -78,13 +77,6 @@ function Attraction({ attraction, relatedAttractions }) {
   // State declarations
   const [isLoading, setIsLoading] = useState(false);
   const [loggedIn, setLoggedIn] = useState(false);
-  const [mapError, setMapError] = useState(false);
-  const [selectedSpot, setSelectedSpot] = useState(null);
-  const [viewState, setViewState] = useState({
-    longitude: attraction.location.coordinates[1],
-    latitude: attraction.location.coordinates[0],
-    zoom: 14,
-  });
 
   // Memoized values
 
@@ -114,15 +106,7 @@ function Attraction({ attraction, relatedAttractions }) {
     setLoggedIn(isUserLoggedIn());
   }, []);
 
-  useEffect(() => {
-    setSelectedSpot(null);
-    setMapError(false);
-    setViewState({
-      longitude: attraction.location.coordinates[1],
-      latitude: attraction.location.coordinates[0],
-      zoom: 14,
-    });
-  }, [attraction]);
+
 
   // Loading state check
   if (isLoading) {
@@ -218,93 +202,38 @@ function Attraction({ attraction, relatedAttractions }) {
             />
           </svg>
         </div>
-        <div className="pt-24">
+        <div className="max-w-2xl lg:max-w-7xl mt-12 mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <Breadcrumbs
             key={`breadcrumbs-${attraction.id}`}
             items={breadcrumbs.breadcrumbs}
             currentName={attraction.attractionName}
           />
-
+          {/* Attraction Header */}
+          <AttractionHeader attraction={attraction} />
           {/* Attraction Image gallery */}
           <AttractionGallery attraction={attraction} />
-
           {/* Attraction info */}
-          <div className="max-w-2xl mx-auto pt-10 pb-16 px-4 sm:px-6 lg:max-w-7xl lg:pt-16 lg:pb-24 lg:px-8 lg:grid lg:grid-cols-3 lg:grid-rows-[auto,auto,1fr] lg:gap-x-8">
-            <AttractionHeader attraction={attraction} />
+          <AttractionDetails key={attraction._id} attraction={attraction} />
 
-            {/* Options */}
-            <div className="mt-4 lg:mt-0 lg:row-span-3">
-              <h2 className="sr-only">Attraction information</h2>
-              <p className="text-3xl text-gray-200"></p>
 
-              {/* Highlight Spots Section */}
-              <div className="mt-10">
-                <h3 className="text-sm font-medium text-white">
-                  Highlight Spots
-                </h3>
-                <div className="mt-10">
-                  <HighlightSpots spots={attraction.highlightSpots} />
-                </div>
-              </div>
-            </div>
-
-            {/* Attraction Details */}
-            <div className="py-10 lg:pt-6 lg:pb-16 lg:col-start-1 lg:col-span-2 lg:border-r lg:border-gray-200 lg:pr-8">
-              {/* Description and details */}
-              <AttractionDetails description={attraction.description} />
-              <div className="mt-4 lg:mt-10 lg:row-span-3">
-                <h2 className="sr-only">Attraction information</h2>
-                <p className="text-3xl text-gray-200"></p>
-                <div className="">
-                  <div className="mt-4">
-                    {/* Map Section */}
-                    {!mapError ? (
-                      <AttractionMap
-                        attraction={attraction}
-                        viewState={viewState}
-                        onViewStateChange={setViewState}
-                        selectedSpot={selectedSpot}
-                        onSpotSelect={setSelectedSpot}
-                        onSpotClose={() => setSelectedSpot(null)}
-                      />
-                    ) : (
-                      <div className="bg-gray-800 rounded-lg p-4 text-center text-gray-200">
-                        Unable to load map
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Tours Section */}
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 mt-10">
-            <h2 className="text-2xl font-extrabold tracking-tight text-gray-200 sm:text-3xl">
-              Available Tours
-            </h2>
-            <Tours tours={attraction.tours} attraction={attraction} />
-          </div>
           {/* Reviews Section */}
           <div
             key={`reviews-${attraction.id}`}
-            className="max-w-2xl mt-10 mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8"
+            className="max-w-2xl mt-10 mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 border-y border-t pt-12 pb-24 border-gray-700"
           >
-            <h2 className="text-2xl font-extrabold tracking-tight text-gray-200 sm:text-3xl">
-              Reviews
+            <h2 className="text-xl lg:text-2xl font-bold tracking-tight text-gray-300 pb-12">
+              Tourist Reviews
             </h2>
-            <div className="mt-6 space-y-4">
-              {reviews.length > 0 ? (
-                <Reviews reviews={reviews} attraction={attraction} />
-              ) : (
-                <div className="text-center py-12 bg-gray-800/50 rounded-lg">
-                  <p className="text-gray-200">
-                    No reviews yet for{' '}
-                    {attraction?.attractionName || 'this attraction'}.
-                  </p>
-                </div>
-              )}
-            </div>
+            {reviews.length > 0 ? (
+              <Reviews reviews={reviews} attraction={attraction} />
+            ) : (
+              <div className="text-center py-12 bg-gray-800/50 rounded-lg">
+                <p className="text-gray-200">
+                  No reviews yet for {attraction?.name || 'this attraction'}.
+                </p>
+              </div>
+            )}
+
             {/* Reviews */}
           </div>
           {/* Related Attractions */}
@@ -314,10 +243,11 @@ function Attraction({ attraction, relatedAttractions }) {
             </h2>
             <div className="mt-10 space-y-4">
               {relatedAttractions.length > 0 ? (
-                <Recommendations
-                  relatedAttractions={relatedAttractions}
-                  attraction={attraction}
-                />
+                <div className='grid grid-cols-1 lg:grid-cols-4 gap-4'>
+                  {relatedAttractions.map((relatedAttraction, index) => (
+                    <ImageOverlayCard key={relatedAttraction.attractionName} item={{ attractionName: relatedAttraction.attractionName, image: relatedAttraction.mainImage.url, description: relatedAttraction.summary, href: `/attractions/${relatedAttraction.slug}` }} tag={relatedAttraction.category} index={index} />
+                  ))}
+                </div>
               ) : (
                 <p className="text-gray-200 text-center">
                   No related attractions found.
