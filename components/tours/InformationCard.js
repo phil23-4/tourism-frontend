@@ -28,7 +28,7 @@ export default function Information({ item, index }) {
             <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-neutral-400 dark:text-neutral-200">
               {item.name}
             </h3>
-            <p class="text-sm text-gray-500 dark:text-neutral-500">
+            <p class="text-sm text-gray-500 dark:text-neutral-500 line-clamp-3">
               {item.description}
             </p>
           </div>

@@ -10,7 +10,8 @@ import {
   UserGroupIcon,
 } from '@heroicons/react/solid';
 
-export default function ExperienceCard({ experience, index }) {
+export default function ExperienceCard({ experience, index, tag, height = 'default' }) {
+
   const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
@@ -18,7 +19,7 @@ export default function ExperienceCard({ experience, index }) {
 
   const goToNextSlide = () => {
     setCurrentMediaIndex((prev) =>
-      prev === experience.media.length - 1 ? 0 : prev + 1
+      prev === experience.images.length - 1 ? 0 : prev + 1
     );
   };
 
@@ -43,13 +44,19 @@ export default function ExperienceCard({ experience, index }) {
   const handleMouseLeave = () => setIsHovered(false);
   const handleFocus = () => setIsHovered(true);
 
+  const heightOptions = {
+    small: 'h-[350px]',
+    large: 'h-[400px]',
+    default: 'h-[500px]',
+  };
+
   return (
     <AnimatePresence mode="wait">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ delay: index * 0.2 }}
-        className="group relative h-[500px] overflow-hidden rounded-2xl bg-neutral-800/50 backdrop-blur-sm"
+        className={`${heightOptions[height]} group relative  overflow-hidden rounded-2xl bg-neutral-800/50 backdrop-blur-sm`}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onFocus={handleFocus}
@@ -63,19 +70,18 @@ export default function ExperienceCard({ experience, index }) {
               className="flex items-center gap-2 bg-white backdrop-blur-sm px-3 py-1.5 rounded-lg"
               role="banner"
             >
-              <span className="text-xs font-medium text-black">Featured</span>
+              <span className="text-xs font-medium text-black capitalize">{tag}</span>
             </div>
           </div>
 
           {/* Media Content */}
-          {experience.media.map((item, idx) => (
+          {experience.images.map((item, idx) => (
             <div
               key={idx}
-              className={`absolute inset-0 transition-opacity duration-500 ${
-                idx === currentMediaIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
-              }`}
+              className={`absolute inset-0 transition-opacity duration-500 ${idx === currentMediaIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                }`}
               role="img"
-              aria-label={`Slide ${idx + 1} of ${experience.media.length}`}
+              aria-label={`Slide ${idx + 1} of ${experience.images.length}`}
             >
               {item.type === 'video' ? (
                 <div className="relative w-full h-full">
@@ -90,7 +96,7 @@ export default function ExperienceCard({ experience, index }) {
                     className="w-full h-full object-cover"
                     aria-label={`Video of ${experience.title}`}
                   >
-                    <source src={item.src} type="video/mp4" />
+                    <source src={item.url} type="video/mp4" />
                     <track kind="captions" />
                   </video>
                   <button
@@ -133,7 +139,7 @@ export default function ExperienceCard({ experience, index }) {
                 </div>
               ) : (
                 <Image
-                  src={item.src}
+                  src={item.url}
                   alt={`${experience.title} ${idx + 1}`}
                   layout="fill"
                   objectFit="cover"
@@ -201,7 +207,7 @@ export default function ExperienceCard({ experience, index }) {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
               <h3 className="text-xl font-bold text-white">
-                {experience.title}
+                {experience.name}
               </h3>
             </div>
 
@@ -215,7 +221,7 @@ export default function ExperienceCard({ experience, index }) {
                 >
                   <div className="flex items-center gap-2 text-gray-300">
                     <LocationMarkerIcon className="w-4 h-4 text-yellow-500" />
-                    <span>{experience.location}</span>
+                    <span>{experience.location.description}</span>
                   </div>
                   <div className="flex items-center gap-2 text-gray-300">
                     <ClockIcon className="w-4 h-4 text-yellow-500" />
@@ -232,11 +238,11 @@ export default function ExperienceCard({ experience, index }) {
                 </motion.div>
               ) : (
                 <p className="text-gray-300 text-sm">
-                  {experience.description}
+                  {experience.summary}
                 </p>
               )}
             </div>
-            <Link href={experience.href}>
+            <Link href={experience.slug}>
               <div className="flex items-center cursor-pointer text-white group-hover:text-yellow-500 mb-4 font-medium">
                 <span className="mr-2">Explore Experience</span>
                 <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
@@ -248,7 +254,7 @@ export default function ExperienceCard({ experience, index }) {
         {/* Carousel Indicators */}
         {isHovered && (
           <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-3 z-50">
-            {experience.media.map((_, idx) => (
+            {experience.images.map((_, idx) => (
               <button
                 key={idx}
                 onClick={(e) => {
@@ -256,10 +262,9 @@ export default function ExperienceCard({ experience, index }) {
                   setCurrentMediaIndex(idx);
                 }}
                 className={`h-2 rounded-full transition-all duration-300 
-                  ${
-                    idx === currentMediaIndex
-                      ? 'w-8 bg-yellow-400'
-                      : 'w-2 bg-white hover:bg-yellow-400/50'
+                  ${idx === currentMediaIndex
+                    ? 'w-8 bg-yellow-400'
+                    : 'w-2 bg-white hover:bg-yellow-400/50'
                   }`}
                 aria-label={`Go to slide ${idx + 1}`}
               />
@@ -267,6 +272,6 @@ export default function ExperienceCard({ experience, index }) {
           </div>
         )}
       </motion.div>
-    </AnimatePresence>
+    </AnimatePresence >
   );
 }

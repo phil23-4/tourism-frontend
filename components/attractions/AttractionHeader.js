@@ -1,32 +1,38 @@
-import { useRatingStars } from '../../hooks/useRatingStars';
+import { LocationMarkerIcon } from '@heroicons/react/outline';
 import RatingStars from '../common/RatingStars';
 
 export default function AttractionHeader({ attraction }) {
-  const { fullStars, halfStars, emptyStars } = useRatingStars(
-    attraction.ratingsAverage
-  );
 
   return (
-    <div className="lg:col-span-2 lg:border-r lg:border-gray-200 lg:pr-8">
-      <h1 className="text-2xl font-extrabold tracking-tight text-gray-200 sm:text-3xl">
-        {attraction.attractionName}
-      </h1>
+    <div className="mx-auto mt-16 max-w-2xl sm:px-6  lg:max-w-7xl  lg:px-8">
+         <h1 className="text-2xl font-extrabold tracking-wider text-gray-200 lg:text-6xl">
+           {attraction.attractionName}
+         </h1>
+   
+         <div className="flex items-center mt-4">
+           <LocationMarkerIcon className="h-6 w-6 text-gray-300" />
+           <span className="ml-2 text-sm lg:text-xl font-medium text-gray-300  pr-3">
+             {attraction.location.address}
+           </span>
+           <div className="h-6 w-6 text-gray-300 ml-2">
+           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z" />
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z" />
+</svg>
 
-      <div className="flex items-center mt-4">
-        <div className="flex items-center">
-          <span className="mr-3 text-sm font-medium text-gray-200 hover:text-yellow-200 border-r border-gray-200 pr-3">
-            {attraction.category}{' '}
-          </span>
-          <RatingStars
-            fullStars={fullStars}
-            halfStars={halfStars}
-            emptyStars={emptyStars}
-            rating={attraction.ratingsAverage}
-            reviews={attraction.reviews.length}
-            size="medium"
-          />
-        </div>
-      </div>
-    </div>
+           </div>
+           <span className="ml-2 text-sm lg:text-xl font-medium text-gray-300  pr-3">
+             {attraction.category} 
+           </span>
+           <div className="hidden lg:block pl-3 border-l border-gray-200  items-center">
+             <RatingStars
+               rating={attraction.ratingsAverage}
+               reviews={attraction.reviews.length}
+               size="large"
+               font="large"
+             />
+           </div>
+         </div>
+       </div>
   );
 }

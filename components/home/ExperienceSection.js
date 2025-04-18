@@ -4,92 +4,95 @@ import ExperienceCard from '../common/ExperienceCard';
 
 const experiences = [
   {
-    title: 'Wildlife Safaris',
-    description: "Get up close with Africa's Big Five in their natural habitat",
+    name: 'Hwange Safari Game Drive',
+    category: 'Safari & Wildlife',
+    summary: "Get up close with Africa's Big Five in their natural habitat",
     icon: '/icons/wildlife.svg',
-    media: [
+    images: [
       {
         type: 'video',
-        src: 'https://res.cloudinary.com/deqtri7ja/video/upload/v1744445990/16680519-uhd_3840_2160_24fps_2_zdrtie.mp4',
+        url: 'https://res.cloudinary.com/deqtri7ja/video/upload/v1744445990/16680519-uhd_3840_2160_24fps_2_zdrtie.mp4',
       },
       {
         type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457585/safari_p8zanq.jpg',
+        url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457585/safari_p8zanq.jpg',
       },
       {
         type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457729/safari-3_z6ru5j.jpg',
+        url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457729/safari-3_z6ru5j.jpg',
       },
       {
         type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457728/safari-4_x81faq.jpg',
+        url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457728/safari-4_x81faq.jpg',
       },
     ],
-    location: 'Hwange National Park',
+    location: { description: 'Hwange National Park' },
     duration: '5 days',
     price: 2500,
     maxGroupSize: 8,
     rating: 4.9,
-    href: '/tours?type=wildlife',
+    slug: '/tours/the-mountain-climber',
   },
   {
-    title: 'Cultural Experience',
-    description: "Immerse yourself in Zimbabwe's rich cultural heritage",
+    name: 'The Boma - Dinner & Drum Show',
+    category: 'Cultural Experience',
+    summary: "Immerse yourself in Zimbabwe's rich cultural heritage",
     icon: '/icons/culture.svg',
-    media: [
+    images: [
       {
         type: 'video',
-        src: 'https://res.cloudinary.com/deqtri7ja/video/upload/v1744445858/The_Boma_Dinner_Drum_Show_k7abkk.mp4',
+        url: 'https://res.cloudinary.com/deqtri7ja/video/upload/v1744445858/The_Boma_Dinner_Drum_Show_k7abkk.mp4',
       },
       {
         type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744456717/culture-3_ku9k9d.jpg',
+        url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744456717/culture-3_ku9k9d.jpg',
       },
       {
         type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744456774/culture-2_h5lhm8.jpg',
+        url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744456774/culture-2_h5lhm8.jpg',
       },
       {
         type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744456717/culture-3_ku9k9d.jpg',
+        url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744456717/culture-3_ku9k9d.jpg',
       },
     ],
-    location: 'Great Zimbabwe',
+    location: { description: 'Great Zimbabwe' },
     duration: '3 days',
     price: 1500,
     maxGroupSize: 12,
     rating: 4.8,
-    href: '/tours?type=cultural',
+    slug: '/tours/the-mountain-climber',
   },
   {
-    title: 'Adventure Sports',
-    description:
+    name: 'Adventure Sports',
+    category: 'Advenure',
+    summary:
       'Experience thrilling activities from rafting to bungee jumping',
     icon: '/icons/adventure.svg',
-    media: [
+    images: [
       {
         type: 'video',
-        src: 'https://res.cloudinary.com/deqtri7ja/video/upload/v1744448598/Let_the_adventures_begin_dont_miss_out_on_all_the_fun_zimbho_activities_ktdeou.mp4',
+        url: 'https://res.cloudinary.com/deqtri7ja/video/upload/v1744448598/Let_the_adventures_begin_dont_miss_out_on_all_the_fun_zimbho_activities_ktdeou.mp4',
       },
       {
         type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457539/adventure_sfbvsg.jpg',
+        url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457539/adventure_sfbvsg.jpg',
       },
       {
         type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457543/adventure-2_e7bx3w.jpg',
+        url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457543/adventure-2_e7bx3w.jpg',
       },
       {
         type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457597/adventure-3_tnzgsg.jpg',
+        url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457597/adventure-3_tnzgsg.jpg',
       },
     ],
-    location: 'Victoria Falls',
+    location: { description: 'Victoria Falls' },
     duration: '4 days',
     price: 2000,
     maxGroupSize: 6,
     rating: 4.7,
-    href: '/tours?type=adventure',
+    slug: '/tours/the-sea-explorer',
   },
 ];
 
@@ -113,8 +116,9 @@ export default function ExperienceSection() {
       <div className="grid grid-cols-1 md:grid-cols-2 mt-6 lg:grid-cols-3 gap-8">
         {experiences.map((experience, index) => (
           <ExperienceCard
-            key={experience.title}
+            key={experience.name}
             experience={experience}
+            tag={experience.category}
             index={index}
           />
         ))}

@@ -20,7 +20,7 @@ export default function HighlightSpots({ spots }) {
                         <div className="col-span-1">
                           <Image
                             className="w-full h-full object-cover lg:hover:scale-105 transition-transform duration-500 ease-in-out"
-                            src={highlight.images[0]}
+                            src={highlight.image[0].url}
                             height={700}
                             width={1060}
                             priority={true}
@@ -29,11 +29,11 @@ export default function HighlightSpots({ spots }) {
                         </div>
                       </div>
                       <div className="grid grid-cols-2">
-                        {highlight.images.slice(1, 3).map((image, idx) => (
+                        {highlight.image.slice(1, 3).map((image, idx) => (
                           <Image
                             key={idx}
                             className="lg:hover:scale-105 transition-transform duration-500 ease-in-out"
-                            src={image}
+                            src={image.url}
                             height={300}
                             width={400}
                             alt={`${highlight.name} view ${idx + 1}`}

@@ -5,26 +5,29 @@ import ImageOverlayCard from './cards/ImageOverlayCard';
 const destinations = [
   {
     id: 1,
-    name: 'Victoria Falls',
+    attractionName: 'Victoria Falls',
     description: "Experience one of the world's largest waterfalls",
-    image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1740931326/tourism/attractions/njmwkkfxblqx9osfungb.jpg',
+    image: {
+      url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1740931326/tourism/attractions/njmwkkfxblqx9osfungb.jpg',
+    },
     href: '/attractions/victoria-falls-zimbabwe',
   },
   {
     id: 2,
-    name: 'Hwange National Park',
+    attractionName: 'Hwange National Park',
     description: 'Home to over 100 species of mammals',
-    image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457638/safari-5_na4lgc.jpg',
+    image: {
+      url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457638/safari-5_na4lgc.jpg',
+    },
     href: '/attractions/hwange',
   },
   {
     id: 3,
-    name: 'Great Zimbabwe',
+    attractionName: 'Great Zimbabwe',
     description: 'Ancient ruins of a remarkable civilization',
-    image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744446813/great-zimbabwe_uhtbrd.jpg',
+    image: {
+      url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744446813/great-zimbabwe_uhtbrd.jpg',
+    },
     href: '/attractions/great-zimbabwe',
   },
 ];
@@ -40,7 +43,7 @@ export default function PopularDestinations() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
         {destinations.map((destination, index) => (
-          <ImageOverlayCard item={destination} index={index} tag={'Popular'} />
+          <ImageOverlayCard item={{ attractionName: destination.attractionName, image: destination.image.url, description: destination.description, href: destination.href }} key={destination.attractionName} index={index} tag={'Popular'} />
         ))}
       </div>
       <div className="flex items-center justify-between">

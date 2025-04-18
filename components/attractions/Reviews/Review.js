@@ -19,11 +19,11 @@ export default function Reviews({ reviews = [] }) {
       {reviews.map((review, index) => (
         <div
           key={review._id || index}
-          className="bg-gray-800/50 p-6 rounded-lg"
+          className="group pt-8 flex flex-col bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
         >
           {/* Review content */}
           <div className="sm:-ms-4 py-6 sm:px-4">
-            <blockquote className="relative">
+            <blockquote className="relative gap-x-5 px-4 ">
               <svg
                 className="absolute top-0 start-0 transform -translate-x-4 -translate-y-2 size-12 text-gray-200 dark:text-neutral-400"
                 width="16"
@@ -61,7 +61,7 @@ export default function Reviews({ reviews = [] }) {
                 <span className="sr-only">{review.rating} out of 5 stars</span>
               </div>
             </blockquote>
-            <footer className="mt-4">
+            <footer className="mt-8">
               <div className="flex items-center gap-x-2">
                 {review.user?.profile?.photo?.url ? (
                   <Image
@@ -72,7 +72,7 @@ export default function Reviews({ reviews = [] }) {
                     width={40}
                     height={40}
                     loading="lazy"
-                    className="rounded-full size-12"
+                    className="rounded-2xl size-12  object-cover bg-gray-200 dark:bg-neutral-800"
                   />
                 ) : (
                   <div className="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center">
@@ -91,7 +91,7 @@ export default function Reviews({ reviews = [] }) {
                   <div className="text-xs text-gray-500">
                     {review.createdAt
                       ? formatDate(review.createdAt)
-                      : 'Date unavailable'}
+                      : 'From South Africa'}
                   </div>
                 </div>
               </div>
