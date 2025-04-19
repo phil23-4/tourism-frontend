@@ -46,7 +46,7 @@ export default function ImageOverlayCard({
         <h3 className={`${fontOptions[font]} font-bold text-white mb-2`}>
           {item.attractionName}
         </h3>
-        <p className="text-gray-200 mb-4 line-clamp-3">{item.description}</p>
+        <p className="text-gray-200 mb-4 line-clamp-2">{item.description}</p>
         <Link href={item.href}>
           <a className="inline-flex gap-2 items-center text-white font-medium">
             Explore

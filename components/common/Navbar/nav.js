@@ -12,7 +12,7 @@ const navigation = {
     {
       id: 'tourism',
       name: 'Explore',
-      href: '#',
+      href: '/',
       featured: [
         {
           name: 'Tourist stories',
@@ -112,7 +112,7 @@ const navigation = {
     {
       id: 'investment',
       name: 'Investment',
-      href: '/attractions',
+      href: '/investment',
       featured: [
         {
           name: 'Investor stories',
@@ -187,7 +187,7 @@ const navigation = {
         {
           id: 'howTo',
           name: 'How to Invest in Zimbabwe',
-          href: '/attractions',
+          href: '/investment',
           items: [
             { name: 'Investment Registration', href: '#', icon: '' },
             { name: 'Environmental Impact Assessment', href: '#', icon: '' },
@@ -199,7 +199,7 @@ const navigation = {
     {
       id: 'operators',
       name: 'Operators',
-      href: '/attractions',
+      href: '/operators',
       featured: [
         {
           name: 'Featured Operator',
@@ -332,7 +332,7 @@ const navigation = {
         {
           id: 'licensing',
           name: 'Operator Licensing',
-          href: '/attractions',
+          href: '/operators',
           items: [
             { name: 'New License Registration', href: '#', icon: '' },
             { name: 'License Renewal', href: '#', icon: '' },
@@ -345,22 +345,22 @@ const navigation = {
     {
       id: 3,
       name: 'Meet in Zim',
-      href: '/attractions',
+      href: '/meet-in-zim',
     },
     {
       id: 4,
       name: 'ZimBho',
-      href: '/attractions',
+      href: '/zimbho',
     },
     {
       id: 5,
       name: 'Events',
-      href: '/attractions',
+      href: '/events',
     },
     {
       id: 6,
       name: 'News',
-      href: '/attractions',
+      href: '/news',
     },
   ],
 };
@@ -416,8 +416,8 @@ export default function Navbar({ isTransparent = false }) {
     scrolled
       ? 'bg-dark/95 backdrop-blur-lg shadow-lg'
       : isTransparent
-      ? 'bg-transparent'
-      : 'bg-dark'
+        ? 'bg-transparent'
+        : 'bg-dark'
   );
 
   return (
@@ -697,9 +697,8 @@ export default function Navbar({ isTransparent = false }) {
       </nav>
       {/* Mobile menu */}
       <div
-        className={`${
-          isMobileMenuOpen ? 'block' : 'hidden'
-        } lg:hidden fixed inset-0 z-[150] bg-dark/95 backdrop-blur-lg overflow-y-auto`}
+        className={`${isMobileMenuOpen ? 'block' : 'hidden'
+          } lg:hidden fixed inset-0 z-[150] bg-dark/95 backdrop-blur-lg overflow-y-auto`}
       >
         <div className="flex flex-col h-full">
           {/* Fixed header */}
