@@ -132,7 +132,10 @@ export default function AttractionDetails({ attraction }) {
                                     {attraction.highlightSpots.map((location, index) => (
                                         <a class="group focus:outline-hidden  rounded-xl p-5 transition hover:bg-white/10 focus:bg-white/10" href="#">
                                             <div class="relative pt-[50%] sm:pt-[70%] rounded-xl overflow-hidden">
-                                                <img class="size-full absolute top-0 start-0  object-cover group-hover:scale-125 group-focus:scale-105 group-hover:grayscale transition-transform duration-500 ease-in-out rounded-xl" src={location.image[0].url} alt="Blog Image" />
+                                                <img class="size-full absolute top-0 start-0  object-cover group-hover:scale-125 group-focus:scale-105 group-hover:grayscale transition-transform duration-500 ease-in-out rounded-xl" src={location.image[0]?.url || '/images/profile.jpg'} onError={(e) => {
+                                                    e.target.onerror = null; // Prevent infinite loop if fallback also fails
+                                                    e.target.src = '/images/big_five.png'; // Set fallback image if the default fails
+                                                }} alt={location.name} />
                                                 <span class="absolute top-0  right-0 rounded-bl-xl rounded-tr-xl  text-xs font-medium bg-gray-800 text-white py-1.5 px-3 dark:bg-neutral-900">
                                                     Highlight
                                                 </span>
