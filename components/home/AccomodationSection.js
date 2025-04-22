@@ -5,7 +5,7 @@ import ImageOverlayCard from './cards/ImageOverlayCard';
 const accomodations = [
   {
     id: 1,
-    name: 'Hwange Safari Lodge',
+    attractionName: 'Hwange Safari Lodge',
     description: 'Located on the border of Hwange National Park',
     image:
       'https://res.cloudinary.com/deqtri7ja/image/upload/v1744655741/Hwange-Safari-Lodge-770x768_pmcxpx.jpg',
@@ -13,7 +13,7 @@ const accomodations = [
   },
   {
     id: 2,
-    name: 'Illala Lodge',
+    attractionName: 'Illala Lodge',
     description: 'Luxury accommodation near Victoria Falls',
     image:
       'https://res.cloudinary.com/deqtri7ja/image/upload/v1744655361/Illala-Lodge-770x683_womsga.jpg',
@@ -21,7 +21,7 @@ const accomodations = [
   },
   {
     id: 3,
-    name: 'Bumi Hills Safari Lodge',
+    attractionName: 'Bumi Hills Safari Lodge',
     description: 'Set within the secluded hills of northern Zimbabwe',
     image:
       'https://res.cloudinary.com/deqtri7ja/image/upload/v1744656212/AF1QipP05aehquwsvPuBznw04UkAPKIf1A7IECPsvFmb_s680-w680-h510_z2ikd3.jpg',
@@ -29,7 +29,7 @@ const accomodations = [
   },
   {
     id: 4,
-    name: 'The Elephant Camp',
+    attractionName: 'The Elephant Camp',
     description: 'Luxury tented camp near Victoria Falls',
     image:
       'https://res.cloudinary.com/deqtri7ja/image/upload/v1744656477/DJI_0020_bd6a6i.jpg',
