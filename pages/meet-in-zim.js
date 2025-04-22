@@ -171,17 +171,17 @@ export default function MeetInZim() {
                                         {/* Grid */}
                                         <div className="grid grid-cols-12 gap-2 sm:gap-6 items-center lg:-translate-x-10">
                                             <div className="col-span-4">
-                                                <img className="rounded-xl" src="/images/safari-3.jpg" alt="Features Image" />
+                                                <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745322515/Meet-Zim-1-300x212_lxg7xx.png" alt="Features Image" />
                                             </div>
                                             {/* End Col */}
 
                                             <div className="col-span-3">
-                                                <img className="rounded-xl" src="/images/safari-2.jpg" alt="Features Image" />
+                                                <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745324494/zitf-2025-logo-and-theme_juphyx.png" alt="Features Image" />
                                             </div>
                                             {/* End Col */}
 
                                             <div className="col-span-5">
-                                                <img className="rounded-xl" src="/images/safari-2.jpg" alt="Features Image" />
+                                                <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745323974/Website-Banner-1600-x-700-px-25_apv7ia_shfsgw.jpg" alt="Features Image" />
                                             </div>
                                             {/* End Col */}
                                         </div>
@@ -315,15 +315,23 @@ export default function MeetInZim() {
                                     {/* End Col */}
                                     <div className="lg:col-span-7">
                                         {/* Grid */}
-                                        <div className="grid grid-cols-3 gap-2 sm:gap-6 items-center lg:-translate-x-10">
+                                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-6 items-center lg:-translate-x-10">
                                             <div className="col-span-2">
-                                                <img className="rounded-xl" src="/images/safari-3.jpg" alt="Features Image" />
+                                                <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745322515/Meet-Zim-1-300x212_lxg7xx.png" alt="Features Image" />
                                             </div>
                                             {/* End Col */}
-                                            <div className="grid grid-flow-row gap-4">
-                                                <img className="rounded-xl" src="/images/safari-3.jpg" alt="Features Image" />
-                                                <img className="rounded-xl" src="/images/safari-3.jpg" alt="Features Image" />
+                                            <div className="col-span-1">
+                                                <div className="flex flex-col gap-4">
+                                                    <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745324827/Conference-Centre-for-UNWTO-General-Assembly-2_waywu2.jpg" alt="Features Image" />
+                                                    <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745324904/harare-international_mgjcvb.jpg" alt="Features Image" />
+                                                </div>
+                                            </div> <div className="col-span-1">
+                                                <div className="flex flex-col gap-4">
+                                                    <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745324827/Conference-Centre-for-UNWTO-General-Assembly-2_waywu2.jpg" alt="Features Image" />
+                                                    <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745324904/harare-international_mgjcvb.jpg" alt="Features Image" />
+                                                </div>
                                             </div>
+
                                         </div>
                                         {/* End Grid */}
                                     </div>
