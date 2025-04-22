@@ -30,7 +30,7 @@ export async function getStaticProps({ params }) {
     const res = await fetch(
       `http://localhost:3000/v1/tours/tour/${params.slug}`
     );
-    
+
     const data = await res.json();
     const tours = await fetch(`http://localhost:3000/v1/tours?attraction=${data.tour.attraction}&sortBy=price`);
 
@@ -38,7 +38,6 @@ export async function getStaticProps({ params }) {
     const relatedTours = relatedData.tour.results.filter(
       (relatedTour) => relatedTour.id !== data.tour.id
     );
-console.log(relatedTours)
 
     // Fetch attraction data if tour has an attraction
     let attraction = null;
@@ -73,9 +72,9 @@ const breadcrumbs = {
 };
 
 // Update TourDetails component props and breadcrumbs usage
-function TourDetails({ tour, attraction , relatedTours }) {
- 
-  const reviews = useMemo(() => tour.reviews, [tour.reviews]);
+function TourDetails({ tour, attraction, relatedTours }) {
+
+  // const reviews = useMemo(() => tour.reviews, [tour.reviews]);
   if (!tour) {
     return (
       <Layout>
@@ -92,7 +91,7 @@ function TourDetails({ tour, attraction , relatedTours }) {
         <title>{tour.name} | Visit Zimbabwe</title>
       </Head>
       <div className='relative isolate overflow-hidden lg:overflow-visible lg:px-0'>
-      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute inset-0 -z-10 overflow-hidden">
           <svg
             aria-hidden="true"
             className="absolute top-0 opacity-20 left-[max(50%,25rem)] h-[64rem] w-[128rem] -translate-x-1/2 stroke-yellow-200 [mask-image:radial-gradient(64rem_64rem_at_top,white,transparent)]"
@@ -125,63 +124,63 @@ function TourDetails({ tour, attraction , relatedTours }) {
         </div>
         <div className="max-w-2xl lg:max-w-7xl mt-12 mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <Breadcrumbs
-          items={breadcrumbs.breadcrumbs}
-          additionalItem={attraction}
-          additionalItem2="Tours"
-          currentName={tour.name}
-        />
+            items={breadcrumbs.breadcrumbs}
+            additionalItem={attraction}
+            additionalItem2="Tours"
+            currentName={tour.name}
+          />
 
           <TourHeader
-          tour={{
-            name: tour.name,
-            location: tour.location,
-            duration: tour.duration,
-            ratingsAverage: tour.ratingsAverage,
-            reviews: tour.reviews,
-          }}
-        />
+            tour={{
+              name: tour.name,
+              location: tour.location,
+              duration: tour.duration,
+              ratingsAverage: tour.ratingsAverage,
+              reviews: tour.reviews,
+            }}
+          />
           <AttractionGallery attraction={tour} />
           <TourDetailss tour={tour} />
 
-        <div
-          key={`reviews-${tour.id}`}
-          className="max-w-2xl mt-10 mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 border-y border-t pt-12 pb-24 border-gray-700"
-        >
-          <h2 className="text-xl lg:text-2xl font-bold tracking-tight text-gray-300 pb-12">
-            Tourist Reviews
-          </h2>
-          {reviews.length > 0 ? (
-            <Reviews reviews={reviews} attraction={tour} />
-          ) : (
-            <div className="text-center py-12 bg-gray-800/50 rounded-lg">
-              <p className="text-gray-200">
-                No reviews yet for {tour?.name || 'this tour'}.
-              </p>
-            </div>
-          )}
+          <div
+            key={`reviews-${tour.id}`}
+            className="max-w-2xl mt-10 mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 border-y border-t pt-12 pb-24 border-gray-700"
+          >
+            <h2 className="text-xl lg:text-2xl font-bold tracking-tight text-gray-300 pb-12">
+              Tourist Reviews
+            </h2>
+            {tour.reviews.length > 0 ? (
+              <Reviews reviews={tour.reviews} attraction={tour} />
+            ) : (
+              <div className="text-center py-12 bg-gray-800/50 rounded-lg">
+                <p className="text-gray-200">
+                  No reviews yet for {tour?.name || 'this tour'}.
+                </p>
+              </div>
+            )}
 
-          {/* Reviews */}
-        </div>
-        <div
-          key={`reviews-${tour.id}`}
-          className="border-b  pt-6 pb-24 mt-6 border-gray-700"
-        >
-          <h2 className="text-xl lg:text-2xl font-bold tracking-tight text-gray-300 pb-12">
-            Related Tours
-          </h2>
+            {/* Reviews */}
+          </div>
+          <div
+            key={`reviews-${tour.id}`}
+            className="border-b  pt-6 pb-24 mt-6 border-gray-700"
+          >
+            <h2 className="text-xl lg:text-2xl font-bold tracking-tight text-gray-300 pb-12">
+              Related Tours
+            </h2>
 
-          {/* Related Tours */}
-         
-          {relatedTours.length > 0 ? ( <div className='grid grid-col-1 lg:grid-cols-3 gap-6'> {relatedTours.map((tour, index)=>(
-            <ExperienceCard index={index} experience={tour} key={tour._id}/>
-          ))}
-          </div>):( <div className="text-center py-12 bg-gray-800/50 rounded-lg">
+            {/* Related Tours */}
+
+            {relatedTours.length > 0 ? (<div className='grid grid-col-1 lg:grid-cols-3 gap-6'> {relatedTours.map((tour, index) => (
+              <ExperienceCard index={index} experience={tour} key={tour._id} />
+            ))}
+            </div>) : (<div className="text-center py-12 bg-gray-800/50 rounded-lg">
               <p className="text-gray-200">
                 No related tours for {tour?.name || 'this tour'}.
               </p>
-            </div>) }
-         
-        </div>
+            </div>)}
+
+          </div>
         </div>
       </div>
     </Layout>

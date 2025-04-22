@@ -80,7 +80,7 @@ function Attraction({ attraction, relatedAttractions }) {
 
   // Memoized values
 
-  const reviews = useMemo(() => attraction.reviews, [attraction.reviews]);
+  // const reviews = useMemo(() => attraction.reviews, [attraction.reviews]);
 
   // Effects
   useEffect(() => {
@@ -224,8 +224,8 @@ function Attraction({ attraction, relatedAttractions }) {
             <h2 className="text-xl lg:text-2xl font-bold tracking-tight text-gray-300 pb-12">
               Tourist Reviews
             </h2>
-            {reviews.length > 0 ? (
-              <Reviews reviews={reviews} attraction={attraction} />
+            {attraction.reviews.length > 0 ? (
+              <Reviews reviews={attraction.reviews} attraction={attraction} />
             ) : (
               <div className="text-center py-12 bg-gray-800/50 rounded-lg">
                 <p className="text-gray-200">
