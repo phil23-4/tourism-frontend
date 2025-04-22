@@ -194,7 +194,7 @@ export default function Activity({ tour, index, tag, height = 'default' }) {
                                 </p>
                             )}
                         </div>
-                        <Link href={tour.slug}>
+                        <Link href={`/tours/${tour.slug}`}>
                             <div className="flex  mb-8 items-center cursor-pointer text-white group-hover:text-yellow-500 font-medium">
                                 <span className="mr-2">Explore</span>
                                 <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
