@@ -2,7 +2,11 @@ import { ArrowRightIcon, CalendarIcon } from '@heroicons/react/outline';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
-export default function HeroHeader({ title, description, href, button, altButton, altHref }) {
+export default function HeroHeader({ title, description, href, button, altButton, altHref, fontSize = 'normal' }) {
+    const fontSizeOptions = {
+        normal: 'md:text-7xl',
+        large: 'md:text-8xl'
+    }
     return (
         <div className="absolute left-4 flex flex-col max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
             <motion.div
@@ -11,7 +15,7 @@ export default function HeroHeader({ title, description, href, button, altButton
                 transition={{ duration: 0.8 }}
                 className="max-w-2xl lg:ml-16" // Added left margin for larger screens
             >
-                <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 text-left">
+                <h1 className={`${fontSizeOptions[fontSize]} text-5xl  font-bold text-white mb-6 text-left`}>
                     {' '}
                     {/* Added text-left */}
                     {title}
@@ -41,6 +45,6 @@ export default function HeroHeader({ title, description, href, button, altButton
                     </Link>
                 </div>
             </motion.div>
-        </div>
+        </div >
     );
 }
