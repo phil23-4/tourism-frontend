@@ -8,6 +8,7 @@ import Information from "../components/tours/InformationCard";
 import Link from "next/link";
 import { ArrowRightIcon } from "@heroicons/react/outline";
 import ImageOverlayCard from "../components/home/cards/ImageOverlayCard";
+import Navbar from "../components/common/Navbar/navbar";
 
 const slides = [
     {
@@ -75,26 +76,53 @@ const servicesData = [
 const conferenceVenues = [
     {
         id: 1,
-        attractionName: 'Hwange Safari Lodge',
-        description: 'Located on the border of Hwange National Park',
+        attractionName: 'Victoria Falls Rainbow Hotel',
+        description: 'Centrally located in the resort town of Victoria Falls.',
         image:
-            'https://res.cloudinary.com/deqtri7ja/image/upload/v1744655741/Hwange-Safari-Lodge-770x768_pmcxpx.jpg',
+            'https://res.cloudinary.com/deqtri7ja/image/upload/v1745940585/Victoria-Falls-Rainbow-Hotel-835x467_yl0elo.jpg',
         href: '#',
     },
     {
         id: 2,
-        attractionName: 'Illala Lodge',
-        description: 'Luxury accommodation near Victoria Falls',
+        attractionName: 'Harare International Conference Centre',
+        description: 'An international convention centre with unequalled conferencing capacity and is the venue of choice in Zimbabwe and Southern Africa.',
         image:
-            'https://res.cloudinary.com/deqtri7ja/image/upload/v1744655361/Illala-Lodge-770x683_womsga.jpg',
+            'https://res.cloudinary.com/deqtri7ja/image/upload/v1745943748/GOL1441-scaled_pwpmbp.jpg',
         href: '#',
     },
     {
         id: 3,
-        attractionName: 'Bumi Hills Safari Lodge',
-        description: 'Set within the secluded hills of northern Zimbabwe',
+        attractionName: 'Manna Resorts',
+        description: 'A reputable conference venue with accommodation, Teambuilding and sporting facilities as well as wildlife. ',
         image:
-            'https://res.cloudinary.com/deqtri7ja/image/upload/v1744656212/AF1QipP05aehquwsvPuBznw04UkAPKIf1A7IECPsvFmb_s680-w680-h510_z2ikd3.jpg',
+            'https://res.cloudinary.com/deqtri7ja/image/upload/v1745944142/Manna-Resorts-835x467_pitluh.jpg',
+        href: '#',
+    },
+
+];
+const exhibitionVenues = [
+    {
+        id: 1,
+        attractionName: 'Harare Exhibition Park',
+        description: 'Centrally located in the resort town of Victoria Falls.',
+        image:
+            'https://res.cloudinary.com/deqtri7ja/image/upload/v1745947696/showandexh-1024x501_rivldi.png',
+        href: '#',
+    },
+    {
+        id: 2,
+        attractionName: ' Zimbabwe International Exhibition (ZIEC) Centre',
+        description: 'The venue offers an extensive exhibition centre which encompasses a 17-hectare site situated close to the city&apos;s central business district.',
+        image:
+            'https://res.cloudinary.com/deqtri7ja/image/upload/v1745945830/1024-about_a5pcgk.jpg',
+        href: '#',
+    },
+    {
+        id: 3,
+        attractionName: 'Sango Conference Centre',
+        description: 'Sango Conference Centre is a turnkey exhibition facility offering close to 180 sqm exhibition space which can comfortably house B2B exhibitions and desk shows',
+        image:
+            'https://res.cloudinary.com/deqtri7ja/image/upload/v1745947389/cresta_lodge-835x467_bqkrlj.jpg',
         href: '#',
     },
 
@@ -102,7 +130,7 @@ const conferenceVenues = [
 
 export default function MeetInZim() {
     return (
-        <Layout isTransparent={true}>
+        <Layout isTransparent={true} NavBarComponent={Navbar}>
             <main>
                 {/* Hero Section */}
                 <section
@@ -352,10 +380,10 @@ export default function MeetInZim() {
                                         </a>
                                     </Link>
                                 </div>
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-8">
-                                    {conferenceVenues.map((destination, index) => (
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+                                    {conferenceVenues.map((venue, index) => (
                                         <ImageOverlayCard
-                                            item={destination}
+                                            item={venue}
                                             index={index}
                                             font="large"
                                             tag={'Featured'}
@@ -376,7 +404,7 @@ export default function MeetInZim() {
                                     </Link>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
-                                    {conferenceVenues.map((exhibition, index) => (
+                                    {exhibitionVenues.map((exhibition, index) => (
                                         <ImageOverlayCard
                                             item={exhibition}
                                             index={index}
