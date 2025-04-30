@@ -3,7 +3,7 @@ import Head from 'next/head';
 import Navbar from '../Navbar/nav';
 import Footer from '../Footer/footer';
 
-export default function Layout({ children, isTransparent = false }) {
+export default function Layout({ children, isTransparent = false, NavBarComponent = Navbar }) {
   return (
     <>
       <Head>
@@ -32,7 +32,9 @@ export default function Layout({ children, isTransparent = false }) {
         <link rel="manifest" href="/manifest.json" />
       </Head>
       <div className="min-h-screen flex flex-col bg-dark">
-        <Navbar isTransparent={isTransparent} />
+        {/* <Navbar isTransparent={isTransparent} /> */}
+        {NavBarComponent && <NavBarComponent isTransparent={isTransparent} />}
+
         <main
           className="flex-grow relative"
           id="content"
