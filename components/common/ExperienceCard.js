@@ -159,7 +159,7 @@ export default function ExperienceCard({ experience, index, tag, height = 'defau
               onClick={(e) => {
                 e.preventDefault();
                 setCurrentMediaIndex((prev) =>
-                  prev === 0 ? experience.media.length - 1 : prev - 1
+                  prev === 0 ? experience.images.length - 1 : prev - 1
                 );
               }}
               className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center backdrop-blur-sm transition-all"
