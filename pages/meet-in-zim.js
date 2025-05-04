@@ -130,7 +130,7 @@ const exhibitionVenues = [
 
 export default function MeetInZim() {
     return (
-        <Layout isTransparent={true} NavBarComponent={Navbar}>
+        <Layout isTransparent={true}>
             <main>
                 {/* Hero Section */}
                 <section
@@ -224,8 +224,8 @@ export default function MeetInZim() {
                             {/* Features */}
                             <div className="max-w-[85rem] px-4 sm:px-6 lg:px-8  mx-auto">
                                 {/* Grid */}
-                                <div className="mt-5 lg:mt-8 grid lg:grid-cols-3 gap-8 lg:gap-8">
-                                    <div className="lg:col-span-1 lg:mt-20">
+                                <div className="mt-5 lg:mt-8 grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8">
+                                    <div className="col-span-1 mt-20">
                                         <h2 className="font-bold text-2xl md:text-4xl text-gray-800 dark:text-gray-200">
                                             What We Offer
                                         </h2>
@@ -235,12 +235,12 @@ export default function MeetInZim() {
                                     </div>
                                     {/* End Col */}
 
-                                    <div className="lg:col-span-2">
+                                    <div className="col-span-1 lg:col-span-2">
                                         <div className="grid sm:grid-cols-4 gap-4 lg:gap-2">
                                             <>
                                                 {/* Icon Block */}
 
-                                                <div className="group col-span-1 flex  p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
+                                                <div className="group col-span-2 lg:col-span-1  p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
                                                 >
                                                     <div class="grow">
                                                         <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
@@ -251,7 +251,7 @@ export default function MeetInZim() {
                                                         </p>
                                                     </div>
                                                 </div>
-                                                <div className="group col-span-1 flex  p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
+                                                <div className="group col-span-2 lg:col-span-1 p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
                                                 >
                                                     <div class="grow">
                                                         <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
@@ -262,7 +262,7 @@ export default function MeetInZim() {
                                                         </p>
                                                     </div>
                                                 </div>
-                                                <div className="group  flex   p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
+                                                <div className="group  col-span-2 lg:col-span-1 p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
                                                 >
                                                     <div class="grow">
                                                         <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
@@ -273,7 +273,7 @@ export default function MeetInZim() {
                                                         </p>
                                                     </div>
                                                 </div>
-                                                <div className="group col-span-1 flex  p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
+                                                <div className="group col-span-2 lg:col-span-1 p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
                                                 >
                                                     <div class="grow">
                                                         <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
@@ -284,7 +284,7 @@ export default function MeetInZim() {
                                                         </p>
                                                     </div>
                                                 </div>
-                                                <div className="group flex col-span-2  p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
+                                                <div className="group col-span-2  p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
                                                 >
                                                     <div class="grow">
                                                         <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
