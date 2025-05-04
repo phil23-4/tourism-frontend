@@ -9,7 +9,7 @@ export default function Operators() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1 * 0.2 }}
                 className="group relative overflow-hidden mt-24">
-                <h1 className="text-gray-100 text-9xl p-12 mx-auto">Page under Construction</h1>
+                <h1 className="text-gray-100 text-2xl lg:text-9xl p-12 mx-auto">Page under Construction</h1>
             </motion.div>
         </Layout>)
 
