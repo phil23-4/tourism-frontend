@@ -12,7 +12,7 @@ import ExperienceCard from '../../components/common/ExperienceCard';
 // Fetch tour paths for static generation
 export async function getStaticPaths() {
   try {
-    const res = await fetch('http://localhost:3000/v1/tours');
+    const res = await fetch('https://api-tourism.onrender.com/v1/tours');
     const tours = await res.json();
     const paths = tours.tours.results.map((tour) => ({
       params: { slug: tour.slug },
@@ -28,11 +28,11 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
   try {
     const res = await fetch(
-      `http://localhost:3000/v1/tours/tour/${params.slug}`
+      `https://api-tourism.onrender.com/v1/tours/tour/${params.slug}`
     );
 
     const data = await res.json();
-    const tours = await fetch(`http://localhost:3000/v1/tours?attraction=${data.tour.attraction}&sortBy=price`);
+    const tours = await fetch(`https://api-tourism.onrender.com/v1/tours?attraction=${data.tour.attraction}&sortBy=price`);
 
     const relatedData = await tours.json();
     const relatedTours = relatedData.tour.results.filter(
@@ -43,7 +43,7 @@ export async function getStaticProps({ params }) {
     let attraction = null;
     if (data.tour.attraction) {
       const attractionRes = await fetch(
-        `http://localhost:3000/v1/attractions/${data.tour.attraction}`
+        `https://api-tourism.onrender.com/v1/attractions/${data.tour.attraction}`
       );
       const attractionData = await attractionRes.json();
       attraction = attractionData.attraction;

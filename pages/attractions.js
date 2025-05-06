@@ -451,7 +451,7 @@ export default function Attractions({ initialAttractions }) {
           );
           if (activeDistance && userLocation) {
             const response = await fetch(
-              `http://localhost:3000/v1/attractions-within/${activeDistance}/center/${userLocation.lat},${userLocation.lng}/unit/km`
+              `https://api-tourism.onrender.com/v1/attractions-within/${activeDistance}/center/${userLocation.lat},${userLocation.lng}/unit/km`
             );
             if (!response.ok)
               throw new Error('Failed to fetch nearby attractions');
@@ -730,17 +730,17 @@ export default function Attractions({ initialAttractions }) {
                         {(hasActiveFilters(activeFilters) ||
                           activeSort ||
                           searchQuery) && (
-                          <div className="px-4 mb-4">
-                            <button
-                              onClick={clearAllFilters}
-                              className="w-full flex items-center justify-center px-3 py-2 text-sm bg-neutral-700 hover:bg-neutral-600 
+                            <div className="px-4 mb-4">
+                              <button
+                                onClick={clearAllFilters}
+                                className="w-full flex items-center justify-center px-3 py-2 text-sm bg-neutral-700 hover:bg-neutral-600 
                          text-gray-200 rounded-lg transition-colors gap-2"
-                            >
-                              <XIcon className="h-4 w-4" />
-                              Clear all
-                            </button>
-                          </div>
-                        )}
+                              >
+                                <XIcon className="h-4 w-4" />
+                                Clear all
+                              </button>
+                            </div>
+                          )}
 
                         <div className="mt-2 border-t border-gray-800">
                           {filters.map((section) => (
@@ -1060,15 +1060,15 @@ export default function Attractions({ initialAttractions }) {
                             {(hasActiveFilters(activeFilters) ||
                               activeSort ||
                               searchQuery) && (
-                              <button
-                                onClick={clearAllFilters}
-                                className="inline-flex items-center px-3 py-1.5 text-sm bg-neutral-700 hover:bg-neutral-600 
+                                <button
+                                  onClick={clearAllFilters}
+                                  className="inline-flex items-center px-3 py-1.5 text-sm bg-neutral-700 hover:bg-neutral-600 
                  text-gray-200 rounded-lg transition-colors gap-2"
-                              >
-                                <XIcon className="h-4 w-4" />
-                                Clear all
-                              </button>
-                            )}
+                                >
+                                  <XIcon className="h-4 w-4" />
+                                  Clear all
+                                </button>
+                              )}
 
                             {/* View toggle */}
                             <button
@@ -1078,9 +1078,8 @@ export default function Attractions({ initialAttractions }) {
                                 )
                               }
                               className="p-2 text-gray-400 hover:text-yellow-500 transition-colors"
-                              title={`Switch to ${
-                                layoutView === 'grid' ? 'list' : 'grid'
-                              } view`}
+                              title={`Switch to ${layoutView === 'grid' ? 'list' : 'grid'
+                                } view`}
                             >
                               {layoutView === 'grid' ? (
                                 <ViewListIcon className="h-5 w-5" />
@@ -1093,18 +1092,17 @@ export default function Attractions({ initialAttractions }) {
                             <Menu as="div" className="relative">
                               <Menu.Button
                                 className={`group inline-flex justify-center px-3 py-1.5 text-sm rounded-lg
-          ${
-            activeSort
-              ? 'text-yellow-500 bg-yellow-500/10'
-              : 'text-gray-200 hover:bg-neutral-700'
-          }
+          ${activeSort
+                                    ? 'text-yellow-500 bg-yellow-500/10'
+                                    : 'text-gray-200 hover:bg-neutral-700'
+                                  }
           transition-colors gap-1`}
                               >
                                 <span>
                                   {activeSort
                                     ? sortOptions.find(
-                                        (opt) => opt.value === activeSort
-                                      )?.name
+                                      (opt) => opt.value === activeSort
+                                    )?.name
                                     : 'Sort by'}
                                 </span>
                                 <ChevronDownIcon
@@ -1157,11 +1155,10 @@ export default function Attractions({ initialAttractions }) {
                               type="button"
                               onClick={getUserLocation}
                               disabled={isLoading}
-                              className={`text-sm flex items-center gap-2 ${
-                                isLoading
+                              className={`text-sm flex items-center gap-2 ${isLoading
                                   ? 'text-gray-400'
                                   : 'text-gray-200 hover:text-gray-400'
-                              }`}
+                                }`}
                             >
                               {isLoading ? (
                                 <div className="animate-spin h-5 w-5 border-2 border-gray-400 border-t-transparent rounded-full" />
@@ -1184,15 +1181,15 @@ export default function Attractions({ initialAttractions }) {
                           {(hasActiveFilters(activeFilters) ||
                             activeSort ||
                             searchQuery) && (
-                            <button
-                              onClick={clearAllFilters}
-                              className="inline-flex lg:hidden items-center px-3 py-1 text-sm bg-neutral-700 hover:bg-neutral-600 
+                              <button
+                                onClick={clearAllFilters}
+                                className="inline-flex lg:hidden items-center px-3 py-1 text-sm bg-neutral-700 hover:bg-neutral-600 
                  text-gray-200 rounded-lg transition-colors gap-2"
-                            >
-                              <XIcon className="h-4 w-4" />
-                              Clear all
-                            </button>
-                          )}
+                              >
+                                <XIcon className="h-4 w-4" />
+                                Clear all
+                              </button>
+                            )}
                         </div>
                       </div>
                       {/* Grid/List View */}
@@ -1230,7 +1227,7 @@ export default function Attractions({ initialAttractions }) {
                                 animate={{ opacity: 1, y: 0 }}
                                 className={classNames(
                                   layoutView === 'list' &&
-                                    'bg-neutral-800/50 backdrop-blur-sm rounded-xl overflow-hidden'
+                                  'bg-neutral-800/50 backdrop-blur-sm rounded-xl overflow-hidden'
                                 )}
                               >
                                 <AttractionCard
@@ -1239,7 +1236,7 @@ export default function Attractions({ initialAttractions }) {
                                   viewType={layoutView}
                                   className={classNames(
                                     layoutView === 'list' &&
-                                      'flex flex-col md:flex-row md:h-48'
+                                    'flex flex-col md:flex-row md:h-48'
                                   )}
                                 />
                               </motion.div>

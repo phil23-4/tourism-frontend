@@ -26,7 +26,7 @@ const breadcrumbs = {
 // Fetch paths for static generation
 export async function getStaticPaths() {
   try {
-    const res = await fetch('http://localhost:3000/v1/attractions');
+    const res = await fetch('https://api-tourism.onrender.com/v1/attractions');
     const attractions = await res.json();
     const paths = attractions.attractions.results.map((attraction) => ({
       params: { slug: attraction.slug },
@@ -42,11 +42,11 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
   try {
     const res = await fetch(
-      `http://localhost:3000/v1/attractions/attraction/${params.slug}`
+      `https://api-tourism.onrender.com/v1/attractions/attraction/${params.slug}`
     );
     const data = await res.json();
     const relatedRes = await fetch(
-      `http://localhost:3000/v1/attractions?category=${data.attraction.category}&limit=4&sortBy=-ratingsAverage`
+      `https://api-tourism.onrender.com/v1/attractions?category=${data.attraction.category}&limit=4&sortBy=-ratingsAverage`
     );
     const relatedData = await relatedRes.json();
     const relatedAttractions = relatedData.attractions.results.filter(

@@ -14,7 +14,7 @@ export default function Login() {
     e.preventDefault();
 
     try {
-      const res = await fetch("http://localhost:3000/v1/auth/login", {
+      const res = await fetch("https://api-tourism.onrender.com/v1/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

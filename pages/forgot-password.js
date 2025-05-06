@@ -11,7 +11,7 @@ export default function ForgotPassword() {
 
     try {
       const response = await fetch(
-        "http://localhost:3000/v1/auth/forgot-password",
+        "https://api-tourism.onrender.com/v1/auth/forgot-password",
         {
           method: "POST",
           headers: {
