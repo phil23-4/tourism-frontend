@@ -157,9 +157,9 @@ const calculateDistance = (lat1, lon1, lat2, lon2) => {
   const a =
     Math.sin(dLat / 2) * Math.sin(dLat / 2) +
     Math.cos(deg2rad(lat1)) *
-      Math.cos(deg2rad(lat2)) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2);
+    Math.cos(deg2rad(lat2)) *
+    Math.sin(dLon / 2) *
+    Math.sin(dLon / 2);
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c; // Distance in km
 };
@@ -210,7 +210,7 @@ export default function Tours({ initialTours, totalPages = 1 }) {
 
             if (activeDistance) {
               const response = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL}/v1/tours/tours-within/${activeDistance}/center/${location.lat},${location.lng}/unit/km`
+                `https://api-tourism.onrender.com/v1/tours/tours-within/${activeDistance}/center/${location.lat},${location.lng}/unit/km`
               );
 
               if (!response.ok) throw new Error('Failed to fetch nearby tours');
@@ -693,10 +693,9 @@ export default function Tours({ initialTours, totalPages = 1 }) {
                         <Menu as="div" className="relative">
                           <Menu.Button
                             className={`group inline-flex justify-center px-3 py-1.5 text-sm rounded-lg
-                              ${
-                                activeSort
-                                  ? 'text-yellow-500 bg-yellow-500/10'
-                                  : 'text-gray-200'
+                              ${activeSort
+                                ? 'text-yellow-500 bg-yellow-500/10'
+                                : 'text-gray-200'
                               }
                               transition-colors gap-1`}
                           >
@@ -827,18 +826,17 @@ export default function Tours({ initialTours, totalPages = 1 }) {
                           <Menu as="div" className="relative">
                             <Menu.Button
                               className={`group inline-flex justify-center px-3 py-1.5 text-sm rounded-lg
-                                   ${
-                                     activeSort
-                                       ? 'text-yellow-500 bg-yellow-500/10'
-                                       : 'text-gray-200 hover:bg-neutral-700'
-                                   }
+                                   ${activeSort
+                                  ? 'text-yellow-500 bg-yellow-500/10'
+                                  : 'text-gray-200 hover:bg-neutral-700'
+                                }
                                    transition-colors gap-1`}
                             >
                               <span>
                                 {activeSort
                                   ? sortOptions.find(
-                                      (opt) => opt.value === activeSort
-                                    )?.name
+                                    (opt) => opt.value === activeSort
+                                  )?.name
                                   : 'Sort by'}
                               </span>
                               <ChevronDownIcon
@@ -890,11 +888,10 @@ export default function Tours({ initialTours, totalPages = 1 }) {
                             type="button"
                             onClick={getUserLocation}
                             disabled={isLoading}
-                            className={`text-sm flex items-center gap-2 ${
-                              isLoading
+                            className={`text-sm flex items-center gap-2 ${isLoading
                                 ? 'text-gray-400'
                                 : 'text-gray-200 hover:text-gray-400'
-                            }`}
+                              }`}
                           >
                             {isLoading ? (
                               <div className="animate-spin h-5 w-5 border-2 border-gray-400 border-t-transparent rounded-full" />
@@ -915,15 +912,15 @@ export default function Tours({ initialTours, totalPages = 1 }) {
                         {(hasActiveFilters(activeFilters) ||
                           activeSort ||
                           searchQuery) && (
-                          <button
-                            onClick={clearAllFilters}
-                            className="inline-flex lg:hidden items-center px-3 py-1 text-sm bg-neutral-700 hover:bg-neutral-600 
+                            <button
+                              onClick={clearAllFilters}
+                              className="inline-flex lg:hidden items-center px-3 py-1 text-sm bg-neutral-700 hover:bg-neutral-600 
                 text-gray-200 rounded-lg transition-colors gap-2"
-                          >
-                            <XIcon className="h-4 w-4" />
-                            Clear all
-                          </button>
-                        )}
+                            >
+                              <XIcon className="h-4 w-4" />
+                              Clear all
+                            </button>
+                          )}
                       </div>
                     </div>
 

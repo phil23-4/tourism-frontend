@@ -14,7 +14,7 @@ export default async function handler(req, res) {
 
     // Make request to your backend API
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/v1/attractions/attractions-within/${distance}/center/${lat},${lng}/unit/${unit}`
+      `https://api-tourism.onrender.com/v1/attractions/attractions-within/${distance}/center/${lat},${lng}/unit/${unit}`
     );
 
     if (!response.ok) {
@@ -30,8 +30,8 @@ export default async function handler(req, res) {
         attractions: Array.isArray(data.attraction)
           ? data.attraction
           : Array.isArray(data.attraction)
-          ? data.attraction
-          : [],
+            ? data.attraction
+            : [],
       },
     };
 

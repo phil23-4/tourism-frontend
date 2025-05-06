@@ -331,7 +331,7 @@ export default function Attractions({ initialAttractions }) {
 
             if (activeDistance) {
               const response = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL}/v1/attractions/attractions-within/${activeDistance}/center/${location.lat},${location.lng}/unit/km`
+                `https://api-tourism.onrender.com/v1/attractions/attractions-within/${activeDistance}/center/${location.lat},${location.lng}/unit/km`
               );
 
               if (!response.ok)
@@ -405,7 +405,7 @@ export default function Attractions({ initialAttractions }) {
 
         try {
           const response = await fetch(
-            `${process.env.NEXT_PUBLIC_API_URL}/v1/attractions/attractions-within/${value}/center/${userLocation.lat},${userLocation.lng}/unit/km`
+            `https://api-tourism.onrender.com/v1/attractions/attractions-within/${value}/center/${userLocation.lat},${userLocation.lng}/unit/km`
           );
 
           if (!response.ok) {
@@ -1156,8 +1156,8 @@ export default function Attractions({ initialAttractions }) {
                               onClick={getUserLocation}
                               disabled={isLoading}
                               className={`text-sm flex items-center gap-2 ${isLoading
-                                  ? 'text-gray-400'
-                                  : 'text-gray-200 hover:text-gray-400'
+                                ? 'text-gray-400'
+                                : 'text-gray-200 hover:text-gray-400'
                                 }`}
                             >
                               {isLoading ? (
