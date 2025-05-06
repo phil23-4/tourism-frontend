@@ -19,7 +19,7 @@ const destinations = [
     image: {
       url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457638/safari-5_na4lgc.jpg',
     },
-    href: '/attractions/hwange',
+    href: '/attractions/victoria-falls-zimbabwe',
   },
   {
     id: 3,
@@ -28,7 +28,7 @@ const destinations = [
     image: {
       url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744446813/great-zimbabwe_uhtbrd.jpg',
     },
-    href: '/attractions/great-zimbabwe',
+    href: '/attractions/victoria-falls-zimbabwe',
   },
 ];
 
