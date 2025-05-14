@@ -16,6 +16,29 @@
   .image-hover {
     @apply object-cover transition-all duration-300 group-hover:scale-105;
   }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  @supports (overflow: overlay) {
+    .hide-scrollbar {
+      overflow: overlay;
+    }
+  }
+
+  .snap-x {
+    scroll-snap-type: x mandatory;
+  }
+
+  .snap-start {
+    scroll-snap-align: start;
+  }
 }
 
 @layer components {
@@ -90,5 +113,27 @@
   }
   100% {
     transform: scale(0.8);
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@media (hover: none) {
+  .hide-scrollbar {
+    -webkit-overflow-scrolling: touch;
   }
 }
