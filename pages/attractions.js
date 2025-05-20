@@ -20,6 +20,7 @@ import AttractionCard from '../components/attractions/AttractionCard';
 import SearchBar from '../components/common/SearchBar';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
+import TabNavigation from '../components/common/TabNav';
 
 const sortOptions = [
   {

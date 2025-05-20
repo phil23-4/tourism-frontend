@@ -39,6 +39,19 @@
   .snap-start {
     scroll-snap-align: start;
   }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
 }
 
 @layer components {
@@ -92,6 +105,21 @@
     @apply absolute inset-0 border-4 border-yellow-500 rounded-full;
     animation: pulse-dot 1.25s cubic-bezier(0.455, 0.03, 0.515, 0.955) -0.4s infinite;
   }
+
+  .backdrop-blur-sm {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .header-shadow {
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  }
+
+  .search-input {
+    @apply bg-transparent w-full h-full;
+    @apply text-white placeholder-white/60;
+    @apply focus:outline-none focus:ring-0;
+  }
 }
 
 @keyframes pulse-ring {
@@ -113,6 +141,15 @@
   }
   100% {
     transform: scale(0.8);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
