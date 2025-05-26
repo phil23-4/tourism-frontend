@@ -69,7 +69,7 @@ export default function TabNavigation({
     return (
         <>
             <div
-                id="wander-header"
+                id="Discover-Zim-header"
                 className="header pointer-events-none fixed left-0 top-0 z-40 w-full opacity-100 scale-100 transition-all duration-1000"
             >
                 <header className="px-6 xl:px-[90px] min-[1640px]:max-w-[1640px] relative mx-auto flex h-fit min-h-[4rem] w-full flex-wrap items-start justify-between  text-white transition-[height]">
@@ -105,12 +105,12 @@ export default function TabNavigation({
                         </div>
                         <a
                             href="/"
-                            aria-label="Wander logo"
+                            aria-label="Discover Zim logo"
                             className="pointer-events-auto flex h-16 w-40 flex-none items-center"
                         >
                             <img
                                 src="/visit_zim_logo_white.png"
-                                alt="Wander"
+                                alt="Discover Zim"
                                 className=' transition-[filter] duration-300 group-has-[[data-bg="light"]]/body:invert '
                                 width="128"
                                 height="30"
@@ -168,7 +168,7 @@ export default function TabNavigation({
                             Find your happy place.
                         </h1>
                         <p className="text-sm lg:text-base text-white/80 mb-8">
-                            Book a Wander with inspiring views, hotel-grade amenities, dreamy
+                            Book a Discover Zim with inspiring views, hotel-grade amenities, dreamy
                             beds, pristine cleaning and 24/7 concierge service.
                         </p>
                     </div>
