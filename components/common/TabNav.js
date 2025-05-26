@@ -81,7 +81,7 @@ function TabNavigation({ tabs, tabIcons, selectedTab, setSelectedTab, spots }) {
     return (
         <section className="relative min-h-screen bg-black">
             <div className="sticky top-0 z-40 w-full bg-dark/95 backdrop-blur-md border-b border-white/10">
-                <SearchForm />
+
                 <div className="max-w-7xl mx-auto mt-8">
                     {/* Mobile Tab Navigation */}
                     <div className="lg:hidden relative flex items-center px-4">
