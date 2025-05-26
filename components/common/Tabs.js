@@ -112,8 +112,8 @@ export default function TabNavigation({
                                 src="/visit_zim_logo_white.png"
                                 alt="Discover Zim"
                                 className=' transition-[filter] duration-300 group-has-[[data-bg="light"]]/body:invert '
-                                width="128"
-                                height="30"
+                                width="90"
+                                height="40"
                             />
                         </a>
                     </div>
