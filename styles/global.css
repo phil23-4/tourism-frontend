@@ -41,8 +41,8 @@
   }
 
   .scrollbar-hide {
-    -ms-overflow-style: none;
     scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   .scrollbar-hide::-webkit-scrollbar {
@@ -51,6 +51,11 @@
 
   .animate-fade-in {
     animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .backdrop-blur-md {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 }
 
