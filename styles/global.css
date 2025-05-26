@@ -26,6 +26,21 @@
     display: none;
   }
 
+  .gradient-mask-r {
+    mask-image: linear-gradient(to right, black 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, black 90%, transparent 100%);
+  }
+
+  .gradient-mask-l {
+    mask-image: linear-gradient(to left, black 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 90%, transparent 100%);
+  }
+
+  .backdrop-blur-md {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
   @supports (overflow: overlay) {
     .hide-scrollbar {
       overflow: overlay;
@@ -120,10 +135,18 @@
     box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
   }
 
+  .mobile-tab {
+    @apply flex items-center gap-2 px-4 py-2.5;
+    @apply text-sm font-medium whitespace-nowrap flex-none;
+    @apply rounded-full transition-all duration-200;
+  }
+
   .search-input {
-    @apply bg-transparent w-full h-full;
-    @apply text-white placeholder-white/60;
-    @apply focus:outline-none focus:ring-0;
+    @apply bg-white/10 backdrop-blur-lg;
+    @apply border border-white/20;
+    @apply text-white placeholder:text-white/60;
+    @apply focus:outline-none focus:border-white/40;
+    @apply transition-all duration-300;
   }
 }
 
