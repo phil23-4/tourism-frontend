@@ -59,7 +59,7 @@ export default function ItemCard({ item, onSelect }) {
       onClick={onSelect}
     >
       {/* Slideshow Container */}
-      <div className="relative aspect-square sm:aspect-[16/19] overflow-hidden">
+      <div className="relative aspect-[16/19] overflow-hidden">
         {/* Slides */}
         <div className="relative w-full h-full">
           {slides.map((slide, index) => (
