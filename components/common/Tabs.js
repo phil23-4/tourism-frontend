@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useRef, useEffect } from 'react';
 import PropertyCard from './PropertyCard';
+import ItemCard from './ItemCard';
 
 export default function TabNavigation({
   tabs,
@@ -292,7 +293,7 @@ export default function TabNavigation({
                 className={`
                                     flex overflow-x-auto gap-2 py-2 scroll-smooth hide-scrollbar
                                     px-0 transition-all duration-300
-                                    ${isScrolled ? 'scale-95' : 'scale-100'}
+                                  
                                 `}
                 role="tablist"
                 aria-label="Categories"
@@ -304,7 +305,7 @@ export default function TabNavigation({
                     data-category={tab.id}
                     type="button"
                     className={`
-                                            text-sm flex-none px-4 py-2.5 rounded-md
+                                            text-sm flex-none px-2 py-1.5 rounded-md
                                             transition-all duration-200 whitespace-nowrap
                                             inline-flex items-center gap-2
                                             ${
@@ -355,7 +356,7 @@ export default function TabNavigation({
 
               <div className="hidden md:block items-center gap-2 justify-end">
                 <button
-                  className={`px-4 py-2.5 bg-black text-white
+                  className={`px-4 py-1.5 bg-black text-white
                      border border-gray-700 rounded-md flex
                       items-center gap-2 font-medium hover:bg-gray-800
                        hover:border-none
@@ -399,15 +400,16 @@ export default function TabNavigation({
             >
               <div
                 className={`grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-4                                     
-                ${isScrolled ? 'scale-95' : 'scale-100'}
+                ${isScrolled ? 'px-4 lg:px-0' : 'px-4 lg:px-0'}
 `}
               >
                 {filteredSpots.map((spot) => (
                   <div
                     key={spot.id}
-                    className="group relative overflow-hidden rounded-2xl bg-zinc-900 hover:bg-zinc-800 transition-all duration-300"
+                    className="group relative overflow-hidden transition-all duration-300"
                   >
-                    <PropertyCard spot={spot} />
+                    {/* <PropertyCard spot={spot} /> */}
+                    <ItemCard item={spot} />
                   </div>
                 ))}
               </div>
