@@ -22,7 +22,7 @@ const tabIcons = {
   mountain: MoonIcon,
   city: OfficeBuildingIcon,
   cabin: HashtagIcon,
-  luxury: SparklesIcon,
+  'national-parks': SparklesIcon,
   budget: CashIcon,
   unique: StarIcon,
   family: UserGroupIcon,
@@ -43,67 +43,18 @@ export default function Test() {
       icon: 'nearby',
     },
     {
-      id: 'beach',
-      label: 'Beach',
-      icon: 'beach',
-    },
-    {
-      id: 'mountain',
-      label: 'Mountain',
-      icon: 'mountain',
-    },
-    {
-      id: 'city',
-      label: 'City Apartments',
-      icon: 'city',
-    },
-    {
-      id: 'cabin',
-      label: 'Cabin Getaways',
-      icon: 'cabin',
-    },
-    {
-      id: 'luxury',
-      label: 'Luxury Villas',
-      icon: 'luxury',
-    },
-    {
-      id: 'budget',
-      label: 'Budget Stays',
-      icon: 'budget',
-    },
-    {
-      id: 'unique',
-      label: 'Unique Stays',
-      icon: 'unique',
-    },
-    {
-      id: 'family',
-      label: 'Family-Friendly',
-      icon: 'family',
-    },
-    {
-      id: 'romantic',
-      label: 'Romantic Getaways',
-      icon: 'romantic',
-    },
-    {
-      id: 'pet-friendly',
-      label: 'Pet-Friendly',
-      icon: 'pet-friendly',
+      id: 'national-parks',
+      label: 'National Parks',
+      icon: 'national-parks',
     },
   ]);
 
   const [spots] = useState([
     {
       id: 1,
-      category: 'luxury',
-      title: 'Luxury Villa',
+      category: 'national-parks',
+      title: 'Victoria Falls National Park',
       location: 'Harare, Zimbabwe',
-      price: '$200',
-      beds: 3,
-      baths: 2,
-      guests: 6,
       videoUrl:
         'https://res.cloudinary.com/deqtri7ja/video/upload/v1744448598/Let_the_adventures_begin_dont_miss_out_on_all_the_fun_zimbho_activities_ktdeou.mp4',
       images: [
@@ -111,6 +62,49 @@ export default function Test() {
         'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457543/adventure-2_e7bx3w.jpg',
         'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457597/adventure-3_tnzgsg.jpg',
       ],
+      href: '/attractions/victoria-falls-national-park',
+    },
+    {
+      id: 2,
+      category: 'national-parks',
+      title: 'Serengeti National Park',
+      location: 'Serengeti, Tanzania',
+      videoUrl:
+        'https://res.cloudinary.com/deqtri7ja/video/upload/v1744448598/Let_the_adventures_begin_dont_miss_out_on_all_the_fun_zimbho_activities_ktdeou.mp4',
+      images: [
+        'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457539/adventure_sfbvsg.jpg',
+        'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457543/adventure-2_e7bx3w.jpg',
+        'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457597/adventure-3_tnzgsg.jpg',
+      ],
+      href: '/attractions/serengeti-national-park',
+    },
+    {
+      id: 3,
+      category: 'national-parks',
+      title: 'Kruger National Park',
+      location: 'Mpumalanga, South Africa',
+      videoUrl:
+        'https://res.cloudinary.com/deqtri7ja/video/upload/v1744448598/Let_the_adventures_begin_dont_miss_out_on_all_the_fun_zimbho_activities_ktdeou.mp4',
+      images: [
+        'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457539/adventure_sfbvsg.jpg',
+        'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457543/adventure-2_e7bx3w.jpg',
+        'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457597/adventure-3_tnzgsg.jpg',
+      ],
+      href: '/attractions/kruger-national-park',
+    },
+    {
+      id: 4,
+      category: 'national-parks',
+      title: 'Mount Kilimanjaro National Park',
+      location: 'Kilimanjaro, Tanzania',
+      videoUrl:
+        'https://res.cloudinary.com/deqtri7ja/video/upload/v1744448598/Let_the_adventures_begin_dont_miss_out_on_all_the_fun_zimbho_activities_ktdeou.mp4',
+      images: [
+        'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457539/adventure_sfbvsg.jpg',
+        'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457543/adventure-2_e7bx3w.jpg',
+        'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457597/adventure-3_tnzgsg.jpg',
+      ],
+      href: '/attractions/mount-kilimanjaro-national-park',
     },
   ]);
 
@@ -120,6 +114,7 @@ export default function Test() {
     <div className="text-white bg-black min-h-screen">
       {/* Add padding-top for main navbar */}
       <TabNavigation
+        key={1}
         tabs={tabs}
         tabIcons={tabIcons}
         selectedTab={selectedTab}
