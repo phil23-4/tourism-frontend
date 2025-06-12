@@ -1,6 +1,5 @@
 'use client';
 import React, { useState, useRef, useEffect } from 'react';
-import PropertyCard from './PropertyCard';
 import ItemCard from './ItemCard';
 
 export default function TabNavigation({
@@ -84,14 +83,6 @@ export default function TabNavigation({
                 className="btn btn-rounded btn-invert pointer-events-auto relative w-8 !bg-black/20 border-none "
                 href="/?"
               >
-                {/* <svg
-                                    className="relative shrink-0 top-0 h-7 w-7"
-                                    fill="currentColor"
-                                    stroke="currentColor"
-                                    viewBox="0 0 100 100"
-                                >
-                                    <use href="/assets/icon.svg?v=efccec7b10#icon-chevron-left"></use>
-                                </svg> */}
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   className="relative shrink-0 top-0 h-7 w-7"
@@ -169,10 +160,10 @@ export default function TabNavigation({
 
           {/* Hero Content */}
           <div className="relative z-10 max-w-[50rem] text-center px-4 mt-16">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold mb-6 text-white">
-              Find your happy place.
+            <h1 className="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl">
+              Find Your Perfect Escape.
             </h1>
-            <p className="text-base md:text-lg text-white/80 mb-8 max-w-2xl mx-auto px-4">
+            <p className="leading-7 [&:not(:first-child)]:mt-6 mb-8 max-w-2xl mx-auto px-4">
               Book a stay with inspiring views, hotel-grade amenities, dreamy
               beds, pristine cleaning and 24/7 concierge service.
             </p>
@@ -204,7 +195,7 @@ export default function TabNavigation({
                     type="text"
                     placeholder="Search destinations..."
                     className={`
-                            w-full rounded-xl text-white
+                            w-full rounded-lg text-white
                             bg-white/10 backdrop-blur-lg
                             border border-white/20
                             placeholder:text-white/60
@@ -291,7 +282,7 @@ export default function TabNavigation({
               <div
                 ref={tabListRef}
                 className={`
-                                    flex overflow-x-auto gap-2 py-2 scroll-smooth hide-scrollbar
+                                    flex w-full overflow-x-auto gap-2 py-2 scroll-smooth hide-scrollbar
                                     px-0 transition-all duration-300
                                   
                                 `}
