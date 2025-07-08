@@ -111,16 +111,18 @@ export default function Test() {
   const [selectedTab, setSelectedTab] = useState(0);
 
   return (
-    <div className="text-white bg-black min-h-screen">
-      {/* Add padding-top for main navbar */}
-      <TabNavigation
-        key={1}
-        tabs={tabs}
-        tabIcons={tabIcons}
-        selectedTab={selectedTab}
-        setSelectedTab={setSelectedTab}
-        spots={spots}
-      />
-    </div>
+    <Layout NavBarComponent={false}>
+      <div className="text-white bg-black min-h-screen">
+        {/* Add padding-top for main navbar */}
+        <TabNavigation
+          key={1}
+          tabs={tabs}
+          tabIcons={tabIcons}
+          selectedTab={selectedTab}
+          setSelectedTab={setSelectedTab}
+          items={spots}
+        />
+      </div>
+    </Layout>
   );
 }
