@@ -3,11 +3,15 @@ import Head from 'next/head';
 import Navbar from '../Navbar/nav';
 import Footer from '../Footer/footer';
 
-export default function Layout({ children, isTransparent = false, NavBarComponent = Navbar }) {
+export default function Layout({
+  children,
+  isTransparent = false,
+  NavBarComponent = Navbar,
+}) {
   return (
     <>
       <Head>
-        <title>Visit Zimbabwe - Discover the Beauty of Africa</title>
+        <title>Discover Zimbabwe - Discover the Beauty of Africa</title>
         <meta
           name="description"
           content="Explore the breathtaking attractions and tours in Zimbabwe"
