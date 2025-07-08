@@ -7,12 +7,12 @@ export default function TabNavigation({
   tabIcons,
   selectedTab,
   setSelectedTab,
-  spots,
+  items,
 }) {
   const [focusedTab, setFocusedTab] = useState(0);
   const [showLeftArrow, setShowLeftArrow] = useState(false);
   const [showRightArrow, setShowRightArrow] = useState(false);
-  const [filteredSpots, setFilteredSpots] = useState(spots);
+  const [filteredItems, setFilteredItems] = useState(items);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
@@ -25,7 +25,7 @@ export default function TabNavigation({
   }, []);
 
   useEffect(() => {
-    filterSpots();
+    filterItems();
   }, [selectedTab]);
 
   useEffect(() => {
@@ -39,15 +39,15 @@ export default function TabNavigation({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const filterSpots = () => {
+  const filterItems = () => {
     const selectedCategory = tabs[selectedTab].id;
     if (selectedCategory === 'all') {
-      setFilteredSpots(spots);
+      setFilteredItems(items);
     } else {
-      const filtered = spots.filter(
-        (spot) => spot.category === selectedCategory
+      const filtered = items.filter(
+        (item) => item.category === selectedCategory
       );
-      setFilteredSpots(filtered);
+      setFilteredItems(filtered);
     }
   };
 
@@ -186,7 +186,7 @@ export default function TabNavigation({
             <div
               className={`
             max-w-2xl mx-auto transition-all duration-300
-            ${isScrolled ? 'transform scale-95' : ''}
+            ${isScrolled ? 'transform scale-95 mt-2' : ''}
         `}
             >
               <form className="relative flex items-center gap-2">
@@ -394,13 +394,12 @@ export default function TabNavigation({
                 ${isScrolled ? 'px-4 lg:px-0' : 'px-4 lg:px-0'}
 `}
               >
-                {filteredSpots.map((spot) => (
+                {filteredItems.map((item) => (
                   <div
-                    key={spot.id}
+                    key={item.id}
                     className="group relative overflow-hidden transition-all duration-300"
                   >
-                    {/* <PropertyCard spot={spot} /> */}
-                    <ItemCard item={spot} />
+                    <ItemCard item={item} />
                   </div>
                 ))}
               </div>
