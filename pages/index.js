@@ -35,10 +35,10 @@ export default function Home() {
     <Layout isTransparent={true}>
       <Head>
         {/* Primary Meta Tags */}
-        <title>Visit Zimbabwe | Your Ultimate Travel Companion</title>
+        <title>Discover Zimbabwe | Your Ultimate Travel Companion</title>
         <meta
           name="title"
-          content="Visit Zimbabwe | Your Ultimate Travel Companion"
+          content="Discover Zimbabwe | Your Ultimate Travel Companion"
         />
         <meta
           name="description"
@@ -62,7 +62,7 @@ export default function Home() {
         />
         <meta
           property="og:title"
-          content="Visit Zimbabwe | Experience Africa's Paradise"
+          content="Discover Zimbabwe | Experience Africa's Paradise"
         />
         <meta
           property="og:description"
@@ -81,7 +81,7 @@ export default function Home() {
         />
         <meta
           property="twitter:title"
-          content="Visit Zimbabwe | Experience Africa's Paradise"
+          content="Discover Zimbabwe | Experience Africa's Paradise"
         />
         <meta
           property="twitter:description"
@@ -100,7 +100,7 @@ export default function Home() {
         {/* Additional SEO Tags */}
         <meta name="robots" content="index, follow" />
         <meta name="language" content="English" />
-        <meta name="revisit-after" content="7 days" />
+        <meta name="reDiscover-after" content="7 days" />
         <meta name="generator" content="Next.js" />
         <link rel="canonical" href="https://toursism-frontend.vercel.app/" />
 
