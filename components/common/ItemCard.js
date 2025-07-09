@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -157,20 +157,20 @@ export default function ItemCard({ item }) {
                     e.stopPropagation();
                     prevSlide();
                   }}
-                  className="p-2 sm:p-3 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors pointer-events-auto touch-manipulation"
+                  className="p-2  rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors pointer-events-auto touch-manipulation"
                   aria-label="Previous image"
                 >
-                  <ChevronLeftIcon className="w-4 h-4 lg:w-3 sm:h-3" />
+                  <ChevronLeftIcon className="w-3 h-3" />
                 </button>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     nextSlide();
                   }}
-                  className="p-2 sm:p-3 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors pointer-events-auto touch-manipulation"
+                  className="p-2 rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors pointer-events-auto touch-manipulation"
                   aria-label="Next image"
                 >
-                  <ChevronRightIcon className="w-4 h-4 lg:w-3 sm:h-3" />
+                  <ChevronRightIcon className="w-3 h-3" />
                 </button>
               </div>
             )}
