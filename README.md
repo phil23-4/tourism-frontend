@@ -113,7 +113,6 @@ tourism-frontend/
 ### Navigation
 - Responsive navbar with dropdown menus
 - Mobile-friendly navigation
-- Social media integration
 
 ## Authentication
 
