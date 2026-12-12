@@ -33,7 +33,7 @@ export default function Login() {
       Cookies.set("refresh", data.tokens.refresh.token, { expires: 30 }); // 30 days expiration
 
       // Redirect to the home page or any other page after successful login
-      router.push("/tourism");
+      router.push("/");
     } catch (error) {
       if (error.name === "TypeError") {
         setError("Server is unavailable. Please try again later.");

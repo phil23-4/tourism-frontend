@@ -4,8 +4,8 @@ import { LocationMarkerIcon } from '@heroicons/react/solid';
 export default function MainMarker({ attraction }) {
   return (
     <Marker
-      longitude={attraction.location.coordinates[1]}
-      latitude={attraction.location.coordinates[0]}
+      longitude={attraction.location.coordinates[0]}
+      latitude={attraction.location.coordinates[1]}
     >
       <div className="cursor-pointer">
         <LocationMarkerIcon className="h-8 w-8 text-red-500" />

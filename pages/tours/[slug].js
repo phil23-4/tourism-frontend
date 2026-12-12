@@ -9,14 +9,24 @@ import TourHeader from '../../components/tours/TourHeader';
 import Reviews from '../../components/attractions/Reviews/Review';
 import ExperienceCard from '../../components/common/ExperienceCard';
 
+const API_BASE = (
+  process.env.NEXT_PUBLIC_API_URL || 'https://api-tourism.onrender.com'
+).replace(/\/+$/, '');
+
 // Fetch tour paths for static generation
 export async function getStaticPaths() {
   try {
-    const res = await fetch('https://api-tourism.onrender.com/v1/tours');
-    const tours = await res.json();
-    const paths = tours.tours.results.map((tour) => ({
+    const res = await fetch(`${API_BASE}/v1/tours?limit=100`);
+
+    if (!res.ok) {
+      throw new Error(`Tours request failed: ${res.status}`);
+    }
+
+    const data = await res.json();
+    const paths = (data.tour?.results || []).map((tour) => ({
       params: { slug: tour.slug },
     }));
+
     return { paths, fallback: 'blocking' };
   } catch (error) {
     console.error('Failed to fetch tours:', error);
@@ -28,30 +38,64 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
   try {
     const res = await fetch(
-      `https://api-tourism.onrender.com/v1/tours/tour/${params.slug}`
+      `${API_BASE}/v1/tours/tour/${encodeURIComponent(params.slug)}`
     );
+
+    if (res.status === 404) {
+      return { notFound: true, revalidate: 60 };
+    }
+
+    if (!res.ok) {
+      throw new Error(`Tour request failed: ${res.status}`);
+    }
 
     const data = await res.json();
-    const tours = await fetch(`https://api-tourism.onrender.com/v1/tours?attraction=${data.tour.attraction}&sortBy=price`);
+    const tour = data?.tour;
 
-    const relatedData = await tours.json();
-    const relatedTours = relatedData.tour.results.filter(
-      (relatedTour) => relatedTour.id !== data.tour.id
-    );
+    if (!tour) {
+      return { notFound: true, revalidate: 60 };
+    }
+
+    // `attraction` is an ObjectId string today, but tolerate a populated object.
+    const attractionId =
+      tour.attraction && typeof tour.attraction === 'object'
+        ? tour.attraction.id
+        : tour.attraction;
+
+    let relatedTours = [];
+
+    if (attractionId) {
+      const relatedRes = await fetch(
+        `${API_BASE}/v1/tours?attraction=${encodeURIComponent(
+          attractionId
+        )}&sortBy=price:asc`
+      );
+
+      if (relatedRes.ok) {
+        const relatedData = await relatedRes.json();
+        relatedTours = (relatedData.tour?.results || []).filter(
+          (relatedTour) => relatedTour.id !== tour.id
+        );
+      }
+    }
 
     // Fetch attraction data if tour has an attraction
     let attraction = null;
-    if (data.tour.attraction) {
+
+    if (attractionId) {
       const attractionRes = await fetch(
-        `https://api-tourism.onrender.com/v1/attractions/${data.tour.attraction}`
+        `${API_BASE}/v1/attractions/${encodeURIComponent(attractionId)}`
       );
-      const attractionData = await attractionRes.json();
-      attraction = attractionData.attraction;
+
+      if (attractionRes.ok) {
+        const attractionData = await attractionRes.json();
+        attraction = attractionData.attraction || null;
+      }
     }
 
     return {
       props: {
-        tour: data.tour,
+        tour,
         attraction,
         relatedTours,
       },
@@ -149,7 +193,7 @@ function TourDetails({ tour, attraction, relatedTours }) {
             <h2 className="text-xl lg:text-2xl font-bold tracking-tight text-gray-300 pb-12">
               Tourist Reviews
             </h2>
-            {tour.reviews.length > 0 ? (
+            {(tour.reviews?.length || 0) > 0 ? (
               <Reviews reviews={tour.reviews} attraction={tour} />
             ) : (
               <div className="text-center py-12 bg-gray-800/50 rounded-lg">
@@ -172,7 +216,7 @@ function TourDetails({ tour, attraction, relatedTours }) {
             {/* Related Tours */}
 
             {relatedTours.length > 0 ? (<div className='grid grid-col-1 lg:grid-cols-3 gap-6'> {relatedTours.map((tour, index) => (
-              <ExperienceCard index={index} experience={tour} key={tour._id} />
+              <ExperienceCard index={index} experience={tour} key={tour.id} />
             ))}
             </div>) : (<div className="text-center py-12 bg-gray-800/50 rounded-lg">
               <p className="text-gray-200">

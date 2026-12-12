@@ -2,7 +2,9 @@
 const nextConfig = {
   reactStrictMode: true,
   i18n: { locales: ['en'], defaultLocale: 'en' },
-  images: { domains: ['images.unsplash.com', 'res.cloudinary.com'] },
+  images: {
+    domains: ['images.unsplash.com', 'res.cloudinary.com', 'ui-avatars.com'],
+  },
   poweredByHeader: false,
 };
 

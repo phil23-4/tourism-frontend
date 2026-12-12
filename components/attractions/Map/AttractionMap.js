@@ -24,8 +24,8 @@ export default function AttractionMap({
       >
         {/* Main attraction marker */}
         <Marker
-          longitude={attraction.location.coordinates[1]}
-          latitude={attraction.location.coordinates[0]}
+          longitude={attraction.location.coordinates[0]}
+          latitude={attraction.location.coordinates[1]}
         >
           <CustomMarker type="main">
             <div className="absolute bottom-full mb-2 w-32 p-2 bg-white rounded-lg shadow-lg text-center">
@@ -40,8 +40,8 @@ export default function AttractionMap({
         {attraction.highlightSpots.map((spot, index) => (
           <Marker
             key={index}
-            longitude={spot.coordinates[1]}
-            latitude={spot.coordinates[0]}
+            longitude={spot.coordinates[0]}
+            latitude={spot.coordinates[1]}
           >
             <CustomMarker type="highlight" onClick={() => onSpotSelect(spot)} />
           </Marker>
@@ -50,8 +50,8 @@ export default function AttractionMap({
         {/* Popup for highlight spots */}
         {selectedSpot && (
           <Popup
-            longitude={selectedSpot.coordinates[1]}
-            latitude={selectedSpot.coordinates[0]}
+            longitude={selectedSpot.coordinates[0]}
+            latitude={selectedSpot.coordinates[1]}
             anchor="bottom"
             onClose={onSpotClose}
             closeOnClick={false}

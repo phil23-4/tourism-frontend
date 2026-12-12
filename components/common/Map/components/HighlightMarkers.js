@@ -5,8 +5,8 @@ export default function HighlightMarkers({ spots, onSelect }) {
   return spots.map((spot, index) => (
     <Marker
       key={`highlight-${index}`}
-      longitude={spot.coordinates[1]}
-      latitude={spot.coordinates[0]}
+      longitude={spot.coordinates[0]}
+      latitude={spot.coordinates[1]}
     >
       <div
         className="cursor-pointer transition-transform hover:scale-110"

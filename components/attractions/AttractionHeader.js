@@ -27,7 +27,7 @@ export default function AttractionHeader({ attraction }) {
            <div className="hidden lg:block pl-3 border-l border-gray-200  items-center">
              <RatingStars
                rating={attraction.ratingsAverage}
-               reviews={attraction.reviews.length}
+               reviews={attraction.reviews?.length || 0}
                size="large"
                font="large"
              />

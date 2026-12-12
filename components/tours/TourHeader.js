@@ -11,7 +11,7 @@ export default function TourHeader({ tour }) {
       <div className="flex items-center mt-4">
         <LocationMarkerIcon className="h-6 w-6 text-gray-300" />
         <span className="ml-2 text-sm lg:text-xl font-medium text-gray-300  pr-3">
-          {tour.location.description}
+          {tour.location?.description || tour.location?.address || ''}
         </span>
         <div className="h-6 w-6 text-gray-300 ml-2">
           <svg
@@ -35,7 +35,7 @@ export default function TourHeader({ tour }) {
         <div className="hidden lg:block pl-3 border-l border-gray-200  items-center">
           <RatingStars
             rating={tour.ratingsAverage}
-            reviews={tour.reviews.length}
+            reviews={tour.reviews?.length || 0}
             size="large"
             font="large"
           />
