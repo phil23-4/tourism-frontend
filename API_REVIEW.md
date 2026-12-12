@@ -480,3 +480,38 @@ Still required outside this repo: set `CORS_ORIGINS` on the API deployment (for 
 `/v1/auth/*` and any client-side API use are accepted. Until then, login/signup from the
 deployed frontend origin will still be rejected with `403 Origin not allowed by CORS`,
 even though the request bodies and flow are now correct.
+
+---
+
+## Implementation status — auth/session + P1 cleanups
+
+- Added `apiRequest` / `ApiError` to the existing retrying client in `lib/api.js`
+  (the URL normalisation and cold-start retry are unchanged).
+- Added `lib/auth.js`: `login`, `register`, `refreshSession`, `logout`,
+  `authenticatedRequest`, cookie-backed session helpers, and an `auth-change`
+  event. `authenticatedRequest` rotates the refresh token on a 401 or a missing
+  access token, and clears the session if rotation fails.
+- Added `hooks/useAuth.js`; the navbar now shows the signed-in username and a
+  working **Sign out** action on desktop and mobile.
+- Login, signup, and forgot-password use the shared client; the client-side
+  password rule now matches the API (letters + digits, at least 8 characters).
+- Cleanups: `DistanceDisplay` gets the prop it expects, the unused
+  `pages/api/attractions-within` proxy is deleted, and `AttractionDetails`
+  renders one card per tour instead of three.
+
+Verified against the live API with a Node harness using the real cookie flow:
+
+```
+login                                  -> access + refresh stored
+authenticatedRequest('/v1/users/me')   -> 200, admin user
+invalid access token                   -> 401 -> refresh -> retry succeeds
+missing access token                   -> refresh -> retry succeeds
+logout                                 -> API call + cookies cleared
+```
+
+`next build` succeeds (99 pages) and a local `next start` returns 200 for
+`/login`, `/signup`, `/forgot-password`, `/attractions`,
+`/attractions/victoria-falls`, and `/tours`.
+
+Deployment note: `CORS_ORIGINS` on the API must include the frontend origin
+before browser auth works; this is still an API environment change.
