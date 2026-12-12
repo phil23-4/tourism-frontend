@@ -101,7 +101,7 @@ export async function getStaticProps() {
         initialTours: tours,
         categories,
       },
-      revalidate: 3600,
+      revalidate: 300,
     };
   } catch (error) {
     console.error('Error loading tours:', error);
@@ -110,7 +110,7 @@ export async function getStaticProps() {
         initialTours: [],
         categories: [],
       },
-      revalidate: 3600,
+      revalidate: 300,
     };
   }
 }

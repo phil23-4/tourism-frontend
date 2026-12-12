@@ -133,9 +133,16 @@ The platform includes:
 ## Environment Variables
 
 ```env
-NEXT_PUBLIC_API_URL=your_api_url
+# API origin only — do NOT include /v1 (request paths already add it)
+NEXT_PUBLIC_API_URL=https://api-tourism.onrender.com
 NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 ```
+
+`NEXT_PUBLIC_API_URL` is inlined into the build, so it must be set before
+`next build` runs (on Vercel: Project → Settings → Environment Variables, then
+redeploy). The code defends against the common `/v1` or `/api/v1` suffix
+mistake by trimming it and logging a warning at build time, but the clean value
+above is what should be configured.
 
 ## License
 

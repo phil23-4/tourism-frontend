@@ -1,3 +1,5 @@
+import { apiUrl } from '../../../lib/api';
+
 export default async function handler(req, res) {
   try {
     const { params } = req.query;
@@ -14,7 +16,9 @@ export default async function handler(req, res) {
 
     // Make request to your backend API
     const response = await fetch(
-      `https://api-tourism.onrender.com/v1/attractions/attractions-within/${distance}/center/${lat},${lng}/unit/${unit}`
+      apiUrl(
+        `/v1/attractions/attractions-within/${distance}/center/${lat},${lng}/unit/${unit}`
+      )
     );
 
     if (!response.ok) {

@@ -103,7 +103,7 @@ export async function getStaticProps() {
         initialAttractions: attractionsData.attractions || [],
         totalPages: attractionsData.totalPages || 1,
       },
-      revalidate: 3600,
+      revalidate: 300,
     };
   } catch (error) {
     console.error('Error in getStaticProps:', error);
@@ -114,7 +114,7 @@ export async function getStaticProps() {
         initialAttractions: [],
         totalPages: 1,
       },
-      revalidate: 3600,
+      revalidate: 300,
     };
   }
 }

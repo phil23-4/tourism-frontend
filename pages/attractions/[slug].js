@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from 'react';
 import Layout from '../../components/common/Layout/layout';
 import Cookies from 'js-cookie';
 import { useRouter } from 'next/router';
+import { apiUrl } from '../../lib/api';
 
 import 'mapbox-gl/dist/mapbox-gl.css';
 import LoadingSpinner from '../../components/common/LoadingSpinner/LoadingSpinner';
@@ -24,17 +25,16 @@ const breadcrumbs = {
   ],
 };
 
-const API_BASE = (
-  process.env.NEXT_PUBLIC_API_URL || 'https://api-tourism.onrender.com'
-).replace(/\/+$/, '');
+// Shared API origin — see lib/api.js for the env normalisation.
 
 // Fetch paths for static generation
 export async function getStaticPaths() {
   try {
-    const res = await fetch(`${API_BASE}/v1/attractions?limit=100`);
+    const url = apiUrl('/v1/attractions?limit=100');
+    const res = await fetch(url);
 
     if (!res.ok) {
-      throw new Error(`Attractions request failed: ${res.status}`);
+      throw new Error(`Attractions request failed: ${res.status} for ${url}`);
     }
 
     const data = await res.json();
@@ -52,18 +52,17 @@ export async function getStaticPaths() {
 // Fetch data for a specific attraction
 export async function getStaticProps({ params }) {
   try {
-    const res = await fetch(
-      `${API_BASE}/v1/attractions/attraction/${encodeURIComponent(
-        params.slug
-      )}`
+    const url = apiUrl(
+      `/v1/attractions/attraction/${encodeURIComponent(params.slug)}`
     );
+    const res = await fetch(url);
 
     if (res.status === 404) {
       return { notFound: true, revalidate: 60 };
     }
 
     if (!res.ok) {
-      throw new Error(`Attraction request failed: ${res.status}`);
+      throw new Error(`Attraction request failed: ${res.status} for ${url}`);
     }
 
     const data = await res.json();
@@ -81,7 +80,7 @@ export async function getStaticProps({ params }) {
         limit: '4',
         sortBy: 'ratingsAverage:desc',
       });
-      const relatedRes = await fetch(`${API_BASE}/v1/attractions?${query}`);
+      const relatedRes = await fetch(apiUrl(`/v1/attractions?${query}`));
 
       if (relatedRes.ok) {
         const relatedData = await relatedRes.json();

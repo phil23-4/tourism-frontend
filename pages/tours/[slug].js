@@ -8,18 +8,18 @@ import AttractionGallery from '../../components/attractions/AttractionGallery';
 import TourHeader from '../../components/tours/TourHeader';
 import Reviews from '../../components/attractions/Reviews/Review';
 import ExperienceCard from '../../components/common/ExperienceCard';
+import { apiUrl } from '../../lib/api';
 
-const API_BASE = (
-  process.env.NEXT_PUBLIC_API_URL || 'https://api-tourism.onrender.com'
-).replace(/\/+$/, '');
+// Shared API origin — see lib/api.js for the env normalisation.
 
 // Fetch tour paths for static generation
 export async function getStaticPaths() {
   try {
-    const res = await fetch(`${API_BASE}/v1/tours?limit=100`);
+    const url = apiUrl('/v1/tours?limit=100');
+    const res = await fetch(url);
 
     if (!res.ok) {
-      throw new Error(`Tours request failed: ${res.status}`);
+      throw new Error(`Tours request failed: ${res.status} for ${url}`);
     }
 
     const data = await res.json();
@@ -37,16 +37,15 @@ export async function getStaticPaths() {
 // Update getStaticProps to include attraction data
 export async function getStaticProps({ params }) {
   try {
-    const res = await fetch(
-      `${API_BASE}/v1/tours/tour/${encodeURIComponent(params.slug)}`
-    );
+    const url = apiUrl(`/v1/tours/tour/${encodeURIComponent(params.slug)}`);
+    const res = await fetch(url);
 
     if (res.status === 404) {
       return { notFound: true, revalidate: 60 };
     }
 
     if (!res.ok) {
-      throw new Error(`Tour request failed: ${res.status}`);
+      throw new Error(`Tour request failed: ${res.status} for ${url}`);
     }
 
     const data = await res.json();
@@ -66,9 +65,11 @@ export async function getStaticProps({ params }) {
 
     if (attractionId) {
       const relatedRes = await fetch(
-        `${API_BASE}/v1/tours?attraction=${encodeURIComponent(
-          attractionId
-        )}&sortBy=price:asc`
+        apiUrl(
+          `/v1/tours?attraction=${encodeURIComponent(
+            attractionId
+          )}&sortBy=price:asc`
+        )
       );
 
       if (relatedRes.ok) {
@@ -84,7 +85,7 @@ export async function getStaticProps({ params }) {
 
     if (attractionId) {
       const attractionRes = await fetch(
-        `${API_BASE}/v1/attractions/${encodeURIComponent(attractionId)}`
+        apiUrl(`/v1/attractions/${encodeURIComponent(attractionId)}`)
       );
 
       if (attractionRes.ok) {
