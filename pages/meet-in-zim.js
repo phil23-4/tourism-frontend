@@ -383,6 +383,7 @@ export default function MeetInZim() {
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
                                     {conferenceVenues.map((venue, index) => (
                                         <ImageOverlayCard
+                                            key={venue.id || index}
                                             item={venue}
                                             index={index}
                                             font="large"
@@ -406,6 +407,7 @@ export default function MeetInZim() {
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
                                     {exhibitionVenues.map((exhibition, index) => (
                                         <ImageOverlayCard
+                                            key={exhibition.id || index}
                                             item={exhibition}
                                             index={index}
                                             font="large"

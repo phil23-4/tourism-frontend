@@ -131,7 +131,7 @@ export default function AttractionDetails({ attraction }) {
 
                                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10 mt-10 lg:mb-14">
                                     {(attraction.highlightSpots || []).map((location, index) => (
-                                        <a class="group focus:outline-hidden  rounded-xl p-5 transition hover:bg-white/10 focus:bg-white/10" href="#">
+                                        <a key={location.name || index} class="group focus:outline-hidden  rounded-xl p-5 transition hover:bg-white/10 focus:bg-white/10" href="#">
                                             <div class="relative pt-[50%] sm:pt-[70%] rounded-xl overflow-hidden">
                                                 <img class="size-full absolute top-0 start-0  object-cover group-hover:scale-125 group-focus:scale-105 group-hover:grayscale transition-transform duration-500 ease-in-out rounded-xl" src={location.image[0]?.url || '/images/profile.jpg'} onError={(e) => {
                                                     e.target.onerror = null; // Prevent infinite loop if fallback also fails
@@ -169,7 +169,7 @@ export default function AttractionDetails({ attraction }) {
                                 </h2>
                                 <div className="grid grid-cols-1 lg:grid-cols-2 mt-6 gap-4">
                                     {amenitiesData.map((amenity, index) => (
-                                        <Information index={index} item={amenity} />
+                                        <Information key={amenity.name || index} index={index} item={amenity} />
                                     ))}
                                 </div>
                             </div>
@@ -369,6 +369,7 @@ export default function AttractionDetails({ attraction }) {
                         <div className="grid grid-cols-1 lg:grid-cols-2 mt-6 gap-4">
                             {addionalInfo.map((info, index) => (
                                 <Information
+                                    key={info.name || index}
                                     index={index}
                                     item={{ name: info.name, description: '' }}
                                 />

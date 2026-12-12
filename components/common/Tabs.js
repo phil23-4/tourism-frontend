@@ -1,5 +1,6 @@
 'use client';
 import React, { useState, useRef, useEffect } from 'react';
+import Link from 'next/link';
 import ItemCard from './ItemCard';
 
 export default function TabNavigation({
@@ -79,39 +80,39 @@ export default function TabNavigation({
         <header className="px-6 xl:px-[90px] min-[1640px]:max-w-[1640px] relative mx-auto flex h-fit min-h-[4rem] w-full flex-wrap items-start justify-between  text-white transition-[height]">
           <div className="flex items-center">
             <div className='hidden group-has-[[data-back="true"]]/body:block mr-2'>
-              <a
-                className="btn btn-rounded btn-invert pointer-events-auto relative w-8 !bg-black/20 border-none "
-                href="/?"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="relative shrink-0 top-0 h-7 w-7"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M15 19l-7-7 7-7"
-                  />
-                </svg>
-              </a>
+              <Link href="/?">
+                <a className="btn btn-rounded btn-invert pointer-events-auto relative w-8 !bg-black/20 border-none ">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="relative shrink-0 top-0 h-7 w-7"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M15 19l-7-7 7-7"
+                    />
+                  </svg>
+                </a>
+              </Link>
             </div>
-            <a
-              href="/"
-              aria-label="Discover Zim logo"
-              className="pointer-events-auto flex h-16 w-40 flex-none items-center"
-            >
-              <img
-                src="/visit_zim_logo_white.png"
-                alt="Discover Zim"
-                className=' transition-[filter] duration-300 group-has-[[data-bg="light"]]/body:invert '
-                width="90"
-                height="40"
-              />
-            </a>
+            <Link href="/">
+              <a
+                aria-label="Discover Zim logo"
+                className="pointer-events-auto flex h-16 w-40 flex-none items-center"
+              >
+                <img
+                  src="/visit_zim_logo_white.png"
+                  alt="Discover Zim"
+                  className=' transition-[filter] duration-300 group-has-[[data-bg="light"]]/body:invert '
+                  width="90"
+                  height="40"
+                />
+              </a>
+            </Link>
           </div>
           <div
             id="header-slot"

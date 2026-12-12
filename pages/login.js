@@ -154,12 +154,11 @@ export default function Login() {
                       >
                         Password
                       </label>
-                      <a
-                        className="inline-flex items-center gap-x-1 text-sm text-yellow-600 decoration-2 hover:underline focus:outline-none focus:underline font-medium dark:text-yellow-500"
-                        href="/forgot-password"
-                      >
-                        Forgot password?
-                      </a>
+                      <Link href="/forgot-password">
+                        <a className="inline-flex items-center gap-x-1 text-sm text-yellow-600 decoration-2 hover:underline focus:outline-none focus:underline font-medium dark:text-yellow-500">
+                          Forgot password?
+                        </a>
+                      </Link>
                     </div>
                     <div className="relative">
                       <input

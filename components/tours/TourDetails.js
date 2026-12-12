@@ -155,6 +155,7 @@ export default function TourDetails({ tour }) {
                 <div className="grid grid-cols-1 lg:grid-cols-3 mt-6 gap-4">
                   {tour.locations.map((location, index) => (
                     <Information
+                      key={`${location.day}-${index}`}
                       index={index}
                       item={{
                         name: location.day,
@@ -174,7 +175,7 @@ export default function TourDetails({ tour }) {
                 </h2>
                 <div className="grid grid-cols-1 lg:grid-cols-2 mt-6 gap-4">
                   {amenitiesData.map((amenity, index) => (
-                    <Information index={index} item={amenity} />
+                    <Information key={amenity.name || index} index={index} item={amenity} />
                   ))}
                 </div>
               </div>
@@ -385,7 +386,7 @@ export default function TourDetails({ tour }) {
                       class="mt-2 text-sm text-neutral-500"
                       id="hs-input-helper-text"
                     >
-                      We'll never share your details.
+                      We&apos;ll never share your details.
                     </p>
                   </div>
 
@@ -432,6 +433,7 @@ export default function TourDetails({ tour }) {
             <div className="grid grid-cols-1 lg:grid-cols-2 mt-6 gap-4">
               {addionalInfo.map((info, index) => (
                 <Information
+                  key={info.name || index}
                   index={index}
                   item={{ name: info.name, description: '' }}
                 />
