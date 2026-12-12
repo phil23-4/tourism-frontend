@@ -1,4 +1,4 @@
-import { Fragment, useState, useEffect, useRef } from 'react';
+import { Fragment, useState, useEffect, useMemo, useRef } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
 import {
@@ -20,49 +20,43 @@ import SearchBar from '../components/common/SearchBar';
 import TourCard from '../components/tours/TourCards';
 
 const sortOptions = [
-  { name: 'Name', value: 'name', href: '?sortBy=name', current: false },
+  { name: 'Name', value: 'name:asc', current: false },
   {
     name: 'Duration: Short to Long',
-    value: 'duration',
-    href: '?sortBy=duration',
+    value: 'duration:asc',
     current: false,
   },
   {
     name: 'Duration: Long to Short',
-    value: '-duration',
-    href: '?sortBy=-duration',
+    value: 'duration:desc',
     current: false,
   },
   {
     name: 'Price: Low to High',
-    value: 'price',
-    href: '?sortBy=price',
+    value: 'price:asc',
     current: false,
   },
   {
     name: 'Price: High to Low',
-    value: '-price',
-    href: '?sortBy=-price',
+    value: 'price:desc',
     current: false,
   },
   {
     name: 'Rating: High to Low',
-    value: '-ratingsAverage',
-    href: '?sortBy=-ratingsAverage',
+    value: 'ratingsAverage:desc',
     current: false,
   },
 ];
 
-const filters = [
+const buildFilterSections = (categories = []) => [
   {
-    id: 'type',
+    id: 'category',
     name: 'Tour Type',
-    options: [
-      { value: 'wildlife', label: 'Wildlife Safari', checked: false },
-      { value: 'cultural', label: 'Cultural Tour', checked: false },
-      { value: 'adventure', label: 'Adventure', checked: false },
-      { value: 'photography', label: 'Photography', checked: false },
-    ],
+    options: categories.map((category) => ({
+      value: category,
+      label: category,
+      checked: false,
+    })),
   },
   {
     id: 'duration',
@@ -71,7 +65,7 @@ const filters = [
       { value: '1-3', label: '1-3 Days', checked: false },
       { value: '4-7', label: '4-7 Days', checked: false },
       { value: '8-14', label: '8-14 Days', checked: false },
-      { value: '15+', label: '15+ Days', checked: false },
+      { value: '15-999', label: '15+ Days', checked: false },
     ],
   },
   {
@@ -81,7 +75,7 @@ const filters = [
       { value: '0-1000', label: 'Under $1,000', checked: false },
       { value: '1000-2500', label: '$1,000 - $2,500', checked: false },
       { value: '2500-5000', label: '$2,500 - $5,000', checked: false },
-      { value: '5000+', label: '$5,000+', checked: false },
+      { value: '5000-999999', label: '$5,000+', checked: false },
     ],
   },
   {
@@ -97,12 +91,15 @@ const filters = [
 
 export async function getStaticProps() {
   try {
-    const { tours, totalPages } = await loadTours();
+    const { tours } = await loadTours();
+    const categories = [
+      ...new Set(tours.map((tour) => tour.category).filter(Boolean)),
+    ];
+
     return {
       props: {
         initialTours: tours,
-        totalPages,
-        currentPage: 1, // Add this
+        categories,
       },
       revalidate: 3600,
     };
@@ -111,8 +108,7 @@ export async function getStaticProps() {
     return {
       props: {
         initialTours: [],
-        totalPages: 1,
-        currentPage: 1,
+        categories: [],
       },
       revalidate: 3600,
     };
@@ -168,7 +164,12 @@ const deg2rad = (deg) => {
   return deg * (Math.PI / 180);
 };
 
-export default function Tours({ initialTours, totalPages = 1 }) {
+export default function Tours({ initialTours, categories = [] }) {
+  const filterSections = useMemo(
+    () => buildFilterSections(categories),
+    [categories]
+  );
+
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [tours, setTours] = useState(initialTours);
@@ -189,43 +190,27 @@ export default function Tours({ initialTours, totalPages = 1 }) {
   };
 
   const getUserLocation = () => {
-    setIsLoading(true); // Show loading state while getting location
-    setLocationError(null); // Clear any previous errors
+    setIsLoading(true);
+    setLocationError(null);
 
-    if ('geolocation' in navigator) {
+    return new Promise((resolve) => {
+      if (!('geolocation' in navigator)) {
+        setLocationError('Geolocation is not supported by your browser');
+        setIsLoading(false);
+        resolve(null);
+        return;
+      }
+
       navigator.geolocation.getCurrentPosition(
-        async (position) => {
-          try {
-            const location = {
-              lat: position.coords.latitude,
-              lng: position.coords.longitude,
-            };
-            setUserLocation(location);
-            setIsLocationSet(true);
-
-            // If there's an active distance filter, apply it immediately
-            const activeDistance = Object.entries(
-              activeFilters.distance || {}
-            ).find(([_, isActive]) => isActive)?.[0];
-
-            if (activeDistance) {
-              const response = await fetch(
-                `https://api-tourism.onrender.com/v1/tours/tours-within/${activeDistance}/center/${location.lat},${location.lng}/unit/km`
-              );
-
-              if (!response.ok) throw new Error('Failed to fetch nearby tours');
-
-              const data = await response.json();
-              console.log(data);
-
-              setTours(data.data.tours || []);
-            }
-            setIsLoading(false);
-          } catch (error) {
-            console.error('Error fetching tours:', error);
-            setLocationError('Failed to fetch nearby tours');
-            setIsLoading(false);
-          }
+        (position) => {
+          const location = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude,
+          };
+          setUserLocation(location);
+          setIsLocationSet(true);
+          setIsLoading(false);
+          resolve(location);
         },
         (error) => {
           console.error('Geolocation error:', error);
@@ -235,6 +220,7 @@ export default function Tours({ initialTours, totalPages = 1 }) {
               : 'Unable to get your location. Please try again.'
           );
           setIsLoading(false);
+          resolve(null);
         },
         {
           enableHighAccuracy: true,
@@ -242,30 +228,50 @@ export default function Tours({ initialTours, totalPages = 1 }) {
           maximumAge: 0,
         }
       );
-    } else {
-      setLocationError('Geolocation is not supported by your browser');
-      setIsLoading(false);
-    }
+    });
   };
 
-  const handleFilterChange = (sectionId, value, checked) => {
+  const handleFilterChange = async (sectionId, value, checked) => {
     setIsLoading(true);
-    const newFilters = {
-      ...activeFilters,
-      [sectionId]: {
-        ...activeFilters[sectionId],
-        [value]: checked,
-      },
-    };
-    setActiveFilters(newFilters);
 
-    const filteredResults = applyFiltersAndSort(
-      initialTours,
-      newFilters,
-      activeSort
-    );
-    setTours(filteredResults);
-    setIsLoading(false);
+    try {
+      let location = userLocation;
+
+      if (sectionId === 'distance' && checked) {
+        if (!location) {
+          location = await getUserLocation();
+          if (!location) return;
+        }
+
+        filterSections
+          .find((section) => section.id === 'distance')
+          ?.options.forEach((option) => {
+            if (option.value !== value) {
+              const checkbox = checkboxRefs.current.get(
+                `distance-${option.value}`
+              );
+              if (checkbox) checkbox.checked = false;
+            }
+          });
+      }
+
+      const newFilters = {
+        ...activeFilters,
+        [sectionId]:
+          sectionId === 'distance'
+            ? { [value]: checked }
+            : { ...activeFilters[sectionId], [value]: checked },
+      };
+      setActiveFilters(newFilters);
+      setTours(
+        applyFiltersAndSort(initialTours, newFilters, activeSort, location)
+      );
+    } catch (error) {
+      console.error('Error applying filters:', error);
+      setLocationError('Failed to apply filters. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleSort = (value) => {
@@ -300,13 +306,14 @@ export default function Tours({ initialTours, totalPages = 1 }) {
   };
 
   const itemsPerPage = 9;
+  const totalPagesCount = Math.max(1, Math.ceil(tours.length / itemsPerPage));
   const paginateResults = (items, page) => {
     const start = (page - 1) * itemsPerPage;
     const end = start + itemsPerPage;
     return items.slice(start, end);
   };
 
-  const applyFiltersAndSort = (tours, filters, sort) => {
+  const applyFiltersAndSort = (tours, filters, sort, location = userLocation, query = searchQuery) => {
     let filteredTours = [...tours];
 
     // Apply filters
@@ -314,9 +321,9 @@ export default function Tours({ initialTours, totalPages = 1 }) {
       if (Object.values(activeValues).some((v) => v)) {
         filteredTours = filteredTours.filter((tour) => {
           switch (filterType) {
-            case 'type':
+            case 'category':
               return Object.entries(activeValues).some(
-                ([value, isActive]) => isActive && tour.type === value
+                ([value, isActive]) => isActive && tour.category === value
               );
             case 'duration':
               return Object.entries(activeValues).some(([range, isActive]) => {
@@ -330,20 +337,21 @@ export default function Tours({ initialTours, totalPages = 1 }) {
               return Object.entries(activeValues).some(([range, isActive]) => {
                 if (!isActive) return false;
                 const [min, max] = range.split('-').map(Number);
+                const price = tour.priceDiscount ?? tour.price;
                 return max
-                  ? tour.price >= min && tour.price <= max
-                  : tour.price >= min;
+                  ? price >= min && price <= max
+                  : price >= min;
               });
             case 'distance':
-              if (!userLocation) return true;
+              if (!location || !tour.location?.coordinates) return true;
               return Object.entries(activeValues).some(
                 ([distance, isActive]) => {
                   if (!isActive) return false;
                   const maxDistance = parseInt(distance);
                   return (
                     calculateDistance(
-                      userLocation.lat,
-                      userLocation.lng,
+                      location.lat,
+                      location.lng,
                       tour.location.coordinates[1],
                       tour.location.coordinates[0]
                     ) <= maxDistance
@@ -358,21 +366,22 @@ export default function Tours({ initialTours, totalPages = 1 }) {
     });
 
     // Apply search query
-    if (searchQuery) {
+    if (query) {
       filteredTours = filteredTours.filter(
         (tour) =>
-          tour.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          tour.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          (tour.location.address &&
-            tour.location.address
-              .toLowerCase()
-              .includes(searchQuery.toLowerCase()))
+          (tour.name || '').toLowerCase().includes(query.toLowerCase()) ||
+          (tour.description || '').toLowerCase().includes(query.toLowerCase()) ||
+          (tour.location?.address || '')
+            .toLowerCase()
+            .includes(query.toLowerCase())
       );
     }
 
     // Apply sorting
     if (sort) {
-      const [field, order] = sort.startsWith('-')
+      const [field, order] = sort.includes(':')
+        ? sort.split(':')
+        : sort.startsWith('-')
         ? [sort.slice(1), 'desc']
         : [sort, 'asc'];
       filteredTours.sort((a, b) => {
@@ -393,21 +402,18 @@ export default function Tours({ initialTours, totalPages = 1 }) {
   const handleSearch = (query) => {
     setSearchQuery(query);
     setCurrentPage(1);
-
-    const filteredResults = tours.filter(
-      (tour) =>
-        tour.name.toLowerCase().includes(query.toLowerCase()) ||
-        tour.description.toLowerCase().includes(query.toLowerCase()) ||
-        (tour.location.address &&
-          tour.location.address.toLowerCase().includes(query.toLowerCase()))
+    setTours(
+      applyFiltersAndSort(initialTours, activeFilters, activeSort, userLocation, query)
     );
-
-    setDisplayedTours(filteredResults);
   };
 
   useEffect(() => {
-    const paginatedResults = paginateResults(tours, currentPage);
-    setDisplayedTours(paginatedResults);
+    const pages = Math.max(1, Math.ceil(tours.length / itemsPerPage));
+    if (currentPage > pages) {
+      setCurrentPage(pages);
+      return;
+    }
+    setDisplayedTours(paginateResults(tours, currentPage));
   }, [tours, currentPage]);
 
   return (
@@ -449,10 +455,7 @@ export default function Tours({ initialTours, totalPages = 1 }) {
             <SearchBar
               query={searchQuery}
               onSearch={handleSearch}
-              onClear={() => {
-                setSearchQuery('');
-                setTours(initialTours);
-              }}
+              onClear={() => handleSearch('')}
               className="max-w-2xl mx-auto transform transition-all duration-200 hover:scale-[1.01]"
               placeholder="Search tours by name, description, or location..."
             />
@@ -513,7 +516,7 @@ export default function Tours({ initialTours, totalPages = 1 }) {
                       <form className="mt-4 border-t border-gray-200">
                         <h3 className="sr-only">Filters</h3>
 
-                        {filters.map((section) => (
+                        {filterSections.map((section) => (
                           <Disclosure
                             as="div"
                             key={section.id}
@@ -605,7 +608,7 @@ export default function Tours({ initialTours, totalPages = 1 }) {
                       Filters
                     </h3>
 
-                    {filters.map((section) => (
+                    {filterSections.map((section) => (
                       <Disclosure
                         as="div"
                         key={section.id}
@@ -758,7 +761,7 @@ export default function Tours({ initialTours, totalPages = 1 }) {
                               <span className="inline-flex items-center px-2 py-1 rounded-lg text-sm bg-yellow-500/10 text-yellow-500">
                                 Search: &quot;{searchQuery}&quot;
                                 <button
-                                  onClick={() => setSearchQuery('')}
+                                  onClick={() => handleSearch('')}
                                   className="ml-1 hover:text-yellow-400"
                                 >
                                   <XIcon className="h-4 w-4" />
@@ -766,7 +769,7 @@ export default function Tours({ initialTours, totalPages = 1 }) {
                               </span>
                             )}
                             {/* Selected filters */}
-                            {getSelectedFilters(activeFilters, filters).map(
+                            {getSelectedFilters(activeFilters, filterSections).map(
                               (filter) => (
                                 <span
                                   key={`${filter.sectionId}-${filter.value}`}
@@ -938,12 +941,12 @@ export default function Tours({ initialTours, totalPages = 1 }) {
                       ) : displayedTours && displayedTours.length > 0 ? (
                         displayedTours.map((tour, index) => (
                           // <TourCard
-                          //   key={tour._id}
+                          //   key={tour.id}
                           //   tour={tour}
                           //   userLocation={userLocation}
                           // />
                           <TourCard
-                            key={tour._id}
+                            key={tour.id}
                             experience={tour}
                             index={index}
                           />
@@ -974,7 +977,7 @@ export default function Tours({ initialTours, totalPages = 1 }) {
                     <div className="flex justify-center mt-12">
                       <Pagination
                         currentPage={currentPage}
-                        totalPages={totalPages}
+                        totalPages={totalPagesCount}
                         onPageChange={handlePageChange}
                         className="inline-flex shadow-lg bg-neutral-800/50 backdrop-blur-sm rounded-xl p-2"
                       />

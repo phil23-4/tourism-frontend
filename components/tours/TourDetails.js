@@ -272,7 +272,7 @@ export default function TourDetails({ tour }) {
                   Photo Gallery
                 </h2>
                 <div className="grid mt-12 grid-cols-1 md:grid-cols-2 gap-4">
-                  {tour.images.map((image, index) => (
+                  {(tour.images || []).map((image, index) => (
                     <div
                       key={index}
                       className="group block relative overflow-hidden rounded-lg"
@@ -300,10 +300,10 @@ export default function TourDetails({ tour }) {
               <div className="border-b pb-4 border-gray-700">
                 <h3 className="text-xl font-medium text-gray-400">From</h3>
                 <p className="mt-4 text-4xl font-bold tracking-wider text-white">
-                  ${tour.price}
-                  {tour.priceDiscount && (
+                  ${tour.priceDiscount ?? tour.price}
+                  {tour.priceDiscount != null && (
                     <span className="ml-2 text-sm text-gray-400 line-through">
-                      ${tour.price + tour.priceDiscount}
+                      ${tour.price}
                     </span>
                   )}
                   <span className="text-lg tracking-wide font-normal text-gray-400 ml-2">

@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import Link from 'next/link';
 import { useState, useEffect, useMemo } from 'react';
 import Layout from '../../components/common/Layout/layout';
 import Cookies from 'js-cookie';
@@ -23,14 +24,24 @@ const breadcrumbs = {
   ],
 };
 
+const API_BASE = (
+  process.env.NEXT_PUBLIC_API_URL || 'https://api-tourism.onrender.com'
+).replace(/\/+$/, '');
+
 // Fetch paths for static generation
 export async function getStaticPaths() {
   try {
-    const res = await fetch('https://api-tourism.onrender.com/v1/attractions');
-    const attractions = await res.json();
-    const paths = attractions.attractions.results.map((attraction) => ({
+    const res = await fetch(`${API_BASE}/v1/attractions?limit=100`);
+
+    if (!res.ok) {
+      throw new Error(`Attractions request failed: ${res.status}`);
+    }
+
+    const data = await res.json();
+    const paths = (data.attractions?.results || []).map((attraction) => ({
       params: { slug: attraction.slug },
     }));
+
     return { paths, fallback: 'blocking' };
   } catch (error) {
     console.error('Failed to fetch attractions:', error);
@@ -42,25 +53,59 @@ export async function getStaticPaths() {
 export async function getStaticProps({ params }) {
   try {
     const res = await fetch(
-      `https://api-tourism.onrender.com/v1/attractions/attraction/${params.slug}`
+      `${API_BASE}/v1/attractions/attraction/${encodeURIComponent(
+        params.slug
+      )}`
     );
+
+    if (res.status === 404) {
+      return { notFound: true, revalidate: 60 };
+    }
+
+    if (!res.ok) {
+      throw new Error(`Attraction request failed: ${res.status}`);
+    }
+
     const data = await res.json();
-    const relatedRes = await fetch(
-      `https://api-tourism.onrender.com/v1/attractions?category=${data.attraction.category}&limit=4&sortBy=-ratingsAverage`
-    );
-    const relatedData = await relatedRes.json();
-    const relatedAttractions = relatedData.attractions.results.filter(
-      (relatedAttraction) => relatedAttraction.id !== data.attraction.id
-    );
+    const attraction = data?.attraction;
+
+    if (!attraction) {
+      return { notFound: true, revalidate: 60 };
+    }
+
+    let relatedAttractions = [];
+
+    if (attraction.category) {
+      const query = new URLSearchParams({
+        category: attraction.category,
+        limit: '4',
+        sortBy: 'ratingsAverage:desc',
+      });
+      const relatedRes = await fetch(`${API_BASE}/v1/attractions?${query}`);
+
+      if (relatedRes.ok) {
+        const relatedData = await relatedRes.json();
+        relatedAttractions = (relatedData.attractions?.results || []).filter(
+          (relatedAttraction) => relatedAttraction.id !== attraction.id
+        );
+      }
+    }
+
     return {
       props: {
-        attraction: data.attraction,
+        attraction,
         relatedAttractions,
       },
+      revalidate: 300,
     };
   } catch (error) {
     console.error('Failed to fetch attraction data:', error);
-    return { props: { attraction: null, relatedAttractions: [] } };
+    // Do not fail the request (and return 500) when the API is asleep; render a
+    // friendly placeholder and retry shortly instead.
+    return {
+      props: { attraction: null, relatedAttractions: [] },
+      revalidate: 30,
+    };
   }
 }
 
@@ -117,6 +162,32 @@ function Attraction({ attraction, relatedAttractions }) {
     );
   }
 
+  if (!attraction) {
+    return (
+      <Layout isTransparent={false}>
+        <Head>
+          <title>Attraction unavailable | Visit Zimbabwe</title>
+        </Head>
+        <div className="max-w-2xl mx-auto px-4 py-24 text-center">
+          <h1 className="text-2xl font-bold text-gray-200">
+            Attraction not available
+          </h1>
+          <p className="mt-3 text-gray-400">
+            We couldn&apos;t load this attraction right now. Please try again
+            shortly.
+          </p>
+          <Link href="/attractions">
+            <a className="mt-6 inline-flex items-center px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-black font-medium rounded-lg">
+              Back to attractions
+            </a>
+          </Link>
+        </div>
+      </Layout>
+    );
+  }
+
+  const ogImage = attraction.images?.[0]?.url || attraction.mainImage?.url;
+
   return (
     <Layout key={attraction.id} isTransparent={false}>
       <Head>
@@ -125,7 +196,7 @@ function Attraction({ attraction, relatedAttractions }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta property="og:title" content={attraction.attractionName} />
         <meta property="og:description" content={attraction.description} />
-        <meta property="og:image" content={attraction.images[0].url} />
+        {ogImage && <meta property="og:image" content={ogImage} />}
         <meta
           property="og:url"
           content={`https://visit-zimbabwe.com/attractions/${attraction.slug}`}
@@ -135,7 +206,7 @@ function Attraction({ attraction, relatedAttractions }) {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={attraction.attractionName} />
         <meta name="twitter:description" content={attraction.description} />
-        <meta name="twitter:image" content={attraction.images[0].url} />
+        {ogImage && <meta name="twitter:image" content={ogImage} />}
         <meta name="twitter:site" content="@VisitZimbabwe" />
         <meta name="twitter:creator" content="@VisitZimbabwe" />
         <meta
@@ -213,7 +284,7 @@ function Attraction({ attraction, relatedAttractions }) {
           {/* Attraction Image gallery */}
           <AttractionGallery attraction={attraction} />
           {/* Attraction info */}
-          <AttractionDetails key={attraction._id} attraction={attraction} />
+          <AttractionDetails key={attraction.id} attraction={attraction} />
 
 
           {/* Reviews Section */}
@@ -224,7 +295,7 @@ function Attraction({ attraction, relatedAttractions }) {
             <h2 className="text-xl lg:text-2xl font-bold tracking-tight text-gray-300 pb-12">
               Tourist Reviews
             </h2>
-            {attraction.reviews.length > 0 ? (
+            {(attraction.reviews?.length || 0) > 0 ? (
               <Reviews reviews={attraction.reviews} attraction={attraction} />
             ) : (
               <div className="text-center py-12 bg-gray-800/50 rounded-lg">
@@ -245,7 +316,7 @@ function Attraction({ attraction, relatedAttractions }) {
               {relatedAttractions.length > 0 ? (
                 <div className='grid grid-cols-1 lg:grid-cols-4 gap-4'>
                   {relatedAttractions.map((relatedAttraction, index) => (
-                    <ImageOverlayCard key={relatedAttraction.attractionName} item={{ attractionName: relatedAttraction.attractionName, image: relatedAttraction.mainImage.url, description: relatedAttraction.summary, href: `/attractions/${relatedAttraction.slug}` }} tag={relatedAttraction.category} index={index} />
+                    <ImageOverlayCard key={relatedAttraction.id} item={{ attractionName: relatedAttraction.attractionName, image: relatedAttraction.mainImage?.url || '/images/hero.svg', description: relatedAttraction.summary, href: `/attractions/${relatedAttraction.slug}` }} tag={relatedAttraction.category} index={index} />
                   ))}
                 </div>
               ) : (

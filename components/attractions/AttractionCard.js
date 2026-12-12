@@ -15,7 +15,7 @@ export default function AttractionCard({
 }) {
   return (
     <Link
-      key={attraction._id}
+      key={attraction.id}
       href={`/attractions/${attraction.slug}`}
       className="group block transition-transform hover:-translate-y-1"
     >
@@ -34,7 +34,7 @@ export default function AttractionCard({
           )}
         >
           <Image
-            src={attraction.mainImage.url}
+            src={attraction.mainImage?.url || '/images/hero.svg'}
             alt={attraction.attractionName}
             width={300}
             height={200}

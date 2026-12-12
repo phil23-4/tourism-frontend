@@ -49,21 +49,7 @@ export default function Signup() {
       Cookies.set("jwt", data.tokens.access.token, { expires: 1 / 48 }); // 30 minutes expiration
       Cookies.set("refresh", data.tokens.refresh.token, { expires: 30 }); // 30 days expiration
 
-      // Automatically log in the user after successful registration
-      const loginRes = await fetch("/api/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${data.jwt}`,
-        },
-        body: JSON.stringify({ email, password }),
-      });
-
-      if (!loginRes.ok) {
-        throw new Error("Failed to log in");
-      }
-
-      // Redirect to the home page or any other page after successful login
+      // The register response already includes the tokens, so no second login is needed.
       router.push("/");
     } catch (error) {
       if (error.name === "TypeError") {

@@ -21,8 +21,8 @@ export default function AttractionMap({
 }) {
   const [mapError, setMapError] = useState(false);
   const [viewState, setViewState] = useState({
-    longitude: attraction.location.coordinates[1],
-    latitude: attraction.location.coordinates[0],
+    longitude: attraction.location.coordinates[0],
+    latitude: attraction.location.coordinates[1],
     zoom: 14,
   });
 

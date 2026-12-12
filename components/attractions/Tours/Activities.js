@@ -19,7 +19,7 @@ export default function Activity({ tour, index, tag, height = 'default' }) {
 
     const goToNextSlide = () => {
         setCurrentMediaIndex((prev) =>
-            prev === tour.images.length - 1 ? 0 : prev + 1
+            prev === (tour.images?.length || 0) - 1 ? 0 : prev + 1
         );
     };
 
@@ -75,13 +75,13 @@ export default function Activity({ tour, index, tag, height = 'default' }) {
                     </div>
 
                     {/* Media Content */}
-                    {tour.images.map((item, idx) => (
+                    {(tour.images || []).map((item, idx) => (
                         <div
                             key={idx}
                             className={`absolute inset-0 transition-opacity duration-500 ${idx === currentMediaIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
                                 }`}
                             role="img"
-                            aria-label={`Slide ${idx + 1} of ${tour.images.length}`}
+                            aria-label={`Slide ${idx + 1} of ${tour.images?.length || 0}`}
                         >
                             {item.type === 'video' ? (
                                 <div className="relative w-full h-full">
@@ -173,7 +173,7 @@ export default function Activity({ tour, index, tag, height = 'default' }) {
                                 >
                                     <div className="flex items-center gap-2 text-gray-300">
                                         <LocationMarkerIcon className="w-4 h-4 text-yellow-500" />
-                                        <span>{tour.location.description}</span>
+                                        <span>{tour.location?.description || ''}</span>
                                     </div>
                                     <div className="flex items-center gap-2 text-gray-300">
                                         <ClockIcon className="w-4 h-4 text-yellow-500" />
@@ -181,7 +181,7 @@ export default function Activity({ tour, index, tag, height = 'default' }) {
                                     </div>
                                     <div className="flex items-center gap-2 text-gray-300">
                                         <CurrencyDollarIcon className="w-4 h-4 text-yellow-500" />
-                                        <span>${tour.price}</span>
+                                        <span>${tour.priceDiscount ?? tour.price}</span>
                                     </div>
                                     <div className="flex items-center gap-2 text-gray-300">
                                         <UserGroupIcon className="w-4 h-4 text-yellow-500" />
@@ -206,7 +206,7 @@ export default function Activity({ tour, index, tag, height = 'default' }) {
                 {/* Carousel Indicators */}
                 {isHovered && (
                     <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-3 z-50">
-                        {tour.images.map((_, idx) => (
+                        {(tour.images || []).map((_, idx) => (
                             <button
                                 key={idx}
                                 onClick={(e) => {

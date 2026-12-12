@@ -1,4 +1,4 @@
-import { Fragment, useState, useEffect, useRef } from 'react';
+import { Fragment, useState, useEffect, useMemo, useRef } from 'react';
 import Head from 'next/head';
 import { Dialog, Disclosure, Menu, Transition } from '@headlessui/react';
 import { XIcon } from '@heroicons/react/outline';
@@ -14,7 +14,11 @@ import {
   SearchIcon,
 } from '@heroicons/react/solid';
 import Layout from '../components/common/Layout/layout';
-import { loadDestinations, loadAttraction } from '../lib/data';
+import {
+  loadAttraction,
+  loadAttractionCategories,
+  loadDestinations,
+} from '../lib/data';
 import Pagination from '../components/Pagination';
 import AttractionCard from '../components/attractions/AttractionCard';
 import SearchBar from '../components/common/SearchBar';
@@ -45,85 +49,33 @@ const sortOptions = [
   },
 ];
 
-const filters = [
+const buildFilterSections = (categories = [], destinations = []) => [
   {
     id: 'category',
     name: 'Category',
-    // type: 'radio',
-    options: [
-      // { value: 'all', label: 'All Categories', checked: true }, // Add an "All" option
-      { value: 'National Parks', label: 'National Parks', checked: false },
-      { value: 'Water Falls', label: 'Water Falls', checked: false },
-    ],
+    options: categories.map((category) => ({
+      value: category,
+      label: category,
+      checked: false,
+    })),
   },
   {
     id: 'location',
     name: 'Region',
-    options: [
-      {
-        value: 'Harare',
-        label: 'Harare',
-        checked: false,
-      },
-      {
-        value: 'Bulawayo',
-        label: 'Bulawayo',
-        checked: false,
-      },
-      {
-        value: 'Manicaland',
-        label: 'Manicaland',
-        checked: false,
-      },
-      {
-        value: 'Mashonaland Central',
-        label: 'Mashonaland Central',
-
-        checked: false,
-      },
-      {
-        value: 'Mashonaland East',
-        label: 'Mashonaland East',
-        checked: false,
-      },
-      {
-        value: 'Mashonaland West',
-        label: 'Mashonaland West',
-        checked: false,
-      },
-      {
-        value: 'Masvingo',
-        label: 'Masvingo',
-        checked: false,
-      },
-      {
-        value: 'Matebeleland North',
-        label: 'Matebeleland North',
-        checked: false,
-      },
-      {
-        value: 'Matebeleland South',
-        label: 'Matebeleland South',
-        checked: false,
-      },
-      {
-        value: 'Midlands',
-        label: 'Midlands',
-        checked: false,
-      },
-    ],
+    options: destinations.map((destination) => ({
+      value: destination.id,
+      label: destination.name,
+      checked: false,
+    })),
   },
-
   {
     id: 'rating',
     name: 'Rating',
-    options: [
-      { value: '1', label: '1 Star', checked: false },
-      { value: '2', label: '2 Stars', checked: false },
-      { value: '3', label: '3 Stars', checked: false },
-      { value: '4', label: '4 Stars', checked: false },
-      { value: '5', label: '5 Stars', checked: false },
-    ],
+    options: [1, 2, 3, 4, 5].map((rating) => ({
+      value: String(rating),
+      label: `${rating} Star${rating > 1 ? 's' : ''}`,
+      checked: false,
+    })),
   },
   {
     id: 'distance',
@@ -138,15 +90,18 @@ const filters = [
 
 export async function getStaticProps() {
   try {
-    const allDestinations = await loadDestinations();
-    const attractionsData = await loadAttraction();
+    const [allDestinations, categories, attractionsData] = await Promise.all([
+      loadDestinations(),
+      loadAttractionCategories(),
+      loadAttraction(),
+    ]);
 
     return {
       props: {
         destinations: allDestinations || [],
+        categories: categories || [],
         initialAttractions: attractionsData.attractions || [],
         totalPages: attractionsData.totalPages || 1,
-        currentPage: attractionsData.page || 1,
       },
       revalidate: 3600,
     };
@@ -155,9 +110,9 @@ export async function getStaticProps() {
     return {
       props: {
         destinations: [],
+        categories: [],
         initialAttractions: [],
         totalPages: 1,
-        currentPage: 1,
       },
       revalidate: 3600,
     };
@@ -193,7 +148,16 @@ const getSelectedFilters = (activeFilters, filters) => {
   return selected;
 };
 
-export default function Attractions({ initialAttractions }) {
+export default function Attractions({
+  initialAttractions,
+  destinations = [],
+  categories = [],
+}) {
+  const filterSections = useMemo(
+    () => buildFilterSections(categories, destinations),
+    [categories, destinations]
+  );
+
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [attractions, setAttractions] = useState(initialAttractions);
@@ -245,8 +209,8 @@ export default function Attractions({ initialAttractions }) {
     if (filters.location && Object.values(filters.location).some((v) => v)) {
       filteredAttractions = filteredAttractions.filter((attraction) =>
         Object.entries(filters.location).some(
-          ([location, isActive]) =>
-            isActive && attraction.destination.name === location
+          ([destinationId, isActive]) =>
+            isActive && attraction.destination?.id === destinationId
         )
       );
     }
@@ -311,45 +275,28 @@ export default function Attractions({ initialAttractions }) {
   };
 
   const getUserLocation = () => {
-    setIsLoading(true); // Show loading state while getting location
-    setLocationError(null); // Clear any previous errors
+    setIsLoading(true);
+    setLocationError(null);
 
-    if ('geolocation' in navigator) {
+    return new Promise((resolve) => {
+      if (!('geolocation' in navigator)) {
+        setLocationError('Geolocation is not supported by your browser');
+        setIsLocationSet(false);
+        setIsLoading(false);
+        resolve(null);
+        return;
+      }
+
       navigator.geolocation.getCurrentPosition(
-        async (position) => {
-          try {
-            const location = {
-              lat: position.coords.latitude,
-              lng: position.coords.longitude,
-            };
-            setUserLocation(location);
-            setIsLocationSet(true);
-
-            // If there's an active distance filter, apply it immediately
-            const activeDistance = Object.entries(
-              activeFilters.distance || {}
-            ).find(([_, isActive]) => isActive)?.[0];
-
-            if (activeDistance) {
-              const response = await fetch(
-                `https://api-tourism.onrender.com/v1/attractions/attractions-within/${activeDistance}/center/${location.lat},${location.lng}/unit/km`
-              );
-
-              if (!response.ok)
-                throw new Error('Failed to fetch nearby attractions');
-
-              const data = await response.json();
-
-              setAttractions(data.data.attractions || []);
-            }
-            setIsLoading(false);
-          } catch (error) {
-            console.error('Error fetching attractions:', error);
-            setLocationError('Failed to fetch nearby attractions');
-            setIsLocationSet(false); // Reset on error
-          } finally {
-            setIsLoading(false); // Hide loading state
-          }
+        (position) => {
+          const location = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude,
+          };
+          setUserLocation(location);
+          setIsLocationSet(true);
+          setIsLoading(false);
+          resolve(location);
         },
         (error) => {
           console.error('Geolocation error:', error);
@@ -358,8 +305,9 @@ export default function Attractions({ initialAttractions }) {
               ? 'Location access denied. Please enable location services.'
               : 'Unable to get your location. Please try again.'
           );
-          setIsLocationSet(false); // Reset on error
+          setIsLocationSet(false);
           setIsLoading(false);
+          resolve(null);
         },
         {
           enableHighAccuracy: true,
@@ -367,34 +315,20 @@ export default function Attractions({ initialAttractions }) {
           maximumAge: 0,
         }
       );
-    } else {
-      setLocationError('Geolocation is not supported by your browser');
-      setIsLocationSet(false); // Reset if not supported
-      setIsLoading(false);
-    }
+    });
   };
 
   const handleFilterChange = async (sectionId, value, checked) => {
     setIsLoading(true);
 
     try {
-      if (sectionId === 'distance' && checked) {
-        if (!userLocation) {
-          await getUserLocation();
-          return;
-        }
+      if (sectionId === 'distance' && checked && !userLocation) {
+        const location = await getUserLocation();
+        if (!location) return;
 
-        const newFilters = {
-          ...activeFilters,
-          distance: {
-            [value]: checked,
-          },
-        };
-        setActiveFilters(newFilters);
-
-        // Clear other distance checkboxes
-        filters
-          .find((f) => f.id === 'distance')
+        // Distance is a single-select filter; clear the other checkboxes.
+        filterSections
+          .find((section) => section.id === 'distance')
           ?.options.forEach((option) => {
             if (option.value !== value) {
               const checkbox = checkboxRefs.current.get(
@@ -403,120 +337,23 @@ export default function Attractions({ initialAttractions }) {
               if (checkbox) checkbox.checked = false;
             }
           });
-
-        try {
-          const response = await fetch(
-            `https://api-tourism.onrender.com/v1/attractions/attractions-within/${value}/center/${userLocation.lat},${userLocation.lng}/unit/km`
-          );
-
-          if (!response.ok) {
-            throw new Error(`API responded with status: ${response.status}`);
-          }
-
-          const result = await response.json();
-          console.log('API Response:', result); // For debugging
-
-          if (result.status === 'success' && result.attraction) {
-            // Apply any other active filters to the distance-filtered results
-            const filteredResults = result.attraction.filter((attraction) =>
-              applyNonDistanceFilters(attraction, newFilters)
-            );
-            setAttractions(filteredResults);
-          } else {
-            throw new Error('Invalid response format from API');
-          }
-        } catch (error) {
-          console.error('Distance filter error:', error);
-          setLocationError(
-            'Failed to apply distance filter. Please try again.'
-          );
-        }
-      } else {
-        // Handle other filters
-        const newFilters = {
-          ...activeFilters,
-          [sectionId]: {
-            ...activeFilters[sectionId],
-            [value]: checked,
-          },
-        };
-        setActiveFilters(newFilters);
-
-        // Apply all filters including any active distance filter
-        if (
-          newFilters.distance &&
-          Object.keys(newFilters.distance).some((k) => newFilters.distance[k])
-        ) {
-          const activeDistance = Object.keys(newFilters.distance).find(
-            (k) => newFilters.distance[k]
-          );
-          if (activeDistance && userLocation) {
-            const response = await fetch(
-              `https://api-tourism.onrender.com/v1/attractions-within/${activeDistance}/center/${userLocation.lat},${userLocation.lng}/unit/km`
-            );
-            if (!response.ok)
-              throw new Error('Failed to fetch nearby attractions');
-            const data = await response.json();
-            setAttractions(
-              data.data.attractions.filter((attraction) =>
-                applyNonDistanceFilters(attraction, newFilters)
-              )
-            );
-          }
-        } else {
-          // Apply regular filters without distance
-          const filteredResults = initialAttractions.filter((attraction) =>
-            applyNonDistanceFilters(attraction, newFilters)
-          );
-          setAttractions(filteredResults);
-        }
       }
+
+      // The effect below recomputes the visible list from `initialAttractions`
+      // using every active filter, including the haversine distance check.
+      setActiveFilters((current) => ({
+        ...current,
+        [sectionId]:
+          sectionId === 'distance'
+            ? { [value]: checked }
+            : { ...current[sectionId], [value]: checked },
+      }));
     } catch (error) {
       console.error('Error applying filters:', error);
       setLocationError('Failed to apply filters. Please try again.');
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const applyNonDistanceFilters = (attraction, filters) => {
-    // Location filter
-    if (filters.location && Object.values(filters.location).some((v) => v)) {
-      if (
-        !Object.entries(filters.location).some(
-          ([location, isActive]) =>
-            isActive && attraction.destination.name === location
-        )
-      ) {
-        return false;
-      }
-    }
-
-    // Category filter
-    if (filters.category && Object.values(filters.category).some((v) => v)) {
-      if (
-        !Object.entries(filters.category).some(
-          ([category, isActive]) => isActive && attraction.category === category
-        )
-      ) {
-        return false;
-      }
-    }
-
-    // Rating filter
-    if (filters.rating && Object.values(filters.rating).some((v) => v)) {
-      if (
-        !Object.entries(filters.rating).some(
-          ([rating, isActive]) =>
-            isActive &&
-            Math.floor(attraction.ratingsAverage) === parseInt(rating)
-        )
-      ) {
-        return false;
-      }
-    }
-
-    return true;
   };
 
   const isWithinDistance = (attraction, userLocation, maxDistance) => {
@@ -600,10 +437,12 @@ export default function Attractions({ initialAttractions }) {
       results = results.filter((attraction) => {
         const searchStr = searchQuery.toLowerCase();
         return (
-          attraction.attractionName.toLowerCase().includes(searchStr) ||
-          attraction.description.toLowerCase().includes(searchStr) ||
-          attraction.category.toLowerCase().includes(searchStr) ||
-          attraction.destination.name.toLowerCase().includes(searchStr)
+          (attraction.attractionName || '').toLowerCase().includes(searchStr) ||
+          (attraction.description || '').toLowerCase().includes(searchStr) ||
+          (attraction.category || '').toLowerCase().includes(searchStr) ||
+          (attraction.destination?.name || '')
+            .toLowerCase()
+            .includes(searchStr)
         );
       });
     }
@@ -612,11 +451,12 @@ export default function Attractions({ initialAttractions }) {
     results = applyFiltersAndSort(results, activeFilters, activeSort);
 
     setAttractions(results);
-  }, [searchQuery, activeFilters, activeSort, initialAttractions]);
+  }, [searchQuery, activeFilters, activeSort, initialAttractions, userLocation]);
 
   useEffect(() => {
-    const totalPages = Math.ceil(attractions.length / itemsPerPage);
-    setTotalPages(Math.max(1, totalPages));
+    const pages = Math.max(1, Math.ceil(attractions.length / itemsPerPage));
+    setTotalPages(pages);
+    setCurrentPage((page) => Math.min(page, pages));
   }, [attractions]);
 
   const handlePageChange = (page) => {
@@ -744,7 +584,7 @@ export default function Attractions({ initialAttractions }) {
                           )}
 
                         <div className="mt-2 border-t border-gray-800">
-                          {filters.map((section) => (
+                          {filterSections.map((section) => (
                             <Disclosure
                               as="div"
                               key={section.id}
@@ -823,7 +663,7 @@ export default function Attractions({ initialAttractions }) {
                         Filters
                       </h3>
 
-                      {filters.map((section) => (
+                      {filterSections.map((section) => (
                         <Disclosure
                           as="div"
                           key={section.id}
@@ -1011,7 +851,7 @@ export default function Attractions({ initialAttractions }) {
                               )}
 
                               {/* Selected filters pills */}
-                              {getSelectedFilters(activeFilters, filters).map(
+                              {getSelectedFilters(activeFilters, filterSections).map(
                                 (filter) => (
                                   <span
                                     key={`${filter.sectionId}-${filter.value}`}
@@ -1223,7 +1063,7 @@ export default function Attractions({ initialAttractions }) {
                           >
                             {displayedAttractions.map((attraction) => (
                               <motion.div
-                                key={attraction._id}
+                                key={attraction.id}
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 className={classNames(

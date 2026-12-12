@@ -3,8 +3,8 @@ import { Popup } from 'react-map-gl/mapbox';
 export default function SpotPopup({ spot, onClose }) {
   return (
     <Popup
-      longitude={spot.coordinates[1]}
-      latitude={spot.coordinates[0]}
+      longitude={spot.coordinates[0]}
+      latitude={spot.coordinates[1]}
       anchor="bottom"
       onClose={onClose}
       closeOnClick={false}

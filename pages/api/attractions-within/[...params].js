@@ -27,11 +27,7 @@ export default async function handler(req, res) {
     const transformedData = {
       status: 'success',
       data: {
-        attractions: Array.isArray(data.attraction)
-          ? data.attraction
-          : Array.isArray(data.attraction)
-            ? data.attraction
-            : [],
+        attractions: Array.isArray(data.attraction) ? data.attraction : [],
       },
     };
 

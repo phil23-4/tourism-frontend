@@ -19,7 +19,7 @@ export default function TourCard({ experience, index }) {
 
   const goToNextSlide = () => {
     setCurrentMediaIndex((prev) =>
-      prev === experience.images.length - 1 ? 0 : prev + 1
+      prev === (experience.images?.length || 0) - 1 ? 0 : prev + 1
     );
   };
 
@@ -72,14 +72,14 @@ export default function TourCard({ experience, index }) {
           </div>
 
           {/* Media Content */}
-          {experience.images.map((item, idx) => (
+          {(experience.images || []).map((item, idx) => (
             <div
               key={idx}
               className={`absolute inset-0 transition-opacity duration-500 ${
                 idx === currentMediaIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
               }`}
               role="img"
-              aria-label={`Slide ${idx + 1} of ${experience.images.length}`}
+              aria-label={`Slide ${idx + 1} of ${experience.images?.length || 0}`}
             >
               {item.type === 'video' ? (
                 <div className="relative w-full h-full">
@@ -157,7 +157,7 @@ export default function TourCard({ experience, index }) {
               onClick={(e) => {
                 e.preventDefault();
                 setCurrentMediaIndex((prev) =>
-                  prev === 0 ? experience.images.length - 1 : prev - 1
+                  prev === 0 ? (experience.images?.length || 0) - 1 : prev - 1
                 );
               }}
               className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center backdrop-blur-sm transition-all"
@@ -222,11 +222,11 @@ export default function TourCard({ experience, index }) {
                       {experience.duration} Days
                     </span>
                     <span className="text-sm font-semibold text-yellow-500">
-                      ${experience.price.toLocaleString()}
+                      ${(experience.priceDiscount ?? experience.price).toLocaleString()}
                     </span>
                   </div>
                   <span className="text-xs font-medium text-gray-400">
-                    {experience.type}
+                    {experience.category}
                   </span>
                 </motion.div>
               ) : (
@@ -245,7 +245,7 @@ export default function TourCard({ experience, index }) {
         {/* Carousel Indicators */}
         {isHovered && (
           <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-3 z-50">
-            {experience.images.map((_, idx) => (
+            {(experience.images || []).map((_, idx) => (
               <button
                 key={idx}
                 onClick={(e) => {

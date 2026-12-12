@@ -70,17 +70,18 @@ export default function AttractionDetails({ attraction }) {
     const [mapError, setMapError] = useState(false);
     const [selectedSpot, setSelectedSpot] = useState(null);
     const [viewState, setViewState] = useState({
-        longitude: attraction.location.coordinates[1],
-        latitude: attraction.location.coordinates[0],
+        longitude: attraction.location.coordinates[0],
+        latitude: attraction.location.coordinates[1],
         zoom: 14,
     });
 
     const [selectedLocation, setSelectedLocation] = useState(null);
 
     const bounds = useMemo(() => {
-        if (!attraction.highlightSpots.length) return null;
+        const highlightSpots = attraction.highlightSpots || [];
+        if (!highlightSpots.length) return null;
 
-        const coordinates = attraction.highlightSpots.map((loc) => loc.coordinates);
+        const coordinates = highlightSpots.map((loc) => loc.coordinates);
         const lngs = coordinates.map((coord) => coord[0]);
         const lats = coordinates.map((coord) => coord[1]);
 
@@ -94,8 +95,8 @@ export default function AttractionDetails({ attraction }) {
         setSelectedSpot(null);
         setMapError(false);
         setViewState({
-            longitude: attraction.location.coordinates[1],
-            latitude: attraction.location.coordinates[0],
+            longitude: attraction.location.coordinates[0],
+            latitude: attraction.location.coordinates[1],
             zoom: 14,
         });
     }, [attraction]);
@@ -129,7 +130,7 @@ export default function AttractionDetails({ attraction }) {
                                 {/* Timeline */}
 
                                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10 mt-10 lg:mb-14">
-                                    {attraction.highlightSpots.map((location, index) => (
+                                    {(attraction.highlightSpots || []).map((location, index) => (
                                         <a class="group focus:outline-hidden  rounded-xl p-5 transition hover:bg-white/10 focus:bg-white/10" href="#">
                                             <div class="relative pt-[50%] sm:pt-[70%] rounded-xl overflow-hidden">
                                                 <img class="size-full absolute top-0 start-0  object-cover group-hover:scale-125 group-focus:scale-105 group-hover:grayscale transition-transform duration-500 ease-in-out rounded-xl" src={location.image[0]?.url || '/images/profile.jpg'} onError={(e) => {
@@ -182,8 +183,8 @@ export default function AttractionDetails({ attraction }) {
                                 <div className="mt-6">
                                     <Map
                                         initialViewState={{
-                                            longitude: attraction.highlightSpots[0].coordinates[0],
-                                            latitude: attraction.highlightSpots[0].coordinates[1],
+                                            longitude: (attraction.highlightSpots?.[0] || attraction.location).coordinates[0],
+                                            latitude: (attraction.highlightSpots?.[0] || attraction.location).coordinates[1],
                                             zoom: 12,
                                         }}
                                         style={{
@@ -198,7 +199,7 @@ export default function AttractionDetails({ attraction }) {
                                         fitBounds={bounds}
                                         fitBoundsOptions={{ padding: 20 }}
                                     >
-                                        {attraction.highlightSpots.map((location, index) => (
+                                        {(attraction.highlightSpots || []).map((location, index) => (
                                             <Marker
                                                 key={index}
                                                 longitude={location.coordinates[0]}
@@ -254,7 +255,7 @@ export default function AttractionDetails({ attraction }) {
                                     Photo Gallery
                                 </h2>
                                 <div className="grid mt-12 grid-cols-1 md:grid-cols-2 gap-4">
-                                    {attraction.images.map((image, index) => (
+                                    {(attraction.images || []).map((image, index) => (
                                         <div
                                             key={index}
                                             className="group block relative overflow-hidden rounded-lg"
@@ -285,7 +286,7 @@ export default function AttractionDetails({ attraction }) {
 
                                 {attraction.tours && attraction.tours.length > 0 ? (<div className='mt-8 grid grid-cols-1 gap-4'>{attraction.tours.map((tour, index) => (
                                     <><Activity key={index} tour={tour} index={index} tag={tour.difficulty} height='small' />
-                                        <ExperienceCard experience={tour} index={index} tag={tour.difficulty} height='small' key={tour._id} />
+                                        <ExperienceCard experience={tour} index={index} tag={tour.difficulty} height='small' key={tour.id} />
                                         <motion.div
                                             key={tour.id}
                                             initial={{ opacity: 0, y: 20 }}
@@ -295,7 +296,7 @@ export default function AttractionDetails({ attraction }) {
                                         >
                                             <div className="aspect-w-3 aspect-h-3">
                                                 <Image
-                                                    src={tour.mainImage.url}
+                                                    src={tour.mainImage?.url || '/images/hero.svg'}
                                                     alt={tour.name}
                                                     layout="fill"
                                                     objectFit="cover"

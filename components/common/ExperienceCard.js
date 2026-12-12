@@ -19,7 +19,7 @@ export default function ExperienceCard({ experience, index, tag, height = 'defau
 
   const goToNextSlide = () => {
     setCurrentMediaIndex((prev) =>
-      prev === experience.images.length - 1 ? 0 : prev + 1
+      prev === (experience.images?.length || 0) - 1 ? 0 : prev + 1
     );
   };
 
@@ -75,13 +75,13 @@ export default function ExperienceCard({ experience, index, tag, height = 'defau
           </div>
 
           {/* Media Content */}
-          {experience.images.map((item, idx) => (
+          {(experience.images || []).map((item, idx) => (
             <div
               key={idx}
               className={`absolute inset-0 transition-opacity duration-500 ${idx === currentMediaIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
                 }`}
               role="img"
-              aria-label={`Slide ${idx + 1} of ${experience.images.length}`}
+              aria-label={`Slide ${idx + 1} of ${experience.images?.length || 0}`}
             >
               {item.type === 'video' ? (
                 <div className="relative w-full h-full">
@@ -159,7 +159,7 @@ export default function ExperienceCard({ experience, index, tag, height = 'defau
               onClick={(e) => {
                 e.preventDefault();
                 setCurrentMediaIndex((prev) =>
-                  prev === 0 ? experience.images.length - 1 : prev - 1
+                  prev === 0 ? (experience.images?.length || 0) - 1 : prev - 1
                 );
               }}
               className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center backdrop-blur-sm transition-all"
@@ -221,7 +221,7 @@ export default function ExperienceCard({ experience, index, tag, height = 'defau
                 >
                   <div className="flex items-center gap-2 text-gray-300">
                     <LocationMarkerIcon className="w-4 h-4 text-yellow-500" />
-                    <span>{experience.location.description}</span>
+                    <span>{experience.location?.description || ''}</span>
                   </div>
                   <div className="flex items-center gap-2 text-gray-300">
                     <ClockIcon className="w-4 h-4 text-yellow-500" />
@@ -229,7 +229,7 @@ export default function ExperienceCard({ experience, index, tag, height = 'defau
                   </div>
                   <div className="flex items-center gap-2 text-gray-300">
                     <CurrencyDollarIcon className="w-4 h-4 text-yellow-500" />
-                    <span>${experience.price}</span>
+                    <span>${experience.priceDiscount ?? experience.price}</span>
                   </div>
                   <div className="flex items-center gap-2 text-gray-300">
                     <UserGroupIcon className="w-4 h-4 text-yellow-500" />
@@ -254,7 +254,7 @@ export default function ExperienceCard({ experience, index, tag, height = 'defau
         {/* Carousel Indicators */}
         {isHovered && (
           <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-3 z-50">
-            {experience.images.map((_, idx) => (
+            {(experience.images || []).map((_, idx) => (
               <button
                 key={idx}
                 onClick={(e) => {

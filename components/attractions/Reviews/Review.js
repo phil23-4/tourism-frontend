@@ -4,21 +4,35 @@ import { StarIcon as OutlineStarIcon } from '@heroicons/react/outline';
 import RatingDisplay from '../../common/RatingDisplay/RatingDisplay';
 import { formatDate } from '../../../utils/formatDate';
 
+// `next/image` throws when a remote host is not allow-listed in next.config.js.
+const OPTIMIZED_IMAGE_HOSTS = [
+  'res.cloudinary.com',
+  'images.unsplash.com',
+  'ui-avatars.com',
+];
+
+function canOptimizeImage(url) {
+  try {
+    return OPTIMIZED_IMAGE_HOSTS.includes(new URL(url).hostname);
+  } catch (error) {
+    return false;
+  }
+}
+
 export default function Reviews({ reviews = [] }) {
-  // Fixed destructuring
   if (!reviews || reviews.length === 0) {
-    <div className="text-center py-12 bg-gray-800/50 rounded-lg">
-      <p className="text-gray-200">
-        No reviews yet for {attraction?.name || 'this attraction'}.
-      </p>
-    </div>;
+    return (
+      <div className="text-center py-12 bg-gray-800/50 rounded-lg">
+        <p className="text-gray-200">No reviews yet for this attraction.</p>
+      </div>
+    );
   }
 
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
       {reviews.map((review, index) => (
         <div
-          key={review._id || index}
+          key={review.id || index}
           className="group pt-8 flex flex-col bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
         >
           {/* Review content */}
@@ -44,14 +58,18 @@ export default function Reviews({ reviews = [] }) {
                 </p>
               </div>
               <div className="mt-2 flex items-center">
-                {[...Array(review.rating)].map((_, index) => (
+                {[...Array(Math.round(review.rating || 0))].map((_, index) => (
                   <SolidStarIcon
                     key={`review-full-${index}`}
                     className="text-yellow-600 h-4 w-4 flex-shrink-0"
                     aria-hidden="true"
                   />
                 ))}
-                {[...Array(5 - review.rating)].map((_, index) => (
+                {[
+                  ...Array(
+                    Math.max(0, 5 - Math.round(review.rating || 0))
+                  ),
+                ].map((_, index) => (
                   <OutlineStarIcon
                     key={`review-empty-${index}`}
                     className="text-yellow-50 h-4 w-4 flex-shrink-0"
@@ -63,7 +81,8 @@ export default function Reviews({ reviews = [] }) {
             </blockquote>
             <footer className="mt-8">
               <div className="flex items-center gap-x-2">
-                {review.user?.profile?.photo?.url ? (
+                {review.user?.profile?.photo?.url &&
+                canOptimizeImage(review.user.profile.photo.url) ? (
                   <Image
                     src={review.user.profile.photo.url}
                     alt={`${
@@ -85,13 +104,13 @@ export default function Reviews({ reviews = [] }) {
                 <div className="grow">
                   <div className="text-sm font-semibold text-gray-800 dark:text-neutral-200">
                     {review.user?.profile?.personal_info?.firstName ||
-                      'Anonymous'}{' '}
+                      review.authorDisplay ||
+                      review.user?.username ||
+                      'Deleted user'}{' '}
                     {review.user?.profile?.personal_info?.lastName || ''}
                   </div>
                   <div className="text-xs text-gray-500">
-                    {review.createdAt
-                      ? formatDate(review.createdAt)
-                      : 'From South Africa'}
+                    {review.createdAt ? formatDate(review.createdAt) : null}
                   </div>
                 </div>
               </div>

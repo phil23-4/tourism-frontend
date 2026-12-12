@@ -14,13 +14,13 @@ export default function Tours({ tours = [], attraction }) {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {tours.map((tour) => (
             <div
-              key={tour._id}
+              key={tour.id}
               className="group relative bg-gray-800/50 rounded-xl overflow-hidden transition-transform hover:-translate-y-1 hover:shadow-xl"
             >
               {/* Image Container */}
               <div className="relative aspect-w-16 aspect-h-9">
                 <Image
-                  src={tour.mainImage.url}
+                  src={tour.mainImage?.url || '/images/hero.svg'}
                   alt={tour.name}
                   layout="fill"
                   objectFit="cover"
@@ -29,7 +29,7 @@ export default function Tours({ tours = [], attraction }) {
                 />
                 {tour.priceDiscount && (
                   <div className="absolute top-4 right-4 bg-yellow-500 text-black px-3 py-1 rounded-full text-sm font-semibold">
-                    Save ${tour.priceDiscount}
+                    Save ${tour.price - tour.priceDiscount}
                   </div>
                 )}
               </div>
@@ -120,11 +120,11 @@ export default function Tours({ tours = [], attraction }) {
                     <p className="text-xs text-gray-400">From</p>
                     <div className="flex items-baseline">
                       <span className="text-2xl font-bold text-yellow-500">
-                        ${tour.price}
+                        ${tour.priceDiscount ?? tour.price}
                       </span>
-                      {tour.priceDiscount && (
+                      {tour.priceDiscount != null && (
                         <span className="ml-2 text-sm text-gray-400 line-through">
-                          ${tour.price + tour.priceDiscount}
+                          ${tour.price}
                         </span>
                       )}
                     </div>

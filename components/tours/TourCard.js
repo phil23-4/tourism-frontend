@@ -13,7 +13,7 @@ export default function TourCard({ tour, userLocation }) {
       <div className="relative bg-gray-900/80 rounded-lg overflow-hidden">
         <div className="aspect-w-4 relative">
           <Image
-            src={tour.mainImage.url}
+            src={tour.mainImage?.url || '/images/hero.svg'}
             alt={tour.name}
             fill
             width={400}
@@ -32,11 +32,11 @@ export default function TourCard({ tour, userLocation }) {
                 {tour.duration} Days
               </span>
               <span className="text-sm font-semibold text-yellow-500">
-                ${tour.price.toLocaleString()}
+                ${(tour.priceDiscount ?? tour.price).toLocaleString()}
               </span>
             </div>
             <span className="text-xs font-medium text-gray-400">
-              {tour.type}
+              {tour.category}
             </span>
             <RatingStars rating={tour.ratingsAverage} />
           </div>

@@ -23,7 +23,7 @@ export default function Recommendations({ relatedAttractions = [] }) {
 
         return (
           <Link
-            key={relatedAttraction._id}
+            key={relatedAttraction.id}
             href={`/attractions/${relatedAttraction.slug}`}
             shallow={false}
             className="group"
