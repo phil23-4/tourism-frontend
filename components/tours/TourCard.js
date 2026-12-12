@@ -41,7 +41,7 @@ export default function TourCard({ tour, userLocation }) {
             <RatingStars rating={tour.ratingsAverage} />
           </div>
           {userLocation && tour.location && (
-            <DistanceDisplay tour={tour} userLocation={userLocation} />
+            <DistanceDisplay attraction={tour} userLocation={userLocation} />
           )}
         </div>
       </div>

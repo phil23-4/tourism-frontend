@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useRouter } from "next/router";
-import Cookies from "js-cookie";
 import Link from "next/link";
 import Head from "next/head";
+import { register } from "../lib/auth";
 
 export default function Signup() {
   const [username, setUsername] = useState("");
@@ -14,8 +14,8 @@ export default function Signup() {
   const handleSignup = async (e) => {
     e.preventDefault();
 
-    // Password validation
-    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+    // Mirror the API rule: at least 8 characters with one letter and one digit.
+    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
     if (!passwordRegex.test(password)) {
       setError(
         "Password must be at least 8 characters long and contain at least one number and one letter."
@@ -23,39 +23,25 @@ export default function Signup() {
       return;
     }
 
+    setError("");
+
     try {
-      const res = await fetch("https://api-tourism.onrender.com/v1/auth/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ username, email, password }),
-      });
-
-      if (!res.ok) {
-        const errorData = await res.json();
-        if (errorData.message.includes("username")) {
-          throw new Error("Username is already taken.");
-        } else if (errorData.message.includes("email")) {
-          throw new Error("Email is already used by someone else.");
-        } else {
-          throw new Error("Failed to register");
-        }
-      }
-
-      const data = await res.json();
-
-      // Store the tokens in cookies with a 30-minute expiration time for access and 30 days for refresh
-      Cookies.set("jwt", data.tokens.access.token, { expires: 1 / 48 }); // 30 minutes expiration
-      Cookies.set("refresh", data.tokens.refresh.token, { expires: 30 }); // 30 days expiration
-
-      // The register response already includes the tokens, so no second login is needed.
+      await register({ username, email, password });
       router.push("/");
     } catch (error) {
-      if (error.name === "TypeError") {
+      if (error.name === "TypeError" || error.status === 0) {
         setError("Server is unavailable. Please try again later.");
+        return;
+      }
+
+      const message = (error.message || "").toLowerCase();
+
+      if (message.includes("username")) {
+        setError("Username is already taken.");
+      } else if (message.includes("email")) {
+        setError("Email is already used by someone else.");
       } else {
-        setError(error.message);
+        setError(error.message || "Failed to register");
       }
     }
   };

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useRouter } from "next/router";
-import Cookies from "js-cookie";
 import Link from "next/link";
 import Head from "next/head";
+import { login } from "../lib/auth";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -12,33 +12,16 @@ export default function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
     try {
-      const res = await fetch("https://api-tourism.onrender.com/v1/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, password }),
-      });
-
-      if (!res.ok) {
-        throw new Error("Failed to log in");
-      }
-
-      const data = await res.json();
-
-      // Store tokens in cookies
-      Cookies.set("jwt", data.tokens.access.token, { expires: 1 / 48 }); // 30 minutes expiration
-      Cookies.set("refresh", data.tokens.refresh.token, { expires: 30 }); // 30 days expiration
-
-      // Redirect to the home page or any other page after successful login
+      await login(email, password);
       router.push("/");
     } catch (error) {
-      if (error.name === "TypeError") {
+      if (error.name === "TypeError" || error.status === 0) {
         setError("Server is unavailable. Please try again later.");
       } else {
-        setError(error.message);
+        setError(error.message || "Failed to log in");
       }
     }
   };

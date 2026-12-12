@@ -1,6 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import { useState } from "react";
+import { apiRequest } from "../lib/api";
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -10,22 +11,12 @@ export default function ForgotPassword() {
     setMessage("");
 
     try {
-      const response = await fetch(
-        "https://api-tourism.onrender.com/v1/auth/forgot-password",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ email }),
-        }
-      );
-
-      if (response.ok) {
-        setMessage("Please check your email for the reset link.");
-      } else {
-        setMessage("Something went wrong. Please try again.");
-      }
+      // 204 on success, even when the account does not exist.
+      await apiRequest("/v1/auth/forgot-password", {
+        method: "POST",
+        body: { email },
+      });
+      setMessage("Please check your email for the reset link.");
     } catch (error) {
       setMessage("Something went wrong. Please try again.");
     }
