@@ -1,6 +1,6 @@
 import { captureException } from '../../lib/monitoring.js';
 import { createRateLimiter } from '../../lib/rate-limit.js';
-import { getClientIp } from '../../lib/request.js';
+import { getClientIp, isSameOriginRequest } from '../../lib/request.js';
 import {
   isHoneypotFilled,
   normalizeText,
@@ -32,6 +32,10 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false, message: 'Method not allowed' });
+  }
+
+  if (!isSameOriginRequest(req)) {
+    return res.status(403).json({ ok: false, message: 'Cross-origin request refused' });
   }
 
   const rate = checkRateLimit(getClientIp(req));
