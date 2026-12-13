@@ -2,14 +2,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { ArrowRightIcon } from '@heroicons/react/outline';
+import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import {
-  LocationMarkerIcon,
+  MapPinIcon,
   ClockIcon,
   CurrencyDollarIcon,
   UserGroupIcon,
   StarIcon,
-} from '@heroicons/react/solid';
+} from '@heroicons/react/24/solid';
 
 export default function TourCard({ experience, index }) {
   const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
@@ -137,8 +137,8 @@ export default function TourCard({ experience, index }) {
                 <Image
                   src={item.url}
                   alt={`${experience.name} ${idx + 1}`}
-                  layout="fill"
-                  objectFit="cover"
+                  fill
+                  style={{ objectFit: "cover" }}
                   className="transition-transform duration-700 group-hover:scale-110"
                   priority={idx === 0}
                 />

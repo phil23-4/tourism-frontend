@@ -2,13 +2,13 @@ import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { ArrowRightIcon } from '@heroicons/react/outline';
+import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import {
-    LocationMarkerIcon,
+    MapPinIcon,
     ClockIcon,
     CurrencyDollarIcon,
     UserGroupIcon,
-} from '@heroicons/react/solid';
+} from '@heroicons/react/24/solid';
 
 export default function Activity({ tour, index, tag, height = 'default' }) {
 
@@ -139,8 +139,8 @@ export default function Activity({ tour, index, tag, height = 'default' }) {
                                 <Image
                                     src={item.url}
                                     alt={`${item.name} ${idx + 1}`}
-                                    layout="fill"
-                                    objectFit="cover"
+                                    fill
+                                    style={{ objectFit: "cover" }}
                                     className="transition-transform duration-700 group-hover:scale-110"
                                     priority={idx === 0}
                                 />
@@ -170,7 +170,7 @@ export default function Activity({ tour, index, tag, height = 'default' }) {
                                     className="grid grid-cols-2 gap-4"
                                 >
                                     <div className="flex items-center gap-2 text-gray-300">
-                                        <LocationMarkerIcon className="w-4 h-4 text-yellow-500" />
+                                        <MapPinIcon className="w-4 h-4 text-yellow-500" />
                                         <span>{tour.location?.description || ''}</span>
                                     </div>
                                     <div className="flex items-center gap-2 text-gray-300">

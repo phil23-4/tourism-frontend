@@ -7,7 +7,7 @@ import HeroHeader from "../components/common/Hero/HeroHeader";
 import Image from "next/image";
 import Information from "../components/tours/InformationCard";
 import Link from "next/link";
-import { ArrowRightIcon } from "@heroicons/react/outline";
+import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import ImageOverlayCard from "../components/home/cards/ImageOverlayCard";
 import Navbar from "../components/common/Navbar/navbar";
 

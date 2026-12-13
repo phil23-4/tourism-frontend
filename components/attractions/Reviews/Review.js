@@ -1,6 +1,6 @@
 import Image from 'next/image';
-import { StarIcon as SolidStarIcon } from '@heroicons/react/solid';
-import { StarIcon as OutlineStarIcon } from '@heroicons/react/outline';
+import { StarIcon as SolidStarIcon } from '@heroicons/react/24/solid';
+import { StarIcon as OutlineStarIcon } from '@heroicons/react/24/outline';
 import RatingDisplay from '../../common/RatingDisplay/RatingDisplay';
 import { formatDate } from '../../../utils/formatDate';
 

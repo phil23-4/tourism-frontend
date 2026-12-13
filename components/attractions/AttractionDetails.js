@@ -5,7 +5,7 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import Image from 'next/image';
 import Information from '../tours/InformationCard';
 import ExperienceCard from '../common/ExperienceCard';
-import { ArrowRightIcon } from '@heroicons/react/outline';
+import { ArrowRightIcon } from '@heroicons/react/24/outline';
 
 const amenitiesData = [
     {
@@ -261,7 +261,6 @@ export default function AttractionDetails({ attraction }) {
                                                 className="w-full size-40 object-cover group-hover:scale-105 transition-all duration-300 rounded-2xl bg-neutral-800"
                                                 src={image.url}
                                                 alt={`Attraction Image ${index + 1}`}
-                                                layout="responsive"
                                                 width={500}
                                                 height={300}
                                             />

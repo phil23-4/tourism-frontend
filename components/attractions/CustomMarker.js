@@ -1,4 +1,4 @@
-import { LocationMarkerIcon } from '@heroicons/react/solid';
+import { MapPinIcon } from '@heroicons/react/24/solid';
 
 export default function CustomMarker({ type = 'main', onClick, children }) {
   return (
@@ -8,7 +8,7 @@ export default function CustomMarker({ type = 'main', onClick, children }) {
         type === 'main' ? 'text-green-500' : 'text-yellow-500'
       }`}
     >
-      <LocationMarkerIcon className="h-8 w-8" />
+      <MapPinIcon className="h-8 w-8" />
       {children}
     </div>
   );

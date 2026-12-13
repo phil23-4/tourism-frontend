@@ -7,12 +7,12 @@ import {
   ClockIcon,
   SunIcon,
   CurrencyDollarIcon,
-  GlobeIcon,
+  GlobeAltIcon,
   PhoneIcon,
-  LightningBoltIcon,
+  BoltIcon,
   ShieldCheckIcon,
   UsersIcon, // Add this import
-} from '@heroicons/react/outline';
+} from '@heroicons/react/24/outline';
 
 const aboutContent = [
   {
@@ -174,7 +174,7 @@ const quickFacts = [
     title: 'Languages',
     value: '16',
     subtitle: 'English, Shona & Ndebele primary',
-    icon: GlobeIcon,
+    icon: GlobeAltIcon,
   },
   {
     title: 'Population',
@@ -357,8 +357,8 @@ export default function About() {
                         <Image
                           src={content.image}
                           alt={content.title}
-                          layout="fill"
-                          objectFit="cover"
+                          fill
+                          style={{ objectFit: "cover" }}
                           className="transition-transform duration-700 group-hover:scale-110"
                         />
                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">

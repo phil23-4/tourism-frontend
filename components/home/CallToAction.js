@@ -8,8 +8,8 @@ export default function CallToAction() {
         <Image
           src="/images/rock_painting.jpg"
           alt="Safari background"
-          layout="fill"
-          objectFit="cover"
+          fill
+          style={{ objectFit: "cover" }}
           className="opacity-30"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-gray-900 to-transparent" />

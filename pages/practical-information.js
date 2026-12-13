@@ -4,12 +4,12 @@ import {
   ClockIcon,
   SunIcon,
   CurrencyDollarIcon,
-  GlobeIcon,
+  GlobeAltIcon,
   PhoneIcon,
-  LightningBoltIcon,
+  BoltIcon,
   ShieldCheckIcon,
   UsersIcon, // Add this import
-} from '@heroicons/react/outline';
+} from '@heroicons/react/24/outline';
 import Image from 'next/image';
 
 const InfoCard = ({ title, icon: Icon, description }) => (
@@ -19,8 +19,8 @@ const InfoCard = ({ title, icon: Icon, description }) => (
       <Image
         src="https://res.cloudinary.com/deqtri7ja/image/upload/v1740668635/tourism/attractions/zpbxrt6unct0va70hfsy.jpg"
         alt={title}
-        layout="fill"
-        objectFit="cover"
+        fill
+        style={{ objectFit: "cover" }}
         className="group-hover:scale-110 transition-transform duration-300"
       />
     </div>
@@ -58,7 +58,7 @@ export default function PracticalInformation() {
   const infoCards = [
     {
       title: 'General Information',
-      icon: GlobeIcon,
+      icon: GlobeAltIcon,
       description:
         "Essential details about Zimbabwe's location, climate, and culture",
     },
@@ -84,7 +84,7 @@ export default function PracticalInformation() {
     },
     {
       title: 'Electricity',
-      icon: LightningBoltIcon,
+      icon: BoltIcon,
       description: 'Power supply information and plug types',
     },
     {
@@ -116,7 +116,7 @@ export default function PracticalInformation() {
       title: 'Languages',
       value: '16',
       subtitle: 'English, Shona & Ndebele primary',
-      icon: GlobeIcon,
+      icon: GlobeAltIcon,
     },
     {
       title: 'Population',
@@ -136,8 +136,8 @@ export default function PracticalInformation() {
         <Image
           src="https://res.cloudinary.com/deqtri7ja/image/upload/v1740668635/tourism/attractions/zpbxrt6unct0va70hfsy.jpg"
           alt="Zimbabwe Landscape"
-          layout="fill"
-          objectFit="cover"
+          fill
+          style={{ objectFit: "cover" }}
           priority
         />
         <div className="absolute inset-0 bg-black/50 flex items-center justify-center">

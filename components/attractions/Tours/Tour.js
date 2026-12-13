@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { StarIcon as SolidStarIcon } from '@heroicons/react/solid';
+import { StarIcon as SolidStarIcon } from '@heroicons/react/24/solid';
 import RatingDisplay from '../../common/RatingDisplay/RatingDisplay';
 import { useRatingStars } from '../../../hooks/useRatingStars';
 
@@ -22,8 +22,8 @@ export default function Tours({ tours = [], attraction }) {
                 <Image
                   src={tour.mainImage?.url || '/images/hero.svg'}
                   alt={tour.name}
-                  layout="fill"
-                  objectFit="cover"
+                  fill
+                  style={{ objectFit: "cover" }}
                   className="transition-transform duration-300 group-hover:scale-105"
                   loading="lazy"
                 />
