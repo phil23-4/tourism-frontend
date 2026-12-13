@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import PageTemplate from '../components/common/PageTemplate/PageTemplate';
+import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
+
+const inputClass = 'field';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -37,25 +40,100 @@ export default function Contact() {
       title="Contact Us"
       description="Get in touch with Visit Zimbabwe. We're here to help plan your perfect Zimbabwe experience."
     >
-      <div className="max-w-4xl mx-auto dark:text-gray-200">
-        <h1 className="text-3xl font-bold mb-8">Contact Us</h1>
+      <div>
+        <p className="eyebrow">Contact</p>
+        <h1 className="display-sm mt-4 max-w-3xl">
+          Talk to someone who knows Zimbabwe.
+        </h1>
+        <p className="mt-5 max-w-2xl text-base leading-7 text-ink-soft">
+          Questions about a place, a route, a season or a visa? Send us a note
+          and a member of the tourism team will reply by email.
+        </p>
 
-        <div className="grid md:grid-cols-2 gap-12">
-          <div>
-            <h2 className="text-xl font-semibold mb-4">Get in Touch</h2>
-            <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="mt-12 grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
+          <aside className="rounded-3xl bg-[#f7f6f2] p-7 sm:p-9">
+            <h2 className="text-xl font-semibold tracking-[-0.02em]">Tourism House</h2>
+            <address className="mt-4 space-y-1 not-italic text-[0.9375rem] leading-7 text-ink-soft">
+              <p>55 Samora Machel Avenue</p>
+              <p>Harare, Zimbabwe</p>
+            </address>
+
+            <div className="mt-7 space-y-5 border-t border-black/10 pt-7">
               <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium text-gray-200"
+                <p className="text-xs font-semibold uppercase tracking-[0.13em] text-ink-muted">
+                  Email
+                </p>
+                <a
+                  href="mailto:info@zimbabwetourism.net"
+                  className="mt-1 inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-ink underline-offset-4 hover:underline"
                 >
+                  info@zimbabwetourism.net
+                  <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.13em] text-ink-muted">
+                  Telephone
+                </p>
+                <a
+                  href="tel:+263242758730"
+                  className="mt-1 block text-[0.9375rem] font-medium text-ink underline-offset-4 hover:underline"
+                >
+                  +263 242 758 730
+                </a>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.13em] text-ink-muted">
+                  Office hours
+                </p>
+                <dl className="mt-2 space-y-1 text-sm text-ink-soft">
+                  <div className="flex justify-between gap-4">
+                    <dt>Monday – Friday</dt>
+                    <dd className="text-ink">08:00 – 16:30</dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt>Saturday</dt>
+                    <dd className="text-ink">08:00 – 12:00</dd>
+                  </div>
+                  <div className="flex justify-between gap-4">
+                    <dt>Sunday</dt>
+                    <dd className="text-ink-muted">Closed</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div className="mt-8 rounded-2xl bg-white p-5">
+              <p className="text-sm font-medium text-ink">Planning a tour?</p>
+              <p className="mt-1 text-sm leading-6 text-ink-muted">
+                Include your dates, group size and the places you have in mind.
+                We will put you in touch with a local operator.
+              </p>
+            </div>
+          </aside>
+
+          <form
+            onSubmit={handleSubmit}
+            className="rounded-3xl border border-[#ebe8e1] bg-white p-7 sm:p-9"
+          >
+            <h2 className="text-xl font-semibold tracking-[-0.02em]">
+              Send a message
+            </h2>
+            <p className="mt-1 text-sm text-ink-muted">
+              We usually reply within one working day.
+            </p>
+
+            <div className="mt-7 grid gap-5 sm:grid-cols-2">
+              <div>
+                <label htmlFor="name" className="label">
                   Name
                 </label>
                 <input
                   type="text"
                   id="name"
                   required
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500"
+                  autoComplete="name"
+                  className={inputClass}
                   value={formData.name}
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
@@ -64,107 +142,81 @@ export default function Contact() {
               </div>
 
               <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-gray-200"
-                >
+                <label htmlFor="email" className="label">
                   Email
                 </label>
                 <input
                   type="email"
                   id="email"
                   required
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500"
+                  autoComplete="email"
+                  className={inputClass}
                   value={formData.email}
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
                   }
                 />
               </div>
+            </div>
 
-              <div>
-                <label
-                  htmlFor="subject"
-                  className="block text-sm font-medium text-gray-200"
-                >
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  required
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500"
-                  value={formData.subject}
-                  onChange={(e) =>
-                    setFormData({ ...formData, subject: e.target.value })
-                  }
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-gray-200"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  rows={4}
-                  required
-                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500"
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="bg-yellow-500 text-black px-6 py-2 rounded-md hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2"
-                disabled={status === 'sending'}
-              >
-                {status === 'sending' ? 'Sending...' : 'Send Message'}
-              </button>
-
-              <p
-                role="status"
-                aria-live="polite"
-                className={
-                  status === 'success'
-                    ? 'text-sm text-green-400'
-                    : status === 'error'
-                    ? 'text-sm text-red-400'
-                    : 'sr-only'
+            <div className="mt-5">
+              <label htmlFor="subject" className="label">
+                Subject
+              </label>
+              <input
+                type="text"
+                id="subject"
+                required
+                className={inputClass}
+                value={formData.subject}
+                onChange={(e) =>
+                  setFormData({ ...formData, subject: e.target.value })
                 }
-              >
-                {status === 'success'
-                  ? 'Message sent successfully. We will reply by email.'
+              />
+            </div>
+
+            <div className="mt-5">
+              <label htmlFor="message" className="label">
+                Message
+              </label>
+              <textarea
+                id="message"
+                rows={6}
+                required
+                className={inputClass}
+                value={formData.message}
+                onChange={(e) =>
+                  setFormData({ ...formData, message: e.target.value })
+                }
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="btn-dark mt-6 w-full sm:w-auto"
+              disabled={status === 'sending'}
+            >
+              {status === 'sending' ? 'Sending…' : 'Send message'}
+            </button>
+
+            <p
+              role="status"
+              aria-live="polite"
+              className={
+                status === 'success'
+                  ? 'mt-4 text-sm text-accent'
                   : status === 'error'
+                    ? 'mt-4 text-sm text-red-600'
+                    : 'sr-only'
+              }
+            >
+              {status === 'success'
+                ? 'Message sent successfully. We will reply by email.'
+                : status === 'error'
                   ? 'Error sending message. Please try again or email info@zimbabwetourism.net.'
                   : ''}
-              </p>
-            </form>
-          </div>
-
-          <div>
-            <h2 className="text-xl font-semibold mb-4">Office Location</h2>
-            <div className="space-y-4">
-              <p>Tourism House</p>
-              <p>55 Samora Machel Avenue</p>
-              <p>Harare, Zimbabwe</p>
-              <p>Email: info@zimbabwetourism.net</p>
-              <p>Tel: +263-242-758730</p>
-            </div>
-
-            <div className="mt-8">
-              <h2 className="text-xl font-semibold mb-4">Operating Hours</h2>
-              <p>Monday - Friday: 8:00 AM - 4:30 PM</p>
-              <p>Saturday: 8:00 AM - 12:00 PM</p>
-              <p>Sunday: Closed</p>
-            </div>
-          </div>
+            </p>
+          </form>
         </div>
       </div>
     </PageTemplate>

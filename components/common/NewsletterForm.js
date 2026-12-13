@@ -43,12 +43,12 @@ export default function NewsletterForm({ variant = 'section', source = 'website'
   }
 
   const inputClass = isFooter
-    ? 'w-full min-w-0 px-4 py-2 text-sm text-white bg-white/10 border border-gray-700 rounded-md focus:ring-2 focus:ring-yellow-500 focus:border-transparent placeholder-gray-400'
-    : 'flex-1 px-6 py-4 rounded-lg bg-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-500';
+    ? 'w-full min-w-0 rounded-full border border-[#e3dfd7] bg-white px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink'
+    : 'flex-1 rounded-full border border-[#e3dfd7] bg-white px-6 py-4 text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink';
 
   const buttonClass = isFooter
-    ? 'w-full px-4 py-2 text-sm font-medium text-black bg-yellow-500 rounded-md hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500 transition duration-300 disabled:opacity-60'
-    : 'px-8 py-4 bg-yellow-500 text-black rounded-lg font-medium hover:bg-yellow-400 transition-colors disabled:opacity-60';
+    ? 'w-full rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-white transition duration-200 hover:bg-black disabled:opacity-60'
+    : 'rounded-full bg-ink px-8 py-4 font-medium text-white transition-colors hover:bg-black disabled:opacity-60';
 
   return (
     <div className={isFooter ? 'mt-4' : 'max-w-lg mx-auto'}>
@@ -105,7 +105,7 @@ export default function NewsletterForm({ variant = 'section', source = 'website'
           role="status"
           aria-live="polite"
           className={`mt-3 text-sm ${
-            status === 'success' ? 'text-green-400' : 'text-red-400'
+            status === 'success' ? 'text-accent' : 'text-red-600'
           }`}
         >
           {message}

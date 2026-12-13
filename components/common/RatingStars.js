@@ -34,7 +34,7 @@ export default function RatingStars({
         {[...Array(fullStars)].map((_, index) => (
           <SolidStarIcon
             key={`full-${index}`}
-            className={`${starSizes[size]} flex-shrink-0 text-yellow-500`}
+            className={`${starSizes[size]} flex-shrink-0 text-ink`}
             aria-hidden="true"
           />
         ))}
@@ -43,7 +43,7 @@ export default function RatingStars({
         {halfStars === 1 && (
           <OutlineStarIcon
             key="half"
-            className={`${starSizes[size]} flex-shrink-0 text-yellow-500`}
+            className={`${starSizes[size]} flex-shrink-0 text-ink`}
             aria-hidden="true"
           />
         )}
@@ -52,13 +52,13 @@ export default function RatingStars({
         {[...Array(emptyStars)].map((_, index) => (
           <OutlineStarIcon
             key={`empty-${index}`}
-            className={`${starSizes[size]} flex-shrink-0 text-gray-500`}
+            className={`${starSizes[size]} flex-shrink-0 text-black/20`}
             aria-hidden="true"
           />
         ))}
       </div>
       <p className="sr-only">{rating} out of 5 stars</p>
-      <span className={`ml-2  ${fontOptions[font]} text-gray-400`}>
+      <span className={`ml-2 ${fontOptions[font]} text-ink-muted`}>
         {reviews} review{reviews !== 1 ? 's' : ''}
       </span>
     </div>

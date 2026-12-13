@@ -1,26 +1,14 @@
 import Link from 'next/link';
-import PageTemplate from '../components/common/PageTemplate/PageTemplate';
+import LegalPage from '../components/common/LegalPage';
 
 export default function Cookies() {
   return (
-    <PageTemplate
+    <LegalPage
       title="Cookie Policy"
       description="The three first-party cookies Visit Zimbabwe uses to keep you signed in, how long they last, and how to manage or delete them."
     >
-      <div className="prose prose-lg dark:prose-invert max-w-none">
-        {/* Page header, matching the existing legal page layout */}
-        <div className="flex h-auto w-full flex-col items-center justify-center rounded-lg bg-gray-900 py-6 md:h-56">
-          <div className="flex flex-col items-center gap-y-3 px-6 py-5 text-center">
-            <h1 className="mb-0 text-4xl font-bold text-white md:text-6xl">
-              COOKIE POLICY
-            </h1>
-            <p className="text-sm text-gray-300 sm:text-base">
-              Last updated: 13 December 2026
-            </p>
-          </div>
-        </div>
 
-        <div className="mt-10 space-y-10">
+        <div className="space-y-10">
           <p>
             This policy explains how this site uses cookies. It should be read
             with our <Link href="/privacy">Privacy Policy</Link>, which covers the
@@ -160,7 +148,6 @@ export default function Cookies() {
             </p>
           </section>
         </div>
-      </div>
-    </PageTemplate>
+    </LegalPage>
   );
 }

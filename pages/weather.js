@@ -33,14 +33,13 @@ export default function Weather() {
       title="Weather Guide"
       description="Zimbabwe's seasons, typical temperatures and the best time to visit Victoria Falls, Hwange and the Eastern Highlands."
     >
-      <div className="prose prose-lg dark:prose-invert max-w-none">
-        <div className="flex h-auto w-full flex-col items-center justify-center rounded-lg bg-gray-900 py-6 md:h-48">
-          <div className="flex flex-col items-center gap-y-3 px-6 py-5 text-center">
-            <h1 className="mb-0 text-4xl font-bold text-white md:text-5xl">Weather Guide</h1>
-            <p className="text-sm text-gray-300 sm:text-base">
-              When to visit Zimbabwe, season by season
-            </p>
-          </div>
+      <div className="prose prose-lg max-w-none">
+        <div className="not-prose rounded-[1.75rem] bg-[#f7f6f2] px-6 py-10 sm:px-10 sm:py-14">
+          <p className="eyebrow">Plan your trip</p>
+          <h1 className="display-sm mt-4">Weather Guide</h1>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
+            When to visit Zimbabwe, season by season.
+          </p>
         </div>
 
         <p className="mt-8">
@@ -57,7 +56,7 @@ export default function Weather() {
               Zimbabwe seasons, typical weather and what each season is best for
             </caption>
             <thead>
-              <tr className="border-b border-gray-300 dark:border-gray-700">
+              <tr className="border-b border-[#ebe8e1] dark:border-gray-700">
                 <th scope="col" className="py-3 pr-4 font-semibold">
                   Season
                 </th>
@@ -76,7 +75,7 @@ export default function Weather() {
               {seasons.map((season) => (
                 <tr
                   key={season.name}
-                  className="border-b border-gray-200 align-top dark:border-gray-800"
+                  className="border-b border-[#ebe8e1] align-top dark:border-gray-800"
                 >
                   <th scope="row" className="py-3 pr-4 font-medium">
                     {season.name}
@@ -118,7 +117,7 @@ export default function Weather() {
           visiting.
         </p>
 
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-ink-muted">
           This guide is general information, not a forecast. Seasonal patterns vary
           from year to year.
         </p>

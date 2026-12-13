@@ -13,13 +13,13 @@ export default function Layout({
     <>
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-md focus:bg-yellow-500 focus:px-4 focus:py-2 focus:font-medium focus:text-black"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:font-medium focus:text-white"
       >
         Skip to main content
       </a>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#111827" />
+        <meta name="theme-color" content="#ffffff" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta
           name="apple-mobile-web-app-status-bar-style"
@@ -29,7 +29,7 @@ export default function Layout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
       </Head>
-      <div className="min-h-screen flex flex-col bg-dark">
+      <div className="flex min-h-screen flex-col bg-paper">
         {/* <Navbar isTransparent={isTransparent} /> */}
         {NavBarComponent && <NavBarComponent isTransparent={isTransparent} />}
 

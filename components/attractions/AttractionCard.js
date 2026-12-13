@@ -1,93 +1,77 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
+import PlaceCard from '../common/PlaceCard';
 import RatingStars from '../common/RatingStars';
-import DistanceDisplay from '../DistanceDisplay';
 
-function classNames(...classes) {
-  return classes.filter(Boolean).join(' ');
+function metaFor(attraction) {
+  const place = attraction.destination?.name || attraction.location?.address;
+  return [place, attraction.category].filter(Boolean).join(' · ');
 }
 
 export default function AttractionCard({
   attraction,
   userLocation,
   viewType = 'grid',
-  className,
+  className = '',
 }) {
-  return (
-    <Link
-      key={attraction.id}
-      href={`/attractions/${attraction.slug}`}
-      className="group block transition-transform hover:-translate-y-1"
-    >
-      <div
-        className={classNames(
-          'group relative cursor-pointer  bg-gray-900/80 rounded-lg ',
-          viewType === 'list' ? 'h-full' : 'h-auto',
-          className
-        )}
-      >
-        {' '}
-        <div
-          className={classNames(
-            'relative aspect-w-4 overflow-hidden',
-            viewType === 'list' ? 'md:w-72 h-full' : 'h-48 rounded-t-xl'
-          )}
-        >
-          <Image
-            src={attraction.mainImage?.url || '/images/hero.svg'}
-            alt={attraction.attractionName}
-            width={300}
-            height={200}
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover h-full w-full image-hover transition-transform duration-300 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-        </div>
-        {/* Content Container */}
-        <div
-          className={classNames(
-            'relative flex flex-col',
-            viewType === 'list'
-              ? 'md:flex-1 p-4 md:p-6'
-              : 'h-[calc(100%-12rem)] p-4'
-          )}
-        >
-          <div
-            className={classNames(
-              'space-y-2',
-              viewType === 'list' ? 'flex-1' : 'h-full flex flex-col'
-            )}
-          >
-            <h2 className="text-sm font-semibold tracking-tight text-gray-200 line-clamp-2">
-              {attraction.attractionName}
-            </h2>
+  const href = `/attractions/${attraction.slug}`;
+  const image = attraction.mainImage?.url || '/images/hero.svg';
+  const description = attraction.summary || attraction.description || '';
 
-            <div className="flex flex-col space-y-2 py-2">
-              <div className="flex items-center">
-                <span className="mr-3 text-xs font-medium text-gray-400 border-r border-gray-200 pr-3">
-                  {attraction.category}{' '}
-                </span>
-                <RatingStars
-                  rating={attraction.ratingsAverage}
-                  reviews={attraction.ratingsQuantity}
-                />
-              </div>
-            </div>
-            {userLocation && attraction.location && (
-              <DistanceDisplay
-                attraction={attraction}
-                userLocation={userLocation}
-              />
-            )}
-            {/* Description - Only show in list view */}
-            {viewType === 'list' && (
-              <p className="text-sm  text-gray-400 line-clamp-3">
-                {attraction.summary}
-              </p>
-            )}
+  if (viewType === 'list') {
+    return (
+      <Link
+        href={href}
+        className={`group flex flex-col gap-5 rounded-2xl border border-[#ebe8e1] bg-white p-4 transition hover:border-[#d8d3c9] sm:flex-row sm:items-center ${className}`}
+      >
+        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl bg-[#efede6] sm:aspect-[4/3] sm:w-60">
+          <Image
+            src={image}
+            alt={attraction.attractionName}
+            fill
+            sizes="(max-width: 640px) 100vw, 240px"
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+          />
+        </div>
+        <div className="min-w-0 flex-1 sm:py-2">
+          <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+            {attraction.category}
+          </p>
+          <h2 className="mt-2 text-xl font-semibold tracking-[-0.02em] text-ink">
+            {attraction.attractionName}
+          </h2>
+          <p className="mt-1 text-[0.8125rem] text-ink-muted">{metaFor(attraction)}</p>
+          {description ? (
+            <p className="mt-3 line-clamp-2 text-sm leading-6 text-ink-soft">
+              {description}
+            </p>
+          ) : null}
+          <div className="mt-3">
+            <RatingStars
+              rating={attraction.ratingsAverage || 0}
+              reviews={attraction.ratingsQuantity || 0}
+            />
           </div>
         </div>
-      </div>
-    </Link>
+        <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#e3dfd7] text-ink transition group-hover:border-ink sm:inline-flex">
+          <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
+        </span>
+      </Link>
+    );
+  }
+
+  return (
+    <PlaceCard
+      href={href}
+      image={image}
+      title={attraction.attractionName}
+      badge={attraction.category}
+      rating={attraction.ratingsAverage}
+      reviews={attraction.ratingsQuantity}
+      meta={metaFor(attraction)}
+      aspect="aspect-[4/3]"
+      className={className}
+    />
   );
 }

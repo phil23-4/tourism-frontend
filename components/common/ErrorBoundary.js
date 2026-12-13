@@ -27,15 +27,15 @@ export default class ErrorBoundary extends Component {
     }
 
     return (
-      <div className="min-h-screen flex items-center justify-center bg-dark px-6 py-24">
+      <div className="flex min-h-screen items-center justify-center bg-paper px-6 py-24">
         <div className="max-w-md text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-yellow-500">
+          <p className="eyebrow justify-center">
             Something went wrong
           </p>
-          <h1 className="mt-4 text-3xl font-bold text-white">
+          <h1 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-ink">
             We could not load this page
           </h1>
-          <p className="mt-4 text-gray-300">
+          <p className="mt-4 text-ink-soft">
             The error has been reported. Reload the page, or head back to the
             homepage to keep exploring Zimbabwe.
           </p>
@@ -43,13 +43,13 @@ export default class ErrorBoundary extends Component {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="rounded-md bg-yellow-500 px-5 py-3 font-medium text-black hover:bg-yellow-400"
+              className="btn-dark"
             >
               Reload page
             </button>
             <Link
               href="/"
-              className="rounded-md border border-gray-600 px-5 py-3 font-medium text-gray-100 hover:border-gray-400"
+              className="btn-outline"
             >
               Go to homepage
             </Link>

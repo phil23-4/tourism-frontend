@@ -1,245 +1,81 @@
-import {
-  ArrowRightIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-} from '@heroicons/react/24/outline';
-import { motion, AnimatePresence } from 'framer-motion';
-import Image from 'next/image';
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 
-const meetingInfoSlides = [
+const meetings = [
   {
-    id: 1,
     title: 'Harare International Conference Centre',
-    subtitle: 'Premier Conference Venue',
-    description: `Zimbabwe's largest convention center, offering world-class facilities for up to 4,500 delegates. Perfect for international conferences, exhibitions, and corporate events with state-of-the-art amenities and professional services.`,
-    image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744552953/hicc_1_ps8uco.webp',
-    href: '/contact',
+    subtitle: 'Premier conference venue',
+    image: '/images/events/event.jpg',
+    href: '/meet-in-zim',
+    meta: 'Up to 4,500 delegates',
   },
   {
-    id: 2,
     title: 'Victoria Falls Carnival',
-    subtitle: 'Annual Festival',
-    description: `Southern Africa's biggest New Year's Eve celebration. A 3-day festival featuring international and local artists, adventure activities, and cultural experiences set against the backdrop of Victoria Falls.`,
-    image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744550480/vic_falls_carnival_mmdnpv.webp',
-    href: '/contact',
+    subtitle: 'Annual festival',
+    image: '/images/events/conference.jpg',
+    href: '/meet-in-zim',
+    meta: 'New Year, Victoria Falls',
   },
   {
-    id: 3,
-    title: 'Sanganai/Hlanganani World Tourism Expo',
-    subtitle: 'Tourism Trade Fair',
-    description: `Zimbabwe's premier business-to-business tourism expo, showcasing the best of African tourism products, and facilitating meaningful partnerships between international buyers and African exhibitors.`,
-    image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744552258/sanganai_1_ffkabo.webp',
-    href: '/contact',
+    title: 'Sanganai / Hlanganani',
+    subtitle: 'World tourism expo',
+    image: '/images/events/audience.jpg',
+    href: '/meet-in-zim',
+    meta: 'Africa meets the world',
   },
 ];
 
-const meetingInfo = [
-  {
-    id: 1,
-    title: 'Harare International Conference Center',
-    subtitle: 'Premier Conference Venue',
-    image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744552953/hicc_1_ps8uco.webp',
-    href: '/contact',
-  },
-  {
-    id: 2,
-    title: 'Victoria Falls Carnival',
-    subtitle: 'Annual Festival',
-    image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744550480/vic_falls_carnival_mmdnpv.webp',
-    href: '/contact',
-  },
-  {
-    id: 3,
-    title: 'Sanganai/Hlanganani',
-    subtitle: 'Tourism Trade Fair',
-    image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744552258/sanganai_1_ffkabo.webp',
-    href: '/contact',
-  },
-  {
-    id: 4,
-    title: 'National Cookout',
-    subtitle: 'National Event',
-    image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744552270/national_cookout_1_t2vjh2.webp',
-    href: '/contact',
-  },
-];
-
-export default function MeetindSection() {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [direction, setDirection] = useState(0);
-
-  // Auto advance slides
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setDirection(1);
-      setCurrentSlide((prev) => (prev + 1) % meetingInfoSlides.length);
-    }, 10000);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  const slideVariants = {
-    enter: (direction) => ({
-      x: direction > 0 ? 1000 : -1000,
-      opacity: 0,
-    }),
-    center: {
-      zIndex: 1,
-      x: 0,
-      opacity: 1,
-    },
-    exit: (direction) => ({
-      zIndex: 0,
-      x: direction < 0 ? 1000 : -1000,
-      opacity: 0,
-    }),
-  };
-
-  const swipeConfidenceThreshold = 10000;
-  const swipePower = (offset, velocity) => {
-    return Math.abs(offset) * velocity;
-  };
-
-  const paginate = (newDirection) => {
-    setDirection(newDirection);
-    setCurrentSlide(
-      (prev) =>
-        (prev + newDirection + meetingInfoSlides.length) %
-        meetingInfoSlides.length
-    );
-  };
-
+export default function MeetingSection() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 lg:mt-28">
-      <div className="relative h-[500px] overflow-hidden rounded-2xl">
-        <AnimatePresence initial={false} custom={direction}>
-          <motion.div
-            key={currentSlide}
-            custom={direction}
-            variants={slideVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{
-              x: { type: 'spring', stiffness: 300, damping: 30 },
-              opacity: { duration: 0.2 },
-            }}
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={1}
-            onDragEnd={(e, { offset, velocity }) => {
-              const swipe = swipePower(offset.x, velocity.x);
-              if (swipe < -swipeConfidenceThreshold) {
-                paginate(1);
-              } else if (swipe > swipeConfidenceThreshold) {
-                paginate(-1);
-              }
-            }}
-            className="absolute group inset-0"
-          >
-            <div className="h-full w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 bg-black/90">
-              <div className="relative hidden md:block col-span-7">
-                <Image
-                  src={meetingInfoSlides[currentSlide].image}
-                  alt={meetingInfoSlides[currentSlide].title}
-                  fill
-                  style={{ objectFit: "cover" }}
-                />
-                <div className="absolute inset-0 bg-gray-900/50" />
-              </div>
-              <div className="p-8 md:p-12 flex flex-col col-span-5 justify-center text-center lg:text-left relative">
-                <span className="text-yellow-400 text-[15px] font-bold tracking-wider">
-                  {meetingInfoSlides[currentSlide].subtitle}
-                </span>
-                <h3 className="text-white text-xl lg:text-2xl font-bold mt-2">
-                  {meetingInfoSlides[currentSlide].title}
-                </h3>
-                <p className="text-gray-200 mt-4">
-                  {meetingInfoSlides[currentSlide].description}
-                </p>
-                <Link href={meetingInfoSlides[currentSlide].href} passHref target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center mt-6 text-yellow-400 hover:text-yellow-300 transition-colors mx-auto lg:mx-0">
-                    <span className="mr-2">Learn More</span>
-                    <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                  </Link>
+    <section className="section">
+      <div className="wrap">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow">Business events</p>
+            <h2 className="display-sm mt-4 max-w-lg">Meet in Zimbabwe.</h2>
+            <p className="mt-4 max-w-md text-base leading-7 text-ink-soft">
+              World-class venues, warm hospitality and the kind of backdrop that
+              makes a conference unforgettable.
+            </p>
+          </div>
+          <Link href="/meet-in-zim" className="link-arrow shrink-0">
+            All events
+            <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
 
-                {/* Move indicators here and center them */}
-                <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-3">
-                  {meetingInfoSlides.map((_, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setCurrentSlide(index)}
-                      className={`h-2 rounded-full transition-all duration-300 
-                        ${
-                          index === currentSlide
-                            ? 'w-8 bg-yellow-400'
-                            : 'w-2 bg-white hover:bg-yellow-400/50'
-                        }`}
-                      aria-label={`Go to slide ${index + 1}`}
-                    />
-                  ))}
-                </div>
+        <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {meetings.map((meeting) => (
+            <Link
+              key={meeting.title}
+              href={meeting.href}
+              className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#efede6]">
+                {/* eslint-disable-next-line @next/next/no-img-element -- remote API-hosted event imagery */}
+                <img
+                  src={meeting.image}
+                  alt={meeting.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+                <span className="badge-glass absolute left-4 top-4">
+                  {meeting.subtitle}
+                </span>
               </div>
-            </div>
-          </motion.div>
-        </AnimatePresence>
+              <div className="mt-4 flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="text-[0.9375rem] font-medium leading-6 text-ink">
+                    {meeting.title}
+                  </h3>
+                  <p className="mt-1 text-[0.8125rem] text-ink-muted">{meeting.meta}</p>
+                </div>
+                <ArrowUpRightIcon className="mt-1 h-4 w-4 shrink-0 text-ink-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mt-8">
-        {meetingInfo.map((item, index) => (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.2 }}
-            className={`group relative h-[350px]  overflow-hidden rounded-lg ${
-              index === 0 ? 'md:col-span-2' : 'col-span-1'
-            }`}
-          >
-            <div className="aspect-w-3 aspect-h-3">
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                style={{ objectFit: "cover" }}
-                className="transition-transform duration-300 group-hover:scale-110"
-              />
-            </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 p-6 transition">
-              <span
-                className={`text-gray-100 ${
-                  index === 0 ? 'text-sm' : 'sm:text-sm lg:text-xs'
-                }`}
-              >
-                {item.subtitle}
-              </span>
-              <h3
-                className={`text-gray-200 py-2 ${
-                  index === 0 ? 'text-lg' : 'text-lg md:text-sm'
-                }`}
-              >
-                {item.title}
-              </h3>
-              <Link href={item.href} passHref target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex gap-2 items-center text-xs group-hover:text-sm text-white group-hover:text-yellow-300 font-medium">
-                  More Info
-                  <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                </Link>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-    </div>
+    </section>
   );
 }

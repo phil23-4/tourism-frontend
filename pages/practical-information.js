@@ -17,7 +17,7 @@ const InfoCard = ({ title, icon: Icon, description }) => (
     <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/70 z-10"></div>
     <div className="aspect-w-16 aspect-h-9">
       <Image
-        src="https://res.cloudinary.com/deqtri7ja/image/upload/v1740668635/tourism/attractions/zpbxrt6unct0va70hfsy.jpg"
+        src="/images/home/hero.jpg"
         alt={title}
         fill
         style={{ objectFit: "cover" }}
@@ -29,7 +29,7 @@ const InfoCard = ({ title, icon: Icon, description }) => (
         <Icon className="h-6 w-6" />
         <h3 className="text-xl font-semibold">{title}</h3>
       </div>
-      <p className="text-gray-200 mt-2 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+      <p className="text-ink mt-2 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
         {description}
       </p>
     </div>
@@ -38,18 +38,18 @@ const InfoCard = ({ title, icon: Icon, description }) => (
 
 const QuickFact = ({ title, value, subtitle, icon: Icon }) => (
   <div
-    className="group bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 
-                  hover:bg-neutral-700 transition-all duration-300 
+    className="group bg-white backdrop-blur-sm rounded-xl p-6 
+                  hover:bg-[#f1efe9] transition-all duration-300 
                   hover:shadow-xl hover:shadow-yellow-500/5 
-                  border border-transparent hover:border-yellow-500/10"
+                  border border-transparent hover:border-[#ebe8e1]"
   >
     <div className="flex items-center gap-3 mb-4">
-      <Icon className="h-6 w-6 text-yellow-500 group-hover:scale-110 transition-transform duration-300" />
-      <h3 className="text-lg font-medium text-gray-200">{title}</h3>
+      <Icon className="h-6 w-6 text-accent group-hover:scale-110 transition-transform duration-300" />
+      <h3 className="text-lg font-medium text-ink">{title}</h3>
     </div>
     <div className="space-y-2">
-      <p className="text-2xl font-bold text-yellow-500">{value}</p>
-      <p className="text-sm text-gray-400">{subtitle}</p>
+      <p className="text-2xl font-bold text-accent">{value}</p>
+      <p className="text-sm text-ink-muted">{subtitle}</p>
     </div>
   </div>
 );
@@ -134,7 +134,7 @@ export default function PracticalInformation() {
       {/* Hero Section */}
       <div className="relative h-[60vh] mb-16">
         <Image
-          src="https://res.cloudinary.com/deqtri7ja/image/upload/v1740668635/tourism/attractions/zpbxrt6unct0va70hfsy.jpg"
+          src="/images/home/hero.jpg"
           alt="Zimbabwe Landscape"
           fill
           style={{ objectFit: "cover" }}
@@ -154,15 +154,15 @@ export default function PracticalInformation() {
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Quick Facts Section */}
-        <div className="py-16">
+        <div className="py-12">
           <div className="text-center mb-12">
-            <span className="inline-block px-4 py-1 rounded-full bg-yellow-500/10 text-yellow-500 text-sm font-medium mb-4">
+            <span className="inline-block px-4 py-1 rounded-full bg-[#eef3ee] text-accent text-sm font-medium mb-4">
               At a Glance
             </span>
-            <h2 className="text-4xl font-bold text-gray-200 mb-4">
+            <h2 className="text-4xl font-bold text-ink mb-4">
               Quick Facts
             </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <p className="text-ink-muted max-w-2xl mx-auto">
               Essential information about Zimbabwe at your fingertips
             </p>
           </div>
@@ -181,14 +181,14 @@ export default function PracticalInformation() {
         </div>
 
         {/* Quick Facts */}
-        <div className="mt-16 rounded-lg p-8 text-gray-300">
-          <h2 className="text-2xl font-semibold mb-6 text-gray-200">
+        <div className="mt-16 rounded-lg p-8 text-ink-soft">
+          <h2 className="text-2xl font-semibold mb-6 text-ink">
             Quick Facts
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
             <div>
               <h3 className="font-medium mb-2">Best Time to Visit</h3>
-              <p className="text-sm text-gray-200">
+              <p className="text-sm text-ink">
                 April to October (Dry Season)
                 <br />
                 Perfect for wildlife viewing
@@ -196,7 +196,7 @@ export default function PracticalInformation() {
             </div>
             <div>
               <h3 className="font-medium mb-2">Visa Requirements</h3>
-              <p className="text-sm text-gray-200">
+              <p className="text-sm text-ink">
                 Available on arrival for many countries
                 <br />
                 Check eligibility before travel
@@ -204,7 +204,7 @@ export default function PracticalInformation() {
             </div>
             <div>
               <h3 className="font-medium mb-2">Languages</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+              <p className="text-sm text-ink-soft dark:text-ink-muted">
                 English (Official)
                 <br />
                 Shona and Ndebele widely spoken

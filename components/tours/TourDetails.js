@@ -1,25 +1,19 @@
 import { useMemo } from 'react';
 import PhotoGrid from '../common/PhotoGrid';
 import dynamic from 'next/dynamic';
-import { motion, AnimatePresence } from 'framer-motion';
-import Information from './InformationCard';
 import TourGuidesInfo from './TourGuidesInfo';
-import { getTourPricing } from '../../lib/pricing';
-import BookingInquiryForm from './BookingInquiryForm';
 
 const TourMapSection = dynamic(() => import('./TourMapSection'), {
   ssr: false,
   loading: () => (
     <div
-      className="mt-6 h-[400px] w-full animate-pulse rounded-2xl bg-neutral-800"
+      className="mt-6 h-[380px] w-full animate-pulse rounded-2xl bg-[#efede6]"
       aria-hidden="true"
     />
   ),
 });
 
 export default function TourDetails({ tour }) {
-  const pricing = getTourPricing(tour);
-
   const bounds = useMemo(() => {
     if (!tour.locations?.length) return null;
 
@@ -36,143 +30,84 @@ export default function TourDetails({ tour }) {
     ];
   }, [tour.locations]);
 
+  const mediaImages = [tour.mainImage, ...(tour.images || [])].filter(
+    (image) => image?.url
+  );
+
   return (
-    <div className="relative max-w-7xl overflow-hidden px-6 py-14 sm:py-16 lg:overflow-visible lg:px-8">
-      <div className="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 lg:mx-0 lg:max-w-none lg:grid-cols-3 lg:items-start lg:gap-y-10">
-        {/* Main content - Takes up 2/3 */}
-        <div className="lg:col-span-2">
-          <div className="lg:max-w-full">
-            <div className="mt-10 lg:mt-0">
-              <h2 className="text-2xl font-bold tracking-tight border-b pb-12 border-gray-700 text-gray-300">
-                {tour.summary}
-              </h2>
-
-              {/* Description Section */}
-              <div className="mt-4">
-                <h2 className="text-xl font-bold tracking-tight text-gray-300">
-                  Description
-                </h2>
-                <div className="mt-8 text-base/7 text-gray-200 border-b pb-12 border-gray-700">
-                  {tour.description}
-                </div>
-              </div>
-
-              {/* What You'll Do Section */}
-              <div className="mt-4 border-b pb-12 border-gray-700">
-                <h2 className="text-xl font-bold tracking-tight text-gray-300">
-                  What you&apos;ll do
-                </h2>
-                {/* Timeline */}
-
-                <div className="grid grid-cols-1 lg:grid-cols-3 mt-6 gap-4">
-                  {(tour.locations || []).map((location, index) => (
-                    <Information
-                      key={`${location.day}-${index}`}
-                      index={index}
-                      item={{
-                        name: /^\d+$/.test(String(location.day))
-                          ? `Day ${location.day}`
-                          : location.day,
-                        description: location.description,
-                      }}
-                    />
-                  ))}
-                </div>
-
-                {/* End Timeline */}
-              </div>
-
-              {/* Tour Guide Information */}
-              <div className="mt-4 border-b pb-12 border-gray-700">
-                <h2 className="text-xl font-bold tracking-tight text-gray-300">
-                  Tour Guide Information
-                </h2>
-
-                {tour.guides && tour.guides.length > 0 ? (
-                  tour.guides.map((guide) => (
-                    <TourGuidesInfo
-                      guide={guide}
-                      key={guide.id || guide.username}
-                    />
-                  ))
-                ) : (
-                  <p className="mt-4 text-sm text-gray-400">
-                    Guide information will be available soon.
-                  </p>
-                )}
-              </div>
-
-              {/* Map Section */}
-              <div className="mt-4 border-b pb-12 border-gray-700">
-                <h2 className="text-xl font-bold tracking-tight text-gray-300">
-                  Where we&apos;ll meet
-                </h2>
-                <TourMapSection tour={tour} bounds={bounds} />
-              </div>
-
-              {/* Photo Gallery */}
-              <div className="mt-4 border-b pb-12 border-gray-700">
-                <h2 className="text-xl font-bold tracking-tight text-gray-300">
-                  Photo Gallery
-                </h2>
-                <PhotoGrid images={tour.images || []} title={tour.name || 'Tour'} />
-              </div>
-            </div>
+    <div className="space-y-14">
+      <section aria-labelledby="tour-about-heading">
+        <h2 id="tour-about-heading" className="text-2xl font-semibold tracking-[-0.03em]">
+          About this experience
+        </h2>
+        {tour.summary ? (
+          <p className="mt-4 text-xl leading-8 text-ink">{tour.summary}</p>
+        ) : null}
+        {tour.description ? (
+          <div className="mt-5 max-w-2xl whitespace-pre-line text-[0.9375rem] leading-7 text-ink-soft">
+            {tour.description}
           </div>
-        </div>
+        ) : null}
+      </section>
 
-        {/* Sidebar content - Takes up 1/3 */}
-        <div className="lg:sticky lg:top-20 lg:h-fit">
-          <div className="rounded-2xl bg-gray-900/5 border border-gray-700 p-8">
-            <div className="grid grid-cols-1 gap-4">
-              <div className="border-b pb-4 border-gray-700">
-                <h3 className="text-xl font-medium text-gray-400">From</h3>
-                <p className="mt-4 text-4xl font-bold tracking-wider text-white">
-                  ${pricing.current ?? tour.price}
-                  {pricing.hasDiscount && (
-                    <span className="ml-2 text-sm text-gray-400 line-through">
-                      ${pricing.original}
-                    </span>
-                  )}
-                  <span className="text-lg tracking-wide font-normal text-gray-400 ml-2">
-                    / person
-                  </span>
-                </p>
-              </div>
-              <div className="flex justify-between border-b pb-4 border-gray-700">
-                <div>
-                  <h3 className="text-sm lg:text-xs text-gray-400">
-                    Group Size
-                  </h3>
-                  <p className="mt-1 font-medium text-gray-200">
-                    Max {tour.maxGroupSize} people
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-sm lg:text-xs text-gray-400">
-                    Difficulty
-                  </h3>
-                  <p className="mt-1 font-medium text-gray-200 capitalize">
-                    {tour.difficulty}
-                  </p>
-                </div>
-              </div>
-              <div>
-                <h3 className="text-lg font-medium mt-2 text-gray-100">
-                  Schedule a Tour
-                </h3>
-                <p className="mt-2 text-sm text-gray-400">
-                  Contact us to check whether our schedule works for your
-                  dates and start planning your trip.
-                </p>
+      {(tour.locations || []).length > 0 && (
+        <section aria-labelledby="itinerary-heading" className="border-t border-[#ebe8e1] pt-12">
+          <p className="eyebrow">Day by day</p>
+          <h2 id="itinerary-heading" className="mt-3 text-2xl font-semibold tracking-[-0.03em]">
+            What you&apos;ll do
+          </h2>
 
-                <BookingInquiryForm tour={tour} />
-                {/* End Comment Form */}
-              </div>
-            </div>
+          <ol className="mt-7 space-y-5 border-l border-[#e3dfd7] pl-6">
+            {tour.locations.map((location, index) => (
+              <li key={`${location.day}-${index}`} className="relative">
+                <span className="absolute -left-[30px] top-1.5 flex h-3 w-3 items-center justify-center rounded-full border-2 border-white bg-ink" />
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                  {/^\d+$/.test(String(location.day)) ? `Day ${location.day}` : location.day}
+                </p>
+                <p className="mt-1.5 text-[0.9375rem] leading-7 text-ink-soft">
+                  {location.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <section aria-labelledby="guides-heading" className="border-t border-[#ebe8e1] pt-12">
+        <p className="eyebrow">Your guide</p>
+        <h2 id="guides-heading" className="mt-3 text-2xl font-semibold tracking-[-0.03em]">
+          Who you&apos;ll travel with
+        </h2>
+        {tour.guides && tour.guides.length > 0 ? (
+          <div className="mt-6 space-y-4">
+            {tour.guides.map((guide) => (
+              <TourGuidesInfo guide={guide} key={guide.id || guide.username} />
+            ))}
           </div>
-        </div>
-      </div>
+        ) : (
+          <p className="mt-4 text-sm text-ink-muted">
+            Guide details will be confirmed with your operator.
+          </p>
+        )}
+      </section>
+
+      <section aria-labelledby="meeting-heading" className="border-t border-[#ebe8e1] pt-12">
+        <p className="eyebrow">Logistics</p>
+        <h2 id="meeting-heading" className="mt-3 text-2xl font-semibold tracking-[-0.03em]">
+          Where we&apos;ll meet
+        </h2>
+        <TourMapSection tour={tour} bounds={bounds} />
+      </section>
+
+      {mediaImages.length > 1 && (
+        <section aria-labelledby="photos-heading" className="border-t border-[#ebe8e1] pt-12">
+          <p className="eyebrow">Gallery</p>
+          <h2 id="photos-heading" className="mt-3 text-2xl font-semibold tracking-[-0.03em]">
+            More from this experience
+          </h2>
+          <PhotoGrid images={tour.images || []} title={tour.name || 'Tour'} />
+        </section>
+      )}
     </div>
   );
 }

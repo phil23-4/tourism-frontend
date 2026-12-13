@@ -4,10 +4,10 @@ import { motion } from 'framer-motion';
 
 const AirportCard = ({ airport }) => (
   <div
-    className="group bg-neutral-800/50 backdrop-blur-sm rounded-xl overflow-hidden 
-                  hover:bg-neutral-700 transition-all duration-300 
+    className="group bg-white backdrop-blur-sm rounded-xl overflow-hidden 
+                  hover:bg-[#f1efe9] transition-all duration-300 
                   hover:shadow-xl hover:shadow-yellow-500/5 
-                  border border-transparent hover:border-yellow-500/10"
+                  border border-transparent hover:border-[#ebe8e1]"
   >
     <div className="relative h-48">
       <Image
@@ -19,18 +19,18 @@ const AirportCard = ({ airport }) => (
       />
     </div>
     <div className="p-6">
-      <h3 className="text-xl font-bold text-gray-200 mb-4 group-hover:text-yellow-500 transition-colors duration-300">
+      <h3 className="text-xl font-bold text-ink mb-4 group-hover:text-accent transition-colors duration-300">
         {airport.name}
       </h3>
-      <div className="text-gray-400 space-y-2">
+      <div className="text-ink-muted space-y-2">
         <p>
-          Code: <span className="text-yellow-500">{airport.code}</span>
+          Code: <span className="text-accent">{airport.code}</span>
         </p>
         <p>Location: {airport.location}</p>
         <p>{airport.description}</p>
       </div>
-      <div className="mt-6 pt-4 border-t border-neutral-700/50">
-        <h4 className="text-sm font-medium text-yellow-500/80 mb-3">
+      <div className="mt-6 pt-4 border-t border-[#ebe8e1]">
+        <h4 className="text-sm font-medium text-accent mb-3">
           Airlines
         </h4>
         <div className="flex flex-wrap gap-2">
@@ -38,7 +38,7 @@ const AirportCard = ({ airport }) => (
             <span
               key={airline}
               className="inline-flex items-center px-3 py-1 rounded-full 
-                       text-sm font-medium bg-yellow-500/10 text-yellow-500"
+                       text-sm font-medium bg-[#eef3ee] text-accent"
             >
               {airline}
             </span>
@@ -107,18 +107,13 @@ export default function GettingHere() {
       description="Plan your journey to Zimbabwe"
     >
       {/* Hero Section */}
-      <div className="relative bg-neutral-900/50 backdrop-blur-sm border-b border-neutral-800">
-        <div className="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-5xl font-bold text-gray-100 mb-4">
-              Getting to Zimbabwe
-            </h1>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Plan your journey with information about airports, border posts,
+      <div className="rounded-[1.75rem] bg-[#f7f6f2] px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
+        <p className="eyebrow">Visit Zimbabwe</p>
+        <h1 className="display-sm mt-4 max-w-3xl">Getting to Zimbabwe</h1>
+        <p className="mt-5 max-w-2xl text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
+          Plan your journey with information about airports, border posts,
               and transportation
-            </p>
-          </div>
-        </div>
+        </p>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -127,17 +122,17 @@ export default function GettingHere() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="py-20"
+          className="pb-4"
         >
           {/* Air Travel Section */}
           <div className="text-center mb-12">
-            <span className="inline-block px-4 py-1 rounded-full bg-yellow-500/10 text-yellow-500 text-sm font-medium mb-4">
+            <span className="inline-block px-4 py-1 rounded-full bg-[#eef3ee] text-accent text-sm font-medium mb-4">
               Air Travel
             </span>
-            <h2 className="text-4xl font-bold text-gray-200 mb-4">
+            <h2 className="text-4xl font-bold text-ink mb-4">
               International Airports
             </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <p className="text-ink-muted max-w-2xl mx-auto">
               Zimbabwe is served by three major international airports,
               connecting you to destinations worldwide
             </p>
@@ -151,13 +146,13 @@ export default function GettingHere() {
 
           {/* Border Posts Section */}
           <div className="text-center mb-12">
-            <span className="inline-block px-4 py-1 rounded-full bg-yellow-500/10 text-yellow-500 text-sm font-medium mb-4">
+            <span className="inline-block px-4 py-1 rounded-full bg-[#eef3ee] text-accent text-sm font-medium mb-4">
               Road Travel
             </span>
-            <h2 className="text-4xl font-bold text-gray-200 mb-4">
+            <h2 className="text-4xl font-bold text-ink mb-4">
               Border Posts
             </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <p className="text-ink-muted max-w-2xl mx-auto">
               Multiple entry points connecting Zimbabwe with neighboring
               countries
             </p>
@@ -167,18 +162,18 @@ export default function GettingHere() {
             {borderPosts.map((post) => (
               <div
                 key={post.name}
-                className="group bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 
-                          hover:bg-neutral-700 transition-all duration-300 
+                className="group bg-white backdrop-blur-sm rounded-xl p-6 
+                          hover:bg-[#f1efe9] transition-all duration-300 
                           hover:shadow-xl hover:shadow-yellow-500/5 
-                          border border-transparent hover:border-yellow-500/10"
+                          border border-transparent hover:border-[#ebe8e1]"
               >
-                <h3 className="text-xl font-bold text-gray-200 mb-4 group-hover:text-yellow-500 transition-colors duration-300">
+                <h3 className="text-xl font-bold text-ink mb-4 group-hover:text-accent transition-colors duration-300">
                   {post.name}
                 </h3>
-                <div className="space-y-2 text-gray-400">
+                <div className="space-y-2 text-ink-muted">
                   <p>
                     Country:{' '}
-                    <span className="text-yellow-500">{post.country}</span>
+                    <span className="text-accent">{post.country}</span>
                   </p>
                   <p>Hours: {post.hours}</p>
                   <p>{post.description}</p>
@@ -189,13 +184,13 @@ export default function GettingHere() {
 
           {/* Transport Options Section */}
           <div className="text-center mb-12">
-            <span className="inline-block px-4 py-1 rounded-full bg-yellow-500/10 text-yellow-500 text-sm font-medium mb-4">
+            <span className="inline-block px-4 py-1 rounded-full bg-[#eef3ee] text-accent text-sm font-medium mb-4">
               Local Transport
             </span>
-            <h2 className="text-4xl font-bold text-gray-200 mb-4">
+            <h2 className="text-4xl font-bold text-ink mb-4">
               Getting Around
             </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <p className="text-ink-muted max-w-2xl mx-auto">
               Choose from various transportation options to explore Zimbabwe
             </p>
           </div>
@@ -205,15 +200,15 @@ export default function GettingHere() {
               (option) => (
                 <div
                   key={option}
-                  className="group bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 
-                          hover:bg-neutral-700 transition-all duration-300 
+                  className="group bg-white backdrop-blur-sm rounded-xl p-6 
+                          hover:bg-[#f1efe9] transition-all duration-300 
                           hover:shadow-xl hover:shadow-yellow-500/5 
-                          border border-transparent hover:border-yellow-500/10"
+                          border border-transparent hover:border-[#ebe8e1]"
                 >
-                  <h3 className="text-xl font-bold text-gray-200 mb-4 group-hover:text-yellow-500 transition-colors duration-300">
+                  <h3 className="text-xl font-bold text-ink mb-4 group-hover:text-accent transition-colors duration-300">
                     {option}
                   </h3>
-                  <p className="text-gray-400">
+                  <p className="text-ink-muted">
                     {option === 'Car Rental' &&
                       'Available at all major airports and cities'}
                     {option === 'Shuttle Services' &&

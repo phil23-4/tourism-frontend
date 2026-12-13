@@ -1,4 +1,8 @@
-import { useMemo } from 'react';
+import Link from 'next/link';
+import { getTourPricing } from '../../lib/pricing';
+import BookingInquiryForm from '../../components/tours/BookingInquiryForm';
+import PlaceCard from '../../components/common/PlaceCard';
+import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 import Layout from '../../components/common/Layout/layout';
 import Seo, { absoluteUrl, summarize } from '../../components/common/Seo';
 import Breadcrumbs from '../../components/common/BreadCrumbs';
@@ -57,20 +61,23 @@ const breadcrumbs = {
 
 // Update TourDetails component props and breadcrumbs usage
 function TourDetails({ tour, attraction, relatedTours }) {
-
-  // const reviews = useMemo(() => tour.reviews, [tour.reviews]);
   if (!tour) {
     return (
       <Layout>
-        <div className="text-center py-12">
-          <h1 className="text-2xl font-bold text-gray-200">Tour not found</h1>
+        <div className="pt-[72px] text-center">
+          <div className="wrap py-32">
+            <h1 className="text-2xl font-semibold text-ink">Tour not found</h1>
+          </div>
         </div>
       </Layout>
     );
   }
 
+  const pricing = getTourPricing(tour);
+  const duration = Number(tour.duration);
+
   return (
-    <Layout isTransparent>
+    <Layout>
       <Seo
         title={tour.name}
         description={summarize(tour.summary || tour.description)}
@@ -96,111 +103,213 @@ function TourDetails({ tour, attraction, relatedTours }) {
               : undefined,
         }}
       />
-      <div className='relative isolate overflow-hidden lg:overflow-visible lg:px-0'>
-        <div className="absolute inset-0 -z-10 overflow-hidden">
-          <svg
-            aria-hidden="true"
-            className="absolute top-0 opacity-20 left-[max(50%,25rem)] h-[64rem] w-[128rem] -translate-x-1/2 stroke-yellow-200 [mask-image:radial-gradient(64rem_64rem_at_top,white,transparent)]"
-          >
-            <defs>
-              <pattern
-                x="50%"
-                y={-1}
-                id="e813992c-7d03-4cc4-a2bd-151760b470a0"
-                width={200}
-                height={200}
-                patternUnits="userSpaceOnUse"
-              >
-                <path d="M100 200V.5M.5 .5H200" fill="none" />
-              </pattern>
-            </defs>
-            <svg x="50%" y={-1} className="overflow-visible fill-yellow-50">
-              <path
-                d="M-100.5 0h201v201h-201Z M699.5 0h201v201h-201Z M499.5 400h201v201h-201Z M-300.5 600h201v201h-201Z"
-                strokeWidth={0}
-              />
-            </svg>
-            <rect
-              fill="url(#e813992c-7d03-4cc4-a2bd-151760b470a0)"
-              width="100%"
-              height="100%"
-              strokeWidth={0}
-            />
-          </svg>
-        </div>
-        <div className="max-w-2xl lg:max-w-7xl mt-12 mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+      <div className="pt-[72px]">
+        <div className="wrap pt-6">
           <Breadcrumbs
             items={breadcrumbs.breadcrumbs}
             additionalItem={attraction}
             additionalItem2="Tours"
             currentName={tour.name}
           />
+        </div>
 
-          <TourHeader
-            tour={{
-              name: tour.name,
-              location: tour.location,
-              duration: tour.duration,
-              ratingsAverage: tour.ratingsAverage,
-              reviews: tour.reviews,
-            }}
-          />
-          <div className="mx-auto mt-6 flex max-w-2xl flex-wrap justify-end gap-2 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
-            <SaveButton
-              item={{
-                type: 'tour',
-                id: tour.id,
-                title: tour.name,
-                subtitle: tour.category || '',
-                url: `/tours/${tour.slug}`,
-                image: tour.mainImage?.url || null,
+        <div className="wrap mt-6">
+          <AttractionGallery attraction={tour} />
+        </div>
+
+        <div className="wrap mt-8">
+          <div className="flex flex-wrap items-start justify-between gap-6">
+            <TourHeader
+              tour={{
+                name: tour.name,
+                location: tour.location,
+                duration: tour.duration,
+                ratingsAverage: tour.ratingsAverage,
+                reviews: tour.reviews,
+                category: tour.category,
+                maxGroupSize: tour.maxGroupSize,
               }}
             />
-            <ShareButton title={tour.name} />
-          </div>
-          <AttractionGallery attraction={tour} />
-          <TourDetailss tour={tour} />
-
-          <div
-            key={`reviews-${tour.id}`}
-            className="max-w-2xl mt-10 mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 border-y border-t pt-12 pb-24 border-gray-700"
-          >
-            <h2 className="text-xl lg:text-2xl font-bold tracking-tight text-gray-300 pb-12">
-              Tourist Reviews
-            </h2>
-            {(tour.reviews?.length || 0) > 0 ? (
-              <Reviews reviews={tour.reviews} attraction={tour} />
-            ) : (
-              <div className="text-center py-12 bg-gray-800/50 rounded-lg">
-                <p className="text-gray-200">
-                  No reviews yet for {tour?.name || 'this tour'}.
-                </p>
-              </div>
-            )}
-
-            {/* Reviews */}
-          </div>
-          <div
-            key={`reviews-${tour.id}`}
-            className="border-b  pt-6 pb-24 mt-6 border-gray-700"
-          >
-            <h2 className="text-xl lg:text-2xl font-bold tracking-tight text-gray-300 pb-12">
-              Related Tours
-            </h2>
-
-            {/* Related Tours */}
-
-            {relatedTours.length > 0 ? (<div className='grid grid-col-1 lg:grid-cols-3 gap-6'> {relatedTours.map((tour, index) => (
-              <ExperienceCard index={index} experience={tour} key={tour.id} />
-            ))}
-            </div>) : (<div className="text-center py-12 bg-gray-800/50 rounded-lg">
-              <p className="text-gray-200">
-                No related tours for {tour?.name || 'this tour'}.
-              </p>
-            </div>)}
-
+            <div className="flex shrink-0 gap-2">
+              <SaveButton
+                item={{
+                  type: 'tour',
+                  id: tour.id,
+                  title: tour.name,
+                  subtitle: tour.category || '',
+                  url: `/tours/${tour.slug}`,
+                  image: tour.mainImage?.url || null,
+                }}
+                className="px-3 sm:px-4"
+              />
+              <ShareButton title={tour.name} className="px-3 sm:px-4" />
+            </div>
           </div>
         </div>
+
+        <div className="wrap mt-12 grid gap-14 pb-16 lg:grid-cols-[minmax(0,1fr)_356px] lg:gap-16">
+          <TourDetailss tour={tour} />
+
+          <aside>
+            <div className="sticky top-24 rounded-2xl border border-[#ebe8e1] bg-white p-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                From
+              </p>
+              <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
+                <span className="text-3xl font-semibold tracking-[-0.04em] text-ink">
+                  ${pricing.current ?? tour.price}
+                </span>
+                <span className="text-sm text-ink-muted">per person</span>
+                {pricing.hasDiscount && (
+                  <span className="text-sm text-ink-muted line-through">
+                    ${pricing.original}
+                  </span>
+                )}
+              </p>
+
+              <dl className="mt-5 space-y-3 border-t border-[#ebe8e1] pt-5 text-sm">
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-ink-muted">Duration</dt>
+                  <dd className="font-medium text-ink">
+                    {duration} {duration === 1 ? 'day' : 'days'}
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-ink-muted">Group size</dt>
+                  <dd className="font-medium text-ink">
+                    Max {tour.maxGroupSize || 'on request'}
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-ink-muted">Difficulty</dt>
+                  <dd className="font-medium capitalize text-ink">
+                    {tour.difficulty || 'All levels'}
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-ink-muted">Guide</dt>
+                  <dd className="font-medium text-ink">
+                    {tour.guides?.length ? 'Local expert' : 'Assigned on booking'}
+                  </dd>
+                </div>
+              </dl>
+
+              <a href="#booking" className="btn-accent mt-6 w-full">
+                Check availability
+              </a>
+              <p className="mt-3 text-center text-xs text-ink-muted">
+                No payment taken · Email enquiry
+              </p>
+
+              <div className="mt-5 rounded-xl bg-[#f7f6f2] p-4">
+                <p className="text-xs font-medium text-ink">Prefer to talk?</p>
+                <p className="mt-1 text-xs leading-5 text-ink-muted">
+                  Ask about dates, group sizes or accessibility and we will reply
+                  by email.
+                </p>
+                <Link href="/contact" className="link-arrow mt-2 text-xs">
+                  Contact the team
+                  <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section id="booking" className="scroll-mt-24 border-t border-[#ebe8e1] bg-[#f7f6f2]">
+          <div className="wrap grid gap-10 py-16 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+            <div>
+              <p className="eyebrow">Enquire</p>
+              <h2 className="display-sm mt-4 max-w-md">Plan this experience.</h2>
+              <p className="mt-4 max-w-md text-base leading-7 text-ink-soft">
+                Tell us who is travelling and when. We&apos;ll check availability
+                with the operator and come back by email — usually within one
+                working day.
+              </p>
+              <ul className="mt-8 space-y-3 text-sm text-ink-soft">
+                <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />No booking or payment is created</li>
+                <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />Your details are not shared</li>
+                <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />A local operator replies directly</li>
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-[#ebe8e1] bg-white p-6 sm:p-8">
+              <h3 className="text-xl font-semibold tracking-[-0.02em]">
+                Check availability
+              </h3>
+              <p className="mt-1 text-sm text-ink-muted">{tour.name}</p>
+              <BookingInquiryForm tour={tour} />
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-[#ebe8e1]">
+          <div className="wrap py-14">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Traveller reviews</p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em]">
+                  What travellers say
+                </h2>
+              </div>
+            </div>
+            <div className="mt-8">
+              {(tour.reviews?.length || 0) > 0 ? (
+                <Reviews reviews={tour.reviews} attraction={tour} />
+              ) : (
+                <div className="rounded-2xl border border-dashed border-[#dcd8d0] bg-[#fbfaf7] px-6 py-12 text-center">
+                  <p className="text-sm text-ink-muted">
+                    No reviews yet for {tour.name}.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-[#ebe8e1] bg-[#fbfaf7]">
+          <div className="wrap py-16">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Keep exploring</p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em]">
+                  More experiences like this
+                </h2>
+              </div>
+              <Link href="/tours" className="link-arrow">
+                All tours
+                <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-8">
+              {relatedTours.length > 0 ? (
+                <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                  {relatedTours.slice(0, 3).map((relatedTour) => (
+                    <PlaceCard
+                      key={relatedTour.id}
+                      href={`/tours/${relatedTour.slug}`}
+                      image={relatedTour.mainImage?.url || relatedTour.images?.[0]?.url}
+                      title={relatedTour.name}
+                      badge={relatedTour.category}
+                      rating={relatedTour.ratingsAverage}
+                      reviews={relatedTour.ratingsQuantity}
+                      meta={`${relatedTour.duration} ${
+                        Number(relatedTour.duration) === 1 ? 'day' : 'days'
+                      }`}
+                      price={relatedTour.priceDiscount ?? relatedTour.price}
+                      aspect="aspect-[4/3]"
+                    />
+                  ))}
+                </div>
+              ) : (
+                <p className="text-sm text-ink-muted">
+                  More experiences in this region are coming soon.
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
       </div>
     </Layout>
   );

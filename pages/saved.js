@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Layout from '../components/common/Layout/layout';
 import Seo from '../components/common/Seo';
 import { useSaved } from '../hooks/useSaved';
+import { HeartIcon, XMarkIcon } from '@heroicons/react/24/outline';
 
 export default function Saved() {
   const { saved, toggle } = useSaved();
@@ -15,90 +16,94 @@ export default function Saved() {
         noindex
       />
 
-      <section className="mx-auto max-w-5xl px-4 pb-24 pt-28 sm:px-6 lg:px-8">
-        <p className="text-sm font-semibold uppercase tracking-wider text-yellow-500">
-          Your shortlist
-        </p>
-        <h1 className="mt-3 text-4xl font-bold text-white">Saved trips</h1>
-        <p className="mt-3 max-w-2xl text-gray-400">
-          Saved items live in this browser. They stay here when you close the tab,
-          but they are not shared across devices.
-        </p>
-
-        {saved.length === 0 ? (
-          <div className="mt-12 rounded-2xl border border-neutral-800 bg-neutral-900 p-10 text-center">
-            <h2 className="text-xl font-semibold text-gray-100">
-              Nothing saved yet
-            </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm text-gray-400">
-              Use the “Save” button on an attraction or tour to build a shortlist,
-              then come back here to compare your ideas.
-            </p>
-            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link
-                href="/attractions"
-                className="rounded-lg bg-yellow-400 px-5 py-3 font-medium text-black hover:bg-yellow-300"
-              >
-                Browse attractions
-              </Link>
-              <Link
-                href="/tours"
-                className="rounded-lg border border-neutral-700 px-5 py-3 font-medium text-gray-100 hover:border-neutral-500"
-              >
-                Browse tours
-              </Link>
-            </div>
+      <div className="pt-[72px]">
+        <div className="wrap py-14 lg:py-20">
+          <p className="eyebrow">Your shortlist</p>
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+            <h1 className="display-sm">Saved trips</h1>
+            {saved.length > 0 && (
+              <p className="pb-2 text-sm text-ink-muted">
+                {saved.length} {saved.length === 1 ? 'place' : 'places'} saved
+              </p>
+            )}
           </div>
-        ) : (
-          <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {saved.map((item) => (
-              <li
-                key={`${item.type}-${item.url}`}
-                className="overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900"
-              >
-                {item.image ? (
-                  <img
-                    src={item.image}
-                    alt=""
-                    className="h-40 w-full object-cover"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="h-40 w-full bg-neutral-800" />
-                )}
-                <div className="p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-yellow-500">
-                    {item.type === 'tour' ? 'Tour' : 'Attraction'}
-                  </p>
-                  <h2 className="mt-1 text-xl font-semibold text-white">
-                    <Link href={item.url} className="hover:text-yellow-400">
-                      {item.title}
-                    </Link>
-                  </h2>
-                  {item.subtitle && (
-                    <p className="mt-1 text-sm text-gray-400">{item.subtitle}</p>
-                  )}
-                  <div className="mt-5 flex items-center justify-between">
-                    <Link
-                      href={item.url}
-                      className="text-sm font-medium text-yellow-500 hover:underline"
-                    >
-                      View details
-                    </Link>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-ink-soft">
+            Saved items live in this browser. They stay here when you close the
+            tab, but they are not shared across devices.
+          </p>
+
+          {saved.length === 0 ? (
+            <div className="mt-12 rounded-[2rem] bg-[#f7f6f2] px-6 py-20 text-center">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white text-ink shadow-sm">
+                <HeartIcon className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h2 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">
+                Your shortlist is empty
+              </h2>
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-ink-muted">
+                Use the “Save” button on an attraction or tour to build a
+                shortlist, then come back here to compare your ideas.
+              </p>
+              <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+                <Link href="/attractions" className="btn-dark">
+                  Browse attractions
+                </Link>
+                <Link href="/tours" className="btn-outline">
+                  Browse tours
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {saved.map((item) => (
+                <li
+                  key={`${item.type}-${item.url}`}
+                  className="group overflow-hidden rounded-2xl border border-[#ebe8e1] bg-white"
+                >
+                  <div className="relative h-48 overflow-hidden bg-[#efede6]">
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt=""
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="h-full w-full map-fallback" />
+                    )}
                     <button
                       type="button"
                       onClick={() => toggle(item)}
-                      className="text-sm font-medium text-gray-400 hover:text-red-400"
+                      aria-label={`Remove ${item.title} from saved trips`}
+                      className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition hover:bg-white"
                     >
-                      Remove
+                      <XMarkIcon className="h-4 w-4" />
                     </button>
                   </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+                  <div className="p-5">
+                    <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                      {item.type === 'tour' ? 'Tour' : 'Attraction'}
+                    </p>
+                    <h2 className="mt-1.5 text-lg font-medium tracking-[-0.02em]">
+                      <Link href={item.url} className="hover:underline">
+                        {item.title}
+                      </Link>
+                    </h2>
+                    {item.subtitle && (
+                      <p className="mt-1 text-sm text-ink-muted">{item.subtitle}</p>
+                    )}
+                    <div className="mt-4">
+                      <Link href={item.url} className="link-arrow text-[0.8125rem]">
+                        View details
+                      </Link>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
     </Layout>
   );
 }

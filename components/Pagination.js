@@ -1,6 +1,6 @@
 export default function Pagination({ currentPage, totalPages, onPageChange }) {
   const baseButton =
-    'min-h-9 min-w-9 py-2 px-2.5 inline-flex justify-center items-center gap-x-2 text-sm rounded-lg text-gray-200 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 disabled:opacity-50 disabled:pointer-events-none';
+    'inline-flex min-h-10 min-w-10 items-center justify-center gap-x-2 rounded-full border border-[#e3dfd7] bg-white px-2.5 py-2 text-sm text-ink transition hover:border-ink disabled:pointer-events-none disabled:opacity-40';
 
   return (
     <nav
@@ -35,14 +35,14 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
       <div className="flex items-center gap-x-1">
         <span
           aria-current="page"
-          className="min-h-9 min-w-9 flex justify-center items-center border border-gray-600 text-gray-100 py-2 px-3 text-sm rounded-lg"
+          className="flex min-h-10 min-w-10 items-center justify-center rounded-full bg-ink px-3 py-2 text-sm font-medium text-white"
         >
           {currentPage}
         </span>
-        <span className="min-h-9 flex justify-center items-center text-gray-400 py-2 px-1.5 text-sm">
+        <span className="flex min-h-10 items-center justify-center px-1.5 py-2 text-sm text-ink-muted">
           of
         </span>
-        <span className="min-h-9 flex justify-center items-center text-gray-400 py-2 px-1.5 text-sm">
+        <span className="flex min-h-10 items-center justify-center px-1.5 py-2 text-sm text-ink-muted">
           {totalPages}
         </span>
       </div>
