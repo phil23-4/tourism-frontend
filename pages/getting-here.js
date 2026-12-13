@@ -5,6 +5,8 @@ import Seo from '../components/common/Seo';
 import EditorialHero from '../components/common/EditorialHero';
 import SectionHeading from '../components/common/SectionHeading';
 import FactStrip from '../components/common/FactStrip';
+import SubNav from '../components/common/SubNav';
+import { PLAN_LINKS } from '../lib/section-nav';
 import {
   ArrowUpRightIcon,
   ArrowsRightLeftIcon,
@@ -12,13 +14,6 @@ import {
   MapIcon,
   MapPinIcon,
 } from '@heroicons/react/24/outline';
-
-const planLinks = [
-  { name: 'Getting here', href: '/getting-here' },
-  { name: 'Visa information', href: '/visa-information' },
-  { name: 'Practical information', href: '/practical-information' },
-  { name: 'Weather guide', href: '/weather' },
-];
 
 const airports = [
   {
@@ -80,31 +75,6 @@ const transportOptions = [
   },
 ];
 
-function PlanNav() {
-  return (
-    <nav aria-label="Plan your trip" className="border-b border-[#ebe8e1] bg-white">
-      <div className="wrap flex flex-wrap gap-2 py-3">
-        {planLinks.map((link) => {
-          const active = link.href === '/getting-here';
-          return (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`shrink-0 rounded-full px-4 py-2 text-[0.8125rem] font-medium transition ${
-                active
-                  ? 'bg-ink text-white'
-                  : 'text-ink-soft hover:bg-[#f3f1eb] hover:text-ink'
-              }`}
-            >
-              {link.name}
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
-  );
-}
-
 export default function GettingHere() {
   return (
     <Layout>
@@ -129,7 +99,7 @@ export default function GettingHere() {
           </Link>
         </EditorialHero>
 
-        <PlanNav />
+        <SubNav label="Plan your trip" links={PLAN_LINKS} activeHref="/getting-here" />
 
         <section className="bg-white">
           <div className="wrap py-2">

@@ -37,7 +37,10 @@ Key patterns:
 | Tour detail | ![Tour detail](tour-detail-desktop.jpg) |
 | Plan your trip | ![Plan](plan-desktop.jpg) |
 | Plan (mobile) | ![Plan mobile](plan-mobile.jpg) |
+| Practical information | ![Practical information](practical-desktop.jpg) |
+| Visa information | ![Visa information](visa-desktop.jpg) |
 | Invest | ![Invest](invest-desktop.jpg) |
+| Special economic zones | ![Special economic zones](sez-desktop.jpg) |
 | About | ![About](about-desktop.jpg) |
 | Meet in Zimbabwe | ![Meet in Zimbabwe](meet-in-zim-desktop.jpg) |
 | Contact | ![Contact](contact-desktop.jpg) |

@@ -6,6 +6,8 @@ import Seo from '../components/common/Seo';
 import EditorialHero from '../components/common/EditorialHero';
 import SectionHeading from '../components/common/SectionHeading';
 import FactStrip from '../components/common/FactStrip';
+import SubNav from '../components/common/SubNav';
+import { INVEST_LINKS } from '../lib/section-nav';
 import {
   ArrowUpRightIcon,
   BuildingOffice2Icon,
@@ -160,36 +162,6 @@ function InvestmentBody({ text }) {
   );
 }
 
-function PlanNav() {
-  return (
-    <nav aria-label="Investment" className="border-b border-[#ebe8e1] bg-white">
-      <div className="wrap flex flex-wrap gap-2 py-3">
-        <span className="shrink-0 rounded-full bg-ink px-4 py-2 text-[0.8125rem] font-medium text-white">
-          Why invest
-        </span>
-        <Link
-          href="/special-economic-zones"
-          className="shrink-0 rounded-full px-4 py-2 text-[0.8125rem] font-medium text-ink-soft transition hover:bg-[#f3f1eb] hover:text-ink"
-        >
-          Special economic zones
-        </Link>
-        <Link
-          href="/meet-in-zim"
-          className="shrink-0 rounded-full px-4 py-2 text-[0.8125rem] font-medium text-ink-soft transition hover:bg-[#f3f1eb] hover:text-ink"
-        >
-          Meet in Zimbabwe
-        </Link>
-        <Link
-          href="/contact"
-          className="shrink-0 rounded-full px-4 py-2 text-[0.8125rem] font-medium text-ink-soft transition hover:bg-[#f3f1eb] hover:text-ink"
-        >
-          Talk to the team
-        </Link>
-      </div>
-    </nav>
-  );
-}
-
 export default function WhyInvest() {
   const [activeTab, setActiveTab] = useState(0);
 
@@ -216,7 +188,7 @@ export default function WhyInvest() {
           </Link>
         </EditorialHero>
 
-        <PlanNav />
+        <SubNav label="Investment" links={INVEST_LINKS} activeHref="/why-invest" />
 
         <section className="bg-white">
           <div className="wrap py-2">
