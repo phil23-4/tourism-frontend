@@ -38,7 +38,7 @@ export default async function handler(req, res) {
     return res.status(403).json({ ok: false, message: 'Cross-origin request refused' });
   }
 
-  const rate = checkRateLimit(getClientIp(req));
+  const rate = await checkRateLimit(getClientIp(req));
   res.setHeader('X-RateLimit-Limit', '3');
   res.setHeader('X-RateLimit-Remaining', String(rate.remaining));
 
