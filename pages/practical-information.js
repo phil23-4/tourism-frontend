@@ -1,218 +1,218 @@
-import PageTemplate from '../components/common/PageTemplate/PageTemplate';
+import Link from 'next/link';
+import Layout from '../components/common/Layout/layout';
+import Seo from '../components/common/Seo';
+import EditorialHero from '../components/common/EditorialHero';
+import SectionHeading from '../components/common/SectionHeading';
+import FactStrip from '../components/common/FactStrip';
+import SubNav from '../components/common/SubNav';
+import { PLAN_LINKS } from '../lib/section-nav';
 import {
-  InformationCircleIcon,
+  ArrowUpRightIcon,
+  BoltIcon,
   ClockIcon,
-  SunIcon,
   CurrencyDollarIcon,
   GlobeAltIcon,
+  InformationCircleIcon,
   PhoneIcon,
-  BoltIcon,
   ShieldCheckIcon,
-  UsersIcon, // Add this import
+  SunIcon,
 } from '@heroicons/react/24/outline';
-import Image from 'next/image';
 
-const InfoCard = ({ title, icon: Icon, description }) => (
-  <div className="relative overflow-hidden group">
-    <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/70 z-10"></div>
-    <div className="aspect-w-16 aspect-h-9">
-      <Image
-        src="/images/home/hero.jpg"
-        alt={title}
-        fill
-        style={{ objectFit: "cover" }}
-        className="group-hover:scale-110 transition-transform duration-300"
-      />
-    </div>
-    <div className="absolute bottom-0 left-0 right-0 p-6 z-20">
-      <div className="flex items-center gap-3 text-white">
-        <Icon className="h-6 w-6" />
-        <h3 className="text-xl font-semibold">{title}</h3>
-      </div>
-      <p className="text-ink mt-2 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        {description}
-      </p>
-    </div>
-  </div>
-);
+const essentials = [
+  {
+    title: 'General information',
+    icon: GlobeAltIcon,
+    copy: 'Zimbabwe is landlocked in southern Africa, bordered by South Africa, Botswana, Zambia and Mozambique. Harare is the capital; traffic drives on the left.',
+  },
+  {
+    title: 'Time zone',
+    icon: ClockIcon,
+    copy: 'Central Africa Time (CAT), UTC+2 all year. Zimbabwe does not observe daylight saving, so the clocks stay the same.',
+  },
+  {
+    title: 'Currency',
+    icon: CurrencyDollarIcon,
+    copy: 'The US dollar is widely used alongside the local currency. Cards work in cities and lodges; carry cash for markets and remote areas.',
+  },
+  {
+    title: 'Climate',
+    icon: SunIcon,
+    copy: 'The dry season runs from April to October. Rains arrive around November and last to March, turning the bush green.',
+  },
+  {
+    title: 'Emergency contacts',
+    icon: PhoneIcon,
+    copy: 'Save your embassy, insurer and accommodation details before you travel. Local emergency numbers vary by town, so ask your host.',
+  },
+  {
+    title: 'Electricity',
+    icon: BoltIcon,
+    copy: '220–240V, 50Hz. Type D and G plugs are common, so bring a universal adapter. Power cuts can occur; a torch is useful.',
+  },
+  {
+    title: 'Health & safety',
+    icon: ShieldCheckIcon,
+    copy: 'Arrange travel insurance, take malaria precautions in low-lying areas and drink bottled or filtered water. Check current health advice before you go.',
+  },
+  {
+    title: 'Communication',
+    icon: InformationCircleIcon,
+    copy: 'Mobile coverage reaches most cities and main routes. Local SIM cards are easy to buy; Wi-Fi is common in hotels and lodges.',
+  },
+];
 
-const QuickFact = ({ title, value, subtitle, icon: Icon }) => (
-  <div
-    className="group bg-white backdrop-blur-sm rounded-xl p-6 
-                  hover:bg-[#f1efe9] transition-all duration-300 
-                  hover:shadow-xl hover:shadow-yellow-500/5 
-                  border border-transparent hover:border-[#ebe8e1]"
-  >
-    <div className="flex items-center gap-3 mb-4">
-      <Icon className="h-6 w-6 text-accent group-hover:scale-110 transition-transform duration-300" />
-      <h3 className="text-lg font-medium text-ink">{title}</h3>
-    </div>
-    <div className="space-y-2">
-      <p className="text-2xl font-bold text-accent">{value}</p>
-      <p className="text-sm text-ink-muted">{subtitle}</p>
-    </div>
-  </div>
-);
+const goodToKnow = [
+  {
+    title: 'Best time to visit',
+    copy: 'April to October for dry-season wildlife viewing; February to May for the fullest Victoria Falls.',
+  },
+  {
+    title: 'Visas',
+    copy: 'Requirements depend on nationality. Check the three visa categories before booking flights.',
+    href: '/visa-information',
+    linkLabel: 'Visa information',
+  },
+  {
+    title: 'Money',
+    copy: 'Budget in US dollars. Small notes are useful for tips, markets and park fees; keep a card as backup.',
+  },
+  {
+    title: 'Language',
+    copy: 'English is official and widely spoken. Shona and Ndebele are the most common first languages.',
+  },
+];
 
 export default function PracticalInformation() {
-  const infoCards = [
-    {
-      title: 'General Information',
-      icon: GlobeAltIcon,
-      description:
-        "Essential details about Zimbabwe's location, climate, and culture",
-    },
-    {
-      title: 'Time Zone',
-      icon: ClockIcon,
-      description: 'Zimbabwe operates on Central African Time (CAT, UTC+2)',
-    },
-    {
-      title: 'Currency',
-      icon: CurrencyDollarIcon,
-      description: 'Information about accepted currencies and payment methods',
-    },
-    {
-      title: 'Climate',
-      icon: SunIcon,
-      description: 'Seasonal weather patterns and best times to visit',
-    },
-    {
-      title: 'Emergency Contacts',
-      icon: PhoneIcon,
-      description: 'Important phone numbers and emergency services',
-    },
-    {
-      title: 'Electricity',
-      icon: BoltIcon,
-      description: 'Power supply information and plug types',
-    },
-    {
-      title: 'Health & Safety',
-      icon: ShieldCheckIcon,
-      description: 'Essential health and safety guidelines for visitors',
-    },
-    {
-      title: 'Communication',
-      icon: InformationCircleIcon,
-      description: 'Phone, internet, and postal services information',
-    },
-  ];
-
-  const quickFacts = [
-    {
-      title: 'Time Zone',
-      value: 'UTC+2',
-      subtitle: 'Central African Time (CAT)',
-      icon: ClockIcon,
-    },
-    {
-      title: 'Currency',
-      value: 'USD',
-      subtitle: 'US Dollar widely accepted',
-      icon: CurrencyDollarIcon,
-    },
-    {
-      title: 'Languages',
-      value: '16',
-      subtitle: 'English, Shona & Ndebele primary',
-      icon: GlobeAltIcon,
-    },
-    {
-      title: 'Population',
-      value: '14.8M',
-      subtitle: '2023 estimate',
-      icon: UsersIcon, // Add this to imports
-    },
-  ];
-
   return (
-    <PageTemplate
-      title="Practical Information | Visit Zimbabwe"
-      description="Essential information for planning your trip to Zimbabwe"
-    >
-      {/* Hero Section */}
-      <div className="relative h-[60vh] mb-16">
-        <Image
-          src="/images/home/hero.jpg"
-          alt="Zimbabwe Landscape"
-          fill
-          style={{ objectFit: "cover" }}
-          priority
+    <Layout>
+      <Seo
+        title="Practical information"
+        description="Essential practical information for visiting Zimbabwe: time zone, currency, climate, electricity, health, safety and communication."
+      />
+
+      <div className="pt-[72px]">
+        <EditorialHero
+          eyebrow="Plan your trip"
+          title="Practical information."
+          description="Currency, climate, connectivity and the small details that make a trip run smoothly. Start with the essentials, then plan the rest."
+          image="/images/home/hero.jpg"
+          imageAlt="Acacia trees on the Zimbabwean savannah at sunset"
+        >
+          <Link href="/getting-here" className="btn-dark">
+            How to get here
+          </Link>
+          <Link href="/weather" className="btn-outline">
+            Weather guide
+          </Link>
+        </EditorialHero>
+
+        <SubNav
+          label="Plan your trip"
+          links={PLAN_LINKS}
+          activeHref="/practical-information"
         />
-        <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-          <div className="text-center text-white">
-            <h1 className="text-5xl font-bold mb-4">Practical Information</h1>
-            <p className="text-xl max-w-2xl mx-auto">
-              Everything you need to know for a smooth and enjoyable stay in
-              Zimbabwe
-            </p>
+
+        <section className="bg-white">
+          <div className="wrap py-2">
+            <FactStrip
+              items={[
+                { label: 'Time zone', value: 'UTC+2', note: 'No daylight saving' },
+                { label: 'Currency', value: 'USD', note: 'Widely accepted' },
+                { label: 'Languages', value: '16', note: 'English, Shona, Ndebele' },
+                { label: 'Power', value: '220–240V', note: 'Type D and G plugs' },
+              ]}
+            />
           </div>
-        </div>
+        </section>
+
+        <section className="section">
+          <div className="wrap">
+            <SectionHeading
+              eyebrow="Essentials"
+              title="The things worth knowing."
+              description="A quick reference for the questions that come up before every trip."
+            />
+
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {essentials.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <article
+                    key={item.title}
+                    className="rounded-2xl border border-[#ebe8e1] bg-white p-5"
+                  >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f1efe9] text-ink">
+                      <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-4 text-[0.9375rem] font-medium tracking-[-0.01em]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-[0.8125rem] leading-6 text-ink-muted">
+                      {item.copy}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="section surface-warm border-y border-[#ebe8e1]">
+          <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <SectionHeading
+              eyebrow="Good to know"
+              title="Before you pack."
+              description="A little preparation goes a long way — especially around seasons, money and entry requirements."
+            />
+
+            <div className="grid gap-6 sm:grid-cols-2">
+              {goodToKnow.map((item) => (
+                <div key={item.title} className="border-t border-black/10 pt-5">
+                  <h3 className="text-[0.9375rem] font-medium text-ink">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-ink-soft">{item.copy}</p>
+                  {item.href ? (
+                    <Link href={item.href} className="link-arrow mt-3 text-[0.8125rem]">
+                      {item.linkLabel}
+                      <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="wrap">
+            <div className="grid gap-8 rounded-[2rem] bg-ink p-8 text-white sm:p-12 lg:grid-cols-[1fr_auto] lg:items-center">
+              <div>
+                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/55">
+                  Next step
+                </p>
+                <h2 className="display-sm mt-4 max-w-xl text-white">
+                  Turn the list into a route.
+                </h2>
+                <p className="mt-4 max-w-lg text-sm leading-6 text-white/65">
+                  Check entry requirements, pick your season and start with the
+                  places that make the trip worthwhile.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <Link href="/visa-information" className="btn-white">
+                  Visa information
+                  <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/attractions"
+                  className="btn border border-white/25 text-white hover:bg-white/10"
+                >
+                  Browse attractions
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
-
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Quick Facts Section */}
-        <div className="py-12">
-          <div className="text-center mb-12">
-            <span className="inline-block px-4 py-1 rounded-full bg-[#eef3ee] text-accent text-sm font-medium mb-4">
-              At a Glance
-            </span>
-            <h2 className="text-4xl font-bold text-ink mb-4">
-              Quick Facts
-            </h2>
-            <p className="text-ink-muted max-w-2xl mx-auto">
-              Essential information about Zimbabwe at your fingertips
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {quickFacts.map((fact) => (
-              <QuickFact key={fact.title} {...fact} />
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {infoCards.map((card) => (
-            <InfoCard key={card.title} {...card} />
-          ))}
-        </div>
-
-        {/* Quick Facts */}
-        <div className="mt-16 rounded-lg p-8 text-ink-soft">
-          <h2 className="text-2xl font-semibold mb-6 text-ink">
-            Quick Facts
-          </h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div>
-              <h3 className="font-medium mb-2">Best Time to Visit</h3>
-              <p className="text-sm text-ink">
-                April to October (Dry Season)
-                <br />
-                Perfect for wildlife viewing
-              </p>
-            </div>
-            <div>
-              <h3 className="font-medium mb-2">Visa Requirements</h3>
-              <p className="text-sm text-ink">
-                Available on arrival for many countries
-                <br />
-                Check eligibility before travel
-              </p>
-            </div>
-            <div>
-              <h3 className="font-medium mb-2">Languages</h3>
-              <p className="text-sm text-ink-soft dark:text-ink-muted">
-                English (Official)
-                <br />
-                Shona and Ndebele widely spoken
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </PageTemplate>
+    </Layout>
   );
 }

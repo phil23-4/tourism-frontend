@@ -1,33 +1,44 @@
-import { motion } from 'framer-motion';
-import PageTemplate from '../components/common/PageTemplate/PageTemplate';
+import Link from 'next/link';
 import Image from 'next/image';
+import Layout from '../components/common/Layout/layout';
+import Seo from '../components/common/Seo';
+import EditorialHero from '../components/common/EditorialHero';
+import SectionHeading from '../components/common/SectionHeading';
+import FactStrip from '../components/common/FactStrip';
+import SubNav from '../components/common/SubNav';
+import { INVEST_LINKS } from '../lib/section-nav';
 import {
-  MapPinIcon,
-  CurrencyDollarIcon,
-  ShieldCheckIcon,
+  ArrowUpRightIcon,
   BoltIcon,
+  CheckIcon,
+  CurrencyDollarIcon,
+  MapPinIcon,
+  ShieldCheckIcon,
 } from '@heroicons/react/24/outline';
 
 const sezBenefits = [
   {
-    title: 'Tax Incentives',
+    title: 'Tax incentives',
     description:
-      'Corporate tax exemption for the first 5 years of operation, followed by 15% thereafter',
+      'Corporate tax exemption for the first five years of operation, followed by 15% thereafter.',
     icon: CurrencyDollarIcon,
   },
   {
-    title: 'Duty Free Imports',
-    description: 'Duty-free importation of capital equipment and raw materials',
+    title: 'Duty-free imports',
+    description:
+      'Duty-free importation of capital equipment and raw materials for approved projects.',
     icon: ShieldCheckIcon,
   },
   {
-    title: 'Strategic Location',
-    description: 'Access to major transport corridors and regional markets',
+    title: 'Strategic location',
+    description:
+      'Access to major transport corridors and regional markets across southern Africa.',
     icon: MapPinIcon,
   },
   {
-    title: 'Fast-Track Processing',
-    description: 'Expedited licensing and permit approvals',
+    title: 'Fast-track processing',
+    description:
+      'Expedited licensing and permit approvals through a one-stop investment facility.',
     icon: BoltIcon,
   },
 ];
@@ -35,42 +46,42 @@ const sezBenefits = [
 const sezLocations = [
   {
     name: 'Victoria Falls',
-    description: 'Tourism and Financial Services Hub',
-    focus: ['Tourism', 'Financial Services', 'Healthcare'],
-    image: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1745323974/Website-Banner-1600-x-700-px-25_apv7ia_shfsgw.jpg',
+    description: 'Tourism and financial services hub',
+    focus: ['Tourism', 'Financial services', 'Healthcare'],
+    image: '/images/home/savannah.jpg',
   },
   {
     name: 'Bulawayo',
-    description: 'Industrial and Manufacturing Hub',
-    focus: ['Manufacturing', 'Leather Processing', 'Textile Production'],
-    image: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1745324827/Conference-Centre-for-UNWTO-General-Assembly-2_waywu2.jpg',
+    description: 'Industrial and manufacturing hub',
+    focus: ['Manufacturing', 'Leather processing', 'Textile production'],
+    image: '/images/events/event.jpg',
   },
   {
     name: 'Beitbridge',
-    description: 'Logistics and Trade Hub',
+    description: 'Logistics and trade hub',
     focus: ['Logistics', 'Trade', 'Transportation'],
-    image: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1745324904/harare-international_mgjcvb.jpg',
+    image: '/images/plan/terminal.jpg',
   },
 ];
 
 const sezPermits = [
   {
-    title: "Developer's Permit",
-    description: 'For developing and operating an SEZ',
+    title: "Developer's permit",
+    description: 'For developing and operating an SEZ.',
     requirements: [
       'Business proposal and development plan',
       'Proof of financial capacity',
       'Environmental impact assessment',
-      'Land ownership/lease documentation',
+      'Land ownership or lease documentation',
     ],
   },
   {
-    title: "Investor's Licence",
-    description: 'For conducting business within an SEZ',
+    title: "Investor's licence",
+    description: 'For conducting business within an SEZ.',
     requirements: [
       'Business plan and investment details',
       'Company registration documents',
-      'Financial statements/projections',
+      'Financial statements or projections',
       'Environmental compliance plan',
     ],
   },
@@ -81,26 +92,26 @@ const sezRequirements = [
   'Company registration documents',
   'Tax clearance certificate',
   'Environmental Impact Assessment (where applicable)',
-  'Proof of funding/financial capacity',
-  'Land ownership/lease documentation',
-  'Development/construction plans',
+  'Proof of funding or financial capacity',
+  'Land ownership or lease documentation',
+  'Development and construction plans',
   'Local authority approval',
 ];
 
 const sezIncentives = {
   fiscal: [
-    '0% Corporate Income Tax - first 5 years',
-    '15% Corporate Income Tax thereafter',
+    '0% corporate income tax for the first 5 years',
+    '15% corporate income tax thereafter',
     'Duty-free importation of capital equipment',
-    'Special Initial Allowance - 50% of cost from year one',
+    'Special Initial Allowance — 50% of cost from year one',
     'Zero VAT on raw materials and equipment',
   ],
   nonFiscal: [
     'One-stop-shop administrative facility',
-    'Automatic investment license after 30 days',
+    'Automatic investment licence after 30 days',
     'Residence permits for foreign staff',
-    'Permission to maintain FCAs',
-    'Exemption from Indigenization Act',
+    'Permission to maintain foreign currency accounts',
+    'Exemption from the Indigenisation Act',
   ],
 };
 
@@ -131,274 +142,277 @@ const publicSezs = [
   },
 ];
 
+function CheckList({ items }) {
+  return (
+    <ul className="mt-5 space-y-2.5">
+      {items.map((item) => (
+        <li key={item} className="flex gap-2.5 text-sm leading-6 text-ink-soft">
+          <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function SpecialEconomicZones() {
   return (
-    <PageTemplate
-      title="Special Economic Zones"
-      description="Explore Zimbabwe's Special Economic Zones and their investment opportunities"
-    >
-      {/* Hero Section */}
-      <div className="rounded-[1.75rem] bg-[#f7f6f2] px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
-        <p className="eyebrow">Visit Zimbabwe</p>
-        <h1 className="display-sm mt-4 max-w-3xl">Special Economic Zones</h1>
-        <p className="mt-5 max-w-2xl text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
-          Strategic investment hubs with attractive incentives and
-              world-class infrastructure
-        </p>
-      </div>
+    <Layout>
+      <Seo
+        title="Special Economic Zones"
+        description="Explore Zimbabwe's Special Economic Zones: incentives, locations, permits and application requirements for investors."
+      />
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="pb-4"
+      <div className="pt-[72px]">
+        <EditorialHero
+          eyebrow="Investment"
+          title="Special economic zones."
+          description="Designated hubs with tax incentives, streamlined approvals and infrastructure built for export-facing businesses."
+          image="/images/plan/terminal.jpg"
+          imageAlt="Aircraft at an international terminal"
         >
-          {/* Overview Section */}
-          <div className="mb-16">
-            <div className="prose prose-lg max-w-none">
-              <p className="text-ink-soft leading-relaxed">
-                Zimbabwe&apos;s Special Economic Zones (SEZs) are designated
-                areas that offer investors premium incentives, world-class
-                infrastructure, and streamlined administrative procedures. These
-                zones are strategically located across the country to capitalize
-                on regional advantages and promote specific industrial sectors.
-              </p>
+          <Link href="/contact" className="btn-dark">
+            Talk to the team
+          </Link>
+          <Link href="/why-invest" className="btn-outline">
+            Why invest
+          </Link>
+        </EditorialHero>
+
+        <SubNav
+          label="Investment"
+          links={INVEST_LINKS}
+          activeHref="/special-economic-zones"
+        />
+
+        <section className="bg-white">
+          <div className="wrap py-2">
+            <FactStrip
+              items={[
+                { label: 'Corporate tax', value: '0%', note: 'First 5 years' },
+                { label: 'Thereafter', value: '15%', note: 'Corporate income tax' },
+                { label: 'Public SEZs', value: '4', note: 'Operational and in development' },
+                { label: 'Licence decision', value: '30 days', note: 'Automatic after approval' },
+              ]}
+            />
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+            <SectionHeading
+              eyebrow="Overview"
+              title="Built for investors."
+              description="Zimbabwe's Special Economic Zones are designated areas with premium incentives, world-class infrastructure and streamlined administration. They are placed to take advantage of regional corridors and sector strengths."
+            />
+
+            <div className="grid gap-5 sm:grid-cols-2">
+              {sezBenefits.map((benefit) => {
+                const Icon = benefit.icon;
+                return (
+                  <article
+                    key={benefit.title}
+                    className="rounded-2xl border border-[#ebe8e1] bg-white p-6"
+                  >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f1efe9] text-ink">
+                      <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-4 text-[0.9375rem] font-medium">
+                      {benefit.title}
+                    </h3>
+                    <p className="mt-1.5 text-[0.8125rem] leading-6 text-ink-muted">
+                      {benefit.description}
+                    </p>
+                  </article>
+                );
+              })}
             </div>
           </div>
+        </section>
 
-          {/* Benefits Grid */}
-          <div className="py-12">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-ink mb-4">
-                SEZ Benefits
-              </h2>
-              <p className="text-ink-muted max-w-2xl mx-auto">
-                Exclusive advantages for investors in Special Economic Zones
-              </p>
-            </div>
+        <section className="section surface-warm border-y border-[#ebe8e1]">
+          <div className="wrap">
+            <SectionHeading
+              eyebrow="Locations"
+              title="Where the zones are."
+              description="Each zone is built around a sector advantage, from tourism in Victoria Falls to manufacturing in Bulawayo."
+            />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {sezBenefits.map((benefit) => (
-                <div
-                  key={benefit.title}
-                  className="group bg-white backdrop-blur-sm rounded-xl p-6 
-                           hover:bg-[#f1efe9] transition-all duration-300 
-                           hover:shadow-xl hover:shadow-yellow-500/5 
-                           border border-transparent hover:border-[#ebe8e1]"
-                >
-                  <benefit.icon className="h-8 w-8 text-accent mb-4" />
-                  <h3 className="text-xl font-bold text-ink mb-2">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-ink-muted">{benefit.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* SEZ Locations */}
-          <div className="py-12">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-ink mb-4">
-                Strategic Locations
-              </h2>
-              <p className="text-ink-muted max-w-2xl mx-auto">
-                Discover our Special Economic Zones across Zimbabwe
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
               {sezLocations.map((location) => (
-                <div
+                <article
                   key={location.name}
-                  className="group bg-white backdrop-blur-sm rounded-xl overflow-hidden
-                           hover:bg-[#f1efe9] transition-all duration-300 
-                           hover:shadow-xl hover:shadow-yellow-500/5 
-                           border border-transparent hover:border-[#ebe8e1]"
+                  className="overflow-hidden rounded-2xl border border-[#e3dfd7] bg-white"
                 >
-                  <div className="relative h-48">
+                  <div className="relative aspect-[4/3] bg-[#efede6]">
                     <Image
                       src={location.image}
                       alt={location.name}
                       fill
-                      style={{ objectFit: "cover" }}
-                      className="transition-transform duration-500 group-hover:scale-110"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover"
                     />
                   </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold text-ink mb-2">
+                  <div className="p-5">
+                    <h3 className="text-lg font-medium tracking-[-0.02em]">
                       {location.name}
                     </h3>
-                    <p className="text-accent mb-4">
+                    <p className="mt-1 text-[0.8125rem] text-ink-muted">
                       {location.description}
                     </p>
-                    <div className="space-y-2">
+                    <div className="mt-4 flex flex-wrap gap-1.5">
                       {location.focus.map((item) => (
                         <span
                           key={item}
-                          className="inline-block mr-2 px-3 py-1 text-sm 
-                                   bg-[#f1efe9] text-ink-soft rounded-full"
+                          className="rounded-full bg-[#f4f2ec] px-2.5 py-1 text-[0.6875rem] font-medium text-ink-soft"
                         >
                           {item}
                         </span>
                       ))}
                     </div>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
+        </section>
 
-          {/* Add new Permits & Licenses Section */}
-          <div className="py-12">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-ink mb-4">
-                SEZ Permits & Licenses
-              </h2>
-              <p className="text-ink-muted max-w-2xl mx-auto">
-                Types of permits and licenses available for SEZ operations
-              </p>
+        <section className="section">
+          <div className="wrap">
+            <SectionHeading
+              eyebrow="Incentives"
+              title="What you get."
+              description="A package designed to lower the cost of starting and scaling an export-facing operation."
+            />
+
+            <div className="mt-10 grid gap-6 lg:grid-cols-2">
+              <div className="rounded-2xl border border-[#ebe8e1] bg-white p-6 sm:p-8">
+                <h3 className="text-xl font-semibold tracking-[-0.02em]">
+                  Fiscal incentives
+                </h3>
+                <CheckList items={sezIncentives.fiscal} />
+              </div>
+              <div className="rounded-2xl border border-[#ebe8e1] bg-white p-6 sm:p-8">
+                <h3 className="text-xl font-semibold tracking-[-0.02em]">
+                  Non-fiscal incentives
+                </h3>
+                <CheckList items={sezIncentives.nonFiscal} />
+              </div>
             </div>
+          </div>
+        </section>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <section className="section surface-warm border-y border-[#ebe8e1]">
+          <div className="wrap">
+            <SectionHeading
+              eyebrow="Permits"
+              title="Two routes in."
+              description="Developers and operating businesses apply under different permits. Both use the same one-stop process."
+            />
+
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
               {sezPermits.map((permit) => (
-                <div
+                <article
                   key={permit.title}
-                  className="bg-white backdrop-blur-sm rounded-xl p-6"
+                  className="rounded-2xl border border-[#e3dfd7] bg-white p-6 sm:p-8"
                 >
-                  <h3 className="text-xl font-bold text-accent mb-4">
+                  <h3 className="text-xl font-semibold tracking-[-0.02em]">
                     {permit.title}
                   </h3>
-                  <p className="text-ink-soft mb-4">{permit.description}</p>
-                  <ul className="space-y-2">
-                    {permit.requirements.map((req, index) => (
-                      <li
-                        key={index}
-                        className="flex items-center text-ink-muted"
-                      >
-                        <span className="mr-2">•</span>
-                        {req}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                  <p className="mt-2 text-sm leading-6 text-ink-soft">
+                    {permit.description}
+                  </p>
+                  <CheckList items={permit.requirements} />
+                </article>
               ))}
             </div>
-          </div>
 
-          {/* Add Requirements Section */}
-          <div className="py-12">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-ink mb-4">
-                Application Requirements
-              </h2>
-              <p className="text-ink-muted max-w-2xl mx-auto">
-                Essential documentation needed for SEZ applications
-              </p>
-            </div>
-
-            <div className="bg-white backdrop-blur-sm rounded-xl p-8">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="mt-12 rounded-2xl border border-[#e3dfd7] bg-white p-6 sm:p-8">
+              <p className="eyebrow">Application requirements</p>
+              <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em]">
+                What to prepare.
+              </h3>
+              <div className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
                 {sezRequirements.map((requirement, index) => (
-                  <div key={index} className="flex items-start space-x-3">
-                    <span className="text-accent font-bold">
-                      #{index + 1}
+                  <div key={requirement} className="border-t border-[#ebe8e1] pt-4">
+                    <span className="text-[0.6875rem] font-medium tabular-nums text-ink-muted">
+                      0{index + 1}
                     </span>
-                    <span className="text-ink-soft">{requirement}</span>
+                    <p className="mt-2 text-sm leading-6 text-ink-soft">{requirement}</p>
                   </div>
                 ))}
               </div>
             </div>
           </div>
+        </section>
 
-          {/* Add Incentives Section */}
-          <div className="py-12">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-ink mb-4">
-                SEZ Incentives
-              </h2>
-              <p className="text-ink-muted max-w-2xl mx-auto">
-                Comprehensive benefits package for SEZ investors
-              </p>
-            </div>
+        <section className="section">
+          <div className="wrap">
+            <SectionHeading
+              eyebrow="Public zones"
+              title="Zones already open."
+              description="Government-owned zones at different stages of development."
+            />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="bg-white backdrop-blur-sm rounded-xl p-6">
-                <h3 className="text-xl font-bold text-accent mb-4">
-                  Fiscal Incentives
-                </h3>
-                <ul className="space-y-3">
-                  {sezIncentives.fiscal.map((incentive, index) => (
-                    <li key={index} className="flex items-center text-ink-soft">
-                      <span className="mr-2">•</span>
-                      {incentive}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="bg-white backdrop-blur-sm rounded-xl p-6">
-                <h3 className="text-xl font-bold text-accent mb-4">
-                  Non-Fiscal Incentives
-                </h3>
-                <ul className="space-y-3">
-                  {sezIncentives.nonFiscal.map((incentive, index) => (
-                    <li key={index} className="flex items-center text-ink-soft">
-                      <span className="mr-2">•</span>
-                      {incentive}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          {/* Add Public SEZs Section */}
-          <div className="py-12">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-ink mb-4">
-                Public Special Economic Zones
-              </h2>
-              <p className="text-ink-muted max-w-2xl mx-auto">
-                Government-owned SEZs across Zimbabwe
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {publicSezs.map((sez) => (
                 <div
                   key={sez.name}
-                  className="bg-white backdrop-blur-sm rounded-xl p-6"
+                  className="flex flex-col rounded-2xl border border-[#ebe8e1] bg-white p-5"
                 >
-                  <h3 className="text-lg font-bold text-accent mb-2">
+                  <span
+                    className={`w-fit rounded-full px-2.5 py-1 text-[0.6875rem] font-medium ${
+                      sez.status === 'Operational'
+                        ? 'bg-[#e9f3ec] text-accent-dark'
+                        : 'bg-[#f1efe9] text-ink-soft'
+                    }`}
+                  >
+                    {sez.status}
+                  </span>
+                  <h3 className="mt-4 text-base font-medium tracking-[-0.02em]">
                     {sez.name}
                   </h3>
-                  <div className="space-y-2 text-sm">
-                    <p className="text-ink-soft">
-                      <span className="text-ink-muted">Location:</span>{' '}
-                      {sez.location}
-                    </p>
-                    <p className="text-ink-soft">
-                      <span className="text-ink-muted">Focus:</span> {sez.focus}
-                    </p>
-                    <span
-                      className={`inline-block px-3 py-1 rounded-full text-xs ${
-                        sez.status === 'Operational'
-                          ? 'bg-green-500/20 text-green-400'
-                          : 'bg-[#eef3ee] text-accent'
-                      }`}
-                    >
-                      {sez.status}
-                    </span>
-                  </div>
+                  <p className="mt-1 text-[0.8125rem] text-ink-muted">{sez.location}</p>
+                  <p className="mt-3 text-[0.8125rem] leading-6 text-ink-soft">
+                    {sez.focus}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
-        </motion.section>
+        </section>
+
+        <section className="pb-20 sm:pb-24">
+          <div className="wrap">
+            <div className="grid gap-8 rounded-[2rem] bg-ink p-8 text-white sm:p-12 lg:grid-cols-[1fr_auto] lg:items-center">
+              <div>
+                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/55">
+                  Next step
+                </p>
+                <h2 className="display-sm mt-4 max-w-xl text-white">
+                  Find the right zone for your project.
+                </h2>
+                <p className="mt-4 max-w-lg text-sm leading-6 text-white/65">
+                  Tell us what you are building and where you want to be. The
+                  investment team will help with the licence and incentives.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <Link href="/contact" className="btn-white">
+                  Contact the investment team
+                  <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/why-invest"
+                  className="btn border border-white/25 text-white hover:bg-white/10"
+                >
+                  Why invest in Zimbabwe
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
-    </PageTemplate>
+    </Layout>
   );
 }
