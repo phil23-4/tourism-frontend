@@ -81,6 +81,15 @@ const nextConfig = {
     minimumCacheTTL: 60 * 60 * 24,
   },
   poweredByHeader: false,
+  env: {
+    // Inlined at build time; used for Sentry release/environment tags.
+    NEXT_PUBLIC_RELEASE:
+      process.env.NEXT_PUBLIC_RELEASE || process.env.VERCEL_GIT_COMMIT_SHA || '',
+    NEXT_PUBLIC_ENVIRONMENT:
+      process.env.NEXT_PUBLIC_ENVIRONMENT ||
+      process.env.VERCEL_ENV ||
+      (process.env.NODE_ENV === 'production' ? 'production' : 'development'),
+  },
   async headers() {
     return [
       {
