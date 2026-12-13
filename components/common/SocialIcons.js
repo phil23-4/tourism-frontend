@@ -6,6 +6,7 @@ export default function SocialIcons() {
         href="https://twitter.com/tourismzimbabwe"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Twitter"
         className="w-10 h-10 rounded-full bg-black/40 hover:bg-black/80 flex justify-center items-center transition-all duration-300"
       >
         <svg
@@ -25,6 +26,7 @@ export default function SocialIcons() {
         href="https://www.instagram.com/tourismzimbabweofficial/"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Instagram"
         className="w-10 h-10 rounded-full bg-black/40 hover:bg-pink-600/80 flex justify-center items-center transition-all duration-300"
       >
         <svg
@@ -43,6 +45,7 @@ export default function SocialIcons() {
         href="https://www.facebook.com/TourismZimbabwe/"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="Facebook"
         className="w-10 h-10 rounded-full bg-black/40 hover:bg-blue-600/80 flex justify-center items-center transition-all duration-300"
       >
         <svg
@@ -61,6 +64,7 @@ export default function SocialIcons() {
         href="https://www.youtube.com/channel/UCDgYA-UfPO0971wST4hmmeA/featured"
         target="_blank"
         rel="noopener noreferrer"
+        aria-label="YouTube"
         className="w-10 h-10 rounded-full bg-black/40 hover:bg-red-accent-700/80 flex justify-center items-center transition-all duration-300"
       >
         <svg

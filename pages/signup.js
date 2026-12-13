@@ -50,6 +50,8 @@ export default function Signup() {
     <>
       <Head>
         <title>Create Account | Visit Zimbabwe</title>
+        <meta name="description" content="Create a Visit Zimbabwe account to save your details and send tour enquiries." />
+        <meta name="robots" content="noindex, nofollow" />
         <link rel="icon" href="/favicon.png" />
       </Head>
       <div className="flex items-center justify-center min-h-screen bg-gray-100 dark:bg-neutral-800">

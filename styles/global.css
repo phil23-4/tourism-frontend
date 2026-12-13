@@ -202,3 +202,24 @@
     -webkit-overflow-scrolling: touch;
   }
 }
+
+
+/* Accessibility: always show a visible focus ring for keyboard users, even
+   where a component uses `focus:outline-none` for pointer interactions. */
+@layer utilities {
+  :focus-visible {
+    outline: 2px solid #eab308 !important;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
