@@ -16,11 +16,11 @@ export default function PhotoGrid({ images = [], title = 'Photo gallery' }) {
             key={url}
             type="button"
             onClick={() => setLightboxIndex(index)}
-            className="group relative overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
+            className="group relative overflow-hidden rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
             aria-label={`Open ${title} image ${index + 1}`}
           >
             <Image
-              className="h-40 w-full rounded-lg bg-neutral-800 object-cover transition-all duration-300 group-hover:scale-105"
+              className="h-48 w-full rounded-xl bg-[#efede6] object-cover transition-all duration-500 group-hover:scale-[1.03]"
               src={url}
               alt={`${title} ${index + 1}`}
               width={500}

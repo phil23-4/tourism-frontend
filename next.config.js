@@ -73,6 +73,10 @@ if (!isDev) {
 const nextConfig = {
   reactStrictMode: true,
   images: {
+    // Let Cloudinary/Unsplash return exactly the width the layout requests
+    // instead of round-tripping every photo through the Node optimiser.
+    loader: 'custom',
+    loaderFile: './lib/image-loader.js',
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
       { protocol: 'https', hostname: 'res.cloudinary.com' },

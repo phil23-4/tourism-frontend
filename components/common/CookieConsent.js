@@ -20,13 +20,13 @@ export default function CookieConsent() {
     <div
       role="region"
       aria-label="Cookie notice"
-      className="fixed inset-x-4 bottom-4 z-[150] mx-auto max-w-3xl rounded-2xl border border-neutral-700 bg-neutral-900/95 p-4 shadow-2xl backdrop-blur sm:p-5"
+      className="fixed inset-x-4 bottom-4 z-[150] mx-auto max-w-3xl rounded-2xl border border-[#e7e3db] bg-white/95 p-4 shadow-soft backdrop-blur sm:p-5"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-gray-300">
+        <p className="text-sm text-ink-soft">
           We use essential cookies to keep you signed in and optional analytics to
           improve the site. Read our{' '}
-          <Link href="/cookies" className="font-medium text-yellow-400 hover:underline">
+          <Link href="/cookies" className="font-medium text-ink underline underline-offset-4">
             cookie policy
           </Link>
           .
@@ -35,14 +35,14 @@ export default function CookieConsent() {
           <button
             type="button"
             onClick={() => choose('essential')}
-            className="rounded-lg border border-neutral-600 px-4 py-2 text-sm font-medium text-gray-100 hover:border-neutral-400"
+            className="btn-outline btn-sm"
           >
             Essential only
           </button>
           <button
             type="button"
             onClick={() => choose('all')}
-            className="rounded-lg bg-yellow-400 px-4 py-2 text-sm font-semibold text-black hover:bg-yellow-300"
+            className="btn-dark btn-sm"
           >
             Accept all
           </button>

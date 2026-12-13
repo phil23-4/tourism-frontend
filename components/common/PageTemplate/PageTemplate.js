@@ -5,7 +5,7 @@ export default function PageTemplate({ title, description, children }) {
   return (
     <Layout>
       <Seo title={title} description={description} />
-      <div className="max-w-[75rem] px-4 pt-24 pb-10 sm:px-6 lg:px-8 lg:pt-28 lg:pb-14 mx-auto">
+      <div className="mx-auto max-w-[80rem] px-5 pb-20 pt-[104px] sm:px-8 lg:px-12 lg:pb-24 lg:pt-[124px]">
         {children}
       </div>
     </Layout>

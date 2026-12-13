@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import PageTemplate from '../components/common/PageTemplate/PageTemplate';
 import { useState } from 'react';
@@ -129,18 +130,18 @@ const investmentSectors = [
 // Add QuickFact component from about.js
 const QuickFact = ({ title, value, subtitle, icon: Icon }) => (
   <div
-    className="group bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 
-                  hover:bg-neutral-700 transition-all duration-300 
+    className="group bg-white backdrop-blur-sm rounded-xl p-6 
+                  hover:bg-[#f1efe9] transition-all duration-300 
                   hover:shadow-xl hover:shadow-yellow-500/5 
-                  border border-transparent hover:border-yellow-500/10"
+                  border border-transparent hover:border-[#ebe8e1]"
   >
     <div className="flex items-center gap-3 mb-4">
-      <Icon className="h-6 w-6 text-yellow-500 group-hover:scale-110 transition-transform duration-300" />
-      <h3 className="text-lg font-medium text-gray-200">{title}</h3>
+      <Icon className="h-6 w-6 text-accent group-hover:scale-110 transition-transform duration-300" />
+      <h3 className="text-lg font-medium text-ink">{title}</h3>
     </div>
     <div className="space-y-2">
-      <p className="text-2xl font-bold text-yellow-500">{value}</p>
-      <p className="text-sm text-gray-400">{subtitle}</p>
+      <p className="text-2xl font-bold text-accent">{value}</p>
+      <p className="text-sm text-ink-muted">{subtitle}</p>
     </div>
   </div>
 );
@@ -162,18 +163,13 @@ export default function WhyInvest() {
       description="Discover the investment opportunities and advantages of doing business in Zimbabwe"
     >
       {/* Hero Section */}
-      <div className="relative bg-neutral-900/50 backdrop-blur-sm border-b border-neutral-800">
-        <div className="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-5xl font-bold text-gray-100 mb-4">
-              Why Invest in Zimbabwe
-            </h1>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              A land of opportunities with abundant resources and strategic
+      <div className="rounded-[1.75rem] bg-[#f7f6f2] px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
+        <p className="eyebrow">Visit Zimbabwe</p>
+        <h1 className="display-sm mt-4 max-w-3xl">Why Invest in Zimbabwe</h1>
+        <p className="mt-5 max-w-2xl text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
+          A land of opportunities with abundant resources and strategic
               advantages
-            </p>
-          </div>
-        </div>
+        </p>
       </div>
 
       {/* Main Content */}
@@ -183,18 +179,18 @@ export default function WhyInvest() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="py-20"
+          className="pb-4"
         >
           {/* Quick Facts Section */}
-          <div className="py-16">
+          <div className="py-12">
             <div className="text-center mb-12">
-              <span className="inline-block px-4 py-1 rounded-full bg-yellow-500/10 text-yellow-500 text-sm font-medium mb-4">
+              <span className="inline-block px-4 py-1 rounded-full bg-[#eef3ee] text-accent text-sm font-medium mb-4">
                 Investment Overview
               </span>
-              <h2 className="text-4xl font-bold text-gray-200 mb-4">
+              <h2 className="text-4xl font-bold text-ink mb-4">
                 Quick Facts
               </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
+              <p className="text-ink-muted max-w-2xl mx-auto">
                 Key statistics about Zimbabwe&apos;s investment landscape
               </p>
             </div>
@@ -217,10 +213,10 @@ export default function WhyInvest() {
           {/* Use investmentContent array instead of investmentContent */}
           <div className="mx-auto px-4 sm:px-6 lg:px-8 py-16">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-gray-200 mb-4">
+              <h2 className="text-4xl font-bold text-ink mb-4">
                 Reasons to Invest in Zimbabwe{' '}
               </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
+              <p className="text-ink-muted max-w-2xl mx-auto">
                 Zimbabwe is a country rich in mineral resources, good
                 transportation networks and a skilled labour force.{' '}
               </p>
@@ -241,8 +237,8 @@ export default function WhyInvest() {
                   px-6 py-4 rounded-xl transition-all duration-300
                   ${
                     activeTab === index
-                      ? 'bg-neutral-800 text-yellow-500'
-                      : 'hover:bg-neutral-800/50 text-gray-400 hover:text-gray-200'
+                      ? 'bg-[#f7f6f2] text-accent'
+                      : 'hover:bg-white text-ink-muted hover:text-ink'
                   }
                 `}
                   onClick={() => setActiveTab(index)}
@@ -267,7 +263,7 @@ export default function WhyInvest() {
                   <div className="relative z-10">
                     {' '}
                     <svg
-                      className="shrink-0 hidden sm:block size-7 hs-tab-active:text-yellow-600 text-gray-800 dark:hs-tab-active:text-yellow-500 dark:text-white"
+                      className="shrink-0 hidden sm:block size-7 hs-tab-active:text-accent text-ink dark:hs-tab-active:text-accent dark:text-white"
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
                       height="24"
@@ -323,19 +319,19 @@ export default function WhyInvest() {
                       </div>
                       <div className="space-y-6">
                         <div className="space-y-3">
-                          <h3 className="text-3xl font-bold text-gray-200 hover:text-yellow-500 transition-colors duration-300">
+                          <h3 className="text-3xl font-bold text-ink hover:text-accent transition-colors duration-300">
                             {content.title}
                           </h3>
-                          <h4 className="text-xl font-semibold text-yellow-500/80">
+                          <h4 className="text-xl font-semibold text-accent">
                             {content.subtitle}
                           </h4>
                         </div>
-                        <div className="prose prose-lg dark:prose-invert max-w-none">
+                        <div className="prose prose-lg max-w-none">
                           {content.content.split('\n\n').map((paragraph, i) => (
                             <div key={i} className="group space-y-4">
                               <p
-                                className="text-base text-gray-300 leading-relaxed 
-                                                     group-hover:text-gray-100 transition-colors duration-300"
+                                className="text-base text-ink-soft leading-relaxed 
+                                                     group-hover:text-ink transition-colors duration-300"
                               >
                                 {paragraph
                                   .split(
@@ -352,14 +348,14 @@ export default function WhyInvest() {
                                     return isDate ? (
                                       <span
                                         key={j}
-                                        className="text-yellow-500 font-semibold"
+                                        className="text-accent font-semibold"
                                       >
                                         {text}
                                       </span>
                                     ) : isParenthetical ? (
                                       <span
                                         key={j}
-                                        className="text-gray-400 italic"
+                                        className="text-ink-muted italic"
                                       >
                                         {text}
                                       </span>
@@ -374,13 +370,13 @@ export default function WhyInvest() {
                             </div>
                           ))}
                         </div>
-                        <div className="flex space-x-4 pt-4">
-                          <button className="px-4 py-2 bg-yellow-600 hover:bg-yellow-700 transition-colors duration-300 rounded-lg text-white text-sm font-medium">
-                            Learn More
-                          </button>
-                          <button className="px-4 py-2 border border-gray-600 hover:border-yellow-500 transition-colors duration-300 rounded-lg text-gray-300 hover:text-yellow-500 text-sm font-medium">
-                            View Timeline
-                          </button>
+                        <div className="flex flex-wrap gap-3 pt-4">
+                          <Link href="/contact" className="btn-dark btn-sm">
+                            Talk to our team
+                          </Link>
+                          <Link href="/special-economic-zones" className="btn-outline btn-sm">
+                            See incentives
+                          </Link>
                         </div>
                       </div>
                     </div>
@@ -392,12 +388,12 @@ export default function WhyInvest() {
           </div>
 
           {/* Investment Sectors Grid */}
-          <div className="py-16">
+          <div className="py-12">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-gray-200 mb-4">
+              <h2 className="text-4xl font-bold text-ink mb-4">
                 Key Investment Sectors
               </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
+              <p className="text-ink-muted max-w-2xl mx-auto">
                 Explore the diverse sectors offering investment opportunities
               </p>
             </div>
@@ -406,16 +402,16 @@ export default function WhyInvest() {
               {investmentSectors.map((sector) => (
                 <div
                   key={sector.title}
-                  className="group bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 
-                           hover:bg-neutral-700 transition-all duration-300 
+                  className="group bg-white backdrop-blur-sm rounded-xl p-6 
+                           hover:bg-[#f1efe9] transition-all duration-300 
                            hover:shadow-xl hover:shadow-yellow-500/5 
-                           border border-transparent hover:border-yellow-500/10"
+                           border border-transparent hover:border-[#ebe8e1]"
                 >
                   <span className="text-4xl mb-4 block">{sector.icon}</span>
-                  <h3 className="text-xl font-bold text-gray-200 mb-4 group-hover:text-yellow-500 transition-colors duration-300">
+                  <h3 className="text-xl font-bold text-ink mb-4 group-hover:text-accent transition-colors duration-300">
                     {sector.title}
                   </h3>
-                  <p className="text-gray-300 group-hover:text-gray-200 transition-colors duration-300">
+                  <p className="text-ink-soft group-hover:text-ink transition-colors duration-300">
                     {sector.content}
                   </p>
                 </div>

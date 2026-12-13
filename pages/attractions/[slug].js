@@ -20,7 +20,8 @@ import ShareButton from '../../components/common/ShareButton';
 import Tours from '../../components/attractions/Tours/Tour';
 import Reviews from '../../components/attractions/Reviews/Review';
 import Recommendations from '../../components/attractions/Recommend/Recommendations';
-import ImageOverlayCard from '../../components/home/cards/ImageOverlayCard';
+import PlaceCard from '../../components/common/PlaceCard';
+import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 
 // Breadcrumbs data
 const breadcrumbs = {
@@ -113,15 +114,15 @@ function Attraction({ attraction, relatedAttractions }) {
     return (
       <Layout isTransparent={false}>
         <Seo title="Attraction unavailable" noindex />
-        <div className="max-w-2xl mx-auto px-4 py-24 text-center">
-          <h1 className="text-2xl font-bold text-gray-200">
+        <div className="mx-auto max-w-2xl px-5 pb-24 pt-40 text-center">
+          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-ink">
             Attraction not available
           </h1>
-          <p className="mt-3 text-gray-400">
+          <p className="mt-3 text-ink-muted">
             We couldn&apos;t load this attraction right now. Please try again
             shortly.
           </p>
-          <Link href="/attractions" className="mt-6 inline-flex items-center px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-black font-medium rounded-lg">
+          <Link href="/attractions" className="btn-dark mt-6">
               Back to attractions
             </Link>
         </div>
@@ -132,7 +133,7 @@ function Attraction({ attraction, relatedAttractions }) {
   const ogImage = attraction.images?.[0]?.url || attraction.mainImage?.url;
 
   return (
-    <Layout key={attraction.id} isTransparent={false}>
+    <Layout key={attraction.id}>
       <Seo
         title={attraction.attractionName}
         description={summarize(attraction.description)}
@@ -162,108 +163,179 @@ function Attraction({ attraction, relatedAttractions }) {
             : undefined,
         }}
       />
-      <div className="relative isolate overflow-hidden lg:overflow-visible lg:px-0">
-        <div className="absolute inset-0 -z-10 overflow-hidden">
-          <svg
-            aria-hidden="true"
-            className="absolute top-0 opacity-20 left-[max(50%,25rem)] h-[64rem] w-[128rem] -translate-x-1/2 stroke-yellow-200 [mask-image:radial-gradient(64rem_64rem_at_top,white,transparent)]"
-          >
-            <defs>
-              <pattern
-                x="50%"
-                y={-1}
-                id="e813992c-7d03-4cc4-a2bd-151760b470a0"
-                width={200}
-                height={200}
-                patternUnits="userSpaceOnUse"
-              >
-                <path d="M100 200V.5M.5 .5H200" fill="none" />
-              </pattern>
-            </defs>
-            <svg x="50%" y={-1} className="overflow-visible fill-yellow-50">
-              <path
-                d="M-100.5 0h201v201h-201Z M699.5 0h201v201h-201Z M499.5 400h201v201h-201Z M-300.5 600h201v201h-201Z"
-                strokeWidth={0}
-              />
-            </svg>
-            <rect
-              fill="url(#e813992c-7d03-4cc4-a2bd-151760b470a0)"
-              width="100%"
-              height="100%"
-              strokeWidth={0}
-            />
-          </svg>
-        </div>
-        <div className="max-w-2xl lg:max-w-7xl mt-12 mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+      <div className="pt-[72px]">
+        <div className="wrap pt-6">
           <Breadcrumbs
             key={`breadcrumbs-${attraction.id}`}
             items={breadcrumbs.breadcrumbs}
             currentName={attraction.attractionName}
           />
-          {/* Attraction Header */}
-          <AttractionHeader attraction={attraction} />
-          <div className="mx-auto mt-6 flex max-w-2xl flex-wrap justify-end gap-2 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
-            <SaveButton
-              item={{
-                type: 'attraction',
-                id: attraction.id,
-                title: attraction.attractionName,
-                subtitle: attraction.category || '',
-                url: `/attractions/${attraction.slug}`,
-                image: attraction.mainImage?.url || null,
-              }}
-            />
-            <ShareButton title={attraction.attractionName} />
-          </div>
-          {/* Attraction Image gallery */}
+        </div>
+
+        <div className="wrap mt-6">
           <AttractionGallery attraction={attraction} />
-          {/* Attraction info */}
+        </div>
+
+        <div className="wrap mt-8">
+          <div className="flex flex-wrap items-start justify-between gap-6">
+            <AttractionHeader attraction={attraction} />
+            <div className="flex shrink-0 gap-2">
+              <SaveButton
+                item={{
+                  type: 'attraction',
+                  id: attraction.id,
+                  title: attraction.attractionName,
+                  subtitle: attraction.category || '',
+                  url: `/attractions/${attraction.slug}`,
+                  image: attraction.mainImage?.url || null,
+                }}
+                className="px-3 sm:px-4"
+              />
+              <ShareButton title={attraction.attractionName} className="px-3 sm:px-4" />
+            </div>
+          </div>
+        </div>
+
+        <div className="wrap mt-12 grid gap-14 pb-16 lg:grid-cols-[minmax(0,1fr)_356px] lg:gap-16">
           <AttractionDetails key={attraction.id} attraction={attraction} />
 
+          <aside>
+            <div className="sticky top-24 rounded-2xl border border-[#ebe8e1] bg-white p-6">
+              <p className="eyebrow">Plan your visit</p>
+              <p className="mt-3 text-2xl font-semibold tracking-[-0.03em]">
+                Make it part of your trip.
+              </p>
+              <p className="mt-2 text-sm leading-6 text-ink-muted">
+                Entry fees, opening times and access vary by site. Our team and
+                local operators can confirm the details for your dates.
+              </p>
 
-          {/* Reviews Section */}
-          <div
-            key={`reviews-${attraction.id}`}
-            className="max-w-2xl mt-10 mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 border-y border-t pt-12 pb-24 border-gray-700"
-          >
-            <h2 className="text-xl lg:text-2xl font-bold tracking-tight text-gray-300 pb-12">
-              Tourist Reviews
-            </h2>
-            {(attraction.reviews?.length || 0) > 0 ? (
-              <Reviews reviews={attraction.reviews} attraction={attraction} />
-            ) : (
-              <div className="text-center py-12 bg-gray-800/50 rounded-lg">
-                <p className="text-gray-200">
-                  No reviews yet for {attraction?.name || 'this attraction'}.
-                </p>
+              <dl className="mt-5 space-y-3 border-t border-[#ebe8e1] pt-5 text-sm">
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-ink-muted">Region</dt>
+                  <dd className="text-right font-medium text-ink">
+                    {attraction.destination?.name || 'Zimbabwe'}
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-ink-muted">Type</dt>
+                  <dd className="text-right font-medium text-ink">
+                    {attraction.category}
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-ink-muted">Rating</dt>
+                  <dd className="text-right font-medium text-ink">
+                    {attraction.ratingsAverage
+                      ? `${Number(attraction.ratingsAverage).toFixed(1)} / 5`
+                      : 'New'}
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <dt className="text-ink-muted">Entry</dt>
+                  <dd className="text-right font-medium text-ink">
+                    Confirm with operator
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-6 space-y-2">
+                {(attraction.tours?.length || 0) > 0 ? (
+                  <Link href="#tours" className="btn-dark w-full">
+                    See experiences here
+                  </Link>
+                ) : (
+                  <Link href="/contact" className="btn-dark w-full">
+                    Plan a visit
+                  </Link>
+                )}
+                <Link href="/contact" className="btn-outline w-full">
+                  Ask a question
+                </Link>
               </div>
-            )}
+              <p className="mt-4 text-center text-xs text-ink-muted">
+                Local advice · No booking fees
+              </p>
+            </div>
+          </aside>
+        </div>
 
-            {/* Reviews */}
+        <section className="border-t border-[#ebe8e1]">
+          <div className="wrap py-14">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Traveller reviews</p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em]">
+                  What visitors say
+                </h2>
+              </div>
+              {attraction.ratingsAverage ? (
+                <p className="text-sm text-ink-muted">
+                  {Number(attraction.ratingsAverage).toFixed(1)} average
+                  {attraction.ratingsQuantity
+                    ? ` from ${attraction.ratingsQuantity} reviews`
+                    : ''}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="mt-8">
+              {(attraction.reviews?.length || 0) > 0 ? (
+                <Reviews reviews={attraction.reviews} attraction={attraction} />
+              ) : (
+                <div className="rounded-2xl border border-dashed border-[#dcd8d0] bg-[#fbfaf7] px-6 py-12 text-center">
+                  <p className="text-sm text-ink-muted">
+                    No reviews yet for {attraction.attractionName}.
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
-          {/* Related Attractions */}
-          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:max-w-7xl lg:px-8 mt-10">
-            <h2 className="text-2xl font-extrabold tracking-tight text-gray-200 sm:text-3xl">
-              Related {attraction.category}
-            </h2>
-            <div className="mt-10 space-y-4">
+        </section>
+
+        <section className="border-t border-[#ebe8e1] bg-[#fbfaf7]">
+          <div className="wrap py-16">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Keep exploring</p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em]">
+                  More {attraction.category?.toLowerCase() || 'places'} to see
+                </h2>
+              </div>
+              <Link href="/attractions" className="link-arrow">
+                All attractions
+                <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="mt-8">
               {relatedAttractions.length > 0 ? (
-                <div className='grid grid-cols-1 lg:grid-cols-4 gap-4'>
-                  {relatedAttractions.map((relatedAttraction, index) => (
-                    <ImageOverlayCard key={relatedAttraction.id} item={{ attractionName: relatedAttraction.attractionName, image: relatedAttraction.mainImage?.url || '/images/hero.svg', description: relatedAttraction.summary, href: `/attractions/${relatedAttraction.slug}` }} tag={relatedAttraction.category} index={index} />
+                <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+                  {relatedAttractions.slice(0, 4).map((relatedAttraction) => (
+                    <PlaceCard
+                      key={relatedAttraction.id}
+                      href={`/attractions/${relatedAttraction.slug}`}
+                      image={relatedAttraction.mainImage?.url}
+                      title={relatedAttraction.attractionName}
+                      badge={relatedAttraction.category}
+                      rating={relatedAttraction.ratingsAverage}
+                      reviews={relatedAttraction.ratingsQuantity}
+                      meta={relatedAttraction.destination?.name}
+                      aspect="aspect-[4/3]"
+                    />
                   ))}
                 </div>
               ) : (
-                <p className="text-gray-200 text-center">
-                  No related attractions found.
+                <p className="text-sm text-ink-muted">
+                  No related attractions found yet.
                 </p>
               )}
             </div>
           </div>
-        </div>
+        </section>
       </div>
     </Layout>
   );
 }
-
 export default Attraction;

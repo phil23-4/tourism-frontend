@@ -41,10 +41,10 @@ export default function SearchBar({
     <div className={`relative ${className}`}>
       <div
         className={`relative flex items-center transition-all duration-200 
-          ${isFocused ? 'ring-2  ring-yellow-500' : 'ring-1  ring-gray-600'}
-          bg-neutral-800/90 backdrop-blur-sm rounded-xl`}
+          ${isFocused ? 'ring-2 ring-ink' : 'ring-1 ring-[#e3dfd7]'}
+          rounded-full border border-transparent bg-white shadow-sm`}
       >
-        <MagnifyingGlassIcon className="h-5 w-5 text-gray-400 absolute left-4" />
+        <MagnifyingGlassIcon className="absolute left-5 h-5 w-5 text-ink-muted" />
 
         <input
           ref={inputRef}
@@ -54,16 +54,15 @@ export default function SearchBar({
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           placeholder={placeholder}
-          className="w-full bg-transparent pl-12 pr-12 py-3 text-gray-200 
-          focus:outline-none focus:ring-0 text-base"
+          className="w-full bg-transparent py-3.5 pl-12 pr-12 text-base text-ink 
+          placeholder:text-ink-muted focus:outline-none focus:ring-0"
           aria-label={label}
         />
 
         {query && (
           <button
             onClick={handleClear}
-            className="absolute right-4 p-1 text-gray-400 hover:text-gray-200 
-              transition-colors rounded-full hover:bg-neutral-700"
+            className="absolute right-4 rounded-full p-1.5 text-ink-muted transition-colors hover:bg-[#f1efe9] hover:text-ink"
             aria-label="Clear search"
           >
             <XMarkIcon className="h-4 w-4" />

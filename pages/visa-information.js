@@ -3,13 +3,13 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 
 const VisaCategory = ({ title, countries }) => (
-  <div className="mb-8 p-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg">
+  <div className="mb-8 p-6 bg-white dark:bg-[#f1efe9] rounded-lg shadow-lg">
     <h3 className="text-xl font-semibold mb-4">{title}</h3>
     <div className="flex flex-wrap gap-2">
       {countries.map((country) => (
         <span
           key={country}
-          className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200"
+          className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-gray-100 dark:bg-[#e9e5dd] text-ink dark:text-ink"
         >
           {country}
         </span>
@@ -69,17 +69,12 @@ export default function VisaInformation() {
       description="Visa requirements and information for Zimbabwe"
     >
       {/* Hero Section */}
-      <div className="relative bg-neutral-900/50 backdrop-blur-sm border-b border-neutral-800">
-        <div className="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-5xl font-bold text-gray-100 mb-4">
-              Visa Information
-            </h1>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Everything you need to know about visiting Zimbabwe
-            </p>
-          </div>
-        </div>
+      <div className="rounded-[1.75rem] bg-[#f7f6f2] px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
+        <p className="eyebrow">Visit Zimbabwe</p>
+        <h1 className="display-sm mt-4 max-w-3xl">Visa Information</h1>
+        <p className="mt-5 max-w-2xl text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
+          Everything you need to know about visiting Zimbabwe
+        </p>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -88,17 +83,17 @@ export default function VisaInformation() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="py-20"
+          className="pb-4"
         >
           {/* Introduction Card */}
           <div className="text-center mb-12">
-            <span className="inline-block px-4 py-1 rounded-full bg-yellow-500/10 text-yellow-500 text-sm font-medium mb-4">
+            <span className="inline-block px-4 py-1 rounded-full bg-[#eef3ee] text-accent text-sm font-medium mb-4">
               Plan Your Visit
             </span>
-            <h2 className="text-4xl font-bold text-gray-200 mb-4">
+            <h2 className="text-4xl font-bold text-ink mb-4">
               Visa Requirements
             </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <p className="text-ink-muted max-w-2xl mx-auto">
               Zimbabwe operates a three-tier visa regime system. The requirement
               to obtain a visa depends on your nationality and purpose of visit.
             </p>
@@ -109,12 +104,12 @@ export default function VisaInformation() {
             {Object.values(visaCategories).map((category) => (
               <div
                 key={category.title}
-                className="group bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 
-                         hover:bg-neutral-700 transition-all duration-300 
+                className="group bg-white backdrop-blur-sm rounded-xl p-6 
+                         hover:bg-[#f1efe9] transition-all duration-300 
                          hover:shadow-xl hover:shadow-yellow-500/5 
-                         border border-transparent hover:border-yellow-500/10"
+                         border border-transparent hover:border-[#ebe8e1]"
               >
-                <h3 className="text-xl font-bold text-gray-200 mb-4 group-hover:text-yellow-500 transition-colors duration-300">
+                <h3 className="text-xl font-bold text-ink mb-4 group-hover:text-accent transition-colors duration-300">
                   {category.title}
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -122,7 +117,7 @@ export default function VisaInformation() {
                     <span
                       key={country}
                       className="inline-flex items-center px-3 py-1 rounded-full 
-                               text-sm font-medium bg-yellow-500/10 text-yellow-500"
+                               text-sm font-medium bg-[#eef3ee] text-accent"
                     >
                       {country}
                     </span>
@@ -135,13 +130,13 @@ export default function VisaInformation() {
           {/* Application Process */}
           <div className="mt-20">
             <div className="text-center mb-12">
-              <span className="inline-block px-4 py-1 rounded-full bg-yellow-500/10 text-yellow-500 text-sm font-medium mb-4">
+              <span className="inline-block px-4 py-1 rounded-full bg-[#eef3ee] text-accent text-sm font-medium mb-4">
                 How to Apply
               </span>
-              <h2 className="text-4xl font-bold text-gray-200 mb-4">
+              <h2 className="text-4xl font-bold text-ink mb-4">
                 Application Process
               </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
+              <p className="text-ink-muted max-w-2xl mx-auto">
                 Follow these steps to obtain your Zimbabwe visa
               </p>
             </div>
@@ -149,15 +144,15 @@ export default function VisaInformation() {
             <div className="grid md:grid-cols-2 gap-8">
               {/* Required Documents */}
               <div
-                className="group bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 
-                            hover:bg-neutral-700 transition-all duration-300 
+                className="group bg-white backdrop-blur-sm rounded-xl p-6 
+                            hover:bg-[#f1efe9] transition-all duration-300 
                             hover:shadow-xl hover:shadow-yellow-500/5 
-                            border border-transparent hover:border-yellow-500/10"
+                            border border-transparent hover:border-[#ebe8e1]"
               >
-                <h3 className="text-xl font-bold text-gray-200 mb-4 group-hover:text-yellow-500 transition-colors duration-300">
+                <h3 className="text-xl font-bold text-ink mb-4 group-hover:text-accent transition-colors duration-300">
                   Required Documents
                 </h3>
-                <ul className="space-y-3 text-gray-300">
+                <ul className="space-y-3 text-ink-soft">
                   <li className="flex items-center gap-2">
                     <svg
                       className="w-5 h-5 text-green-500"
@@ -243,24 +238,24 @@ export default function VisaInformation() {
 
               {/* Visa Fees */}
               <div
-                className="group bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 
-                            hover:bg-neutral-700 transition-all duration-300 
+                className="group bg-white backdrop-blur-sm rounded-xl p-6 
+                            hover:bg-[#f1efe9] transition-all duration-300 
                             hover:shadow-xl hover:shadow-yellow-500/5 
-                            border border-transparent hover:border-yellow-500/10"
+                            border border-transparent hover:border-[#ebe8e1]"
               >
-                <h3 className="text-xl font-bold text-gray-200 mb-4 group-hover:text-yellow-500 transition-colors duration-300">
+                <h3 className="text-xl font-bold text-ink mb-4 group-hover:text-accent transition-colors duration-300">
                   Visa Fees
                 </h3>
                 <div className="space-y-4">
-                  <div className="flex justify-between items-center pb-2 border-b border-gray-200 dark:border-gray-700">
+                  <div className="flex justify-between items-center pb-2 border-b border-[#ebe8e1] dark:border-gray-700">
                     <span>Single Entry Visa</span>
                     <span className="font-semibold">US $30</span>
                   </div>
-                  <div className="flex justify-between items-center pb-2 border-b border-gray-200 dark:border-gray-700">
+                  <div className="flex justify-between items-center pb-2 border-b border-[#ebe8e1] dark:border-gray-700">
                     <span>Double Entry Visa</span>
                     <span className="font-semibold">US $45</span>
                   </div>
-                  <div className="flex justify-between items-center pb-2 border-b border-gray-200 dark:border-gray-700">
+                  <div className="flex justify-between items-center pb-2 border-b border-[#ebe8e1] dark:border-gray-700">
                     <span>Multiple Entry Visa</span>
                     <span className="font-semibold">US $55</span>
                   </div>
@@ -272,22 +267,22 @@ export default function VisaInformation() {
           {/* Contact Information */}
           <div className="mt-20">
             <div className="text-center mb-12">
-              <span className="inline-block px-4 py-1 rounded-full bg-yellow-500/10 text-yellow-500 text-sm font-medium mb-4">
+              <span className="inline-block px-4 py-1 rounded-full bg-[#eef3ee] text-accent text-sm font-medium mb-4">
                 Get in Touch
               </span>
-              <h2 className="text-4xl font-bold text-gray-200 mb-4">
+              <h2 className="text-4xl font-bold text-ink mb-4">
                 Contact Information
               </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
+              <p className="text-ink-muted max-w-2xl mx-auto">
                 Need assistance? Contact the Department of Immigration Control
               </p>
             </div>
 
             <div
-              className="group bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 
-                          hover:bg-neutral-700 transition-all duration-300 
+              className="group bg-white backdrop-blur-sm rounded-xl p-6 
+                          hover:bg-[#f1efe9] transition-all duration-300 
                           hover:shadow-xl hover:shadow-yellow-500/5 
-                          border border-transparent hover:border-yellow-500/10
+                          border border-transparent hover:border-[#ebe8e1]
                           max-w-2xl mx-auto"
             >
               <div className="space-y-4">

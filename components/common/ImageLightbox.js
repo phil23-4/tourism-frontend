@@ -42,14 +42,14 @@ export default function ImageLightbox({ images = [], index = 0, onClose, title =
 
         <div className="fixed inset-0 flex flex-col">
           <div className="flex items-center justify-between px-4 py-4 text-white">
-            <p className="text-sm text-gray-300">
+            <p className="text-sm text-white/70">
               {current + 1} / {images.length}
             </p>
             <button
               type="button"
               autoFocus
               onClick={onClose}
-              className="rounded-full bg-white/10 p-2 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
+              className="rounded-full bg-white/10 p-2 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <span className="sr-only">Close gallery</span>
               <XMarkIcon className="h-6 w-6" aria-hidden="true" />
@@ -60,7 +60,7 @@ export default function ImageLightbox({ images = [], index = 0, onClose, title =
             <button
               type="button"
               onClick={() => setCurrent((value) => (value === 0 ? images.length - 1 : value - 1))}
-              className="absolute left-2 z-10 rounded-full bg-black/50 p-3 text-white hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 sm:left-6"
+              className="absolute left-2 z-10 rounded-full bg-black/50 p-3 text-white hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:left-6"
               aria-label="Previous image"
             >
               <ChevronLeftIcon className="h-6 w-6" aria-hidden="true" />
@@ -75,7 +75,7 @@ export default function ImageLightbox({ images = [], index = 0, onClose, title =
             <button
               type="button"
               onClick={() => setCurrent((value) => (value === images.length - 1 ? 0 : value + 1))}
-              className="absolute right-2 z-10 rounded-full bg-black/50 p-3 text-white hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 sm:right-6"
+              className="absolute right-2 z-10 rounded-full bg-black/50 p-3 text-white hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-6"
               aria-label="Next image"
             >
               <ChevronRightIcon className="h-6 w-6" aria-hidden="true" />

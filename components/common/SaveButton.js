@@ -11,12 +11,12 @@ export default function SaveButton({ item, className = '' }) {
       type="button"
       onClick={() => toggle(item)}
       aria-pressed={saved}
-      className={`inline-flex items-center gap-2 rounded-lg border border-neutral-700 bg-neutral-900/80 px-3 py-2 text-sm font-medium text-gray-100 hover:border-yellow-500 hover:text-yellow-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 ${className}`}
+      className={`inline-flex items-center gap-2 rounded-full border border-[#e3dfd7] bg-white px-4 py-2.5 text-[0.8125rem] font-medium text-ink transition hover:border-ink ${className}`}
     >
       {saved ? (
-        <BookmarkSolid className="h-5 w-5 text-yellow-400" aria-hidden="true" />
+        <BookmarkSolid className="h-4 w-4 text-accent" aria-hidden="true" />
       ) : (
-        <BookmarkOutline className="h-5 w-5" aria-hidden="true" />
+        <BookmarkOutline className="h-4 w-4" aria-hidden="true" />
       )}
       {saved ? 'Saved' : 'Save'}
     </button>

@@ -11,12 +11,12 @@ export default function NotFound() {
         noindex
       />
 
-      <section className="mx-auto max-w-2xl px-4 py-32 text-center sm:px-6">
-        <p className="text-7xl font-bold text-yellow-500">404</p>
-        <h1 className="mt-4 text-3xl font-bold text-white">
+      <section className="mx-auto max-w-2xl px-5 pb-32 pt-44 text-center sm:px-8">
+        <p className="eyebrow justify-center">404</p>
+        <h1 className="mt-5 text-5xl font-semibold tracking-[-0.04em] text-ink sm:text-6xl">
           We couldn&apos;t find that page
         </h1>
-        <p className="mt-4 text-gray-300">
+        <p className="mt-5 text-lg text-ink-soft">
           The link may be out of date, or the page may have moved. Try one of
           these instead:
         </p>
@@ -24,19 +24,19 @@ export default function NotFound() {
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center">
           <Link
             href="/"
-            className="rounded-md bg-yellow-500 px-5 py-3 font-medium text-black hover:bg-yellow-400"
+            className="btn-dark"
           >
             Back to homepage
           </Link>
           <Link
             href="/attractions"
-            className="rounded-md border border-gray-600 px-5 py-3 font-medium text-gray-100 hover:border-gray-400"
+            className="btn-outline"
           >
             Browse attractions
           </Link>
           <Link
             href="/tours"
-            className="rounded-md border border-gray-600 px-5 py-3 font-medium text-gray-100 hover:border-gray-400"
+            className="btn-outline"
           >
             Browse tours
           </Link>

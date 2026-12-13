@@ -1,10 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 
 const defaultTheme = require('tailwindcss/defaultTheme');
+const colors = require('tailwindcss/colors');
 module.exports = {
-  // The site is permanently dark. `class` makes every `dark:` utility apply
-  // from the `<html class="dark">` set in pages/_document.js, instead of
-  // depending on the visitor's operating-system colour scheme.
+  // The redesign is a light, editorial canvas. `class` is retained so legacy
+  // components that still carry `dark:` utilities stay inert unless a dark
+  // surface explicitly opts in.
   darkMode: 'class',
   content: [
     './pages/**/*.{js,ts,jsx,tsx}',
@@ -20,7 +21,27 @@ module.exports = {
       },
 
       blur: { xs: '1px' },
+      fontFamily: {
+        sans: ['Instrument Sans', ...defaultTheme.fontFamily.sans],
+      },
       colors: {
+        ink: {
+          DEFAULT: '#151515',
+          soft: '#454545',
+          muted: '#707070',
+        },
+        paper: {
+          DEFAULT: '#ffffff',
+          warm: '#f7f6f2',
+          sand: '#eee8dc',
+        },
+        accent: {
+          DEFAULT: '#0e7a44',
+          dark: '#0a5c34',
+          soft: '#e9f3ec',
+        },
+        line: '#e9e6e0',
+
         primary: {
           50: '#f8fafc',
           100: '#f1f5f9',
@@ -111,7 +132,11 @@ module.exports = {
         30: '.3',
       },
       boxShadow: {
-        outline: '0 0 0 3px rgba(101, 31, 255, 0.4)',
+        outline: '0 0 0 3px rgba(21, 21, 21, 0.18)',
+        soft: '0 18px 50px -24px rgba(21, 21, 21, 0.28)',
+      },
+      borderRadius: {
+        '4xl': '2rem',
       },
       aspectRatio: {
         'w-3': 3,

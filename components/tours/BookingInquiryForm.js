@@ -1,9 +1,7 @@
 import { useState } from 'react';
 
-const inputClass =
-  'py-2.5 sm:py-3 px-4 block w-full border-gray-200 rounded-lg sm:text-sm focus:border-yellow-500 focus:ring-yellow-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600';
-
-const labelClass = 'block mb-2 text-sm font-medium dark:text-white';
+const inputClass = 'field';
+const labelClass = 'label';
 
 const initialForm = {
   name: '',
@@ -114,12 +112,12 @@ export default function BookingInquiryForm({ tour }) {
           className={inputClass}
           placeholder="eg. yourname@email.com"
         />
-        <p className="mt-2 text-sm text-neutral-400">We&apos;ll never share your details.</p>
+        <p className="mt-2 text-xs text-ink-muted">We&apos;ll never share your details.</p>
       </div>
 
       <div className="-mt-2">
         <label htmlFor="booking-date" className={labelClass}>
-          Preferred start date <span className="font-normal text-neutral-400">(optional)</span>
+          Preferred start date <span className="font-normal text-ink-muted">(optional)</span>
         </label>
         <div className="mt-1">
           <div className="relative mt-2">
@@ -137,7 +135,7 @@ export default function BookingInquiryForm({ tour }) {
 
       <div className="mt-4">
         <label htmlFor="booking-message" className={labelClass}>
-          Anything else? <span className="font-normal text-neutral-400">(optional)</span>
+          Anything else? <span className="font-normal text-ink-muted">(optional)</span>
         </label>
         <textarea
           id="booking-message"
@@ -168,7 +166,7 @@ export default function BookingInquiryForm({ tour }) {
         <button
           type="submit"
           disabled={status === 'loading'}
-          className="w-full py-3 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-yellow-600 text-gray-900 hover:bg-yellow-700 focus:outline-hidden focus:bg-yellow-700 disabled:opacity-60"
+          className="btn-accent w-full"
         >
           {status === 'loading' ? 'Sending inquiry…' : 'Check Tour Availability'}
         </button>
@@ -179,14 +177,14 @@ export default function BookingInquiryForm({ tour }) {
           role="status"
           aria-live="polite"
           className={`mt-3 text-sm ${
-            status === 'success' ? 'text-green-500' : 'text-red-500'
+            status === 'success' ? 'text-accent' : 'text-red-600'
           }`}
         >
           {message}
         </p>
       )}
 
-      <p className="mt-3 text-xs text-neutral-400">
+      <p className="mt-3 text-xs text-ink-muted">
         This sends an availability inquiry by email. No payment is taken and no booking is
         created.
       </p>

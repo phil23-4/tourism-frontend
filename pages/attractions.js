@@ -525,45 +525,33 @@ export default function Attractions({
 
   const displayedAttractions = paginateResults(attractions, currentPage);
 
+  const selectedFilters = getSelectedFilters(activeFilters, filterSections);
+
   return (
-    <Layout isTransparent={true}>
+    <Layout>
       <Seo
         title="Attractions"
         description="Browse Zimbabwe's national parks, waterfalls, heritage sites and natural wonders, with maps, ratings and nearby tours."
       />
-      <div className="relative bg-neutral-900">
-        {/* Hero Background */}
-        <div className="relative h-[40vh] lg:h-[50vh]">
-          <div className="absolute inset-0 overflow-hidden">
-            <Image
-              src="https://res.cloudinary.com/deqtri7ja/image/upload/v1744446796/victoria-falls_kyek31.jpg"
-              alt="Zimbabwe Attractions"
-              fill
-              style={{ objectFit: "cover" }}
-              quality={100}
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/60 to-neutral-900" />
-          </div>
 
-          <div className="relative h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col justify-center h-full text-center">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-                Discover Zimbabwe&apos;s Attractions
-              </h1>
-              <p className="text-xl text-gray-200 max-w-2xl mx-auto">
-                From majestic waterfalls to pristine national parks, explore the
-                natural wonders and cultural heritage sites.
+      <div className="pt-[72px]">
+        <header className="border-b border-[#ebe8e1] bg-white">
+          <div className="wrap pb-10 pt-10 sm:pt-14">
+            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+              <div>
+                <p className="eyebrow">Explore</p>
+                <h1 className="display-sm mt-4 max-w-3xl">Attractions in Zimbabwe.</h1>
+              </div>
+              <p className="pb-1 text-sm text-ink-muted" aria-live="polite">
+                {attractions.length} {attractions.length === 1 ? 'place' : 'places'}
               </p>
             </div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div className=" px-4 py-10 sm:px-6 lg:py-14 mx-auto">
-          {/* Sticky Search Container */}
-          <div className="sticky top-16 z-40 transition-all duration-200">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <p className="mt-4 max-w-2xl text-base leading-7 text-ink-soft">
+              Waterfalls, wildlife areas, granite hills and stone cities — the
+              places that make Zimbabwe unlike anywhere else.
+            </p>
+
+            <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center">
               <SearchBar
                 query={searchQuery}
                 onSearch={(value) => {
@@ -574,508 +562,310 @@ export default function Attractions({
                   setSearchQuery('');
                   setCurrentPage(1);
                 }}
-                className="max-w-2xl mx-auto transform transition-all duration-200 hover:scale-[1.01]"
-                placeholder="Search attractions…"
+                className="w-full sm:max-w-md"
+                placeholder="Search by name, region or type…"
                 label="Search attractions"
               />
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen(true)}
+                className="btn-outline btn-sm gap-2 lg:hidden"
+              >
+                <FunnelIcon className="h-4 w-4" aria-hidden="true" />
+                Filters
+                {selectedFilters.length > 0 && (
+                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 text-[0.625rem] text-white">
+                    {selectedFilters.length}
+                  </span>
+                )}
+              </button>
             </div>
           </div>
-          {/* Other top attractions grid */}
-          <div className="">
-            <div>
-              <FilterDrawer
-                open={mobileFiltersOpen}
-                onClose={() => setMobileFiltersOpen(false)}
-                sections={filterSections}
-                activeFilters={activeFilters}
-                onChange={handleFilterChange}
-                onClear={clearAllFilters}
-                resultCount={attractions.length}
-              />
+        </header>
 
-              <main className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
-                <section
-                  ref={resultsRef}
-                  aria-labelledby="attractions-heading"
-                  className="scroll-mt-24 pt-6 pb-24"
-                >
-                  <h2 id="attractions-heading" className="sr-only">
-                    Attractions
-                  </h2>
+        <main className="wrap pb-24 pt-10">
+          <div className="grid grid-cols-1 gap-x-10 lg:grid-cols-[248px_minmax(0,1fr)]">
+            <aside className="hidden lg:block">
+              <form className="sticky top-24 rounded-2xl border border-[#ebe8e1] bg-[#fbfaf7] p-5">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-base font-semibold text-ink">Filters</h2>
+                  {(hasActiveFilters(activeFilters) || activeSort || searchQuery) && (
+                    <button
+                      type="button"
+                      onClick={clearAllFilters}
+                      className="text-xs font-medium text-ink-muted underline underline-offset-2 hover:text-ink"
+                    >
+                      Clear all
+                    </button>
+                  )}
+                </div>
 
-                  <div className="grid grid-cols-1 lg:grid-cols-4 gap-x-8 gap-y-10">
-                    {/* Filters */}
-                    <form className="hidden lg:block bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
-                      <h3 className="text-xl font-semibold text-gray-100 mb-6">
-                        Filters
-                      </h3>
+                <div className="mt-2">
+                  {filterSections.map((section) => (
+                    <Disclosure
+                      as="div"
+                      key={section.id}
+                      className="border-b border-[#ebe8e1] py-4 last:border-0"
+                      defaultOpen={section.id !== 'distance'}
+                    >
+                      {({ open }) => (
+                        <>
+                          <Disclosure.Button className="flex w-full items-center justify-between gap-4 text-left">
+                            <span className="text-sm font-medium text-ink">
+                              {section.name}
+                            </span>
+                            {open ? (
+                              <MinusIcon className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                            ) : (
+                              <PlusIcon className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                            )}
+                          </Disclosure.Button>
 
-                      {filterSections.map((section) => (
-                        <Disclosure
-                          as="div"
-                          key={section.id}
-                          className="border-b border-gray-700 py-4 last:border-0"
-                          defaultOpen={false}
-                        >
-                          {({ open }) => (
-                            <>
-                              <Disclosure.Button className="flex w-full justify-between items-center">
-                                <span className="text-gray-200 font-medium">
-                                  {section.name}
-                                </span>
-                                <span className="ml-6 flex items-center">
-                                  {open ? (
-                                    <MinusIcon className="h-5 w-5 text-yellow-500" />
-                                  ) : (
-                                    <PlusIcon className="h-5 w-5 text-yellow-500" />
+                          <Disclosure.Panel className="space-y-3 pt-4">
+                            {section.options.map((option, optionIdx) => (
+                              <label
+                                key={option.value}
+                                className="group flex cursor-pointer items-center gap-3"
+                              >
+                                <input
+                                  id={`filter-${section.id}-${optionIdx}`}
+                                  name={`${section.id}[]`}
+                                  type="checkbox"
+                                  checked={Boolean(
+                                    activeFilters?.[section.id]?.[option.value]
                                   )}
-                                </span>
-                              </Disclosure.Button>
-
-                              <Disclosure.Panel className="pt-4 space-y-4">
-                                {section.options.map((option, optionIdx) => (
-                                  <label
-                                    key={option.value}
-                                    className="flex items-center group cursor-pointer"
-                                  >
-                                    <input
-                                      id={`filter-${section.id}-${optionIdx}`}
-                                      name={`${section.id}[]`}
-                                      type="checkbox"
-                                      checked={Boolean(
-                                        activeFilters?.[section.id]?.[
-                                          option.value
-                                        ]
-                                      )}
-                                      className="h-4 w-4 border-gray-500 text-yellow-500 focus:ring-yellow-500 rounded"
-                                      onChange={(e) =>
-                                        handleFilterChange(
-                                          section.id,
-                                          option.value,
-                                          e.target.checked
-                                        )
-                                      }
-                                    />
-                                    <span className="ml-3 text-sm text-gray-300 group-hover:text-gray-100">
-                                      {option.label}
-                                    </span>
-                                  </label>
-                                ))}
-                              </Disclosure.Panel>
-                            </>
-                          )}
-                        </Disclosure>
-                      ))}
-                    </form>
-
-                    {/* Attractions grid */}
-                    <div className="lg:col-span-3 space-y-8">
-                      <div className="flex flex-col gap-4 bg-neutral-800/50 backdrop-blur-sm rounded-xl p-4 relative z-20">
-                        {/* Mobile Toolbar */}
-                        <div className="flex flex-wrap items-center justify-between gap-4 lg:hidden">
-                          {/* Location and Active Filters - Full width on mobile */}
-
-                          <div className="flex items-center gap-2">
-                            <button
-                              type="button"
-                              className="text-gray-200 hover:text-gray-400"
-                              onClick={() => setMobileFiltersOpen(true)}
-                            >
-                              <FunnelIcon
-                                className="h-5 w-5"
-                                aria-hidden="true"
-                              />
-                              <span className="sr-only">Filters</span>
-                            </button>
-                            <span className="text-sm text-gray-200" aria-live="polite" aria-atomic="true">
-                              {attractions.length}{' '}
-                              {attractions.length === 1
-                                ? 'attraction'
-                                : 'attractions'}
-                            </span>
-                          </div>
-
-                          <div className="flex items-center gap-3">
-                            <button
-                              onClick={() =>
-                                setLayoutView(
-                                  layoutView === 'grid' ? 'list' : 'grid'
-                                )
-                              }
-                              className="p-2 text-gray-400 hover:text-yellow-500 transition-colors"
-                              aria-label={
-                                layoutView === 'grid'
-                                  ? 'Switch to list view'
-                                  : 'Switch to grid view'
-                              }
-                            >
-                              {layoutView === 'grid' ? (
-                                <Bars3BottomLeftIcon className="h-5 w-5" />
-                              ) : (
-                                <Squares2X2Icon className="h-5 w-5" />
-                              )}
-                            </button>
-
-                            <Menu as="div" className="relative">
-                              <Menu.Button
-                                className={`group inline-flex justify-center px-3 py-1.5 text-sm rounded-lg
-            ${activeSort ? 'text-yellow-500 bg-yellow-500/10' : 'text-gray-200'}
-            transition-colors gap-1`}
-                              >
-                                <span className="sr-only sm:not-sr-only">
-                                  Sort
-                                </span>
-                                <ChevronDownIcon
-                                  className="h-4 w-4"
-                                  aria-hidden="true"
-                                />
-                              </Menu.Button>
-                              <Transition
-                                as={Fragment}
-                                enter="transition ease-out duration-100"
-                                enterFrom="transform opacity-0 scale-95"
-                                enterTo="transform opacity-100 scale-100"
-                                leave="transition ease-in duration-75"
-                                leaveFrom="transform opacity-100 scale-100"
-                                leaveTo="transform opacity-0 scale-95"
-                              >
-                                <Menu.Items className="absolute right-0 mt-2 w-56 rounded-lg bg-neutral-800 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none z-30">
-                                  <div className="py-1">
-                                    {sortOptions.map((option) => (
-                                      <Menu.Item key={option.value}>
-                                        {({ active }) => (
-                                          <button
-                                            onClick={() =>
-                                              handleSort(option.value)
-                                            }
-                                            className={classNames(
-                                              option.value === activeSort
-                                                ? 'text-yellow-500 bg-yellow-500/5'
-                                                : 'text-gray-200',
-                                              active ? 'bg-neutral-700' : '',
-                                              'block w-full text-left px-4 py-2 text-sm'
-                                            )}
-                                          >
-                                            {option.name}
-                                          </button>
-                                        )}
-                                      </Menu.Item>
-                                    ))}
-                                  </div>
-                                </Menu.Items>
-                              </Transition>
-                            </Menu>
-                          </div>
-                        </div>
-
-                        {/* Desktop Toolbar - hidden on mobile */}
-                        <div className="hidden lg:flex lg:items-center lg:justify-between py-2">
-                          {/* Left side */}
-                          <div className="flex flex-col gap-2 flex-1">
-                            <div className="flex items-center gap-2">
-                              {/* <Squares2X2Icon className="h-5 w-5 text-yellow-500" /> */}
-                              <span className="text-gray-200" aria-live="polite" aria-atomic="true">
-                                {attractions.length}{' '}
-                                {attractions.length === 1
-                                  ? 'attraction'
-                                  : 'attractions'}{' '}
-                                found
-                              </span>
-                            </div>
-
-                            {/* Active filters pills */}
-                            <div className="flex flex-wrap gap-2">
-                              {/* Search query pill */}
-                              {searchQuery && (
-                                <span className="inline-flex items-center px-2 py-1 rounded-lg text-sm bg-yellow-500/10 text-yellow-500">
-                                  Search: &quot;{searchQuery}&quot;
-                                  <button
-                                    onClick={() => setSearchQuery('')}
-                                    className="ml-1 hover:text-yellow-400"
-                                  >
-                                    <XMarkIcon className="h-4 w-4" />
-                                  </button>
-                                </span>
-                              )}
-
-                              {/* Selected filters pills */}
-                              {getSelectedFilters(activeFilters, filterSections).map(
-                                (filter) => (
-                                  <span
-                                    key={`${filter.sectionId}-${filter.value}`}
-                                    className="inline-flex items-center px-2 py-1 rounded-lg text-sm bg-yellow-500/10 text-yellow-500"
-                                  >
-                                    {filter.section}: {filter.label}
-                                    <button
-                                      onClick={() =>
-                                        handleFilterChange(
-                                          filter.sectionId,
-                                          filter.value,
-                                          false
-                                        )
-                                      }
-                                      className="ml-1 hover:text-yellow-400"
-                                      aria-label={`Remove ${filter.section} filter: ${filter.label}`}
-                                    >
-                                      <XMarkIcon className="h-4 w-4" />
-                                    </button>
-                                  </span>
-                                )
-                              )}
-
-                              {/* Sort pill */}
-                              {activeSort && (
-                                <span className="inline-flex items-center px-2 py-1 rounded-lg text-sm bg-yellow-500/10 text-yellow-500">
-                                  Sort:{' '}
-                                  {
-                                    sortOptions.find(
-                                      (opt) => opt.value === activeSort
-                                    )?.name
+                                  className="h-4 w-4 rounded border-[#cfcac1] text-ink focus:ring-ink"
+                                  onChange={(event) =>
+                                    handleFilterChange(
+                                      section.id,
+                                      option.value,
+                                      event.target.checked
+                                    )
                                   }
-                                  <button
-                                    onClick={() => handleSort('')}
-                                    className="ml-1 hover:text-yellow-400"
-                                  >
-                                    <XMarkIcon className="h-4 w-4" />
-                                  </button>
-                                </span>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* Right side */}
-                          <div className="flex items-center gap-4">
-                            {/* Show clear all button only if there are active filters */}
-                            {(hasActiveFilters(activeFilters) ||
-                              activeSort ||
-                              searchQuery) && (
-                                <button
-                                  onClick={clearAllFilters}
-                                  className="inline-flex items-center px-3 py-1.5 text-sm bg-neutral-700 hover:bg-neutral-600 
-                 text-gray-200 rounded-lg transition-colors gap-2"
-                                >
-                                  <XMarkIcon className="h-4 w-4" />
-                                  Clear all
-                                </button>
-                              )}
-
-                            {/* View toggle */}
-                            <button
-                              onClick={() =>
-                                setLayoutView(
-                                  layoutView === 'grid' ? 'list' : 'grid'
-                                )
-                              }
-                              className="p-2 text-gray-400 hover:text-yellow-500 transition-colors"
-                              title={`Switch to ${layoutView === 'grid' ? 'list' : 'grid'
-                                } view`}
-                            >
-                              {layoutView === 'grid' ? (
-                                <Bars3BottomLeftIcon className="h-5 w-5" />
-                              ) : (
-                                <Squares2X2Icon className="h-5 w-5" />
-                              )}
-                            </button>
-
-                            {/* Sort dropdown */}
-                            <Menu as="div" className="relative">
-                              <Menu.Button
-                                className={`group inline-flex justify-center px-3 py-1.5 text-sm rounded-lg
-          ${activeSort
-                                    ? 'text-yellow-500 bg-yellow-500/10'
-                                    : 'text-gray-200 hover:bg-neutral-700'
-                                  }
-          transition-colors gap-1`}
-                              >
-                                <span>
-                                  {activeSort
-                                    ? sortOptions.find(
-                                      (opt) => opt.value === activeSort
-                                    )?.name
-                                    : 'Sort by'}
-                                </span>
-                                <ChevronDownIcon
-                                  className="h-4 w-4"
-                                  aria-hidden="true"
                                 />
-                              </Menu.Button>
+                                <span className="text-sm text-ink-soft transition-colors group-hover:text-ink">
+                                  {option.label}
+                                </span>
+                              </label>
+                            ))}
+                          </Disclosure.Panel>
+                        </>
+                      )}
+                    </Disclosure>
+                  ))}
+                </div>
 
-                              <Transition
-                                as={Fragment}
-                                enter="transition ease-out duration-100"
-                                enterFrom="transform opacity-0 scale-95"
-                                enterTo="transform opacity-100 scale-100"
-                                leave="transition ease-in duration-75"
-                                leaveFrom="transform opacity-100 scale-100"
-                                leaveTo="transform opacity-0 scale-95"
-                              >
-                                <Menu.Items className="absolute right-0 mt-2 w-56 rounded-lg bg-neutral-800 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none z-30">
-                                  <div className="py-1">
-                                    {sortOptions.map((option) => (
-                                      <Menu.Item key={option.value}>
-                                        {({ active }) => (
-                                          <button
-                                            onClick={() =>
-                                              handleSort(option.value)
-                                            }
-                                            className={classNames(
-                                              option.value === activeSort
-                                                ? 'text-yellow-500 bg-yellow-500/5'
-                                                : 'text-gray-200',
-                                              active ? 'bg-neutral-700' : '',
-                                              'block w-full text-left px-4 py-2 text-sm'
-                                            )}
-                                          >
-                                            {option.name}
-                                          </button>
-                                        )}
-                                      </Menu.Item>
-                                    ))}
-                                  </div>
-                                </Menu.Items>
-                              </Transition>
-                            </Menu>
-                          </div>
-                        </div>
-                        {/* Location and Active Filters - Full width on mobile */}
-                        <div className="flex flex-wrap gap-3">
-                          {!isLocationSet && (
-                            <button
-                              type="button"
-                              onClick={getUserLocation}
-                              disabled={isLoading}
-                              className={`text-sm flex items-center gap-2 ${isLoading
-                                ? 'text-gray-400'
-                                : 'text-gray-200 hover:text-gray-400'
-                                }`}
-                            >
-                              {isLoading ? (
-                                <div className="animate-spin h-5 w-5 border-2 border-gray-400 border-t-transparent rounded-full" />
-                              ) : (
-                                <MapPinIcon className="h-5 w-5" />
-                              )}
-                              {isLoading
-                                ? 'Getting location...'
-                                : 'Use My Location'}
-                            </button>
-                          )}
+                <button
+                  type="button"
+                  onClick={getUserLocation}
+                  disabled={isLoading}
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border border-[#e3dfd7] bg-white px-3 py-2.5 text-xs font-medium text-ink-soft transition hover:border-ink hover:text-ink disabled:opacity-50"
+                >
+                  {isLoading ? (
+                    <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-ink-muted border-t-transparent" />
+                  ) : (
+                    <MapPinIcon className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  {isLocationSet ? 'Location added' : 'Use my location'}
+                </button>
+                {locationError && (
+                  <p className="mt-3 text-xs text-red-600" role="status">
+                    {locationError}
+                  </p>
+                )}
+              </form>
+            </aside>
 
-                          {locationError && (
-                            <span className="text-sm text-red-500 flex items-center gap-2">
-                              <XMarkIcon className="h-5 w-5" />
-                              {locationError}
-                            </span>
-                          )}
+            <section ref={resultsRef} aria-labelledby="attractions-heading" className="scroll-mt-24">
+              <h2 id="attractions-heading" className="sr-only">
+                Attractions
+              </h2>
 
-                          {(hasActiveFilters(activeFilters) ||
-                            activeSort ||
-                            searchQuery) && (
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ebe8e1] pb-4">
+                <p className="text-sm text-ink-muted" aria-live="polite">
+                  Showing{' '}
+                  <span className="font-medium text-ink">
+                    {displayedAttractions.length}
+                  </span>{' '}
+                  of {attractions.length}
+                </p>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLayoutView(layoutView === 'grid' ? 'list' : 'grid')
+                    }
+                    className="icon-btn hidden h-9 w-9 sm:inline-flex"
+                    aria-label={
+                      layoutView === 'grid'
+                        ? 'Switch to list view'
+                        : 'Switch to grid view'
+                    }
+                  >
+                    {layoutView === 'grid' ? (
+                      <Bars3BottomLeftIcon className="h-4 w-4" />
+                    ) : (
+                      <Squares2X2Icon className="h-4 w-4" />
+                    )}
+                  </button>
+
+                  <Menu as="div" className="relative">
+                    <Menu.Button className="btn-outline btn-sm gap-1.5">
+                      {activeSort
+                        ? sortOptions.find((option) => option.value === activeSort)?.name
+                        : 'Sort by'}
+                      <ChevronDownIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Menu.Button>
+                    <Transition
+                      as={Fragment}
+                      enter="transition ease-out duration-100"
+                      enterFrom="transform opacity-0 scale-95"
+                      enterTo="transform opacity-100 scale-100"
+                      leave="transition ease-in duration-75"
+                      leaveFrom="transform opacity-100 scale-100"
+                      leaveTo="transform opacity-0 scale-95"
+                    >
+                      <Menu.Items className="absolute right-0 z-30 mt-2 w-56 overflow-hidden rounded-2xl border border-[#ebe8e1] bg-white p-1.5 shadow-soft focus:outline-none">
+                        {sortOptions.map((option) => (
+                          <Menu.Item key={option.value}>
+                            {({ active }) => (
                               <button
-                                onClick={clearAllFilters}
-                                className="inline-flex lg:hidden items-center px-3 py-1 text-sm bg-neutral-700 hover:bg-neutral-600 
-                 text-gray-200 rounded-lg transition-colors gap-2"
-                              >
-                                <XMarkIcon className="h-4 w-4" />
-                                Clear all
-                              </button>
-                            )}
-                        </div>
-                      </div>
-                      {/* Grid/List View */}
-                      <AnimatePresence mode="wait">
-                        {isLoading ? (
-                          <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            className="flex justify-center items-center min-h-[400px]"
-                          >
-                            <div className="relative">
-                              <div className="animate-spin rounded-full h-12 w-12 border-2 border-yellow-500 border-t-transparent" />
-                              <div className="absolute inset-0 flex items-center justify-center">
-                                <div className="h-8 w-8 rounded-full bg-neutral-900" />
-                              </div>
-                            </div>
-                          </motion.div>
-                        ) : (
-                          <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            className={classNames(
-                              'relative z-10',
-                              layoutView === 'grid'
-                                ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'
-                                : 'space-y-4' // Changed to vertical spacing for list view
-                            )}
-                          >
-                            {displayedAttractions.map((attraction) => (
-                              <motion.div
-                                key={attraction.id}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
+                                type="button"
+                                onClick={() => handleSort(option.value)}
                                 className={classNames(
-                                  layoutView === 'list' &&
-                                  'bg-neutral-800/50 backdrop-blur-sm rounded-xl overflow-hidden'
+                                  'block w-full rounded-xl px-3 py-2 text-left text-sm',
+                                  option.value === activeSort
+                                    ? 'bg-[#f1efe9] font-medium text-ink'
+                                    : 'text-ink-soft',
+                                  active ? 'bg-[#f5f3ee] text-ink' : ''
                                 )}
                               >
-                                <AttractionCard
-                                  attraction={attraction}
-                                  userLocation={userLocation}
-                                  viewType={layoutView}
-                                  className={classNames(
-                                    layoutView === 'list' &&
-                                    'flex flex-col md:flex-row md:h-48'
-                                  )}
-                                />
-                              </motion.div>
-                            ))}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                      {/* Add when no results are found */}
-                      {displayedAttractions.length === 0 && !isLoading && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 20 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className="text-center py-16"
-                        >
-                          <div className="bg-neutral-800/50 backdrop-blur-sm rounded-xl p-8 max-w-md mx-auto">
-                            <MagnifyingGlassIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                            <h3 className="text-xl font-semibold text-gray-200 mb-2">
-                              No attractions found
-                            </h3>
-                            <p className="text-gray-400 mb-6">
-                              Try adjusting your search or filters to find what
-                              you&apos;re looking for.
-                            </p>
-                            <button
-                              onClick={clearAllFilters}
-                              className="inline-flex items-center px-4 py-2 border border-yellow-500 rounded-lg text-yellow-500 hover:bg-yellow-500 hover:text-black transition-colors"
-                            >
-                              Clear all filters
-                            </button>
-                          </div>
-                        </motion.div>
+                                {option.name}
+                              </button>
+                            )}
+                          </Menu.Item>
+                        ))}
+                      </Menu.Items>
+                    </Transition>
+                  </Menu>
+                </div>
+              </div>
+
+              {(selectedFilters.length > 0 || searchQuery || activeSort) && (
+                <div className="flex flex-wrap items-center gap-2 pt-4">
+                  {searchQuery && (
+                    <span className="chip chip-active">
+                      “{searchQuery}”
+                      <button
+                        type="button"
+                        onClick={() => setSearchQuery('')}
+                        aria-label="Clear search"
+                      >
+                        <XMarkIcon className="h-3.5 w-3.5" />
+                      </button>
+                    </span>
+                  )}
+                  {selectedFilters.map((filter) => (
+                    <span key={`${filter.sectionId}-${filter.value}`} className="chip">
+                      {filter.label}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleFilterChange(filter.sectionId, filter.value, false)
+                        }
+                        aria-label={`Remove ${filter.section} filter: ${filter.label}`}
+                      >
+                        <XMarkIcon className="h-3.5 w-3.5" />
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <div className="pt-8">
+                <AnimatePresence mode="wait">
+                  {isLoading ? (
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="flex min-h-[360px] items-center justify-center"
+                    >
+                      <span className="h-10 w-10 animate-spin rounded-full border-2 border-ink border-t-transparent" />
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className={classNames(
+                        'relative z-10',
+                        layoutView === 'grid'
+                          ? 'grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3'
+                          : 'space-y-4'
                       )}
-                      {/* Enhanced Pagination */}
-                      <div className="flex justify-center mt-12">
-                        <Pagination
-                          currentPage={currentPage}
-                          totalPages={totalPages}
-                          onPageChange={handlePageChange}
-                          className="inline-flex shadow-lg bg-neutral-800/50 backdrop-blur-sm rounded-xl p-2"
-                        />
-                      </div>
-                    </div>
+                    >
+                      {displayedAttractions.map((attraction) => (
+                        <motion.div
+                          key={attraction.id}
+                          initial={{ opacity: 0, y: 16 }}
+                          animate={{ opacity: 1, y: 0 }}
+                        >
+                          <AttractionCard
+                            attraction={attraction}
+                            userLocation={userLocation}
+                            viewType={layoutView}
+                          />
+                        </motion.div>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {displayedAttractions.length === 0 && !isLoading && (
+                  <div className="rounded-2xl border border-dashed border-[#dcd8d0] bg-[#fbfaf7] px-6 py-16 text-center">
+                    <MagnifyingGlassIcon className="mx-auto h-8 w-8 text-ink-muted" aria-hidden="true" />
+                    <h3 className="mt-4 text-xl font-semibold text-ink">
+                      No attractions found
+                    </h3>
+                    <p className="mx-auto mt-2 max-w-sm text-sm text-ink-muted">
+                      Try a broader search, or remove a filter or two.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={clearAllFilters}
+                      className="btn-dark btn-sm mt-6"
+                    >
+                      Clear all filters
+                    </button>
                   </div>
-                </section>
-              </main>
-            </div>
+                )}
+
+                {totalPages > 1 && (
+                  <div className="mt-14 flex justify-center">
+                    <Pagination
+                      currentPage={currentPage}
+                      totalPages={totalPages}
+                      onPageChange={handlePageChange}
+                    />
+                  </div>
+                )}
+              </div>
+            </section>
           </div>
-          {/* End Other top attractions grid */}
-        </div>
+        </main>
       </div>
+
+      <FilterDrawer
+        open={mobileFiltersOpen}
+        onClose={() => setMobileFiltersOpen(false)}
+        sections={filterSections}
+        activeFilters={activeFilters}
+        onChange={handleFilterChange}
+        onClear={clearAllFilters}
+        resultCount={attractions.length}
+      />
     </Layout>
   );
 }

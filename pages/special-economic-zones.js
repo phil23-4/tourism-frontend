@@ -138,18 +138,13 @@ export default function SpecialEconomicZones() {
       description="Explore Zimbabwe's Special Economic Zones and their investment opportunities"
     >
       {/* Hero Section */}
-      <div className="relative bg-neutral-900/50 backdrop-blur-sm border-b border-neutral-800">
-        <div className="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-5xl font-bold text-gray-100 mb-4">
-              Special Economic Zones
-            </h1>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Strategic investment hubs with attractive incentives and
+      <div className="rounded-[1.75rem] bg-[#f7f6f2] px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
+        <p className="eyebrow">Visit Zimbabwe</p>
+        <h1 className="display-sm mt-4 max-w-3xl">Special Economic Zones</h1>
+        <p className="mt-5 max-w-2xl text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
+          Strategic investment hubs with attractive incentives and
               world-class infrastructure
-            </p>
-          </div>
-        </div>
+        </p>
       </div>
 
       {/* Main Content */}
@@ -159,12 +154,12 @@ export default function SpecialEconomicZones() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="py-20"
+          className="pb-4"
         >
           {/* Overview Section */}
           <div className="mb-16">
-            <div className="prose prose-lg dark:prose-invert max-w-none">
-              <p className="text-gray-300 leading-relaxed">
+            <div className="prose prose-lg max-w-none">
+              <p className="text-ink-soft leading-relaxed">
                 Zimbabwe&apos;s Special Economic Zones (SEZs) are designated
                 areas that offer investors premium incentives, world-class
                 infrastructure, and streamlined administrative procedures. These
@@ -175,12 +170,12 @@ export default function SpecialEconomicZones() {
           </div>
 
           {/* Benefits Grid */}
-          <div className="py-16">
+          <div className="py-12">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-gray-200 mb-4">
+              <h2 className="text-4xl font-bold text-ink mb-4">
                 SEZ Benefits
               </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
+              <p className="text-ink-muted max-w-2xl mx-auto">
                 Exclusive advantages for investors in Special Economic Zones
               </p>
             </div>
@@ -189,28 +184,28 @@ export default function SpecialEconomicZones() {
               {sezBenefits.map((benefit) => (
                 <div
                   key={benefit.title}
-                  className="group bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 
-                           hover:bg-neutral-700 transition-all duration-300 
+                  className="group bg-white backdrop-blur-sm rounded-xl p-6 
+                           hover:bg-[#f1efe9] transition-all duration-300 
                            hover:shadow-xl hover:shadow-yellow-500/5 
-                           border border-transparent hover:border-yellow-500/10"
+                           border border-transparent hover:border-[#ebe8e1]"
                 >
-                  <benefit.icon className="h-8 w-8 text-yellow-500 mb-4" />
-                  <h3 className="text-xl font-bold text-gray-200 mb-2">
+                  <benefit.icon className="h-8 w-8 text-accent mb-4" />
+                  <h3 className="text-xl font-bold text-ink mb-2">
                     {benefit.title}
                   </h3>
-                  <p className="text-gray-400">{benefit.description}</p>
+                  <p className="text-ink-muted">{benefit.description}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* SEZ Locations */}
-          <div className="py-16">
+          <div className="py-12">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-gray-200 mb-4">
+              <h2 className="text-4xl font-bold text-ink mb-4">
                 Strategic Locations
               </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
+              <p className="text-ink-muted max-w-2xl mx-auto">
                 Discover our Special Economic Zones across Zimbabwe
               </p>
             </div>
@@ -219,10 +214,10 @@ export default function SpecialEconomicZones() {
               {sezLocations.map((location) => (
                 <div
                   key={location.name}
-                  className="group bg-neutral-800/50 backdrop-blur-sm rounded-xl overflow-hidden
-                           hover:bg-neutral-700 transition-all duration-300 
+                  className="group bg-white backdrop-blur-sm rounded-xl overflow-hidden
+                           hover:bg-[#f1efe9] transition-all duration-300 
                            hover:shadow-xl hover:shadow-yellow-500/5 
-                           border border-transparent hover:border-yellow-500/10"
+                           border border-transparent hover:border-[#ebe8e1]"
                 >
                   <div className="relative h-48">
                     <Image
@@ -234,10 +229,10 @@ export default function SpecialEconomicZones() {
                     />
                   </div>
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-200 mb-2">
+                    <h3 className="text-xl font-bold text-ink mb-2">
                       {location.name}
                     </h3>
-                    <p className="text-yellow-500 mb-4">
+                    <p className="text-accent mb-4">
                       {location.description}
                     </p>
                     <div className="space-y-2">
@@ -245,7 +240,7 @@ export default function SpecialEconomicZones() {
                         <span
                           key={item}
                           className="inline-block mr-2 px-3 py-1 text-sm 
-                                   bg-neutral-700/50 text-gray-300 rounded-full"
+                                   bg-[#f1efe9] text-ink-soft rounded-full"
                         >
                           {item}
                         </span>
@@ -258,12 +253,12 @@ export default function SpecialEconomicZones() {
           </div>
 
           {/* Add new Permits & Licenses Section */}
-          <div className="py-16">
+          <div className="py-12">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-gray-200 mb-4">
+              <h2 className="text-4xl font-bold text-ink mb-4">
                 SEZ Permits & Licenses
               </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
+              <p className="text-ink-muted max-w-2xl mx-auto">
                 Types of permits and licenses available for SEZ operations
               </p>
             </div>
@@ -272,17 +267,17 @@ export default function SpecialEconomicZones() {
               {sezPermits.map((permit) => (
                 <div
                   key={permit.title}
-                  className="bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6"
+                  className="bg-white backdrop-blur-sm rounded-xl p-6"
                 >
-                  <h3 className="text-xl font-bold text-yellow-500 mb-4">
+                  <h3 className="text-xl font-bold text-accent mb-4">
                     {permit.title}
                   </h3>
-                  <p className="text-gray-300 mb-4">{permit.description}</p>
+                  <p className="text-ink-soft mb-4">{permit.description}</p>
                   <ul className="space-y-2">
                     {permit.requirements.map((req, index) => (
                       <li
                         key={index}
-                        className="flex items-center text-gray-400"
+                        className="flex items-center text-ink-muted"
                       >
                         <span className="mr-2">•</span>
                         {req}
@@ -295,24 +290,24 @@ export default function SpecialEconomicZones() {
           </div>
 
           {/* Add Requirements Section */}
-          <div className="py-16">
+          <div className="py-12">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-gray-200 mb-4">
+              <h2 className="text-4xl font-bold text-ink mb-4">
                 Application Requirements
               </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
+              <p className="text-ink-muted max-w-2xl mx-auto">
                 Essential documentation needed for SEZ applications
               </p>
             </div>
 
-            <div className="bg-neutral-800/50 backdrop-blur-sm rounded-xl p-8">
+            <div className="bg-white backdrop-blur-sm rounded-xl p-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {sezRequirements.map((requirement, index) => (
                   <div key={index} className="flex items-start space-x-3">
-                    <span className="text-yellow-500 font-bold">
+                    <span className="text-accent font-bold">
                       #{index + 1}
                     </span>
-                    <span className="text-gray-300">{requirement}</span>
+                    <span className="text-ink-soft">{requirement}</span>
                   </div>
                 ))}
               </div>
@@ -320,37 +315,37 @@ export default function SpecialEconomicZones() {
           </div>
 
           {/* Add Incentives Section */}
-          <div className="py-16">
+          <div className="py-12">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-gray-200 mb-4">
+              <h2 className="text-4xl font-bold text-ink mb-4">
                 SEZ Incentives
               </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
+              <p className="text-ink-muted max-w-2xl mx-auto">
                 Comprehensive benefits package for SEZ investors
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6">
-                <h3 className="text-xl font-bold text-yellow-500 mb-4">
+              <div className="bg-white backdrop-blur-sm rounded-xl p-6">
+                <h3 className="text-xl font-bold text-accent mb-4">
                   Fiscal Incentives
                 </h3>
                 <ul className="space-y-3">
                   {sezIncentives.fiscal.map((incentive, index) => (
-                    <li key={index} className="flex items-center text-gray-300">
+                    <li key={index} className="flex items-center text-ink-soft">
                       <span className="mr-2">•</span>
                       {incentive}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6">
-                <h3 className="text-xl font-bold text-yellow-500 mb-4">
+              <div className="bg-white backdrop-blur-sm rounded-xl p-6">
+                <h3 className="text-xl font-bold text-accent mb-4">
                   Non-Fiscal Incentives
                 </h3>
                 <ul className="space-y-3">
                   {sezIncentives.nonFiscal.map((incentive, index) => (
-                    <li key={index} className="flex items-center text-gray-300">
+                    <li key={index} className="flex items-center text-ink-soft">
                       <span className="mr-2">•</span>
                       {incentive}
                     </li>
@@ -361,12 +356,12 @@ export default function SpecialEconomicZones() {
           </div>
 
           {/* Add Public SEZs Section */}
-          <div className="py-16">
+          <div className="py-12">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-gray-200 mb-4">
+              <h2 className="text-4xl font-bold text-ink mb-4">
                 Public Special Economic Zones
               </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
+              <p className="text-ink-muted max-w-2xl mx-auto">
                 Government-owned SEZs across Zimbabwe
               </p>
             </div>
@@ -375,24 +370,24 @@ export default function SpecialEconomicZones() {
               {publicSezs.map((sez) => (
                 <div
                   key={sez.name}
-                  className="bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6"
+                  className="bg-white backdrop-blur-sm rounded-xl p-6"
                 >
-                  <h3 className="text-lg font-bold text-yellow-500 mb-2">
+                  <h3 className="text-lg font-bold text-accent mb-2">
                     {sez.name}
                   </h3>
                   <div className="space-y-2 text-sm">
-                    <p className="text-gray-300">
-                      <span className="text-gray-400">Location:</span>{' '}
+                    <p className="text-ink-soft">
+                      <span className="text-ink-muted">Location:</span>{' '}
                       {sez.location}
                     </p>
-                    <p className="text-gray-300">
-                      <span className="text-gray-400">Focus:</span> {sez.focus}
+                    <p className="text-ink-soft">
+                      <span className="text-ink-muted">Focus:</span> {sez.focus}
                     </p>
                     <span
                       className={`inline-block px-3 py-1 rounded-full text-xs ${
                         sez.status === 'Operational'
                           ? 'bg-green-500/20 text-green-400'
-                          : 'bg-yellow-500/20 text-yellow-400'
+                          : 'bg-[#eef3ee] text-accent'
                       }`}
                     >
                       {sez.status}

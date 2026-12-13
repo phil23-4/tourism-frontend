@@ -1,0 +1,49 @@
+# Visit Zimbabwe — UI redesign
+
+A full light-canvas redesign inspired by [Wander](https://www.wander.com): editorial
+photography, Instrument Sans, pill controls, a central search entry point and a
+sticky enquiry card on detail pages.
+
+## Design language
+
+| Token | Value | Use |
+| --- | --- | --- |
+| Canvas | `#ffffff` / `#f7f6f2` | Page and warm editorial sections |
+| Ink | `#151515` | Headlines, primary buttons |
+| Muted ink | `#707070` | Supporting copy and metadata |
+| Accent | `#0e7a44` | Availability / booking actions |
+| Radius | `12–32px`, full pills | Photo cards, controls, sheets |
+| Type | Instrument Sans (400–700) | Display headlines, UI, body |
+
+Key patterns:
+
+- **Full-bleed hero** with centered display type and a floating two-field search pill.
+- **Photo cards with decision data below the image** (title, rating, region, price),
+  floating translucent badges, and a circular affordance instead of overlay copy.
+- **Detail pages** with a mosaic gallery, title/meta row, save/share pills, a sticky
+  sidebar card, and full-width enquiry section.
+- **Light, quiet forms** with warm surfaces, outlined fields and black/green pill CTAs.
+- **Minimal chrome**: translucent white nav, one search entry point, grouped menu.
+
+## Screens
+
+| Screen | Preview |
+| --- | --- |
+| Home (desktop) | ![Home desktop](home-desktop.jpg) |
+| Home (mobile) | ![Home mobile](home-mobile.jpg) |
+| Attractions listing | ![Attractions](attractions-desktop.jpg) |
+| Tour detail | ![Tour detail](tour-detail-desktop.jpg) |
+| Meet in Zimbabwe | ![Meet in Zimbabwe](meet-in-zim-desktop.jpg) |
+| Contact | ![Contact](contact-desktop.jpg) |
+| About | ![About](about-desktop.jpg) |
+| Sign in | ![Sign in](login-desktop.jpg) |
+| Legal pages | ![Terms](terms-desktop.jpg) |
+
+## Verification
+
+- `npm run build` — succeeds (35 routes prerendered).
+- `npm run test` — 129 unit tests pass.
+- `npm run test:a11y` — all 23 checked routes pass.
+- `npm run test:smoke` — 20 routes pass, including `/api/search`.
+- `npm run test:bundle` — all pages within the 230 KB JS budget (largest 213 KB).
+- Visual checks at 1440 px and 390 px wide; no horizontal overflow.

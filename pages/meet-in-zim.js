@@ -1,430 +1,314 @@
-/* eslint-disable @next/next/no-img-element -- remote/arbitrary image sources; next/image needs allow-listed domains and known dimensions */
-import { motion } from "framer-motion";
-import Layout from "../components/common/Layout/layout";
-import Seo from "../components/common/Seo";
-import HeroCarousel from "../components/common/Hero/HeroSlider";
-import SocialIcons from "../components/common/SocialIcons";
-import HeroHeader from "../components/common/Hero/HeroHeader";
-import Image from "next/image";
-import Information from "../components/tours/InformationCard";
-import Link from "next/link";
-import { ArrowRightIcon } from "@heroicons/react/24/outline";
-import ImageOverlayCard from "../components/home/cards/ImageOverlayCard";
+/* eslint-disable @next/next/no-img-element -- remote event imagery is hosted on Cloudinary */
+import Link from 'next/link';
+import Layout from '../components/common/Layout/layout';
+import Seo from '../components/common/Seo';
+import PlaceCard from '../components/common/PlaceCard';
+import {
+  ArrowUpRightIcon,
+  BuildingOffice2Icon,
+  GlobeAltIcon,
+  MapPinIcon,
+  SparklesIcon,
+  UserGroupIcon,
+} from '@heroicons/react/24/outline';
 
-const slides = [
-    {
-        type: 'video',
-        src: 'https://res.cloudinary.com/deqtri7ja/video/upload/v1744496832/Meet_In_Zim_q2sip6.mp4',
-        title: "Discover Zimbabwe's Hidden Treasures",
-        subtitle:
-            'Plan your perfect adventure with local experts and create memories that last a lifetime.',
-    },
-    {
-        type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner%2016:9/v1745069537/banner_immage_Little_Ruckomechi_s-scaled_oiehmr.jpg',
-        title: 'Experience Victoria Falls',
-        subtitle: 'Witness the power of one of the world&apos;s largest waterfalls',
-    },
-    {
-        type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner%2016:9/v1744552953/hicc_1_ps8uco.webp',
-        title: 'Explore Wildlife Safaris',
-        subtitle:
-            'Get up close with Africa&apos;s majestic wildlife in their natural habitat',
-    },
-    {
-        type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner%2016:9/v1744446813/great-zimbabwe_uhtbrd.jpg',
-        title: 'Discover Ancient History',
-        subtitle: 'Journey through time at the remarkable Great Zimbabwe ruins',
-    },
-];
-const headerData = {
-    title: 'Meet in Zimbabwe',
-    description: 'Your Ideal Meeting Place',
-    button: 'Learn More',
-    href: '#about-section',
-    altButton: 'Plan Your Event',
-    altHref: '/contact'
-}
+const HERO_IMAGE = '/images/events/event.jpg';
+
 const servicesData = [
-    {
-        name: 'Bid Assistance ',
-        description: 'We provide bidding assistance, for associations that want to bid for international conferences'
-    },
-    {
-        name: 'Destination Promotion',
-        description: 'One of our key mandate is to promote Zimbabwe as a MICE destination'
-    },
-    {
-        name: 'Conference Planning',
-        description: 'The division lobbies local chapter members to submit bids for MICE activities. The division spearheads the submission of bids for the conferences in which ZTA is an associate member'
-    },
-    {
-        name: 'Destinantion Expertise',
-        description: 'For MICE planners with little knowledge about destination Zimbabwe ZNCB provides: Planners’ guide Expertise on local tourism products and services. Facilitation of educational/site visits'
-    },
-    {
-        name: 'Incentive Travel',
-        description: 'Promote Zimbabwe as an Incentive travel destination'
-    },
-    {
-        name: 'Event Servicing',
-        description: 'The Division also offers a number of value added services on-site to complement an event.'
-    },
-]
+  {
+    name: 'Bid assistance',
+    description:
+      'Support for associations bidding to bring international conferences to Zimbabwe.',
+  },
+  {
+    name: 'Destination promotion',
+    description:
+      'We promote Zimbabwe as a meetings, incentives, conferences and exhibitions destination.',
+  },
+  {
+    name: 'Conference planning',
+    description:
+      'Lobbying, bid submissions and coordination for conferences where ZTA is an associate member.',
+  },
+  {
+    name: 'Destination expertise',
+    description:
+      'Planners’ guides, local product knowledge and facilitated site inspections.',
+  },
+  {
+    name: 'Incentive travel',
+    description:
+      'Ideas and partners for incentive programmes that reward and surprise.',
+  },
+  {
+    name: 'Event servicing',
+    description:
+      'On-site value-added services that complement your programme and delegates.',
+  },
+];
 
 const conferenceVenues = [
-    {
-        id: 1,
-        attractionName: 'Victoria Falls Rainbow Hotel',
-        description: 'Centrally located in the resort town of Victoria Falls.',
-        image:
-            'https://res.cloudinary.com/deqtri7ja/image/upload/v1745940585/Victoria-Falls-Rainbow-Hotel-835x467_yl0elo.jpg',
-        href: '/contact',
-    },
-    {
-        id: 2,
-        attractionName: 'Harare International Conference Centre',
-        description: 'An international convention centre with unequalled conferencing capacity and is the venue of choice in Zimbabwe and Southern Africa.',
-        image:
-            'https://res.cloudinary.com/deqtri7ja/image/upload/v1745943748/GOL1441-scaled_pwpmbp.jpg',
-        href: '/contact',
-    },
-    {
-        id: 3,
-        attractionName: 'Manna Resorts',
-        description: 'A reputable conference venue with accommodation, Teambuilding and sporting facilities as well as wildlife. ',
-        image:
-            'https://res.cloudinary.com/deqtri7ja/image/upload/v1745944142/Manna-Resorts-835x467_pitluh.jpg',
-        href: '/contact',
-    },
-
+  {
+    id: 1,
+    name: 'Victoria Falls Rainbow Hotel',
+    description: 'Centrally located in the resort town of Victoria Falls.',
+    image: '/images/events/conference.jpg',
+  },
+  {
+    id: 2,
+    name: 'Harare International Conference Centre',
+    description:
+      'An international convention centre with unrivalled conferencing capacity in Zimbabwe.',
+    image: '/images/events/event.jpg',
+  },
+  {
+    id: 3,
+    name: 'Manna Resorts',
+    description:
+      'Conference venue with accommodation, team-building, sport and wildlife.',
+    image: '/images/events/audience.jpg',
+  },
 ];
+
 const exhibitionVenues = [
-    {
-        id: 1,
-        attractionName: 'Harare Exhibition Park',
-        description: 'Centrally located in the resort town of Victoria Falls.',
-        image:
-            'https://res.cloudinary.com/deqtri7ja/image/upload/v1745947696/showandexh-1024x501_rivldi.png',
-        href: '/contact',
-    },
-    {
-        id: 2,
-        attractionName: ' Zimbabwe International Exhibition (ZIEC) Centre',
-        description: 'The venue offers an extensive exhibition centre which encompasses a 17-hectare site situated close to the city&apos;s central business district.',
-        image:
-            'https://res.cloudinary.com/deqtri7ja/image/upload/v1745945830/1024-about_a5pcgk.jpg',
-        href: '/contact',
-    },
-    {
-        id: 3,
-        attractionName: 'Sango Conference Centre',
-        description: 'Sango Conference Centre is a turnkey exhibition facility offering close to 180 sqm exhibition space which can comfortably house B2B exhibitions and desk shows',
-        image:
-            'https://res.cloudinary.com/deqtri7ja/image/upload/v1745947389/cresta_lodge-835x467_bqkrlj.jpg',
-        href: '/contact',
-    },
-
+  {
+    id: 1,
+    name: 'Harare Exhibition Park',
+    description: 'A central exhibition ground in the capital.',
+    image: '/images/events/audience.jpg',
+  },
+  {
+    id: 2,
+    name: 'Zimbabwe International Exhibition Centre',
+    description:
+      'A 17-hectare exhibition site close to Harare’s central business district.',
+    image: '/images/events/event.jpg',
+  },
+  {
+    id: 3,
+    name: 'Sango Conference Centre',
+    description:
+      'A turnkey exhibition facility with close to 180 sqm of flexible space.',
+    image: '/images/events/conference.jpg',
+  },
 ];
+
+function VenueCard({ venue, tag }) {
+  return (
+    <PlaceCard
+      href="/contact"
+      image={venue.image}
+      title={venue.name}
+      badge={tag}
+      summary={venue.description}
+      aspect="aspect-[4/3]"
+      className="group"
+    />
+  );
+}
 
 export default function MeetInZim() {
-    return (
-        <Layout isTransparent={true}>
-            <Seo
-                title="Meet in Zimbabwe"
-                description="Plan business events, conferences and incentive trips in Zimbabwe — venues, access and support for meeting planners."
-            />
-            <main>
-                {/* Hero Section */}
-                <section
-                    id="hero-section"
-                    className="relative h-screen flex items-center"
-                >
-                    <HeroCarousel slides={slides} />
-                    {/* Add social media icons */}
-                    <SocialIcons />
-                    <HeroHeader key={'hero=header'} title={headerData.title} fontSize="large" description={headerData.description} button={headerData.button} href={headerData.href} altButton={headerData.altButton} altHref={headerData.altHref} />
-                    <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-                        <motion.div
-                            animate={{ y: [0, 10, 0] }}
-                            transition={{ repeat: Infinity, duration: 2.5 }}
-                            className="text-white text-center"
-                        >
-                            <p className="text-sm font-medium mb-2">Scroll to explore</p>
-                            <svg
-                                className="w-6 h-6 mx-auto"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M19 14l-7 7m0 0l-7-7m7 7V3"
-                                />
-                            </svg>
-                        </motion.div>
-                    </div>
-                </section>
-                <section id="about-section" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <motion.div
+  return (
+    <Layout>
+      <Seo
+        title="Meet in Zimbabwe"
+        description="Plan business events, conferences and incentive trips in Zimbabwe — venues, access and support for meeting planners."
+      />
 
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
-                        className="text-white">
-                        <h2 className="text-gray-100 text-center text-4xl py-12 font-bold tracking-wide">Discover MICE Tourism</h2>
-                        <div className="mt-8 max-w-7xl">
+      <div className="pt-[72px]">
+        <section className="relative isolate flex min-h-[72vh] items-end overflow-hidden bg-ink text-white">
+          <img
+            src={HERO_IMAGE}
+            alt="Harare International Conference Centre"
+            className="absolute inset-0 -z-10 h-full w-full object-cover"
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = '/images/home/hero.jpg';
+            }}
+          />
+          <div
+            className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/55 to-black/35"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/20 to-transparent"
+            aria-hidden="true"
+          />
+          <div className="wrap flex w-full flex-col justify-end pb-14 pt-36 sm:pb-20">
+            <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[0.6875rem] font-semibold uppercase tracking-[0.16em] backdrop-blur-md">
+              <BuildingOffice2Icon className="h-3.5 w-3.5" aria-hidden="true" />
+              Business events
+            </p>
+            <h1 className="display mt-6 max-w-4xl text-white">Meet in Zimbabwe.</h1>
+            <p className="mt-5 max-w-xl text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
+              World-class venues, warm hospitality and a destination that gives
+              your delegates something to talk about long after the closing
+              session.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/contact" className="btn-white">
+                Plan your event
+                <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="#venues"
+                className="btn border border-white/30 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"
+              >
+                Explore venues
+              </Link>
+            </div>
+          </div>
+        </section>
 
-                            {/* Features */}
-                            <div className="max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
-                                {/* Grid */}
-                                <div className="lg:grid lg:grid-cols-12 lg:gap-16  lg:items-center">
+        <section className="section">
+          <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-20">
+            <div>
+              <p className="eyebrow">What we do</p>
+              <h2 className="display-sm mt-4 max-w-lg">
+                One team behind your event.
+              </h2>
+              <p className="mt-5 max-w-lg text-base leading-7 text-ink-soft">
+                The Zimbabwe National Convention Bureau promotes the country as a
+                business events destination — and works alongside planners to
+                make each event run smoothly, in the right environment, with
+                people who know the destination.
+              </p>
 
+              <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+                {[
+                  { icon: GlobeAltIcon, label: 'International bids' },
+                  { icon: BuildingOffice2Icon, label: 'Venue sourcing' },
+                  { icon: MapPinIcon, label: 'Site inspections' },
+                  { icon: UserGroupIcon, label: 'Delegate support' },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <li key={item.label} className="flex items-center gap-3 text-sm text-ink-soft">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f1efe9] text-ink">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      {item.label}
+                    </li>
+                  );
+                })}
+              </ul>
 
-                                    <div className="mt-5 sm:mt-10 lg:mt-0 lg:col-span-5">
-                                        <div className="space-y-6 sm:space-y-8">
-                                            {/* Title */}
-                                            <div className="space-y-2 md:space-y-4">
-                                                <h2 className="font-bold text-3xl lg:text-4xl text-gray-100">
-                                                    What We Do
-                                                </h2>
-                                                <p className="text-gray-300">
-                                                    The ZNCB&apos;s core business is to promote Zimbabwe as a business <span className="font-bold text-yellow-400">(MICE) tourism destination of choice</span> in Africa. The ZNCB will ensure that business events held in Zimbabwe are run smoothly in the right environment with a competent and professional staff complement ready to take care of the market needs.                                                </p>
-                                            </div>
-                                            {/* End Title */}
+              <Link href="/contact" className="btn-dark mt-8">
+                Talk to the convention bureau
+                <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
 
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              <img
+                className="aspect-[3/4] w-full rounded-2xl object-cover"
+                src="/images/events/conference.jpg"
+                alt="Zimbabwe conference setting"
+                loading="lazy"
+              />
+              <div className="grid gap-3 pt-8 sm:gap-4">
+                <img
+                  className="aspect-square w-full rounded-2xl object-cover"
+                  src="/images/events/audience.jpg"
+                  alt="Conference centre interior"
+                  loading="lazy"
+                />
+                <img
+                  className="aspect-[4/5] w-full rounded-2xl object-cover"
+                  src="/images/events/event.jpg"
+                  alt="Harare conference venue"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
 
-                                        </div>
-                                    </div>
-                                    {/* End Col */}
-                                    <div className="lg:col-span-7">
-                                        {/* Grid */}
-                                        <div className="grid grid-cols-12 gap-2 sm:gap-6 items-center lg:-translate-x-10">
-                                            <div className="col-span-4">
-                                                <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745322515/Meet-Zim-1-300x212_lxg7xx.png" alt="Features Image" />
-                                            </div>
-                                            {/* End Col */}
+        <section className="surface-warm section">
+          <div className="wrap">
+            <p className="eyebrow">Services</p>
+            <h2 className="display-sm mt-4 max-w-2xl">
+              Support from first bid to final session.
+            </h2>
 
-                                            <div className="col-span-3">
-                                                <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745324494/zitf-2025-logo-and-theme_juphyx.png" alt="Features Image" />
-                                            </div>
-                                            {/* End Col */}
+            <div className="mt-10 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+              {servicesData.map((service, index) => (
+                <div key={service.name} className="border-t border-black/10 pt-5">
+                  <p className="text-xs font-medium tabular-nums text-ink-muted">
+                    0{index + 1}
+                  </p>
+                  <h3 className="mt-2 text-lg font-medium tracking-[-0.02em]">
+                    {service.name}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-ink-soft">
+                    {service.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-                                            <div className="col-span-5">
-                                                <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745323974/Website-Banner-1600-x-700-px-25_apv7ia_shfsgw.jpg" alt="Features Image" />
-                                            </div>
-                                            {/* End Col */}
-                                        </div>
-                                        {/* End Grid */}
-                                    </div>
-                                    {/* End Col */}
-                                </div>
-                                {/* End Grid */}
+        <section id="venues" className="section scroll-mt-24">
+          <div className="wrap">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Venues</p>
+                <h2 className="display-sm mt-4">Conference venues.</h2>
+              </div>
+              <Link href="/contact" className="link-arrow">
+                Enquire about a venue
+                <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
 
-                            </div>
-                            {/* End Features */}
-                            {/* Features */}
-                            <div className="max-w-[85rem] px-4 sm:px-6 lg:px-8  mx-auto">
-                                {/* Grid */}
-                                <div className="mt-5 lg:mt-8 grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8">
-                                    <div className="col-span-1 mt-20">
-                                        <h2 className="font-bold text-2xl md:text-4xl text-gray-800 dark:text-gray-200">
-                                            What We Offer
-                                        </h2>
-                                        <p className="mt-2 md:mt-4 mb-4 text-gray-500 dark:text-gray-400">
-                                            Besides working with start-up enterprises as a partner for digitalization, we have built enterprise products for common pain points that we have encountered in various products and projects.
-                                        </p>
-                                    </div>
-                                    {/* End Col */}
+            <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {conferenceVenues.map((venue) => (
+                <VenueCard key={venue.id} venue={venue} tag="Conference" />
+              ))}
+            </div>
 
-                                    <div className="col-span-1 lg:col-span-2">
-                                        <div className="grid sm:grid-cols-4 gap-4 lg:gap-2">
-                                            <>
-                                                {/* Icon Block */}
+            <div className="mt-20 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Exhibitions</p>
+                <h2 className="display-sm mt-4">Exhibition spaces.</h2>
+              </div>
+              <Link href="/contact" className="link-arrow">
+                Enquire about a space
+                <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
 
-                                                <div className="group col-span-2 lg:col-span-1  p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
-                                                >
-                                                    <div className="grow">
-                                                        <h3 className="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
-                                                            {servicesData[0].name}
-                                                        </h3>
-                                                        <p className="text-sm text-gray-500 dark:text-gray-400">
-                                                            {servicesData[0].description}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                                <div className="group col-span-2 lg:col-span-1 p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
-                                                >
-                                                    <div className="grow">
-                                                        <h3 className="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
-                                                            {servicesData[1].name}
-                                                        </h3>
-                                                        <p className="text-sm text-gray-500 dark:text-gray-400">
-                                                            {servicesData[1].description}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                                <div className="group  col-span-2 lg:col-span-1 p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
-                                                >
-                                                    <div className="grow">
-                                                        <h3 className="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
-                                                            {servicesData[4].name}
-                                                        </h3>
-                                                        <p className="text-sm text-gray-500 dark:text-gray-400">
-                                                            {servicesData[4].description}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                                <div className="group col-span-2 lg:col-span-1 p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
-                                                >
-                                                    <div className="grow">
-                                                        <h3 className="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
-                                                            {servicesData[5].name}
-                                                        </h3>
-                                                        <p className="text-sm text-gray-500 dark:text-gray-400">
-                                                            {servicesData[5].description}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                                <div className="group col-span-2  p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
-                                                >
-                                                    <div className="grow">
-                                                        <h3 className="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
-                                                            {servicesData[2].name}
-                                                        </h3>
-                                                        <p className="text-sm text-gray-500 dark:text-gray-400">
-                                                            {servicesData[2].description}
-                                                        </p>
-                                                    </div>
-                                                </div>
+            <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {exhibitionVenues.map((venue) => (
+                <VenueCard key={venue.id} venue={venue} tag="Exhibition" />
+              ))}
+            </div>
+          </div>
+        </section>
 
-                                                <div className="group flex col-span-2  p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
-                                                >
-                                                    <div className="grow">
-                                                        <h3 className="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
-                                                            {servicesData[3].name}
-                                                        </h3>
-                                                        <p className="text-sm text-gray-500 dark:text-gray-400">
-                                                            {servicesData[3].description}
-                                                        </p>
-                                                    </div>
-                                                </div>
-
-
-
-                                                {/* End Icon Block */}
-                                            </>
-                                        </div>
-                                    </div>
-                                    {/* End Col */}
-                                </div>
-                                {/* End Grid */}
-
-                            </div>
-                            {/* End Features */}
-                            <div className="max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
-                                {/* Grid */}
-                                <div className="lg:grid lg:grid-cols-12 lg:gap-16  lg:items-center">
-
-
-                                    <div className="mt-5 sm:mt-10 lg:mt-0 lg:col-span-5">
-                                        <div className="space-y-6 sm:space-y-8">
-                                            {/* Title */}
-                                            <div className="space-y-2 md:space-y-4">
-                                                <h2 className="font-bold text-3xl lg:text-4xl text-gray-100">
-                                                    Venues
-                                                </h2>
-                                                <p className="text-gray-300">
-                                                    Zimabwe offers a diverse range of venues for <span className="font-bold"> Meetings, Incentives, Conferences, and Exhibitions (MICE) tourism</span>. From modern conference centers in bustling cities like Harare and Bulawayo to stunning resorts such as Victoria Falls, the country is equipped to host events of all sizes.  </p>
-                                            </div>
-                                            {/* End Title */}
-
-
-                                        </div>
-                                    </div>
-                                    {/* End Col */}
-                                    <div className="lg:col-span-7">
-                                        {/* Grid */}
-                                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-6 items-center lg:-translate-x-10">
-                                            <div className="col-span-2">
-                                                <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745322515/Meet-Zim-1-300x212_lxg7xx.png" alt="Features Image" />
-                                            </div>
-                                            {/* End Col */}
-                                            <div className="col-span-1">
-                                                <div className="flex flex-col gap-4">
-                                                    <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745324827/Conference-Centre-for-UNWTO-General-Assembly-2_waywu2.jpg" alt="Features Image" />
-                                                    <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745324904/harare-international_mgjcvb.jpg" alt="Features Image" />
-                                                </div>
-                                            </div> <div className="col-span-1">
-                                                <div className="flex flex-col gap-4">
-                                                    <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745324827/Conference-Centre-for-UNWTO-General-Assembly-2_waywu2.jpg" alt="Features Image" />
-                                                    <img className="rounded-xl" src="https://res.cloudinary.com/deqtri7ja/image/upload/v1745324904/harare-international_mgjcvb.jpg" alt="Features Image" />
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                        {/* End Grid */}
-                                    </div>
-                                    {/* End Col */}
-                                </div>
-                                {/* End Grid */}
-
-                                <div className="flex justify-between items-center">
-                                    <p className="text-gray-200 tracking-wide mt-12 text-lg lg:text-xl font-bold">
-                                        Conference Venues
-                                    </p>
-                                    <Link href="/contact" className="group px-8 py-4 mt-12  text-white text-sm hover:text-yellow-300 rounded-lg font-medium transition-all duration-300 flex items-center gap-2 overflow-hidden">
-                                            <span className="transform transition-transform duration-300 group-hover:translate-x-1">
-                                                Explore Venues
-                                            </span>
-                                            <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                                        </Link>
-                                </div>
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
-                                    {conferenceVenues.map((venue, index) => (
-                                        <ImageOverlayCard
-                                            key={venue.id || index}
-                                            item={venue}
-                                            index={index}
-                                            font="large"
-                                            tag={'Featured'}
-                                        />
-                                    ))}
-                                </div>
-                                <div className="flex justify-between items-center">
-                                    <p className="text-gray-200 tracking-wide mt-12 text-lg lg:text-xl font-bold">
-                                        Exhibition Venues
-                                    </p>
-                                    <Link href="/contact" className="group px-8 py-4 mt-12  text-white text-sm hover:text-yellow-300 rounded-lg font-medium transition-all duration-300 flex items-center gap-2 overflow-hidden">
-                                            <span className="transform transition-transform duration-300 group-hover:translate-x-1">
-                                                Explore Venues
-                                            </span>
-                                            <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                                        </Link>
-                                </div>
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
-                                    {exhibitionVenues.map((exhibition, index) => (
-                                        <ImageOverlayCard
-                                            key={exhibition.id || index}
-                                            item={exhibition}
-                                            index={index}
-                                            font="large"
-                                            tag={'Featured'}
-
-                                        />
-                                    ))}
-
-                                </div>
-                            </div>
-                        </div>
-                    </motion.div>
-
-                </section>
-
-            </main>
-        </Layout>)
-
+        <section className="bg-ink py-16 text-white sm:py-20">
+          <div className="wrap flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+            <div>
+              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/55">
+                Start planning
+              </p>
+              <h2 className="display-sm mt-4 max-w-xl text-white">
+                Bring your next event to Zimbabwe.
+              </h2>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Link href="/contact" className="btn-white">
+                Contact the bureau
+                <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link href="/getting-here" className="btn border border-white/25 text-white hover:bg-white/10">
+                Getting here
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
+    </Layout>
+  );
 }

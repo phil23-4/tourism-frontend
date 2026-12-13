@@ -1,24 +1,14 @@
 import Link from 'next/link';
-import PageTemplate from '../components/common/PageTemplate/PageTemplate';
+import LegalPage from '../components/common/LegalPage';
 
 export default function Privacy() {
   return (
-    <PageTemplate
+    <LegalPage
       title="Privacy Policy"
       description="What personal data Visit Zimbabwe collects, why we use it, who we share it with, how long we keep it and the rights you have."
     >
-      <div className="prose prose-lg dark:prose-invert max-w-none">
-        {/* Page header, matching the existing legal page layout */}
-        <div className="flex h-auto w-full flex-col items-center justify-center rounded-lg bg-gray-900 py-6 md:h-56">
-          <div className="flex flex-col items-center gap-y-3 px-6 py-5 text-center">
-            <h1 className="mb-0 text-4xl font-bold text-white md:text-6xl">
-              PRIVACY POLICY
-            </h1>
-            <p className="text-sm text-gray-300 sm:text-base">Last updated: 13 December 2026</p>
-          </div>
-        </div>
 
-        <div className="mt-10 space-y-10">
+        <div className="space-y-10">
           <p>
             This policy explains what personal data this Zimbabwe tourism website
             collects, why we use it and what you can do about it. It covers this
@@ -164,7 +154,6 @@ export default function Privacy() {
             </p>
           </section>
         </div>
-      </div>
-    </PageTemplate>
+    </LegalPage>
   );
 }

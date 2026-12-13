@@ -35,7 +35,7 @@ export default function FilterDrawer({
           leaveTo="opacity-0"
         >
           <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/40 backdrop-blur-sm"
             aria-hidden="true"
             onClick={onClose}
           />
@@ -51,16 +51,16 @@ export default function FilterDrawer({
             leaveFrom="translate-x-0"
             leaveTo="translate-x-full"
           >
-            <Dialog.Panel className="relative ml-auto flex h-full w-full max-w-xs flex-col bg-neutral-900 shadow-xl">
-              <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-4">
-                <Dialog.Title className="text-lg font-medium text-white">
+            <Dialog.Panel className="relative ml-auto flex h-full w-full max-w-sm flex-col bg-white shadow-2xl">
+              <div className="flex items-center justify-between border-b border-[#ebe8e1] px-5 py-5">
+                <Dialog.Title className="text-lg font-semibold tracking-tight text-ink">
                   Filters
                 </Dialog.Title>
                 <button
                   type="button"
                   autoFocus
                   onClick={onClose}
-                  className="-mr-2 flex h-10 w-10 items-center justify-center rounded-md text-gray-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
+                  className="icon-btn"
                 >
                   <span className="sr-only">Close filters</span>
                   <XMarkIcon className="h-6 w-6" aria-hidden="true" />
@@ -72,16 +72,16 @@ export default function FilterDrawer({
                   <Disclosure
                     as="div"
                     key={section.id}
-                    className="border-b border-neutral-800 py-4 last:border-0"
+                    className="border-b border-[#ebe8e1] py-4 last:border-0"
                     defaultOpen={false}
                   >
                     {({ open: isOpen }) => (
                       <>
-                        <Disclosure.Button className="flex w-full items-center justify-between py-2 text-left text-gray-200">
-                          <span className="font-medium text-white">
+                        <Disclosure.Button className="flex w-full items-center justify-between py-2 text-left text-ink">
+                          <span className="font-medium text-ink">
                             {section.name}
                           </span>
-                          <span className="ml-6 flex items-center text-yellow-500">
+                          <span className="ml-6 flex items-center text-ink-muted">
                             {isOpen ? (
                               <MinusIcon className="h-5 w-5" aria-hidden="true" />
                             ) : (
@@ -109,9 +109,9 @@ export default function FilterDrawer({
                                       event.target.checked
                                     )
                                   }
-                                  className="h-4 w-4 rounded border-gray-600 bg-neutral-800 text-yellow-500 focus:ring-yellow-500"
+                                  className="h-4 w-4 rounded border-[#cfcac1] text-ink focus:ring-ink"
                                 />
-                                <span className="ml-3 text-sm text-gray-300">
+                                <span className="ml-3 text-sm text-ink-soft">
                                   {option.label}
                                 </span>
                               </label>
@@ -124,19 +124,19 @@ export default function FilterDrawer({
                 ))}
               </div>
 
-              <div className="mt-auto border-t border-neutral-800 bg-neutral-900 p-4">
+              <div className="mt-auto border-t border-[#ebe8e1] bg-white p-4">
                 <div className="flex gap-2">
                   <button
                     type="button"
                     onClick={onClear}
-                    className="inline-flex items-center justify-center rounded-lg px-3 py-3 text-sm font-medium text-gray-300 hover:bg-white/10"
+                    className="btn-soft px-4 py-3"
                   >
                     Clear all
                   </button>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="flex-1 rounded-lg bg-yellow-400 px-4 py-3 text-sm font-semibold text-black hover:bg-yellow-300"
+                    className="btn-dark flex-1"
                   >
                     Show {resultCount}{' '}
                     {resultCount === 1 ? 'result' : 'results'}
