@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- remote/arbitrary image sources; next/image needs allow-listed domains and known dimensions */
 import { useMemo } from 'react';
-import Image from 'next/image';
+import PhotoGrid from '../common/PhotoGrid';
 import dynamic from 'next/dynamic';
 import ExperienceCard from '../common/ExperienceCard';
 
@@ -102,22 +102,10 @@ export default function AttractionDetails({ attraction }) {
                                 <h2 className="text-xl font-bold tracking-tight text-gray-300">
                                     Photo Gallery
                                 </h2>
-                                <div className="grid mt-12 grid-cols-1 md:grid-cols-2 gap-4">
-                                    {(attraction.images || []).map((image, index) => (
-                                        <div
-                                            key={index}
-                                            className="group block relative overflow-hidden rounded-lg"
-                                        >
-                                            <Image
-                                                className="w-full size-40 object-cover group-hover:scale-105 transition-all duration-300 rounded-2xl bg-neutral-800"
-                                                src={image.url}
-                                                alt={`Attraction Image ${index + 1}`}
-                                                width={500}
-                                                height={300}
-                                            />
-                                        </div>
-                                    ))}
-                                </div>
+                                <PhotoGrid
+                                    images={attraction.images || []}
+                                    title={attraction.attractionName || 'Attraction'}
+                                />
                             </div>
                         </div>
                     </div>

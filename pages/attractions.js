@@ -35,6 +35,9 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import TabNavigation from '../components/common/TabNav';
 import { isWithinDistance as isWithinDistanceKm } from '../lib/geo';
+import { parseListingQuery, toListingQuery } from '../lib/listing-query';
+
+const URL_FILTER_KEYS = ['category', 'region', 'rating', 'distance'];
 
 const sortOptions = [
   {
@@ -228,6 +231,7 @@ export default function Attractions({
   const [locationError, setLocationError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [layoutView, setLayoutView] = useState('grid');
+  const [urlReady, setUrlReady] = useState(false);
   const router = useRouter();
 
   // Deep-link from the homepage destination cards: /attractions?destination=<id>
@@ -240,6 +244,61 @@ export default function Attractions({
       }));
     }
   }, [destinationParam]);
+
+  // Restore filters, search, sort and page from a shared URL.
+  useEffect(() => {
+    if (!router.isReady || urlReady) return;
+
+    const parsed = parseListingQuery(router.query, URL_FILTER_KEYS);
+    if (Object.keys(parsed.filters).length > 0) setActiveFilters(parsed.filters);
+    if (parsed.searchQuery) setSearchQuery(parsed.searchQuery);
+    if (parsed.sort) setActiveSort(parsed.sort);
+    if (parsed.page > 1) setCurrentPage(parsed.page);
+    setUrlReady(true);
+  }, [router.isReady, router.query, urlReady]);
+
+  // Keep the URL shareable as the listing state changes.
+  useEffect(() => {
+    if (!urlReady) return;
+
+    const params = toListingQuery(
+      {
+        filters: activeFilters,
+        searchQuery,
+        sort: activeSort,
+        page: currentPage,
+      },
+      URL_FILTER_KEYS
+    );
+    const next = params.toString();
+    const current = window.location.search.replace(/^\?/, '');
+    if (next === current) return;
+
+    router.replace(
+      { pathname: router.pathname, query: Object.fromEntries(params) },
+      undefined,
+      { shallow: true, scroll: false }
+    );
+  }, [activeFilters, activeSort, searchQuery, currentPage, urlReady, router]);
+
+  // Browser Back/Forward should restore the state encoded in the URL.
+  useEffect(() => {
+    if (!urlReady) return undefined;
+
+    const onPopState = () => {
+      const parsed = parseListingQuery(
+        Object.fromEntries(new URLSearchParams(window.location.search)),
+        URL_FILTER_KEYS
+      );
+      setActiveFilters(parsed.filters);
+      setActiveSort(parsed.sort);
+      setSearchQuery(parsed.searchQuery);
+      setCurrentPage(parsed.page);
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [urlReady]);
 
   const applyFiltersAndSort = useCallback((attractions, filters, sort) => {
     let filteredAttractions = [...attractions];

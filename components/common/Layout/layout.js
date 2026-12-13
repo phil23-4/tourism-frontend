@@ -2,6 +2,7 @@
 import Head from 'next/head';
 import Navbar from '../Navbar/nav';
 import Footer from '../Footer/footer';
+import CookieConsent from '../CookieConsent';
 
 export default function Layout({
   children,
@@ -42,6 +43,7 @@ export default function Layout({
         </main>
         <Footer />
       </div>
+      <CookieConsent />
     </>
   );
 }

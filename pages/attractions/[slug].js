@@ -15,6 +15,8 @@ import AttractionGallery from '../../components/attractions/AttractionGallery';
 import AttractionHeader from '../../components/attractions/AttractionHeader';
 import AttractionDetails from '../../components/attractions/AttractionDetails';
 import Breadcrumbs from '../../components/common/BreadCrumbs';
+import SaveButton from '../../components/common/SaveButton';
+import ShareButton from '../../components/common/ShareButton';
 import Tours from '../../components/attractions/Tours/Tour';
 import Reviews from '../../components/attractions/Reviews/Review';
 import Recommendations from '../../components/attractions/Recommend/Recommendations';
@@ -200,6 +202,19 @@ function Attraction({ attraction, relatedAttractions }) {
           />
           {/* Attraction Header */}
           <AttractionHeader attraction={attraction} />
+          <div className="mx-auto mt-6 flex max-w-2xl flex-wrap justify-end gap-2 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
+            <SaveButton
+              item={{
+                type: 'attraction',
+                id: attraction.id,
+                title: attraction.attractionName,
+                subtitle: attraction.category || '',
+                url: `/attractions/${attraction.slug}`,
+                image: attraction.mainImage?.url || null,
+              }}
+            />
+            <ShareButton title={attraction.attractionName} />
+          </div>
           {/* Attraction Image gallery */}
           <AttractionGallery attraction={attraction} />
           {/* Attraction info */}

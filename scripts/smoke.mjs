@@ -28,6 +28,7 @@ const ROUTES = [
   { path: '/robots.txt', statuses: [200], contains: ['Sitemap:', 'Disallow: /api/'] },
   { path: '/sitemap.xml', statuses: [200], contains: ['<urlset', '/attractions/'] },
   { path: '/api/health', statuses: [200, 503], json: true },
+  { path: '/api/search?q=victoria', statuses: [200], contains: ['"attractions"'] },
   { path: '/api/session', statuses: [200] },
   { path: '/api/session/login', statuses: [405] },
   { path: '/api/csp-report', statuses: [405] },

@@ -1,5 +1,6 @@
-import { Fragment, useState, useEffect, useMemo, useRef } from 'react';
+import { Fragment, useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/router';
 import {
   FunnelIcon,
   ChevronDownIcon,
@@ -19,6 +20,9 @@ import Pagination from '../components/Pagination';
 import SearchBar from '../components/common/SearchBar';
 import FilterDrawer from '../components/common/FilterDrawer';
 import TourCard from '../components/tours/TourCards';
+import { parseListingQuery, toListingQuery } from '../lib/listing-query';
+
+const URL_FILTER_KEYS = ['category', 'duration', 'price', 'distance'];
 
 const sortOptions = [
   { name: 'Name', value: 'name:asc', current: false },
@@ -171,6 +175,7 @@ export default function Tours({ initialTours, categories = [] }) {
     [categories]
   );
 
+  const router = useRouter();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [tours, setTours] = useState(initialTours);
@@ -183,12 +188,67 @@ export default function Tours({ initialTours, categories = [] }) {
   const [userLocation, setUserLocation] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [isLocationSet, setIsLocationSet] = useState(false);
+  const [urlReady, setUrlReady] = useState(false);
 
   const hasActiveFilters = (filters) => {
     return Object.values(filters).some((filterGroup) =>
       Object.values(filterGroup || {}).some((value) => value)
     );
   };
+
+  // Restore filters, search, sort and page from a shared URL.
+  useEffect(() => {
+    if (!router.isReady || urlReady) return;
+
+    const parsed = parseListingQuery(router.query, URL_FILTER_KEYS);
+    if (Object.keys(parsed.filters).length > 0) setActiveFilters(parsed.filters);
+    if (parsed.searchQuery) setSearchQuery(parsed.searchQuery);
+    if (parsed.sort) setActiveSort(parsed.sort);
+    if (parsed.page > 1) setCurrentPage(parsed.page);
+    setUrlReady(true);
+  }, [router.isReady, router.query, urlReady]);
+
+  // Keep the URL shareable as the listing state changes.
+  useEffect(() => {
+    if (!urlReady) return;
+
+    const params = toListingQuery(
+      {
+        filters: activeFilters,
+        searchQuery,
+        sort: activeSort,
+        page: currentPage,
+      },
+      URL_FILTER_KEYS
+    );
+    const next = params.toString();
+    const current = window.location.search.replace(/^\?/, '');
+    if (next === current) return;
+
+    router.replace(
+      { pathname: router.pathname, query: Object.fromEntries(params) },
+      undefined,
+      { shallow: true, scroll: false }
+    );
+  }, [activeFilters, activeSort, searchQuery, currentPage, urlReady, router]);
+
+  useEffect(() => {
+    if (!urlReady) return undefined;
+
+    const onPopState = () => {
+      const parsed = parseListingQuery(
+        Object.fromEntries(new URLSearchParams(window.location.search)),
+        URL_FILTER_KEYS
+      );
+      setActiveFilters(parsed.filters);
+      setActiveSort(parsed.sort);
+      setSearchQuery(parsed.searchQuery);
+      setCurrentPage(parsed.page);
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [urlReady]);
 
   const getUserLocation = () => {
     setIsLoading(true);
@@ -296,7 +356,7 @@ export default function Tours({ initialTours, categories = [] }) {
     return items.slice(start, end);
   };
 
-  const applyFiltersAndSort = (tours, filters, sort, location = userLocation, query = searchQuery) => {
+  const applyFiltersAndSort = useCallback((tours, filters, sort, location = userLocation, query = searchQuery) => {
     let filteredTours = [...tours];
 
     // Apply filters
@@ -374,7 +434,29 @@ export default function Tours({ initialTours, categories = [] }) {
     }
 
     return filteredTours;
-  };
+  }, [userLocation, searchQuery]);
+
+  // Recompute results when the URL restores filters/search/sort on first load.
+  useEffect(() => {
+    if (!urlReady) return;
+    setTours(
+      applyFiltersAndSort(
+        initialTours,
+        activeFilters,
+        activeSort,
+        userLocation,
+        searchQuery
+      )
+    );
+  }, [
+    activeFilters,
+    activeSort,
+    searchQuery,
+    userLocation,
+    initialTours,
+    urlReady,
+    applyFiltersAndSort,
+  ]);
 
   const handlePageChange = (page) => {
     setCurrentPage(page);

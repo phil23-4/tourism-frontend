@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import Image from 'next/image';
+import PhotoGrid from '../common/PhotoGrid';
 import dynamic from 'next/dynamic';
 import { motion, AnimatePresence } from 'framer-motion';
 import Information from './InformationCard';
@@ -115,22 +115,7 @@ export default function TourDetails({ tour }) {
                 <h2 className="text-xl font-bold tracking-tight text-gray-300">
                   Photo Gallery
                 </h2>
-                <div className="grid mt-12 grid-cols-1 md:grid-cols-2 gap-4">
-                  {(tour.images || []).map((image, index) => (
-                    <div
-                      key={index}
-                      className="group block relative overflow-hidden rounded-lg"
-                    >
-                      <Image
-                        className="w-full size-40 object-cover group-hover:scale-105 transition-all duration-300 rounded-2xl bg-neutral-800"
-                        src={image.url}
-                        alt={`Tour Image ${index + 1}`}
-                        width={500}
-                        height={300}
-                      />
-                    </div>
-                  ))}
-                </div>
+                <PhotoGrid images={tour.images || []} title={tour.name || 'Tour'} />
               </div>
             </div>
           </div>

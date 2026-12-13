@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 import Layout from '../../components/common/Layout/layout';
 import Seo, { absoluteUrl, summarize } from '../../components/common/Seo';
 import Breadcrumbs from '../../components/common/BreadCrumbs';
+import SaveButton from '../../components/common/SaveButton';
+import ShareButton from '../../components/common/ShareButton';
 import TourDetailss from '../../components/tours/TourDetails';
 import AttractionGallery from '../../components/attractions/AttractionGallery';
 import TourHeader from '../../components/tours/TourHeader';
@@ -143,6 +145,19 @@ function TourDetails({ tour, attraction, relatedTours }) {
               reviews: tour.reviews,
             }}
           />
+          <div className="mx-auto mt-6 flex max-w-2xl flex-wrap justify-end gap-2 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
+            <SaveButton
+              item={{
+                type: 'tour',
+                id: tour.id,
+                title: tour.name,
+                subtitle: tour.category || '',
+                url: `/tours/${tour.slug}`,
+                image: tour.mainImage?.url || null,
+              }}
+            />
+            <ShareButton title={tour.name} />
+          </div>
           <AttractionGallery attraction={tour} />
           <TourDetailss tour={tour} />
 
