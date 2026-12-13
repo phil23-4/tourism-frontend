@@ -47,7 +47,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="name"
-                  className="block text-sm font-medium text-gray-700"
+                  className="block text-sm font-medium text-gray-200"
                 >
                   Name
                 </label>
@@ -66,7 +66,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-sm font-medium text-gray-700"
+                  className="block text-sm font-medium text-gray-200"
                 >
                   Email
                 </label>
@@ -85,7 +85,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="subject"
-                  className="block text-sm font-medium text-gray-700"
+                  className="block text-sm font-medium text-gray-200"
                 >
                   Subject
                 </label>
@@ -104,7 +104,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-sm font-medium text-gray-700"
+                  className="block text-sm font-medium text-gray-200"
                 >
                   Message
                 </label>
@@ -128,14 +128,23 @@ export default function Contact() {
                 {status === 'sending' ? 'Sending...' : 'Send Message'}
               </button>
 
-              {status === 'success' && (
-                <p className="text-green-600">Message sent successfully!</p>
-              )}
-              {status === 'error' && (
-                <p className="text-red-600">
-                  Error sending message. Please try again.
-                </p>
-              )}
+              <p
+                role="status"
+                aria-live="polite"
+                className={
+                  status === 'success'
+                    ? 'text-sm text-green-400'
+                    : status === 'error'
+                    ? 'text-sm text-red-400'
+                    : 'sr-only'
+                }
+              >
+                {status === 'success'
+                  ? 'Message sent successfully. We will reply by email.'
+                  : status === 'error'
+                  ? 'Error sending message. Please try again or email info@zimbabwetourism.net.'
+                  : ''}
+              </p>
             </form>
           </div>
 

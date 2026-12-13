@@ -6,8 +6,39 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 // initial bundle. See components/tours/TourDetails.js.
 export default function TourMapSection({ tour, bounds }) {
   const [selectedLocation, setSelectedLocation] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const token = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
+  const meetingPoint = tour?.locations?.[0];
+  const coordinates = meetingPoint?.coordinates;
 
-  if (!tour?.locations?.[0]?.coordinates) return null;
+  if (!token || failed || !coordinates) {
+    const address = meetingPoint?.description || meetingPoint?.address;
+    const mapsHref = coordinates
+      ? `https://www.google.com/maps/search/?api=1&query=${coordinates[1]},${coordinates[0]}`
+      : address
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+      : null;
+
+    return (
+      <div className="mt-6 rounded-2xl border border-neutral-800 bg-neutral-900 p-6">
+        <h3 className="text-base font-semibold text-gray-100">Meeting point</h3>
+        <p className="mt-2 text-sm text-gray-400">
+          {address || 'Meeting details will be confirmed with your guide.'}
+        </p>
+        {mapsHref && (
+          <a
+            href={mapsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-4 py-2 text-sm font-medium text-black hover:bg-yellow-300"
+          >
+            Open in Google Maps
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="mt-6">
@@ -23,13 +54,12 @@ export default function TourMapSection({ tour, bounds }) {
                       borderRadius: '1rem',
                     }}
                     mapStyle="mapbox://styles/philfrancis-map/cm7pdfg9d005h01s85m6x2sq2"
-                    mapboxAccessToken={
-                      process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN
-                    }
+                    mapboxAccessToken={token}
+                    onError={() => setFailed(true)}
                     fitBounds={bounds}
                     fitBoundsOptions={{ padding: 20 }}
                   >
-                    {tour.locations.map((location, index) => (
+                    {(tour.locations || []).filter((location) => location.coordinates).map((location, index) => (
                       <Marker
                         key={index}
                         longitude={location.coordinates[0]}

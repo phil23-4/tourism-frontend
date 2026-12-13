@@ -6,17 +6,52 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 // initial bundle. See components/attractions/AttractionDetails.js.
 export default function AttractionMapSection({ attraction, bounds }) {
   const [selectedLocation, setSelectedLocation] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const token = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
+  const coordinates = attraction?.location?.coordinates;
+  const center =
+    (attraction?.highlightSpots || []).find((spot) =>
+      Array.isArray(spot.coordinates)
+    )?.coordinates || coordinates;
+  const address = attraction?.location?.address;
+  const mapsHref = coordinates
+    ? `https://www.google.com/maps/search/?api=1&query=${coordinates[1]},${coordinates[0]}`
+    : address
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+    : null;
 
-  const center = attraction?.highlightSpots?.[0] || attraction?.location;
-
-  if (!center?.coordinates) return null;
+  if (!token || failed || !center) {
+    return (
+      <div className="mt-6 rounded-2xl border border-neutral-800 bg-neutral-900 p-6">
+        <h3 className="text-base font-semibold text-gray-100">Location</h3>
+        <p className="mt-2 text-sm text-gray-400">
+          {address || attraction?.destination?.name || 'Zimbabwe'}
+        </p>
+        {mapsHref ? (
+          <a
+            href={mapsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-4 py-2 text-sm font-medium text-black hover:bg-yellow-300"
+          >
+            Open in Google Maps
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        ) : (
+          <p className="mt-2 text-sm text-gray-500">
+            A map is not available for this location yet.
+          </p>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="mt-6">
                                     <Map
                                         initialViewState={{
-                                            longitude: (attraction.highlightSpots?.[0] || attraction.location).coordinates[0],
-                                            latitude: (attraction.highlightSpots?.[0] || attraction.location).coordinates[1],
+                                            longitude: center[0],
+                                            latitude: center[1],
                                             zoom: 12,
                                         }}
                                         style={{
@@ -25,13 +60,12 @@ export default function AttractionMapSection({ attraction, bounds }) {
                                             borderRadius: '1rem',
                                         }}
                                         mapStyle="mapbox://styles/philfrancis-map/cm7pdfg9d005h01s85m6x2sq2"
-                                        mapboxAccessToken={
-                                            process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN
-                                        }
+                                        mapboxAccessToken={token}
+                                        onError={() => setFailed(true)}
                                         fitBounds={bounds}
                                         fitBoundsOptions={{ padding: 20 }}
                                     >
-                                        {(attraction.highlightSpots || []).map((location, index) => (
+                                        {(attraction.highlightSpots || []).filter((location) => location.coordinates).map((location, index) => (
                                             <Marker
                                                 key={index}
                                                 longitude={location.coordinates[0]}

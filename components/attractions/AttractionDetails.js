@@ -1,66 +1,8 @@
 /* eslint-disable @next/next/no-img-element -- remote/arbitrary image sources; next/image needs allow-listed domains and known dimensions */
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo } from 'react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
-import Information from '../tours/InformationCard';
 import ExperienceCard from '../common/ExperienceCard';
-import { ArrowRightIcon } from '@heroicons/react/24/outline';
-
-const amenitiesData = [
-    {
-        name: 'Free Cancellation',
-        description: 'Cancel up to 24 hours in advance for a full refund.',
-        icon: '/icons/svg/close-circle.svg',
-    },
-    {
-        name: 'Free Wi-Fi',
-        description: 'Stay connected with complimentary Wi-Fi access.',
-        icon: 'https://example.com/icon2.png',
-    },
-    {
-        name: 'Airport Transfer',
-        description: 'Convenient airport pickup and drop-off services.',
-
-        icon: 'https://example.com/icon3.png',
-    },
-    {
-        name: 'Photography',
-        description:
-            'Capture your memories with professional photography services.',
-        icon: 'https://example.com/icon4.png',
-    },
-    {
-        name: 'Local Snacks',
-        description: 'Enjoy complimentary local snacks during the tour.',
-        icon: 'https://example.com/icon5.png',
-    },
-    {
-        name: 'Guided Tours',
-        description: 'Expert local guides to enhance your experience.',
-        icon: 'https://example.com/icon6.png',
-    },
-];
-
-const addionalInfo = [
-    {
-        name: 'Not recommended for travelers with back problems and pregnant',
-    },
-    {
-        name: 'No heart problems or other serious medical conditions',
-    },
-    {
-        name: 'Travelers required to have a moderate physical fitness level',
-    },
-    {
-        name: 'Confirmation will be received at time of booking',
-    },
-    {
-        name: 'The minimum age specified to take part in the tour is 6 years to 50 years',
-    },
-    {
-        name: 'Children under 16 years of age must be accompanied by their parents or a known adult.',
-    },
-];
 
 const AttractionMapSection = dynamic(() => import('./AttractionMapSection'), {
     ssr: false,
@@ -73,20 +15,14 @@ const AttractionMapSection = dynamic(() => import('./AttractionMapSection'), {
 });
 
 export default function AttractionDetails({ attraction }) {
-    const [mapError, setMapError] = useState(false);
-    const [selectedSpot, setSelectedSpot] = useState(null);
-    const [viewState, setViewState] = useState({
-        longitude: attraction.location.coordinates[0],
-        latitude: attraction.location.coordinates[1],
-        zoom: 14,
-    });
-
-
     const bounds = useMemo(() => {
         const highlightSpots = attraction.highlightSpots || [];
         if (!highlightSpots.length) return null;
 
-        const coordinates = highlightSpots.map((loc) => loc.coordinates);
+        const coordinates = highlightSpots
+            .filter((loc) => Array.isArray(loc.coordinates))
+            .map((loc) => loc.coordinates);
+        if (!coordinates.length) return null;
         const lngs = coordinates.map((coord) => coord[0]);
         const lats = coordinates.map((coord) => coord[1]);
 
@@ -95,16 +31,6 @@ export default function AttractionDetails({ attraction }) {
             [Math.max(...lngs), Math.max(...lats)],
         ];
     }, [attraction.highlightSpots]);
-
-    useEffect(() => {
-        setSelectedSpot(null);
-        setMapError(false);
-        setViewState({
-            longitude: attraction.location.coordinates[0],
-            latitude: attraction.location.coordinates[1],
-            zoom: 14,
-        });
-    }, [attraction]);
 
     return (
         <div className="relative max-w-7xl overflow-hidden px-6 py-14 sm:py-16 lg:overflow-visible lg:px-8">
@@ -138,7 +64,7 @@ export default function AttractionDetails({ attraction }) {
                                     {(attraction.highlightSpots || []).map((location, index) => (
                                         <div key={location.name || index} className="group focus:outline-hidden  rounded-xl p-5 transition hover:bg-white/10 focus:bg-white/10">
                                             <div className="relative pt-[50%] sm:pt-[70%] rounded-xl overflow-hidden">
-                                                <img className="size-full absolute top-0 start-0  object-cover group-hover:scale-125 group-focus:scale-105 group-hover:grayscale transition-transform duration-500 ease-in-out rounded-xl" src={location.image[0]?.url || '/images/profile.jpg'} onError={(e) => {
+                                                <img className="size-full absolute top-0 start-0  object-cover group-hover:scale-125 group-focus:scale-105 group-hover:grayscale transition-transform duration-500 ease-in-out rounded-xl" src={location.image?.[0]?.url || '/images/profile.jpg'} onError={(e) => {
                                                     e.target.onerror = null; // Prevent infinite loop if fallback also fails
                                                     e.target.src = '/images/big_five.png'; // Set fallback image if the default fails
                                                 }} alt={location.name} />
@@ -154,10 +80,6 @@ export default function AttractionDetails({ attraction }) {
                                                 <p className="mt-3 text-gray-800 dark:text-neutral-200 line-clamp-3">
                                                     {location.description}
                                                 </p>
-                                                <div className="flex mt-5 gap-x-1 items-center cursor-pointer text-white group-hover:text-yellow-500 mb-4 font-medium">
-                                                    <span className="mr-2">Explore Spot</span>
-                                                    <ArrowRightIcon className="w-4 h-4 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                                                </div>
                                             </div>
                                         </div>
 
@@ -166,19 +88,6 @@ export default function AttractionDetails({ attraction }) {
 
                                 {/* End Timeline */}
                             </div>
-
-                            {/* Amenities Section */}
-                            <div className="mt-4  border-b pb-12 border-gray-700">
-                                <h2 className="text-xl font-bold tracking-tight text-gray-300">
-                                    Amenities
-                                </h2>
-                                <div className="grid grid-cols-1 lg:grid-cols-2 mt-6 gap-4">
-                                    {amenitiesData.map((amenity, index) => (
-                                        <Information key={amenity.name || index} index={index} item={amenity} />
-                                    ))}
-                                </div>
-                            </div>
-
 
                             {/* Map Section */}
                             <div className="mt-4 border-b pb-12 border-gray-700">
@@ -262,24 +171,7 @@ export default function AttractionDetails({ attraction }) {
                         </div>
                     </div>
                 </div>
-                {/* Additional Information Section */}
-                <div className="-mt-4 lg:-mt-2 lg:col-span-2">
-                    <div className="text-base/7 text-gray-200">
-                        <h2 className="text-2xl font-bold tracking-tight text-gray-300">
-                            Additional Information
-                        </h2>
-                        <div className="grid grid-cols-1 lg:grid-cols-2 mt-6 gap-4">
-                            {addionalInfo.map((info, index) => (
-                                <Information
-                                    key={info.name || index}
-                                    index={index}
-                                    item={{ name: info.name, description: '' }}
-                                />
-                            ))}
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
-    )
+    );
 }

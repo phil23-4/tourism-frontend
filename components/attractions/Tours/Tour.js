@@ -129,8 +129,7 @@ export default function Tours({ tours = [], attraction }) {
                       )}
                     </div>
                   </div>
-                  <Link href={`/tours/${tour.slug}`}>
-                    <a className="inline-flex items-center px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-black font-medium rounded-lg transition-colors">
+                  <Link href={`/tours/${tour.slug}`} className="inline-flex items-center px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-black font-medium rounded-lg transition-colors">
                       Explore Now
                       <svg
                         className="w-4 h-4 ml-2"
@@ -143,8 +142,7 @@ export default function Tours({ tours = [], attraction }) {
                           clipRule="evenodd"
                         />
                       </svg>
-                    </a>
-                  </Link>
+                    </Link>
                 </div>
               </div>
             </div>

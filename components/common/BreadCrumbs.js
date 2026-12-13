@@ -15,11 +15,9 @@ export default function items({
         {items.map((breadcrumb) => (
           <li key={breadcrumb.id}>
             <div className="flex items-center">
-              <Link href={breadcrumb.href}>
-                <a className="mr-2 text-sm font-medium text-gray-200">
+              <Link href={breadcrumb.href} className="mr-2 text-sm font-medium text-gray-200">
                   {breadcrumb.name}
-                </a>
-              </Link>
+                </Link>
               <svg
                 width={16}
                 height={20}
@@ -37,11 +35,9 @@ export default function items({
         {additionalItem && (
           <li>
             <div className="flex items-center">
-              <Link href={`/attractions/${additionalItem.slug}`}>
-                <a className="mr-2 text-sm font-medium text-gray-200">
+              <Link href={`/attractions/${additionalItem.slug}`} className="mr-2 text-sm font-medium text-gray-200">
                   {additionalItem.attractionName}
-                </a>
-              </Link>
+                </Link>
               <svg
                 width={16}
                 height={20}
@@ -59,11 +55,9 @@ export default function items({
         {additionalItem2 && (
           <li>
             <div className="flex items-center">
-              <Link href={`/tours`}>
-                <a className="mr-2 text-sm font-medium text-gray-200">
+              <Link href={`/tours`} className="mr-2 text-sm font-medium text-gray-200">
                   {additionalItem2}
-                </a>
-              </Link>
+                </Link>
               <svg
                 width={16}
                 height={20}

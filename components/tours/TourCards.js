@@ -3,21 +3,31 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
-import {
-  MapPinIcon,
-  ClockIcon,
-  CurrencyDollarIcon,
-  UserGroupIcon,
-  StarIcon,
-} from '@heroicons/react/24/solid';
+import { StarIcon } from '@heroicons/react/24/solid';
+
+const priceFormatter = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+});
+
+function formatPrice(value) {
+  const amount = Number(value);
+  return Number.isFinite(amount) && amount > 0
+    ? priceFormatter.format(amount)
+    : 'Price on request';
+}
 
 export default function TourCard({ experience, index }) {
   const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef(null);
 
-  const mediaCount = experience.images?.length || 0;
+  const title = experience.title || experience.name || 'Tour';
+  const media = experience.images || [];
+  const mediaCount = media.length;
+  const duration = Number(experience.duration);
+  const price = experience.priceDiscount ?? experience.price;
 
   const goToNextSlide = useCallback(() => {
     setCurrentMediaIndex((prev) => (prev === mediaCount - 1 ? 0 : prev + 1));
@@ -32,139 +42,119 @@ export default function TourCard({ experience, index }) {
     return () => video.removeEventListener('ended', goToNextSlide);
   }, [currentMediaIndex, goToNextSlide]);
 
-  const handleMuteToggle = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const handleMuteToggle = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
     setIsMuted((prev) => !prev);
   };
-
-  const handleMouseEnter = () => setIsHovered(true);
-  const handleMouseLeave = () => setIsHovered(false);
-  const handleFocus = () => setIsHovered(true);
 
   return (
     <AnimatePresence mode="wait">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ delay: index * 0.2 }}
-        className="group relative h-[350px] overflow-hidden rounded-2xl bg-neutral-800/50 backdrop-blur-sm"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onFocus={handleFocus}
-        role="article"
-        tabIndex={0}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.15 }}
+        className="group relative h-[380px] overflow-hidden rounded-2xl bg-neutral-800/50 backdrop-blur-sm"
       >
         <div className="absolute inset-0">
-          {/* Featured Tag */}
-          <div className="absolute top-6 left-6 z-30">
-            <div
-              className="flex items-center gap-2 bg-white backdrop-blur-sm px-3 py-1.5 rounded-lg"
-              role="banner"
-            >
-              <span className="text-xs flex font-medium text-black">
-                <StarIcon className="w-4 h-4 mr-1 text-yellow-700" />{' '}
-                {experience.ratingsAverage}
-              </span>
-            </div>
+          <div className="pointer-events-none absolute left-6 top-6 z-30 flex items-center gap-2 rounded-lg bg-white px-3 py-1.5">
+            <StarIcon className="h-4 w-4 text-yellow-700" aria-hidden="true" />
+            <span className="text-xs font-medium text-black">
+              {experience.ratingsAverage ?? 'New'}
+            </span>
           </div>
 
-          {/* Media Content */}
-          {(experience.images || []).map((item, idx) => (
+          {media.map((item, idx) => (
             <div
               key={idx}
               className={`absolute inset-0 transition-opacity duration-500 ${
-                idx === currentMediaIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                idx === currentMediaIndex ? 'z-10 opacity-100' : 'z-0 opacity-0'
               }`}
-              role="img"
-              aria-label={`Slide ${idx + 1} of ${experience.images?.length || 0}`}
             >
               {item.type === 'video' ? (
-                <div className="relative w-full h-full">
+                <div className="relative h-full w-full">
                   <video
                     ref={idx === currentMediaIndex ? videoRef : null}
                     key={`video-${idx}`}
                     autoPlay
-                    poster="https://res.cloudinary.com/deqtri7ja/image/upload/v1744503818/white-paper-texture-background_xhboec_reecnv.png"
+                    poster={item.poster || '/images/hero.svg'}
                     preload="none"
                     muted={isMuted}
                     playsInline
-                    className="w-full h-full object-cover"
-                    aria-label={`Video of ${experience.title}`}
+                    className="h-full w-full object-cover"
+                    aria-label={`Video of ${title}`}
                   >
                     <source src={item.url} type="video/mp4" />
-                    <track kind="captions" />
                   </video>
                   <button
-                    role="button"
                     onClick={handleMuteToggle}
-                    className="absolute top-6 right-6 z-80 p-2.5 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-sm transition-all focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2"
+                    className="absolute right-6 top-6 z-40 rounded-full bg-black/50 p-2.5 backdrop-blur-sm transition-all hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
                     aria-label={isMuted ? 'Unmute video' : 'Mute video'}
                     type="button"
                   >
-                    {isMuted ? (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5 text-white"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-5 w-5 text-white"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      {isMuted ? (
                         <path
                           fillRule="evenodd"
                           d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM12.293 7.293a1 1 0 011.414 0L15 8.586l1.293-1.293a1 1 0 111.414 1.414L16.414 10l1.293 1.293a1 1 0 01-1.414 1.414L15 11.414l-1.293 1.293a1 1 0 01-1.414-1.414L13.586 10l-1.293-1.293a1 1 0 010-1.414z"
                           clipRule="evenodd"
                         />
-                      </svg>
-                    ) : (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="h-5 w-5 text-white"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
+                      ) : (
                         <path
                           fillRule="evenodd"
                           d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z"
                           clipRule="evenodd"
                         />
-                      </svg>
-                    )}
+                      )}
+                    </svg>
                   </button>
                 </div>
               ) : (
                 <Image
                   src={item.url}
-                  alt={`${experience.name} ${idx + 1}`}
+                  alt={`${title} ${idx + 1}`}
                   fill
-                  style={{ objectFit: "cover" }}
+                  style={{ objectFit: 'cover' }}
                   className="transition-transform duration-700 group-hover:scale-110"
-                  priority={idx === 0}
                 />
               )}
             </div>
           ))}
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-black/90 z-20" />
+          <div className="absolute inset-0 z-20 bg-gradient-to-b from-transparent via-black/50 to-black/90" />
         </div>
 
-        {/* Carousel Controls */}
-        {isHovered && (
-          <div className="absolute top-1/2 left-0 right-0 flex justify-between px-4 z-40 -translate-y-1/2">
+        <Link
+          href={`/tours/${experience.slug}`}
+          className="absolute inset-0 z-20 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-yellow-400"
+          aria-label={`View ${title}`}
+        />
+
+        {mediaCount > 1 && (
+          <div className="absolute left-0 right-0 top-1/2 z-40 flex -translate-y-1/2 justify-between px-4 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 max-lg:opacity-100">
             <button
-              onClick={(e) => {
-                e.preventDefault();
+              type="button"
+              onClick={(event) => {
+                event.preventDefault();
                 setCurrentMediaIndex((prev) =>
-                  prev === 0 ? (experience.images?.length || 0) - 1 : prev - 1
+                  prev === 0 ? mediaCount - 1 : prev - 1
                 );
               }}
-              className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center backdrop-blur-sm transition-all"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-black/40 backdrop-blur-sm hover:bg-black/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
+              aria-label="Previous image"
             >
               <svg
-                className="w-6 h-6 text-white"
+                className="h-6 w-6 text-white"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
+                aria-hidden="true"
               >
                 <path
                   strokeLinecap="round"
@@ -175,17 +165,20 @@ export default function TourCard({ experience, index }) {
               </svg>
             </button>
             <button
-              onClick={(e) => {
-                e.preventDefault();
+              type="button"
+              onClick={(event) => {
+                event.preventDefault();
                 goToNextSlide();
               }}
-              className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center backdrop-blur-sm transition-all"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-black/40 backdrop-blur-sm hover:bg-black/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
+              aria-label="Next image"
             >
               <svg
-                className="w-6 h-6 text-white"
+                className="h-6 w-6 text-white"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
+                aria-hidden="true"
               >
                 <path
                   strokeLinecap="round"
@@ -198,64 +191,49 @@ export default function TourCard({ experience, index }) {
           </div>
         )}
 
-        {/* Content */}
-        <div className="absolute bottom-0 left-0 right-0 p-8 z-30">
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-4">
-              <h3 className="text-xl font-bold text-white">
-                {experience.name}
-              </h3>
-            </div>
-
-            <div className="space-y-4 text-xs">
-              {isHovered ? (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="grid grid-cols-2 gap-4"
-                >
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs font-medium text-gray-400">
-                      {experience.duration} Days
-                    </span>
-                    <span className="text-sm font-semibold text-yellow-500">
-                      ${(experience.priceDiscount ?? experience.price).toLocaleString()}
-                    </span>
-                  </div>
-                  <span className="text-xs font-medium text-gray-400">
-                    {experience.category}
-                  </span>
-                </motion.div>
-              ) : (
-                <p className="text-gray-300 text-sm">{experience.summary}</p>
-              )}
-            </div>
-            <Link href={`/tours/${experience.slug}`}>
-              <div className="flex items-center cursor-pointer text-gray-200 hover:text-yellow-500 mb-4 font-medium">
-                <span className="mr-2">Explore</span>
-                <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-              </div>
-            </Link>
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-30 p-6">
+          <h3 className="text-xl font-bold text-white">{title}</h3>
+          <p className="mt-2 line-clamp-2 text-sm text-gray-300">
+            {experience.summary}
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-300">
+            <span>
+              {Number.isFinite(duration) && duration > 0
+                ? `${duration} ${duration === 1 ? 'day' : 'days'}`
+                : 'Duration on request'}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className="text-sm font-semibold text-yellow-400">
+              {formatPrice(price)}
+            </span>
+            {experience.category && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>{experience.category}</span>
+              </>
+            )}
           </div>
+          <span className="mt-4 inline-flex items-center font-medium text-gray-100 group-hover:text-yellow-400">
+            Explore
+            <ArrowRightIcon className="ml-2 h-5 w-5 rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
+          </span>
         </div>
 
-        {/* Carousel Indicators */}
-        {isHovered && (
-          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-3 z-50">
-            {(experience.images || []).map((_, idx) => (
+        {mediaCount > 1 && (
+          <div className="absolute bottom-6 left-1/2 z-40 flex -translate-x-1/2 gap-2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 max-lg:opacity-100">
+            {media.map((_, idx) => (
               <button
                 key={idx}
-                onClick={(e) => {
-                  e.preventDefault();
+                type="button"
+                onClick={(event) => {
+                  event.preventDefault();
                   setCurrentMediaIndex(idx);
                 }}
-                className={`h-2 rounded-full transition-all duration-300 
-                  ${
-                    idx === currentMediaIndex
-                      ? 'w-8 bg-yellow-400'
-                      : 'w-2 bg-white hover:bg-yellow-400/50'
-                  }`}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  idx === currentMediaIndex
+                    ? 'w-8 bg-yellow-400'
+                    : 'w-2 bg-white hover:bg-yellow-400/50'
+                }`}
                 aria-label={`Go to slide ${idx + 1}`}
               />
             ))}

@@ -7,10 +7,25 @@ export default function SearchBar({
   placeholder,
   query,
   onClear,
+  label = 'Search',
 }) {
   const [isFocused, setIsFocused] = useState(false);
+  const [shortcut, setShortcut] = useState('Ctrl');
   const inputRef = useRef(null);
   const searchTimeout = useRef(null);
+
+  // Detect the platform after mount so server and client markup match.
+  useEffect(() => {
+    if (/mac/i.test(window.navigator.platform)) setShortcut('⌘');
+  }, []);
+
+  const handleClear = () => {
+    if (searchTimeout.current) {
+      clearTimeout(searchTimeout.current);
+      searchTimeout.current = null;
+    }
+    onClear();
+  };
 
   // Handle input changes with debouncing
   const handleInputChange = (e) => {
@@ -64,12 +79,12 @@ export default function SearchBar({
           placeholder={placeholder}
           className="w-full bg-transparent pl-12 pr-12 py-3 text-gray-200 
           focus:outline-none focus:ring-0 text-base"
-          aria-label="Search attractions"
+          aria-label={label}
         />
 
         {query && (
           <button
-            onClick={onClear}
+            onClick={handleClear}
             className="absolute right-4 p-1 text-gray-400 hover:text-gray-200 
               transition-colors rounded-full hover:bg-neutral-700"
             aria-label="Clear search"
@@ -84,10 +99,7 @@ export default function SearchBar({
         {!query && !isFocused && (
           <span className="hidden sm:flex items-center gap-1 text-xs text-gray-500">
             <kbd className="px-1.5 py-0.5 bg-neutral-700 rounded-md">
-              {typeof window !== 'undefined' &&
-              window.navigator.platform.toLowerCase().includes('mac')
-                ? '⌘'
-                : 'Ctrl'}
+              {shortcut}
             </kbd>
             <kbd className="px-1.5 py-0.5 bg-neutral-700 rounded-md">K</kbd>
           </span>

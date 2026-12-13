@@ -12,7 +12,7 @@ export default function AttractionHeader({ attraction }) {
          <div className="flex items-center mt-4">
            <MapPinIcon className="h-6 w-6 text-gray-300" />
            <span className="ml-2 text-sm lg:text-xl font-medium text-gray-300  pr-3">
-             {attraction.location.address}
+             {attraction.location?.address || attraction.destination?.name || 'Zimbabwe'}
            </span>
            <div className="h-6 w-6 text-gray-300 ml-2">
            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="size-6">

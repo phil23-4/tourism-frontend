@@ -11,8 +11,7 @@ export default function Footer() {
         {/* Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 mb-10">
           <div className="col-span-full lg:col-span-1">
-            <Link href="/">
-              <a className="inline-block mb-6" aria-label="Visit Zimbabwe">
+            <Link href="/" className="inline-block mb-6" aria-label="Visit Zimbabwe">
                 <span className="sr-only">Visit Zimbabwe</span>
                 <Image
                   src={logo}
@@ -23,8 +22,7 @@ export default function Footer() {
                   blurDataURL="data:image/png;base64, iVBORwKGgoAAAANSUhEUgAAAMAAAADA..."
                   placeholder="blur"
                 />
-              </a>
-            </Link>
+              </Link>
             <p className="text-sm text-gray-400">
               Discover Zimbabwe&apos;s natural wonders, rich culture, and
               unforgettable experiences.
@@ -36,21 +34,15 @@ export default function Footer() {
               Explore
             </h4>
             <div className="mt-3 grid space-y-3 text-sm">
-              <Link href="/attractions">
-                <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
+              <Link href="/attractions" className="text-gray-400 hover:text-yellow-500 transition duration-300">
                   Attractions
-                </a>
-              </Link>
-              <Link href="/tours">
-                <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
+                </Link>
+              <Link href="/tours" className="text-gray-400 hover:text-yellow-500 transition duration-300">
                   Tours
-                </a>
-              </Link>
-              <Link href="/meet-in-zim">
-                <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
+                </Link>
+              <Link href="/meet-in-zim" className="text-gray-400 hover:text-yellow-500 transition duration-300">
                   Meet in Zim
-                </a>
-              </Link>
+                </Link>
             </div>
           </div>
 
@@ -59,26 +51,18 @@ export default function Footer() {
               Plan Your Trip
             </h4>
             <div className="mt-3 grid space-y-3 text-sm">
-              <Link href="/getting-here">
-                <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
+              <Link href="/getting-here" className="text-gray-400 hover:text-yellow-500 transition duration-300">
                   Getting Here
-                </a>
-              </Link>
-              <Link href="/practical-information">
-                <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
+                </Link>
+              <Link href="/practical-information" className="text-gray-400 hover:text-yellow-500 transition duration-300">
                   Practical Info
-                </a>
-              </Link>
-              <Link href="/visa-information">
-                <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
+                </Link>
+              <Link href="/visa-information" className="text-gray-400 hover:text-yellow-500 transition duration-300">
                   Visa Information
-                </a>
-              </Link>
-              <Link href="/weather">
-                <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
+                </Link>
+              <Link href="/weather" className="text-gray-400 hover:text-yellow-500 transition duration-300">
                   Weather Guide
-                </a>
-              </Link>
+                </Link>
             </div>
           </div>
 
@@ -87,26 +71,18 @@ export default function Footer() {
               About
             </h4>
             <div className="mt-3 grid space-y-3 text-sm">
-              <Link href="/about">
-                <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
+              <Link href="/about" className="text-gray-400 hover:text-yellow-500 transition duration-300">
                   About Zimbabwe
-                </a>
-              </Link>
-              <Link href="/why-invest">
-                <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
+                </Link>
+              <Link href="/why-invest" className="text-gray-400 hover:text-yellow-500 transition duration-300">
                   Why Invest
-                </a>
-              </Link>
-              <Link href="/special-economic-zones">
-                <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
+                </Link>
+              <Link href="/special-economic-zones" className="text-gray-400 hover:text-yellow-500 transition duration-300">
                   Economic Zones
-                </a>
-              </Link>
-              <Link href="/contact">
-                <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
+                </Link>
+              <Link href="/contact" className="text-gray-400 hover:text-yellow-500 transition duration-300">
                   Contact Us
-                </a>
-              </Link>
+                </Link>
             </div>
           </div>
 
@@ -124,21 +100,15 @@ export default function Footer() {
         {/* Bottom section */}
         <div className="pt-8 mt-8 border-t border-gray-800 sm:flex sm:items-center sm:justify-between">
           <div className="flex items-center space-x-4">
-            <Link href="/terms">
-              <a className="text-sm text-gray-400 hover:text-yellow-500 transition duration-300">
+            <Link href="/terms" className="text-sm text-gray-400 hover:text-yellow-500 transition duration-300">
                 Terms
-              </a>
-            </Link>
-            <Link href="/privacy">
-              <a className="text-sm text-gray-400 hover:text-yellow-500 transition duration-300">
+              </Link>
+            <Link href="/privacy" className="text-sm text-gray-400 hover:text-yellow-500 transition duration-300">
                 Privacy
-              </a>
-            </Link>
-            <Link href="/cookies">
-              <a className="text-sm text-gray-400 hover:text-yellow-500 transition duration-300">
+              </Link>
+            <Link href="/cookies" className="text-sm text-gray-400 hover:text-yellow-500 transition duration-300">
                 Cookies
-              </a>
-            </Link>
+              </Link>
           </div>
 
           <div className="flex mt-4 space-x-6 sm:mt-0">

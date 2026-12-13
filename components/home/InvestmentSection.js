@@ -16,7 +16,7 @@ const investmentInfoSlides = [
     description:
       'This is where you wish to start a private business in Zimbabwe. You can own 100% of your business to get your investment off the ground. The license is issued by the Zimbabwe Investment Development Agency (ZIDA).',
     image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744503818/white-paper-texture-background_xhboec_reecnv.png',
+      '/images/topography.svg',
     href: 'https://zidainvest.com/general-investment-license/',
   },
   {
@@ -26,7 +26,7 @@ const investmentInfoSlides = [
     description:
       'This is where you wish to partner with the Government, a local authority, or a state-owned enterprise to run a business. You can own 100% of your business to get your investment off the ground. The license is issued by the Zimbabwe Investment Development Agency (ZIDA).',
     image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744503818/white-paper-texture-background_xhboec_reecnv.png',
+      '/images/topography.svg',
     href: 'https://zidainvest.com/public-private-partnerships/',
   },
   {
@@ -36,7 +36,7 @@ const investmentInfoSlides = [
     description:
       'ZIDA designates and regulates Special Economic Zones (SEZs). You can apply to develop an SEZ, operate an SEZ, or run a business in an SEZ. The SEZ license is issued by the Zimbabwe Investment Development Agency (ZIDA).',
     image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744503818/white-paper-texture-background_xhboec_reecnv.png',
+      '/images/topography.svg',
     href: 'https://zidainvest.com/special-economic-zone/',
   },
 ];
@@ -47,7 +47,7 @@ const investmentInfo = [
     title: 'Why Invest in Zimbabwe?',
     subtitle: 'Five Reasons to Invest',
     image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744503818/white-paper-texture-background_xhboec_reecnv.png',
+      '/images/topography.svg',
     href: 'https://zidainvest.com/why-zimbabwe/',
   },
   {
@@ -55,7 +55,7 @@ const investmentInfo = [
     title: 'Starting a Business',
     subtitle: 'How to Invest',
     image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744503818/white-paper-texture-background_xhboec_reecnv.png',
+      '/images/topography.svg',
     href: 'https://zidainvest.com/establishing-a-business/',
   },
   {
@@ -63,7 +63,7 @@ const investmentInfo = [
     title: 'Explore Key Sectors',
     subtitle: 'Investment Opportunities',
     image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744503818/white-paper-texture-background_xhboec_reecnv.png',
+      '/images/topography.svg',
     href: 'https://zidainvest.com/key-sectors/',
   },
 
@@ -72,7 +72,7 @@ const investmentInfo = [
     title: 'Advice & information',
     subtitle: 'Investors Services',
     image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744503818/white-paper-texture-background_xhboec_reecnv.png',
+      '/images/topography.svg',
     href: 'https://zidainvest.com/investor-services/',
   },
 ];
@@ -166,16 +166,12 @@ export default function Investment() {
                 <p className="text-gray-200 mt-4">
                   {investmentInfoSlides[currentSlide].description}
                 </p>
-                <Link href={investmentInfoSlides[currentSlide].href} passHref>
-                  <a
-                    target="_blank"
+                <Link href={investmentInfoSlides[currentSlide].href} passHref target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center mt-6 text-yellow-400 hover:text-yellow-300 transition-colors mx-auto lg:mx-0"
-                  >
+                    className="inline-flex items-center mt-6 text-yellow-400 hover:text-yellow-300 transition-colors mx-auto lg:mx-0">
                     <span className="mr-2">Learn More</span>
                     <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                  </a>
-                </Link>
+                  </Link>
 
                 {/* Centered Indicators */}
                 <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-3">
@@ -232,16 +228,12 @@ export default function Investment() {
                 {item.subtitle}
               </span>
               <h3 className="text-gray-200 text-lg py-2">{item.title}</h3>
-              <Link href={item.href} passHref>
-                <a
-                  target="_blank"
+              <Link href={item.href} passHref target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex gap-2 items-center text-xs group-hover:text-sm text-white group-hover:text-yellow-300 font-medium"
-                >
+                  className="inline-flex gap-2 items-center text-xs group-hover:text-sm text-white group-hover:text-yellow-300 font-medium">
                   More Info
                   <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                </a>
-              </Link>
+                </Link>
             </div>
           </motion.div>
         ))}

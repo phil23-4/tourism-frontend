@@ -27,22 +27,18 @@ export default function HeroHeader({ title, description, href, button, altButton
                 <div className="flex flex-wrap gap-4 justify-start">
                     {' '}
                     {/* Added justify-start */}
-                    <Link href={href}>
-                        <a className="group px-8 py-4 bg-yellow-300 text-black rounded-lg font-medium hover:bg-yellow-200 transition-all duration-300 flex items-center gap-2 overflow-hidden">
+                    <Link href={href} className="group px-8 py-4 bg-yellow-300 text-black rounded-lg font-medium hover:bg-yellow-200 transition-all duration-300 flex items-center gap-2 overflow-hidden">
                             <span className="transform transition-transform duration-300 group-hover:translate-x-1">
                                 {button}
                             </span>
                             <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                        </a>
-                    </Link>
-                    <Link href={altHref}>
-                        <a className="group px-8 py-4 border-2 border-yellow-300 text-yellow-300 rounded-lg font-medium hover:bg-yellow-200 hover:border-yellow-200 hover:text-black transition-all duration-300 flex items-center gap-2 overflow-hidden">
+                        </Link>
+                    <Link href={altHref} className="group px-8 py-4 border-2 border-yellow-300 text-yellow-300 rounded-lg font-medium hover:bg-yellow-200 hover:border-yellow-200 hover:text-black transition-all duration-300 flex items-center gap-2 overflow-hidden">
                             <span className="transform transition-transform duration-300 group-hover:translate-x-1">
                                 {altButton}
                             </span>
                             <CalendarIcon className="w-5 h-5 transform transition-all duration-300 group-hover:rotate-12" />
-                        </a>
-                    </Link>
+                        </Link>
                 </div>
             </motion.div>
         </div >

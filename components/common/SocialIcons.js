@@ -1,7 +1,7 @@
 export default function SocialIcons() {
   return (
     //    {/* Add social media icons */}
-    <div className="absolute right-4 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-4">
+    <div className="absolute right-4 top-1/2 z-50 hidden -translate-y-1/2 flex-col gap-4 lg:flex">
       <a
         href="https://twitter.com/tourismzimbabwe"
         target="_blank"

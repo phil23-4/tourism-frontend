@@ -86,6 +86,85 @@ function stopServer(server) {
   });
 }
 
+
+async function checkInternalLinks(failures) {
+  const seen = new Set();
+  const checked = new Set();
+  const queue = [];
+
+  const addPath = (value) => {
+    if (!value) return;
+    const clean = value.split('#')[0];
+    if (!clean.startsWith('/') || clean.startsWith('/_next') || clean.startsWith('/api')) return;
+    if (/\.(png|jpe?g|svg|ico|webp|xml|txt|json|mp4|pdf)$/i.test(clean)) return;
+    if (!seen.has(clean)) {
+      seen.add(clean);
+      queue.push(clean);
+    }
+  };
+
+  try {
+    const sitemap = await (await fetch(`${BASE_URL}/sitemap.xml`)).text();
+    for (const match of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      addPath(new URL(match[1]).pathname);
+    }
+  } catch (error) {
+    failures.push(`link check: could not read sitemap (${error.message})`);
+    return;
+  }
+
+  const links = new Set();
+  while (queue.length > 0 && seen.size < 120) {
+    const pagePath = queue.shift();
+
+    let html;
+    try {
+      const response = await fetch(`${BASE_URL}${pagePath}`, { redirect: 'follow' });
+      if (!response.ok) {
+        failures.push(`link check: ${pagePath} -> ${response.status}`);
+        continue;
+      }
+      html = await response.text();
+    } catch (error) {
+      failures.push(`link check: ${pagePath} -> request failed (${error.message})`);
+      continue;
+    }
+
+    for (const match of html.matchAll(/<a[^>]+href="([^"]+)"/g)) {
+      const href = match[1];
+      if (href === '#') {
+        failures.push(`dead link "#" on ${pagePath}`);
+        continue;
+      }
+      addPath(href);
+      const clean = href.split('#')[0];
+      if (
+        clean.startsWith('/') &&
+        !clean.startsWith('/_next') &&
+        !clean.startsWith('/api') &&
+        !/\.(png|jpe?g|svg|ico|webp|xml|txt|json|mp4|pdf)$/i.test(clean)
+      ) {
+        links.add(clean);
+      }
+    }
+  }
+
+  for (const link of links) {
+    if (checked.has(link)) continue;
+    checked.add(link);
+    try {
+      const response = await fetch(`${BASE_URL}${link}`, { redirect: 'follow' });
+      if (!response.ok) {
+        failures.push(`broken internal link: ${link} -> ${response.status}`);
+      }
+    } catch (error) {
+      failures.push(`broken internal link: ${link} -> request failed`);
+    }
+  }
+
+  log(`✔ Link check: ${seen.size} pages, ${checked.size} internal links`);
+}
+
 async function main() {
   if (!existsSync(path.join(process.cwd(), '.next', 'BUILD_ID'))) {
     log('✖ No production build found. Run `npm run build` before `npm run test:smoke`.');
@@ -159,6 +238,8 @@ async function main() {
           log(`✖ ${route.path} -> request failed`);
         }
       }
+
+      await checkInternalLinks(failures);
     }
   } finally {
     await stopServer(server);

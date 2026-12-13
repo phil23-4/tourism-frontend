@@ -11,12 +11,13 @@ import {
   Squares2X2Icon,
   Bars3BottomLeftIcon,
 } from '@heroicons/react/24/solid';
-import { Dialog, Disclosure, Menu, Transition } from '@headlessui/react';
+import { Disclosure, Menu, Transition } from '@headlessui/react';
 import Layout from '../components/common/Layout/layout';
 import Seo from '../components/common/Seo';
 import { loadTours } from '../lib/data';
 import Pagination from '../components/Pagination';
 import SearchBar from '../components/common/SearchBar';
+import FilterDrawer from '../components/common/FilterDrawer';
 import TourCard from '../components/tours/TourCards';
 
 const sortOptions = [
@@ -177,7 +178,7 @@ export default function Tours({ initialTours, categories = [] }) {
   const [activeSort, setActiveSort] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [locationError, setLocationError] = useState(null);
-  const checkboxRefs = useRef(new Map());
+  const resultsRef = useRef(null);
   const [displayedTours, setDisplayedTours] = useState([]);
   const [userLocation, setUserLocation] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -242,17 +243,6 @@ export default function Tours({ initialTours, categories = [] }) {
           location = await getUserLocation();
           if (!location) return;
         }
-
-        filterSections
-          .find((section) => section.id === 'distance')
-          ?.options.forEach((option) => {
-            if (option.value !== value) {
-              const checkbox = checkboxRefs.current.get(
-                `distance-${option.value}`
-              );
-              if (checkbox) checkbox.checked = false;
-            }
-          });
       }
 
       const newFilters = {
@@ -290,13 +280,6 @@ export default function Tours({ initialTours, categories = [] }) {
       setTours(initialTours);
       setCurrentPage(1);
       setLocationError(null); // Clear location error
-
-      // Clear all checkboxes using the refs
-      checkboxRefs.current.forEach((checkbox) => {
-        if (checkbox) {
-          checkbox.checked = false;
-        }
-      });
 
       // Reset pagination
       setCurrentPage(1);
@@ -397,6 +380,7 @@ export default function Tours({ initialTours, categories = [] }) {
     setCurrentPage(page);
     const paginatedResults = paginateResults(tours, page);
     setDisplayedTours(paginatedResults);
+    resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const handleSearch = (query) => {
@@ -458,153 +442,33 @@ export default function Tours({ initialTours, categories = [] }) {
               onSearch={handleSearch}
               onClear={() => handleSearch('')}
               className="max-w-2xl mx-auto transform transition-all duration-200 hover:scale-[1.01]"
-              placeholder="Search tours by name, description, or location..."
+              placeholder="Search tours…"
+              label="Search tours"
             />
           </div>
         </div>
         {/* Other top tours grid */}
         <div className="">
           <div>
-            {/* Mobile filter dialog */}
-            <Transition.Root show={mobileFiltersOpen} as={Fragment}>
-              <Dialog
-                as="div"
-                className="fixed inset-0 z-50 lg:hidden overflow-hidden"
-                onClose={setMobileFiltersOpen}
-              >
-                <Transition.Child
-                  as={Fragment}
-                  enter="transition-opacity ease-linear duration-300"
-                  enterFrom="opacity-0"
-                  enterTo="opacity-100"
-                  leave="transition-opacity ease-linear duration-300"
-                  leaveFrom="opacity-100"
-                  leaveTo="opacity-0"
-                >
-                  <div className="fixed inset-0 bg-black bg-opacity-25" />
-                </Transition.Child>
-
-                <div className="fixed inset-0 flex z-40">
-                  <Transition.Child
-                    as={Fragment}
-                    enter="transition ease-in-out duration-300 transform"
-                    enterFrom="translate-x-full"
-                    enterTo="translate-x-0"
-                    leave="transition ease-in-out duration-300 transform"
-                    leaveFrom="translate-x-0"
-                    leaveTo="translate-x-full"
-                  >
-                    <Dialog.Panel
-                      className="ml-auto relative max-w-xs w-full h-full bg-gray-900/95 shadow-xl py-4 pb-12 flex flex-col overflow-y-auto"
-                      onTouchStart={(e) => e.stopPropagation()}
-                      onTouchMove={(e) => e.stopPropagation()}
-                    >
-                      <div className="px-4 flex items-center justify-between">
-                        <h2 className="text-lg font-medium text-gray-100">
-                          Filters
-                        </h2>
-                        <button
-                          type="button"
-                          className="-mr-2 w-10 h-10  p-2 rounded-md flex items-center justify-center text-gray-200"
-                          onClick={() => setMobileFiltersOpen(false)}
-                        >
-                          <span className="sr-only">Close menu</span>
-                          <XMarkIcon className="h-6 w-6" aria-hidden="true" />
-                        </button>
-                      </div>
-
-                      {/* Filters */}
-                      <form className="mt-4 border-t border-gray-200">
-                        <h3 className="sr-only">Filters</h3>
-
-                        {filterSections.map((section) => (
-                          <Disclosure
-                            as="div"
-                            key={section.id}
-                            className="border-t border-gray-200 px-4 py-6"
-                          >
-                            {({ open }) => (
-                              <>
-                                <h3 className="-mx-2 -my-3 flow-root">
-                                  <Disclosure.Button className="px-2 py-3  w-full flex items-center justify-between text-gray-200 hover:text-gray-500">
-                                    <span className="font-medium text-gray-100">
-                                      {section.name}
-                                    </span>
-                                    <span className="ml-6 flex items-center">
-                                      {open ? (
-                                        <MinusIcon
-                                          className="h-5 w-5"
-                                          aria-hidden="true"
-                                        />
-                                      ) : (
-                                        <PlusIcon
-                                          className="h-5 w-5"
-                                          aria-hidden="true"
-                                        />
-                                      )}
-                                    </span>
-                                  </Disclosure.Button>
-                                </h3>
-                                <Disclosure.Panel className="pt-6">
-                                  <div className="space-y-6">
-                                    {section.options.map(
-                                      (option, optionIdx) => (
-                                        <div
-                                          key={option.value}
-                                          className="flex items-center"
-                                        >
-                                          <input
-                                            id={`filter-mobile-${section.id}-${optionIdx}`}
-                                            name={`${section.id}[]`}
-                                            defaultValue={option.value}
-                                            type="checkbox"
-                                            defaultChecked={option.checked}
-                                            ref={(el) =>
-                                              checkboxRefs.current.set(
-                                                `${section.id}-${option.value}`,
-                                                el
-                                              )
-                                            }
-                                            onChange={(e) =>
-                                              handleFilterChange(
-                                                section.id,
-                                                option.value,
-                                                e.target.checked
-                                              )
-                                            }
-                                            className="h-4 w-4 border-gray-300 rounded text-yellow-600 focus:ring-yellow-500"
-                                          />
-                                          <label
-                                            htmlFor={`filter-mobile-${section.id}-${optionIdx}`}
-                                            className="ml-3 min-w-0 flex-1 text-gray-500"
-                                          >
-                                            {option.label}
-                                          </label>
-                                        </div>
-                                      )
-                                    )}
-                                  </div>
-                                </Disclosure.Panel>
-                              </>
-                            )}
-                          </Disclosure>
-                        ))}
-                      </form>
-                    </Dialog.Panel>
-                  </Transition.Child>
-                </div>
-              </Dialog>
-            </Transition.Root>
+            <FilterDrawer
+                open={mobileFiltersOpen}
+                onClose={() => setMobileFiltersOpen(false)}
+                sections={filterSections}
+                activeFilters={activeFilters}
+                onChange={handleFilterChange}
+                onClear={clearAllFilters}
+                resultCount={tours.length}
+              />
 
             <main className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
-              <section aria-labelledby="tours-heading" className="pt-6 pb-24">
+              <section ref={resultsRef} aria-labelledby="tours-heading" className="scroll-mt-24 pt-6 pb-24">
                 <h2 id="tours-heading" className="sr-only">
                   tours
                 </h2>
 
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-x-8 gap-y-10">
                   {/* Filters */}
-                  <form className="hidden lg:block bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 sticky top-24">
+                  <form className="hidden lg:block bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
                     <h3 className="text-xl font-semibold text-gray-100 mb-6">
                       Filters
                     </h3>
@@ -614,7 +478,7 @@ export default function Tours({ initialTours, categories = [] }) {
                         as="div"
                         key={section.id}
                         className="border-b border-gray-700 py-4 last:border-0"
-                        defaultOpen={true}
+                        defaultOpen={false}
                       >
                         {({ open }) => (
                           <>
@@ -640,15 +504,12 @@ export default function Tours({ initialTours, categories = [] }) {
                                   <input
                                     id={`filter-${section.id}-${optionIdx}`}
                                     name={`${section.id}[]`}
-                                    defaultValue={option.value}
                                     type="checkbox"
-                                    defaultChecked={option.checked}
-                                    ref={(el) =>
-                                      checkboxRefs.current.set(
-                                        `${section.id}-${option.value}`,
-                                        el
-                                      )
-                                    }
+                                    checked={Boolean(
+                                      activeFilters?.[section.id]?.[
+                                        option.value
+                                      ]
+                                    )}
                                     className="h-4 w-4 border-gray-500 text-yellow-500 focus:ring-yellow-500 rounded"
                                     onChange={(e) =>
                                       handleFilterChange(
@@ -688,7 +549,7 @@ export default function Tours({ initialTours, categories = [] }) {
                             />
                             <span className="sr-only">Filters</span>
                           </button>
-                          <span className="text-sm text-gray-200">
+                          <span className="text-sm text-gray-200" aria-live="polite" aria-atomic="true">
                             {tours.length}{' '}
                             {tours.length === 1 ? 'tour' : 'tours'}
                           </span>

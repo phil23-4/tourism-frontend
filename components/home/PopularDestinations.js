@@ -53,9 +53,9 @@ export default function PopularDestinations({ destinations = [] }) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex justify-between items-center">
-        <p className="text-gray-200 tracking-wide mt-12 text-lg lg:text-4xl font-bold">
+        <h2 className="text-gray-200 tracking-wide mt-12 text-lg lg:text-4xl font-bold">
           Where to go
-        </p>
+        </h2>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
@@ -72,14 +72,12 @@ export default function PopularDestinations({ destinations = [] }) {
         <p className="text-gray-200 my-12 text-xs lg:text-xl font-medium">
           Not finding what you&apos;re looking for?
         </p>
-        <Link href="/attractions">
-          <a className="group px-4 lg:px-8 py-2 lg:py-4 my-12 bg-yellow-300 text-sm lg:text-base text-black rounded-lg font-medium hover:bg-yellow-200 transition-all duration-300 flex items-center gap-1 lg:gap-2 overflow-hidden">
+        <Link href="/attractions" className="group px-4 lg:px-8 py-2 lg:py-4 my-12 bg-yellow-300 text-sm lg:text-base text-black rounded-lg font-medium hover:bg-yellow-200 transition-all duration-300 flex items-center gap-1 lg:gap-2 overflow-hidden">
             <span className="transform transition-transform duration-300 group-hover:translate-x-1">
               Discover More
             </span>
             <ArrowRightIcon className="w-4 h-4 lg:w-5 lg:h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-          </a>
-        </Link>
+          </Link>
       </div>
     </div>
   );

@@ -79,6 +79,7 @@ const nextConfig = {
       { protocol: 'https', hostname: 'ui-avatars.com' },
     ],
     minimumCacheTTL: 60 * 60 * 24,
+    qualities: [75, 90, 95, 100],
   },
   poweredByHeader: false,
   env: {
