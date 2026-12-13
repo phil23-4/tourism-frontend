@@ -6,7 +6,6 @@ import {
   useRef,
   useCallback,
 } from 'react';
-import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { Dialog, Disclosure, Menu, Transition } from '@headlessui/react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
@@ -22,6 +21,7 @@ import {
   MagnifyingGlassIcon,
 } from '@heroicons/react/24/solid';
 import Layout from '../components/common/Layout/layout';
+import Seo from '../components/common/Seo';
 import {
   loadAttraction,
   loadAttractionCategories,
@@ -480,15 +480,16 @@ export default function Attractions({
 
   return (
     <Layout isTransparent={true}>
-      <Head>
-        <title>Attractions | Visit Zimbabwe</title>
-      </Head>
+      <Seo
+        title="Attractions"
+        description="Browse Zimbabwe's national parks, waterfalls, heritage sites and natural wonders, with maps, ratings and nearby tours."
+      />
       <div className="relative bg-neutral-900">
         {/* Hero Background */}
         <div className="relative h-[40vh] lg:h-[50vh]">
           <div className="absolute inset-0 overflow-hidden">
             <Image
-              src="/images/attractions-hero.jpg"
+              src="https://res.cloudinary.com/deqtri7ja/image/upload/v1744446796/victoria-falls_kyek31.jpg"
               alt="Zimbabwe Attractions"
               fill
               style={{ objectFit: "cover" }}

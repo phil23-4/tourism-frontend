@@ -11,20 +11,7 @@ export default function Layout({
   return (
     <>
       <Head>
-        <title>Discover Zimbabwe - Discover the Beauty of Africa</title>
-        <meta
-          name="description"
-          content="Explore the breathtaking attractions and tours in Zimbabwe"
-        />
-
-        <meta
-          name="description"
-          content="Discover Zimbabwe's natural wonders, rich culture, and unforgettable experiences"
-        />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#111827" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta

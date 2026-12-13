@@ -37,19 +37,19 @@ const sezLocations = [
     name: 'Victoria Falls',
     description: 'Tourism and Financial Services Hub',
     focus: ['Tourism', 'Financial Services', 'Healthcare'],
-    image: '/images/victoria-falls-sez.jpg',
+    image: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1745323974/Website-Banner-1600-x-700-px-25_apv7ia_shfsgw.jpg',
   },
   {
     name: 'Bulawayo',
     description: 'Industrial and Manufacturing Hub',
     focus: ['Manufacturing', 'Leather Processing', 'Textile Production'],
-    image: '/images/bulawayo-sez.jpg',
+    image: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1745324827/Conference-Centre-for-UNWTO-General-Assembly-2_waywu2.jpg',
   },
   {
     name: 'Beitbridge',
     description: 'Logistics and Trade Hub',
     focus: ['Logistics', 'Trade', 'Transportation'],
-    image: '/images/beitbridge-sez.jpg',
+    image: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1745324904/harare-international_mgjcvb.jpg',
   },
 ];
 

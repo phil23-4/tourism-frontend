@@ -1,0 +1,3237 @@
+{
+  "generatedAt": "2026-12-13T07:41:10.787Z",
+  "source": "https://api-tourism.onrender.com",
+  "destinations": [
+    {
+      "cover": {
+        "url": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/destinations/victoria-falls"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          25.852,
+          -17.924
+        ]
+      },
+      "name": "Victoria Falls",
+      "description": "Victoria Falls, known locally as Mosi-oa-Tunya, is the world’s largest sheet of falling water and the gateway to adventure activities on the Zambezi. The surrounding rainforest, sunset cruises and adrenaline sports make it Zimbabwe’s most visited destination.",
+      "keywords": [
+        "waterfall",
+        "Zambezi",
+        "adventure",
+        "UNESCO"
+      ],
+      "slug": "victoria-falls",
+      "summary": "Zimbabwe’s iconic waterfall town on the Zambezi River.",
+      "id": "6b1ad5d5e5d9a5247fbaa44e"
+    },
+    {
+      "cover": {
+        "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/destinations/hwange-national-park"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          26.5,
+          -18.75
+        ]
+      },
+      "name": "Hwange National Park",
+      "description": "Hwange covers more than 14,000 square kilometres of Kalahari sandveld, teak woodland and open pans. It is famous for large elephant herds, wild dog, lion, cheetah and exceptional dry-season game viewing around pumped waterholes.",
+      "keywords": [
+        "safari",
+        "wildlife",
+        "elephants",
+        "national park"
+      ],
+      "slug": "hwange-national-park",
+      "summary": "Zimbabwe’s largest national park and elephant stronghold.",
+      "id": "6b1ad5d5e5d9a5247fbaa44f"
+    },
+    {
+      "cover": {
+        "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/destinations/great-zimbabwe"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          30.933,
+          -20.267
+        ]
+      },
+      "name": "Great Zimbabwe",
+      "description": "Great Zimbabwe is a UNESCO World Heritage Site and the largest ancient stone structure in sub-Saharan Africa. The Hill Complex, Great Enclosure and surrounding valley ruins tell the story of a thriving trading kingdom between the 11th and 15th centuries.",
+      "keywords": [
+        "heritage",
+        "UNESCO",
+        "archaeology",
+        "Shona"
+      ],
+      "slug": "great-zimbabwe",
+      "summary": "The stone ruins of a powerful medieval Shona kingdom.",
+      "id": "6b1ad5d5e5d9a5247fbaa450"
+    },
+    {
+      "cover": {
+        "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/destinations/matobo-hills"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          28.5,
+          -20.55
+        ]
+      },
+      "name": "Matobo Hills",
+      "description": "The Matobo Hills are a landscape of balancing granite boulders, ancient San rock paintings and important cultural sites. The national park is one of the best places in Zimbabwe to track white rhino on foot.",
+      "keywords": [
+        "rock art",
+        "rhino",
+        "heritage",
+        "landscape"
+      ],
+      "slug": "matobo-hills",
+      "summary": "Granite kopjes, San rock art and rhino country.",
+      "id": "6b1ad5d5e5d9a5247fbaa451"
+    },
+    {
+      "cover": {
+        "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/destinations/bulawayo"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          28.58,
+          -20.15
+        ]
+      },
+      "name": "Bulawayo",
+      "description": "Bulawayo is a broad, tree-lined city with a strong industrial and cultural heritage. Its museums, railway history, theatres and nearby Matobo Hills make it a rewarding stop in western Zimbabwe.",
+      "keywords": [
+        "city",
+        "culture",
+        "museums",
+        "Matabeleland"
+      ],
+      "slug": "bulawayo",
+      "summary": "Zimbabwe’s cultural capital and gateway to Matabeleland.",
+      "id": "6b1ad5d5e5d9a5247fbaa452"
+    },
+    {
+      "cover": {
+        "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/destinations/harare"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          31.05,
+          -17.83
+        ]
+      },
+      "name": "Harare",
+      "description": "Harare is the political and commercial heart of Zimbabwe, with a lively arts scene, landscaped gardens, museums and nearby balancing rocks. It is the main international gateway for most visitors.",
+      "keywords": [
+        "city",
+        "culture",
+        "arts",
+        "capital"
+      ],
+      "slug": "harare",
+      "summary": "Zimbabwe’s capital city of galleries, gardens and markets.",
+      "id": "6b1ad5d5e5d9a5247fbaa453"
+    },
+    {
+      "cover": {
+        "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/destinations/nyanga"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          32.75,
+          -18.22
+        ]
+      },
+      "name": "Nyanga",
+      "description": "Nyanga is Zimbabwe’s highland escape, with rolling tea estates, montane grassland, trout streams and the country’s highest peak, Mount Nyangani. Waterfalls and hiking trails make it a strong outdoor destination.",
+      "keywords": [
+        "highlands",
+        "hiking",
+        "waterfalls",
+        "mountains"
+      ],
+      "slug": "nyanga",
+      "summary": "Cool Eastern Highlands of mountains, waterfalls and pine forests.",
+      "id": "6b1ad5d5e5d9a5247fbaa454"
+    },
+    {
+      "cover": {
+        "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/destinations/lake-kariba"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          28.8,
+          -16.52
+        ]
+      },
+      "name": "Lake Kariba",
+      "description": "Lake Kariba is one of the world’s largest man-made lakes, stretching along the Zambezi between Zimbabwe and Zambia. Houseboats, tiger fishing, Matusadona wildlife and spectacular sunsets define the experience.",
+      "keywords": [
+        "lake",
+        "houseboat",
+        "fishing",
+        "Zambezi"
+      ],
+      "slug": "lake-kariba",
+      "summary": "A vast Zambezi reservoir famous for sunsets and wildlife.",
+      "id": "6b1ad5d5e5d9a5247fbaa455"
+    },
+    {
+      "cover": {
+        "url": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/destinations/chimanimani"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          32.87,
+          -19.8
+        ]
+      },
+      "name": "Chimanimani",
+      "description": "The Chimanimani Mountains offer granite peaks, montane forest, crystal-clear streams and challenging hiking. The area is also known for its biodiversity and small mountain communities.",
+      "keywords": [
+        "mountains",
+        "hiking",
+        "wilderness",
+        "Eastern Highlands"
+      ],
+      "slug": "chimanimani",
+      "summary": "Rugged mountain wilderness on Zimbabwe’s eastern border.",
+      "id": "6b1ad5d5e5d9a5247fbaa456"
+    },
+    {
+      "cover": {
+        "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/destinations/mana-pools"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          29.3,
+          -15.75
+        ]
+      },
+      "name": "Mana Pools",
+      "description": "Mana Pools National Park is a remote UNESCO World Heritage Site of river terraces, acacia woodland and seasonal floodplains. Canoe safaris and walking safaris bring visitors close to elephant, buffalo, lion and wild dog.",
+      "keywords": [
+        "UNESCO",
+        "canoe",
+        "walking safari",
+        "Zambezi"
+      ],
+      "slug": "mana-pools",
+      "summary": "A UNESCO floodplain wilderness on the lower Zambezi.",
+      "id": "6b1ad5d5e5d9a5247fbaa457"
+    }
+  ],
+  "categories": [
+    "Gallery",
+    "Heritage Site",
+    "Lake",
+    "Landmark",
+    "Landscape",
+    "Mountain",
+    "Museum",
+    "Natural Pool",
+    "Park",
+    "River",
+    "Waterfall",
+    "Wildlife Area",
+    "Wildlife Viewing"
+  ],
+  "attractions": [
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/victoria-falls"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          25.852,
+          -17.924
+        ],
+        "name": "Victoria Falls",
+        "address": "Victoria Falls, Matabeleland North"
+      },
+      "attractionName": "Victoria Falls",
+      "category": "Waterfall",
+      "description": "The Zimbabwean side of Victoria Falls offers a 1.7-kilometre rainforest walk with multiple viewpoints of the Main Falls, Horseshoe Falls and Rainbow Falls. Expect spray, rainbows and the roar of the Zambezi.",
+      "destination": {
+        "name": "Victoria Falls",
+        "id": "6b1ad5d5e5d9a5247fbaa44e"
+      },
+      "highlightSpots": [
+        {
+          "name": "Victoria Falls main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            25.852,
+            -17.924
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/victoria-falls-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Victoria Falls cultural stop",
+          "type": "Point",
+          "coordinates": [
+            25.854,
+            -17.922
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/victoria-falls-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/victoria-falls-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Daily 06:00–18:00",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "The Smoke That Thunders",
+      "slug": "victoria-falls",
+      "summary": "The Smoke That Thunders — the world’s largest sheet of falling water.",
+      "altName": "Victoria Falls",
+      "id": "6b1ad5d5e5d9a5247fbaa458"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/victoria-falls-bridge"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          25.858,
+          -17.928
+        ],
+        "name": "Victoria Falls Bridge",
+        "address": "Zambezi River, Victoria Falls"
+      },
+      "attractionName": "Victoria Falls Bridge",
+      "category": "Landmark",
+      "description": "Completed in 1905, the Victoria Falls Bridge carries the railway and road across the Batoka Gorge. It is the launch point for bungee jumping, bridge swings and gorge walks.",
+      "destination": {
+        "name": "Victoria Falls",
+        "id": "6b1ad5d5e5d9a5247fbaa44e"
+      },
+      "highlightSpots": [
+        {
+          "name": "Victoria Falls Bridge main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            25.858,
+            -17.928
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/victoria-falls-bridge-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Victoria Falls Bridge cultural stop",
+          "type": "Point",
+          "coordinates": [
+            25.86,
+            -17.926000000000002
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/victoria-falls-bridge-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/victoria-falls-bridge-1"
+        }
+      ],
+      "isAccessibleForFree": true,
+      "openingHours": "Daily 08:00–17:00",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "Where two countries meet above the gorge",
+      "slug": "victoria-falls-bridge",
+      "summary": "A historic steel arch bridge linking Zimbabwe and Zambia above the gorge.",
+      "altName": "Victoria Falls Bridge",
+      "id": "6b1ad5d5e5d9a5247fbaa459"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/devils-pool"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          25.857,
+          -17.923
+        ],
+        "name": "Devil's Pool",
+        "address": "Livingstone Island, Victoria Falls"
+      },
+      "attractionName": "Devil's Pool",
+      "category": "Natural Pool",
+      "description": "Devil's Pool sits on the Zambian side of the falls and is reachable only with a guide when water levels are safe. It offers a dramatic view over the falling curtain of water.",
+      "destination": {
+        "name": "Victoria Falls",
+        "id": "6b1ad5d5e5d9a5247fbaa44e"
+      },
+      "highlightSpots": [
+        {
+          "name": "Devil's Pool main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            25.857,
+            -17.923
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/devils-pool-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Devil's Pool cultural stop",
+          "type": "Point",
+          "coordinates": [
+            25.858999999999998,
+            -17.921
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/devils-pool-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/devils-pool-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Seasonal guided access only",
+      "publicAccess": false,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "The edge of the falls",
+      "slug": "devils-pool",
+      "summary": "A natural rock pool on the lip of Victoria Falls, subject to seasonal flows.",
+      "altName": "Devil's Pool",
+      "id": "6b1ad5d5e5d9a5247fbaa45a"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/hwange-main-camp"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          26.95,
+          -18.73
+        ],
+        "name": "Hwange Main Camp",
+        "address": "Hwange National Park, Matabeleland North"
+      },
+      "attractionName": "Hwange Main Camp",
+      "category": "Wildlife Area",
+      "description": "Hwange Main Camp has accommodation, a shop, fuel and access to the Nyamandhlovu Pan area. It is a practical base for self-drive and guided game drives in Zimbabwe’s largest park.",
+      "destination": {
+        "name": "Hwange National Park",
+        "id": "6b1ad5d5e5d9a5247fbaa44f"
+      },
+      "highlightSpots": [
+        {
+          "name": "Hwange Main Camp main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            26.95,
+            -18.73
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/hwange-main-camp-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Hwange Main Camp cultural stop",
+          "type": "Point",
+          "coordinates": [
+            26.951999999999998,
+            -18.728
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/hwange-main-camp-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/hwange-main-camp-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Daily 06:00–18:00",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "Gateway to the elephant country",
+      "slug": "hwange-main-camp",
+      "summary": "The principal visitor camp and gateway to Hwange’s waterhole circuit.",
+      "altName": "Hwange Main Camp",
+      "id": "6b1ad5d5e5d9a5247fbaa45b"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/nyamandhlovu-pan"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          26.95,
+          -18.73
+        ],
+        "name": "Nyamandhlovu Pan",
+        "address": "Hwange National Park"
+      },
+      "attractionName": "Nyamandhlovu Pan",
+      "category": "Wildlife Viewing",
+      "description": "Nyamandhlovu Pan is one of Hwange’s best-known waterholes. Elephant, buffalo, giraffe, zebra and predators regularly visit, especially from August to November.",
+      "destination": {
+        "name": "Hwange National Park",
+        "id": "6b1ad5d5e5d9a5247fbaa44f"
+      },
+      "highlightSpots": [
+        {
+          "name": "Nyamandhlovu Pan main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            26.95,
+            -18.73
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/nyamandhlovu-pan-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Nyamandhlovu Pan cultural stop",
+          "type": "Point",
+          "coordinates": [
+            26.951999999999998,
+            -18.728
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/nyamandhlovu-pan-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/nyamandhlovu-pan-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Daylight hours",
+      "publicAccess": true,
+      "ratingsAverage": 5,
+      "ratingsQuantity": 2,
+      "slogan": "The pan that draws the herds",
+      "slug": "nyamandhlovu-pan",
+      "summary": "A famous pumped waterhole with reliable dry-season wildlife viewing.",
+      "altName": "Nyamandhlovu Pan",
+      "id": "6b1ad5d5e5d9a5247fbaa45c"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/sinamatella-camp"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          26,
+          -18.3
+        ],
+        "name": "Sinamatella Camp",
+        "address": "Northern Hwange National Park"
+      },
+      "attractionName": "Sinamatella Camp",
+      "category": "Wildlife Area",
+      "description": "Sinamatella overlooks a large waterhole and offers a remote base for exploring the northern sector of Hwange. The area is known for elephant, sable and roan antelope.",
+      "destination": {
+        "name": "Hwange National Park",
+        "id": "6b1ad5d5e5d9a5247fbaa44f"
+      },
+      "highlightSpots": [
+        {
+          "name": "Sinamatella Camp main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            26,
+            -18.3
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/sinamatella-camp-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Sinamatella Camp cultural stop",
+          "type": "Point",
+          "coordinates": [
+            26.002,
+            -18.298000000000002
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/sinamatella-camp-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/sinamatella-camp-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Daily 06:00–18:00",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "Northern Hwange, far from the crowds",
+      "slug": "sinamatella-camp",
+      "summary": "A quieter northern Hwange camp set on a escarpment above the plains.",
+      "altName": "Sinamatella Camp",
+      "id": "6b1ad5d5e5d9a5247fbaa45d"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/great-zimbabwe-ruins"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          30.933,
+          -20.267
+        ],
+        "name": "Great Zimbabwe Ruins",
+        "address": "Masvingo Province"
+      },
+      "attractionName": "Great Zimbabwe Ruins",
+      "category": "Heritage Site",
+      "description": "The Great Zimbabwe ruins include the Hill Complex, the Great Enclosure and a valley of smaller walls. The site was the capital of a Shona trading kingdom and is a UNESCO World Heritage Site.",
+      "destination": {
+        "name": "Great Zimbabwe",
+        "id": "6b1ad5d5e5d9a5247fbaa450"
+      },
+      "highlightSpots": [
+        {
+          "name": "Great Zimbabwe Ruins main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            30.933,
+            -20.267
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/great-zimbabwe-ruins-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Great Zimbabwe Ruins cultural stop",
+          "type": "Point",
+          "coordinates": [
+            30.935,
+            -20.265
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/great-zimbabwe-ruins-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/great-zimbabwe-ruins-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Daily 07:00–17:00",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "Stones that tell a kingdom’s story",
+      "slug": "great-zimbabwe-ruins",
+      "summary": "The largest ancient stone city in sub-Saharan Africa.",
+      "altName": "Great Zimbabwe Ruins",
+      "id": "6b1ad5d5e5d9a5247fbaa45e"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/hill-complex"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          30.934,
+          -20.265
+        ],
+        "name": "Hill Complex",
+        "address": "Great Zimbabwe, Masvingo"
+      },
+      "attractionName": "Hill Complex",
+      "category": "Heritage Site",
+      "description": "The Hill Complex is the oldest part of Great Zimbabwe, built among granite boulders. Its narrow passages and dry-stone walls were associated with the ruling elite.",
+      "destination": {
+        "name": "Great Zimbabwe",
+        "id": "6b1ad5d5e5d9a5247fbaa450"
+      },
+      "highlightSpots": [
+        {
+          "name": "Hill Complex main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            30.934,
+            -20.265
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/hill-complex-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Hill Complex cultural stop",
+          "type": "Point",
+          "coordinates": [
+            30.936,
+            -20.263
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/hill-complex-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/hill-complex-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Daily 07:00–17:00",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "The king’s hill",
+      "slug": "hill-complex",
+      "summary": "The royal hilltop enclosure with commanding views over the ruins.",
+      "altName": "Hill Complex",
+      "id": "6b1ad5d5e5d9a5247fbaa45f"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/great-enclosure"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          30.933,
+          -20.269
+        ],
+        "name": "Great Enclosure",
+        "address": "Great Zimbabwe, Masvingo"
+      },
+      "attractionName": "Great Enclosure",
+      "category": "Heritage Site",
+      "description": "The Great Enclosure is the largest ancient structure south of the Sahara. Its towering curved walls and conical tower are masterpieces of dry-stone architecture.",
+      "destination": {
+        "name": "Great Zimbabwe",
+        "id": "6b1ad5d5e5d9a5247fbaa450"
+      },
+      "highlightSpots": [
+        {
+          "name": "Great Enclosure main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            30.933,
+            -20.269
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/great-enclosure-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Great Enclosure cultural stop",
+          "type": "Point",
+          "coordinates": [
+            30.935,
+            -20.267
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/great-enclosure-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/great-enclosure-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Daily 07:00–17:00",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "A wall built without mortar",
+      "slug": "great-enclosure",
+      "summary": "A massive dry-stone enclosure and the most photographed ruin in Zimbabwe.",
+      "altName": "Great Enclosure",
+      "id": "6b1ad5d5e5d9a5247fbaa460"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/matobo-hills"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          28.5,
+          -20.55
+        ],
+        "name": "Matobo Hills",
+        "address": "Matabeleland South"
+      },
+      "attractionName": "Matobo Hills",
+      "category": "Landscape",
+      "description": "The Matobo Hills are a UNESCO World Heritage Site of balancing granite formations, rock shelters and rich San rock art. The landscape is central to local spiritual traditions.",
+      "destination": {
+        "name": "Matobo Hills",
+        "id": "6b1ad5d5e5d9a5247fbaa451"
+      },
+      "highlightSpots": [
+        {
+          "name": "Matobo Hills main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            28.5,
+            -20.55
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/matobo-hills-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Matobo Hills cultural stop",
+          "type": "Point",
+          "coordinates": [
+            28.502,
+            -20.548000000000002
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/matobo-hills-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/matobo-hills-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Daily 06:00–18:00",
+      "publicAccess": true,
+      "ratingsAverage": 5,
+      "ratingsQuantity": 2,
+      "slogan": "A landscape of stone and spirit",
+      "slug": "matobo-hills",
+      "summary": "Ancient granite kopjes, San rock art and sacred cultural landscapes.",
+      "altName": "Matobo Hills",
+      "id": "6b1ad5d5e5d9a5247fbaa461"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/cecil-rhodes-grave"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          28.5,
+          -20.55
+        ],
+        "name": "Cecil Rhodes Grave",
+        "address": "Matobo National Park"
+      },
+      "attractionName": "Cecil Rhodes Grave",
+      "category": "Heritage Site",
+      "description": "The grave of Cecil Rhodes sits on Malindidzimu, a hill sacred to local communities. The site is a focal point for discussing Zimbabwe’s colonial history and the wider Matobo landscape.",
+      "destination": {
+        "name": "Matobo Hills",
+        "id": "6b1ad5d5e5d9a5247fbaa451"
+      },
+      "highlightSpots": [
+        {
+          "name": "Cecil Rhodes Grave main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            28.5,
+            -20.55
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/cecil-rhodes-grave-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Cecil Rhodes Grave cultural stop",
+          "type": "Point",
+          "coordinates": [
+            28.502,
+            -20.548000000000002
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/cecil-rhodes-grave-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/cecil-rhodes-grave-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Daily 07:00–17:00",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "History on a sacred hill",
+      "slug": "cecil-rhodes-grave",
+      "summary": "A controversial historical grave on a sacred Matobo hilltop.",
+      "altName": "Cecil Rhodes Grave",
+      "id": "6b1ad5d5e5d9a5247fbaa462"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/natural-history-museum"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          28.58,
+          -20.15
+        ],
+        "name": "Natural History Museum",
+        "address": "Centenary Park, Bulawayo"
+      },
+      "attractionName": "Natural History Museum",
+      "category": "Museum",
+      "description": "The Natural History Museum in Bulawayo houses internationally important collections of mammals, birds, reptiles, insects and fossils, including a famous elephant exhibit.",
+      "destination": {
+        "name": "Bulawayo",
+        "id": "6b1ad5d5e5d9a5247fbaa452"
+      },
+      "highlightSpots": [
+        {
+          "name": "Natural History Museum main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            28.58,
+            -20.15
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/natural-history-museum-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Natural History Museum cultural stop",
+          "type": "Point",
+          "coordinates": [
+            28.581999999999997,
+            -20.148
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/natural-history-museum-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/natural-history-museum-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Tue–Sun 09:00–17:00",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "The story of Zimbabwe’s natural world",
+      "slug": "natural-history-museum",
+      "summary": "One of southern Africa’s finest natural history collections.",
+      "altName": "Natural History Museum",
+      "id": "6b1ad5d5e5d9a5247fbaa463"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/bulawayo-railway-museum"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          28.58,
+          -20.15
+        ],
+        "name": "Bulawayo Railway Museum",
+        "address": "Bulawayo"
+      },
+      "attractionName": "Bulawayo Railway Museum",
+      "category": "Museum",
+      "description": "The Railway Museum preserves locomotives, carriages and memorabilia from the Rhodesia Railways era. It is a atmospheric stop for industrial-history enthusiasts.",
+      "destination": {
+        "name": "Bulawayo",
+        "id": "6b1ad5d5e5d9a5247fbaa452"
+      },
+      "highlightSpots": [
+        {
+          "name": "Bulawayo Railway Museum main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            28.58,
+            -20.15
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/bulawayo-railway-museum-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Bulawayo Railway Museum cultural stop",
+          "type": "Point",
+          "coordinates": [
+            28.581999999999997,
+            -20.148
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/bulawayo-railway-museum-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/bulawayo-railway-museum-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Tue–Sun 09:00–16:00",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "Steam, steel and stories",
+      "slug": "bulawayo-railway-museum",
+      "summary": "A working museum of Zimbabwe’s steam railway heritage.",
+      "altName": "Bulawayo Railway Museum",
+      "id": "6b1ad5d5e5d9a5247fbaa464"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/national-gallery-of-zimbabwe"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          31.05,
+          -17.83
+        ],
+        "name": "National Gallery of Zimbabwe",
+        "address": "Julius Nyerere Way, Harare"
+      },
+      "attractionName": "National Gallery of Zimbabwe",
+      "category": "Gallery",
+      "description": "The National Gallery of Zimbabwe in Harare exhibits contemporary Zimbabwean and regional art, with a strong programme of sculpture, painting and photography.",
+      "destination": {
+        "name": "Harare",
+        "id": "6b1ad5d5e5d9a5247fbaa453"
+      },
+      "highlightSpots": [
+        {
+          "name": "National Gallery of Zimbabwe main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            31.05,
+            -17.83
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/national-gallery-of-zimbabwe-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "National Gallery of Zimbabwe cultural stop",
+          "type": "Point",
+          "coordinates": [
+            31.052,
+            -17.828
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/national-gallery-of-zimbabwe-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/national-gallery-of-zimbabwe-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Tue–Sun 09:00–17:00",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "Zimbabwean art, up close",
+      "slug": "national-gallery-of-zimbabwe",
+      "summary": "The country’s leading contemporary art gallery.",
+      "altName": "National Gallery of Zimbabwe",
+      "id": "6b1ad5d5e5d9a5247fbaa465"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/harare-gardens"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          31.05,
+          -17.82
+        ],
+        "name": "Harare Gardens",
+        "address": "Harare CBD"
+      },
+      "attractionName": "Harare Gardens",
+      "category": "Park",
+      "description": "Harare Gardens is a leafy public park in the city centre, close to the National Gallery and the central business district. It is a pleasant place to pause between city sights.",
+      "destination": {
+        "name": "Harare",
+        "id": "6b1ad5d5e5d9a5247fbaa453"
+      },
+      "highlightSpots": [
+        {
+          "name": "Harare Gardens main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            31.05,
+            -17.82
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/harare-gardens-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Harare Gardens cultural stop",
+          "type": "Point",
+          "coordinates": [
+            31.052,
+            -17.818
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/harare-gardens-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/harare-gardens-1"
+        }
+      ],
+      "isAccessibleForFree": true,
+      "openingHours": "Daily 07:00–18:00",
+      "publicAccess": true,
+      "ratingsAverage": 5,
+      "ratingsQuantity": 2,
+      "slogan": "A green pause in the capital",
+      "slug": "harare-gardens",
+      "summary": "A central city park for a quiet walk or a family afternoon.",
+      "altName": "Harare Gardens",
+      "id": "6b1ad5d5e5d9a5247fbaa466"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/mount-nyangani"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          32.78,
+          -18.25
+        ],
+        "name": "Mount Nyangani",
+        "address": "Nyanga National Park"
+      },
+      "attractionName": "Mount Nyangani",
+      "category": "Mountain",
+      "description": "Mount Nyangani rises above the Eastern Highlands and offers a challenging day hike through montane grassland and forest. Weather can change quickly, so a local guide is recommended.",
+      "destination": {
+        "name": "Nyanga",
+        "id": "6b1ad5d5e5d9a5247fbaa454"
+      },
+      "highlightSpots": [
+        {
+          "name": "Mount Nyangani main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            32.78,
+            -18.25
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/mount-nyangani-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Mount Nyangani cultural stop",
+          "type": "Point",
+          "coordinates": [
+            32.782000000000004,
+            -18.248
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/mount-nyangani-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/mount-nyangani-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Day hikes; start early",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "The roof of Zimbabwe",
+      "slug": "mount-nyangani",
+      "summary": "Zimbabwe’s highest peak at 2,592 metres.",
+      "altName": "Mount Nyangani",
+      "id": "6b1ad5d5e5d9a5247fbaa467"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/nyangombe-falls"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          32.75,
+          -18.22
+        ],
+        "name": "Nyangombe Falls",
+        "address": "Nyanga National Park"
+      },
+      "attractionName": "Nyangombe Falls",
+      "category": "Waterfall",
+      "description": "Nyangombe Falls drops through montane forest in the Nyanga highlands. It is an easy stop with picnic areas and short walking paths.",
+      "destination": {
+        "name": "Nyanga",
+        "id": "6b1ad5d5e5d9a5247fbaa454"
+      },
+      "highlightSpots": [
+        {
+          "name": "Nyangombe Falls main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            32.75,
+            -18.22
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/nyangombe-falls-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Nyangombe Falls cultural stop",
+          "type": "Point",
+          "coordinates": [
+            32.752,
+            -18.218
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/nyangombe-falls-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/nyangombe-falls-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Daily 07:00–17:00",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "Cool water in the highlands",
+      "slug": "nyangombe-falls",
+      "summary": "A forest waterfall and picnic spot in Nyanga National Park.",
+      "altName": "Nyangombe Falls",
+      "id": "6b1ad5d5e5d9a5247fbaa468"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/lake-kariba"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          28.8,
+          -16.52
+        ],
+        "name": "Lake Kariba",
+        "address": "Kariba, Mashonaland West"
+      },
+      "attractionName": "Lake Kariba",
+      "category": "Lake",
+      "description": "Lake Kariba stretches for more than 200 kilometres along the Zambezi. Its shoreline supports elephant, buffalo and antelope, while the lake is famous for tiger fishing and houseboat holidays.",
+      "destination": {
+        "name": "Lake Kariba",
+        "id": "6b1ad5d5e5d9a5247fbaa455"
+      },
+      "highlightSpots": [
+        {
+          "name": "Lake Kariba main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            28.8,
+            -16.52
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/lake-kariba-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Lake Kariba cultural stop",
+          "type": "Point",
+          "coordinates": [
+            28.802,
+            -16.518
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/lake-kariba-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/lake-kariba-1"
+        }
+      ],
+      "isAccessibleForFree": true,
+      "openingHours": "Open access",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "Sunset over the Zambezi",
+      "slug": "lake-kariba",
+      "summary": "A vast Zambezi reservoir with sunsets, fishing and wildlife.",
+      "altName": "Lake Kariba",
+      "id": "6b1ad5d5e5d9a5247fbaa469"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/kariba-dam"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          28.76,
+          -16.52
+        ],
+        "name": "Kariba Dam",
+        "address": "Kariba, Zimbabwe/Zambia border"
+      },
+      "attractionName": "Kariba Dam",
+      "category": "Landmark",
+      "description": "The Kariba Dam impounds Lake Kariba and supplies hydropower to Zimbabwe and Zambia. Guided visits explain the engineering and the controversial displacement of communities during construction.",
+      "destination": {
+        "name": "Lake Kariba",
+        "id": "6b1ad5d5e5d9a5247fbaa455"
+      },
+      "highlightSpots": [
+        {
+          "name": "Kariba Dam main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            28.76,
+            -16.52
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/kariba-dam-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Kariba Dam cultural stop",
+          "type": "Point",
+          "coordinates": [
+            28.762,
+            -16.518
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/kariba-dam-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/kariba-dam-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Guided tours on weekdays",
+      "publicAccess": false,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "Engineering on a giant scale",
+      "slug": "kariba-dam",
+      "summary": "A monumental double-curvature dam on the Zambezi River.",
+      "altName": "Kariba Dam",
+      "id": "6b1ad5d5e5d9a5247fbaa46a"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/bridal-veil-falls"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          32.87,
+          -19.8
+        ],
+        "name": "Bridal Veil Falls",
+        "address": "Chimanimani"
+      },
+      "attractionName": "Bridal Veil Falls",
+      "category": "Waterfall",
+      "description": "Bridal Veil Falls is a popular short walk near Chimanimani village, where a thin curtain of water drops into a forested gorge.",
+      "destination": {
+        "name": "Chimanimani",
+        "id": "6b1ad5d5e5d9a5247fbaa456"
+      },
+      "highlightSpots": [
+        {
+          "name": "Bridal Veil Falls main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            32.87,
+            -19.8
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/bridal-veil-falls-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Bridal Veil Falls cultural stop",
+          "type": "Point",
+          "coordinates": [
+            32.872,
+            -19.798000000000002
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/bridal-veil-falls-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/bridal-veil-falls-1"
+        }
+      ],
+      "isAccessibleForFree": true,
+      "openingHours": "Daily 07:00–17:00",
+      "publicAccess": true,
+      "ratingsAverage": 5,
+      "ratingsQuantity": 2,
+      "slogan": "A ribbon of water in the mountains",
+      "slug": "bridal-veil-falls",
+      "summary": "A slender waterfall in the Chimanimani mountain forests.",
+      "altName": "Bridal Veil Falls",
+      "id": "6b1ad5d5e5d9a5247fbaa46b"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/chimanimani-mountains"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          32.87,
+          -19.8
+        ],
+        "name": "Chimanimani Mountains",
+        "address": "Chimanimani National Park"
+      },
+      "attractionName": "Chimanimani Mountains",
+      "category": "Mountain",
+      "description": "The Chimanimani Mountains offer multi-day hiking, rock pools and high-altitude grassland. The area is a biodiversity hotspot and a serious destination for fit hikers.",
+      "destination": {
+        "name": "Chimanimani",
+        "id": "6b1ad5d5e5d9a5247fbaa456"
+      },
+      "highlightSpots": [
+        {
+          "name": "Chimanimani Mountains main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            32.87,
+            -19.8
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/chimanimani-mountains-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Chimanimani Mountains cultural stop",
+          "type": "Point",
+          "coordinates": [
+            32.872,
+            -19.798000000000002
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/chimanimani-mountains-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/chimanimani-mountains-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Day and multi-day hikes",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "Wild peaks on the eastern border",
+      "slug": "chimanimani-mountains",
+      "summary": "Granite peaks and montane wilderness on the Mozambique border.",
+      "altName": "Chimanimani Mountains",
+      "id": "6b1ad5d5e5d9a5247fbaa46c"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/mana-pools"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          29.3,
+          -15.75
+        ],
+        "name": "Mana Pools",
+        "address": "Mana Pools National Park, Mashonaland West"
+      },
+      "attractionName": "Mana Pools",
+      "category": "Wildlife Area",
+      "description": "Mana Pools is a remote Zimbabwean national park on the lower Zambezi. Its river terraces and seasonal pools attract large concentrations of wildlife and support some of Africa’s best walking and canoe safaris.",
+      "destination": {
+        "name": "Mana Pools",
+        "id": "6b1ad5d5e5d9a5247fbaa457"
+      },
+      "highlightSpots": [
+        {
+          "name": "Mana Pools main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            29.3,
+            -15.75
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/mana-pools-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Mana Pools cultural stop",
+          "type": "Point",
+          "coordinates": [
+            29.302,
+            -15.748
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/mana-pools-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/mana-pools-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Seasonal; guided access",
+      "publicAccess": false,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "Wilderness on the Zambezi",
+      "slug": "mana-pools",
+      "summary": "A UNESCO floodplain famous for walking safaris and canoe trips.",
+      "altName": "Mana Pools",
+      "id": "6b1ad5d5e5d9a5247fbaa46d"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/attractions/zambezi-river"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          29.3,
+          -15.75
+        ],
+        "name": "Zambezi River",
+        "address": "Lower Zambezi, Zimbabwe"
+      },
+      "attractionName": "Zambezi River",
+      "category": "River",
+      "description": "The Zambezi forms Zimbabwe’s northern border and supports the ecosystems of Mana Pools and Lake Kariba. Canoe safaris offer a quiet, close-to-nature perspective on the river.",
+      "destination": {
+        "name": "Mana Pools",
+        "id": "6b1ad5d5e5d9a5247fbaa457"
+      },
+      "highlightSpots": [
+        {
+          "name": "Zambezi River main viewpoint",
+          "type": "Point",
+          "coordinates": [
+            29.3,
+            -15.75
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/zambezi-river-view"
+            }
+          ],
+          "description": "A photographed viewpoint and orientation stop for visitors."
+        },
+        {
+          "name": "Zambezi River cultural stop",
+          "type": "Point",
+          "coordinates": [
+            29.302,
+            -15.748
+          ],
+          "image": [
+            {
+              "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80",
+              "publicId": "tourism/seed/attractions/zambezi-river-culture"
+            }
+          ],
+          "description": "A short stop covering local history, communities and interpretation."
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/attractions/zambezi-river-1"
+        }
+      ],
+      "isAccessibleForFree": false,
+      "openingHours": "Guided excursions",
+      "publicAccess": true,
+      "ratingsAverage": 4.5,
+      "ratingsQuantity": 2,
+      "slogan": "Follow the great river",
+      "slug": "zambezi-river",
+      "summary": "The great river of southern Africa, best explored by canoe.",
+      "altName": "Zambezi River",
+      "id": "6b1ad5d5e5d9a5247fbaa46e"
+    }
+  ],
+  "tours": [
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/harare-heritage-city-walk"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          31.05,
+          -17.83
+        ],
+        "address": "Harare CBD",
+        "description": "Meet at the National Gallery",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Harare Heritage City Walk",
+      "attraction": "6b1ad5d5e5d9a5247fbaa465",
+      "category": "City Tour",
+      "description": "Explore Harare on foot, visiting the National Gallery, Harare Gardens and key civic buildings while learning about the city’s history and contemporary culture.",
+      "difficulty": "easy",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "rudo.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "leadGuide",
+          "username": "Rudo Ndlovu",
+          "profile": {
+            "personal_info": {
+              "firstName": "Rudo",
+              "lastName": "Ndlovu"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Rudo%20Ndlovu&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48c"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa482"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/harare-heritage-city-walk-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            31.05,
+            -17.83
+          ],
+          "address": "Harare CBD",
+          "description": "Meet at the National Gallery",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 10,
+      "price": 30,
+      "ratingsAverage": 4.7,
+      "ratingsQuantity": 3,
+      "slug": "harare-heritage-city-walk",
+      "startDates": [
+        "2027-04-27T09:00:00.000Z",
+        "2027-08-03T09:00:00.000Z",
+        "2027-10-26T09:00:00.000Z"
+      ],
+      "summary": "A guided walk through Harare’s galleries, gardens and civic landmarks.",
+      "priceDiscount": 25,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa478"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/zambezi-tiger-fishing"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          29.3,
+          -15.75
+        ],
+        "address": "Zambezi River",
+        "description": "Fishing launch point",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Zambezi Tiger Fishing",
+      "attraction": "6b1ad5d5e5d9a5247fbaa46e",
+      "category": "Fishing",
+      "description": "Fish the Zambezi for tigerfish with an experienced local guide. All tackle and safety equipment are provided; catch-and-release is encouraged.",
+      "difficulty": "medium",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "nomsa.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "guide",
+          "username": "Nomsa Dube",
+          "profile": {
+            "personal_info": {
+              "firstName": "Nomsa",
+              "lastName": "Dube"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Nomsa%20Dube&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48e"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa484"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/zambezi-tiger-fishing-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            29.3,
+            -15.75
+          ],
+          "address": "Zambezi River",
+          "description": "Fishing launch point",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 4,
+      "price": 100,
+      "ratingsAverage": 4.7,
+      "ratingsQuantity": 3,
+      "slug": "zambezi-tiger-fishing",
+      "startDates": [
+        "2027-06-11T09:00:00.000Z",
+        "2027-09-17T09:00:00.000Z",
+        "2027-12-03T09:00:00.000Z"
+      ],
+      "summary": "A guided tiger-fishing trip on the lower Zambezi.",
+      "priceDiscount": 95,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa480"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/mana-pools-game-drive"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          29.3,
+          -15.75
+        ],
+        "address": "Mana Pools",
+        "description": "Game drive meeting point",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Mana Pools Game Drive",
+      "attraction": "6b1ad5d5e5d9a5247fbaa46d",
+      "category": "Safari",
+      "description": "Explore the river terraces and floodplain of Mana Pools by vehicle, looking for elephant, buffalo, lion, wild dog and plentiful birdlife.",
+      "difficulty": "easy",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "farai.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "guide",
+          "username": "Farai Chikore",
+          "profile": {
+            "personal_info": {
+              "firstName": "Farai",
+              "lastName": "Chikore"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Farai%20Chikore&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48d"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa483"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/mana-pools-game-drive-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            29.3,
+            -15.75
+          ],
+          "address": "Mana Pools",
+          "description": "Game drive meeting point",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 8,
+      "price": 110,
+      "ratingsAverage": 4.3,
+      "ratingsQuantity": 3,
+      "slug": "mana-pools-game-drive",
+      "startDates": [
+        "2027-06-08T09:00:00.000Z",
+        "2027-09-14T09:00:00.000Z",
+        "2027-11-30T09:00:00.000Z"
+      ],
+      "summary": "A guided game drive through the Mana Pools floodplain.",
+      "priceDiscount": 105,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa47f"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/mana-pools-canoe-safari"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          29.3,
+          -15.75
+        ],
+        "address": "Mana Pools",
+        "description": "Canoe launch point",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Mana Pools Canoe Safari",
+      "attraction": "6b1ad5d5e5d9a5247fbaa46e",
+      "category": "Canoe Safari",
+      "description": "Paddle downstream through the Mana Pools floodplain with a professional guide and camp on the riverbank. Expect close encounters with hippo, elephant and abundant birdlife.",
+      "difficulty": "medium",
+      "duration": 3,
+      "guides": [
+        {
+          "email": "rudo.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "leadGuide",
+          "username": "Rudo Ndlovu",
+          "profile": {
+            "personal_info": {
+              "firstName": "Rudo",
+              "lastName": "Ndlovu"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Rudo%20Ndlovu&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48c"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa482"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/mana-pools-canoe-safari-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            29.3,
+            -15.75
+          ],
+          "address": "Mana Pools",
+          "description": "Canoe launch",
+          "day": 1
+        },
+        {
+          "type": "Point",
+          "coordinates": [
+            29.4,
+            -15.82
+          ],
+          "address": "Zambezi floodplain",
+          "description": "Riverside camp",
+          "day": 2
+        },
+        {
+          "type": "Point",
+          "coordinates": [
+            29.5,
+            -15.9
+          ],
+          "address": "Lower Zambezi",
+          "description": "Take-out point",
+          "day": 3
+        }
+      ],
+      "maxGroupSize": 6,
+      "price": 250,
+      "ratingsAverage": 4.7,
+      "ratingsQuantity": 3,
+      "slug": "mana-pools-canoe-safari",
+      "startDates": [
+        "2027-06-05T09:00:00.000Z",
+        "2027-09-11T09:00:00.000Z",
+        "2027-11-27T09:00:00.000Z"
+      ],
+      "summary": "A three-day canoe safari on the lower Zambezi.",
+      "priceDiscount": 245,
+      "durationWeeks": 0.42857142857142855,
+      "id": "6b1ad5d5e5d9a5247fbaa47e"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/chimanimani-bridal-veil-hike"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          32.87,
+          -19.8
+        ],
+        "address": "Chimanimani village",
+        "description": "Bridal Veil trail",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Chimanimani Bridal Veil Hike",
+      "attraction": "6b1ad5d5e5d9a5247fbaa46b",
+      "category": "Hiking",
+      "description": "Walk through montane forest to Bridal Veil Falls, with opportunities for birding and a picnic. The trail is steep in places but suitable for regular hikers.",
+      "difficulty": "medium",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "nomsa.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "guide",
+          "username": "Nomsa Dube",
+          "profile": {
+            "personal_info": {
+              "firstName": "Nomsa",
+              "lastName": "Dube"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Nomsa%20Dube&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48e"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa484"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/chimanimani-bridal-veil-hike-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            32.87,
+            -19.8
+          ],
+          "address": "Chimanimani village",
+          "description": "Bridal Veil trail",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 8,
+      "price": 50,
+      "ratingsAverage": 4.7,
+      "ratingsQuantity": 3,
+      "slug": "chimanimani-bridal-veil-hike",
+      "startDates": [
+        "2027-05-27T09:00:00.000Z",
+        "2027-09-02T09:00:00.000Z",
+        "2027-11-25T09:00:00.000Z"
+      ],
+      "summary": "A forest hike to Bridal Veil Falls in the Chimanimani highlands.",
+      "priceDiscount": 45,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa47d"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/kariba-dam-engineering-tour"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          28.76,
+          -16.52
+        ],
+        "address": "Kariba Dam",
+        "description": "Dam visitor centre",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Kariba Dam Engineering Tour",
+      "attraction": "6b1ad5d5e5d9a5247fbaa46a",
+      "category": "Heritage Tour",
+      "description": "Learn how the Zambezi was dammed to create Lake Kariba, see the dam wall and hear about the project’s engineering and social history.",
+      "difficulty": "easy",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "farai.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "guide",
+          "username": "Farai Chikore",
+          "profile": {
+            "personal_info": {
+              "firstName": "Farai",
+              "lastName": "Chikore"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Farai%20Chikore&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48d"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa483"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/kariba-dam-engineering-tour-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            28.76,
+            -16.52
+          ],
+          "address": "Kariba Dam",
+          "description": "Dam visitor centre",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 8,
+      "price": 30,
+      "ratingsAverage": 4.7,
+      "ratingsQuantity": 3,
+      "slug": "kariba-dam-engineering-tour",
+      "startDates": [
+        "2027-05-02T09:00:00.000Z",
+        "2027-08-08T09:00:00.000Z",
+        "2027-11-01T09:00:00.000Z"
+      ],
+      "summary": "A guided visit to the Kariba Dam and its visitor centre.",
+      "priceDiscount": 25,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa47c"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/kariba-houseboat-day-cruise"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          28.8,
+          -16.52
+        ],
+        "address": "Kariba harbour",
+        "description": "Houseboat departure",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Kariba Houseboat Day Cruise",
+      "attraction": "6b1ad5d5e5d9a5247fbaa469",
+      "category": "Boat Cruise",
+      "description": "Cruise the Zimbabwean shoreline of Lake Kariba on a private houseboat. Stop for swimming, look for wildlife and finish with a sunset over the lake.",
+      "difficulty": "easy",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "rudo.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "leadGuide",
+          "username": "Rudo Ndlovu",
+          "profile": {
+            "personal_info": {
+              "firstName": "Rudo",
+              "lastName": "Ndlovu"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Rudo%20Ndlovu&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48c"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa482"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/kariba-houseboat-day-cruise-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            28.8,
+            -16.52
+          ],
+          "address": "Kariba harbour",
+          "description": "Houseboat departure",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 10,
+      "price": 95,
+      "ratingsAverage": 4.7,
+      "ratingsQuantity": 3,
+      "slug": "kariba-houseboat-day-cruise",
+      "startDates": [
+        "2027-04-30T09:00:00.000Z",
+        "2027-08-06T09:00:00.000Z",
+        "2027-10-29T09:00:00.000Z"
+      ],
+      "summary": "A relaxed day on Lake Kariba with swimming, wildlife and sunset.",
+      "priceDiscount": 90,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa47b"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/nyangombe-falls-nature-walk"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          32.75,
+          -18.22
+        ],
+        "address": "Nyangombe Falls",
+        "description": "Falls trail",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Nyangombe Falls Nature Walk",
+      "attraction": "6b1ad5d5e5d9a5247fbaa468",
+      "category": "Nature Walk",
+      "description": "Follow forest paths to Nyangombe Falls, learn about the highland plants and enjoy a picnic beside the river. Suitable for families.",
+      "difficulty": "easy",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "nomsa.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "guide",
+          "username": "Nomsa Dube",
+          "profile": {
+            "personal_info": {
+              "firstName": "Nomsa",
+              "lastName": "Dube"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Nomsa%20Dube&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48e"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa484"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/nyangombe-falls-nature-walk-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            32.75,
+            -18.22
+          ],
+          "address": "Nyangombe Falls",
+          "description": "Falls trail",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 12,
+      "price": 40,
+      "ratingsAverage": 4.3,
+      "ratingsQuantity": 3,
+      "slug": "nyangombe-falls-nature-walk",
+      "startDates": [
+        "2027-05-25T09:00:00.000Z",
+        "2027-08-31T09:00:00.000Z",
+        "2027-11-23T09:00:00.000Z"
+      ],
+      "summary": "A short guided walk to Nyangombe Falls and the surrounding forest.",
+      "priceDiscount": 35,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa47a"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/mount-nyangani-summit-hike"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          32.78,
+          -18.25
+        ],
+        "address": "Nyanga National Park",
+        "description": "Summit trail",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Mount Nyangani Summit Hike",
+      "attraction": "6b1ad5d5e5d9a5247fbaa467",
+      "category": "Hiking",
+      "description": "Hike through the Nyanga highlands to the summit of Mount Nyangani. The route includes montane forest, grassland and exposed ridges; a local guide is essential.",
+      "difficulty": "difficult",
+      "duration": 2,
+      "guides": [
+        {
+          "email": "farai.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "guide",
+          "username": "Farai Chikore",
+          "profile": {
+            "personal_info": {
+              "firstName": "Farai",
+              "lastName": "Chikore"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Farai%20Chikore&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48d"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa483"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/mount-nyangani-summit-hike-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            32.78,
+            -18.25
+          ],
+          "address": "Nyanga National Park",
+          "description": "Summit trail",
+          "day": 1
+        },
+        {
+          "type": "Point",
+          "coordinates": [
+            32.75,
+            -18.22
+          ],
+          "address": "Nyangombe Falls",
+          "description": "Highland forest",
+          "day": 2
+        }
+      ],
+      "maxGroupSize": 8,
+      "price": 85,
+      "ratingsAverage": 4.7,
+      "ratingsQuantity": 3,
+      "slug": "mount-nyangani-summit-hike",
+      "startDates": [
+        "2027-05-22T09:00:00.000Z",
+        "2027-08-28T09:00:00.000Z",
+        "2027-11-20T09:00:00.000Z"
+      ],
+      "summary": "A two-day highland hike to Zimbabwe’s highest peak.",
+      "priceDiscount": 80,
+      "durationWeeks": 0.2857142857142857,
+      "id": "6b1ad5d5e5d9a5247fbaa479"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/victoria-falls-rainforest-walk"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          25.852,
+          -17.924
+        ],
+        "address": "Victoria Falls Rainforest",
+        "description": "Meet at the rainforest entrance",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Victoria Falls Rainforest Walk",
+      "attraction": "6b1ad5d5e5d9a5247fbaa458",
+      "category": "Nature Walk",
+      "description": "Walk the Zimbabwean rainforest trail with a local guide, stopping at the Main Falls, Horseshoe Falls and Rainbow Falls viewpoints. Includes ponchos during the spray season.",
+      "difficulty": "easy",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "rudo.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "leadGuide",
+          "username": "Rudo Ndlovu",
+          "profile": {
+            "personal_info": {
+              "firstName": "Rudo",
+              "lastName": "Ndlovu"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Rudo%20Ndlovu&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48c"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa482"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/victoria-falls-rainforest-walk-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            25.852,
+            -17.924
+          ],
+          "address": "Victoria Falls Rainforest",
+          "description": "Meet at the rainforest entrance",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 12,
+      "price": 45,
+      "ratingsAverage": 4.7,
+      "ratingsQuantity": 3,
+      "slug": "victoria-falls-rainforest-walk",
+      "startDates": [
+        "2027-04-12T09:00:00.000Z",
+        "2027-07-18T09:00:00.000Z",
+        "2027-10-09T09:00:00.000Z"
+      ],
+      "summary": "A guided walk through the rainforest to the best viewpoints of the falls.",
+      "priceDiscount": 40,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa46f"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/bulawayo-museum-city-tour"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          28.58,
+          -20.15
+        ],
+        "address": "Bulawayo city centre",
+        "description": "Museum district",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Bulawayo Museum City Tour",
+      "attraction": "6b1ad5d5e5d9a5247fbaa463",
+      "category": "City Tour",
+      "description": "Visit the Natural History Museum and the Railway Museum, then explore Bulawayo’s historic city centre with a local guide.",
+      "difficulty": "easy",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "nomsa.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "guide",
+          "username": "Nomsa Dube",
+          "profile": {
+            "personal_info": {
+              "firstName": "Nomsa",
+              "lastName": "Dube"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Nomsa%20Dube&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48e"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa484"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/bulawayo-museum-city-tour-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            28.58,
+            -20.15
+          ],
+          "address": "Bulawayo city centre",
+          "description": "Museum district",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 10,
+      "price": 35,
+      "ratingsAverage": 4.7,
+      "ratingsQuantity": 3,
+      "slug": "bulawayo-museum-city-tour",
+      "startDates": [
+        "2027-04-24T09:00:00.000Z",
+        "2027-07-31T09:00:00.000Z",
+        "2027-10-23T09:00:00.000Z"
+      ],
+      "summary": "A half-day tour of Bulawayo’s museums and historic centre.",
+      "priceDiscount": 30,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa477"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/matobo-rock-art-walk"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          28.5,
+          -20.55
+        ],
+        "address": "Matobo Hills",
+        "description": "Rock art trail",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Matobo Rock Art Walk",
+      "attraction": "6b1ad5d5e5d9a5247fbaa462",
+      "category": "Cultural Walk",
+      "description": "Explore the cultural landscape of the Matobo Hills, including San rock paintings and panoramic viewpoints. The walk is suitable for most fitness levels.",
+      "difficulty": "easy",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "farai.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "guide",
+          "username": "Farai Chikore",
+          "profile": {
+            "personal_info": {
+              "firstName": "Farai",
+              "lastName": "Chikore"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Farai%20Chikore&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48d"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa483"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/matobo-rock-art-walk-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            28.5,
+            -20.55
+          ],
+          "address": "Matobo Hills",
+          "description": "Rock art trail",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 8,
+      "price": 75,
+      "ratingsAverage": 4.7,
+      "ratingsQuantity": 3,
+      "slug": "matobo-rock-art-walk",
+      "startDates": [
+        "2027-05-18T09:00:00.000Z",
+        "2027-08-24T09:00:00.000Z",
+        "2027-11-16T09:00:00.000Z"
+      ],
+      "summary": "A gentle walk to San rock art sites and Matobo viewpoints.",
+      "priceDiscount": 70,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa476"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/matobo-rhino-tracking"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          28.5,
+          -20.55
+        ],
+        "address": "Matobo National Park",
+        "description": "Guided rhino tracking area",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Matobo Rhino Tracking",
+      "attraction": "6b1ad5d5e5d9a5247fbaa461",
+      "category": "Wildlife",
+      "description": "Walk with a national parks guide through the Matobo Hills in search of white rhino. The day also includes rock art and landscape viewpoints.",
+      "difficulty": "medium",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "rudo.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "leadGuide",
+          "username": "Rudo Ndlovu",
+          "profile": {
+            "personal_info": {
+              "firstName": "Rudo",
+              "lastName": "Ndlovu"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Rudo%20Ndlovu&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48c"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa482"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/matobo-rhino-tracking-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            28.5,
+            -20.55
+          ],
+          "address": "Matobo National Park",
+          "description": "Guided rhino tracking area",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 6,
+      "price": 110,
+      "ratingsAverage": 4.3,
+      "ratingsQuantity": 3,
+      "slug": "matobo-rhino-tracking",
+      "startDates": [
+        "2027-05-15T09:00:00.000Z",
+        "2027-08-21T09:00:00.000Z",
+        "2027-11-13T09:00:00.000Z"
+      ],
+      "summary": "Track white rhino on foot in the Matobo Hills.",
+      "priceDiscount": 105,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa475"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/great-zimbabwe-heritage-tour"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          30.933,
+          -20.267
+        ],
+        "address": "Great Zimbabwe",
+        "description": "Meet at the visitor centre",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Great Zimbabwe Heritage Tour",
+      "attraction": "6b1ad5d5e5d9a5247fbaa45e",
+      "category": "Heritage Tour",
+      "description": "Discover the history and architecture of Great Zimbabwe with a local guide. The tour covers the Hill Complex, the Great Enclosure and the surrounding valley ruins.",
+      "difficulty": "easy",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "nomsa.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "guide",
+          "username": "Nomsa Dube",
+          "profile": {
+            "personal_info": {
+              "firstName": "Nomsa",
+              "lastName": "Dube"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Nomsa%20Dube&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48e"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa484"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/great-zimbabwe-heritage-tour-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            30.933,
+            -20.267
+          ],
+          "address": "Great Zimbabwe",
+          "description": "Meet at the visitor centre",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 10,
+      "price": 40,
+      "ratingsAverage": 4.7,
+      "ratingsQuantity": 3,
+      "slug": "great-zimbabwe-heritage-tour",
+      "startDates": [
+        "2027-04-20T09:00:00.000Z",
+        "2027-07-27T09:00:00.000Z",
+        "2027-10-19T09:00:00.000Z"
+      ],
+      "summary": "A guided tour of the Hill Complex, Great Enclosure and valley ruins.",
+      "priceDiscount": 35,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa474"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/hwange-walking-safari"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          26,
+          -18.3
+        ],
+        "address": "Sinamatella Camp",
+        "description": "Northern Hwange",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Hwange Walking Safari",
+      "attraction": "6b1ad5d5e5d9a5247fbaa45d",
+      "category": "Walking Safari",
+      "description": "Leave the vehicle behind and track wildlife on foot with an armed professional guide. The pace is slow and focused on tracks, birds and the smaller details of the bush.",
+      "difficulty": "medium",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "farai.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "guide",
+          "username": "Farai Chikore",
+          "profile": {
+            "personal_info": {
+              "firstName": "Farai",
+              "lastName": "Chikore"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Farai%20Chikore&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48d"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa483"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/hwange-walking-safari-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            26,
+            -18.3
+          ],
+          "address": "Sinamatella Camp",
+          "description": "Northern Hwange",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 6,
+      "price": 120,
+      "ratingsAverage": 4.7,
+      "ratingsQuantity": 3,
+      "slug": "hwange-walking-safari",
+      "startDates": [
+        "2027-05-11T09:00:00.000Z",
+        "2027-08-17T09:00:00.000Z",
+        "2027-11-09T09:00:00.000Z"
+      ],
+      "summary": "A guided walking safari in northern Hwange.",
+      "priceDiscount": 115,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa473"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/hwange-game-drive-safari"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          26.95,
+          -18.73
+        ],
+        "address": "Hwange Main Camp",
+        "description": "Departure from Hwange Main Camp",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Hwange Game Drive Safari",
+      "attraction": "6b1ad5d5e5d9a5247fbaa45c",
+      "category": "Safari",
+      "description": "Explore Hwange National Park with a professional guide, focusing on the Nyamandhlovu and Main Camp waterholes. Elephant, buffalo, giraffe and predators are possible.",
+      "difficulty": "easy",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "rudo.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "leadGuide",
+          "username": "Rudo Ndlovu",
+          "profile": {
+            "personal_info": {
+              "firstName": "Rudo",
+              "lastName": "Ndlovu"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Rudo%20Ndlovu&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48c"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa482"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/hwange-game-drive-safari-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            26.95,
+            -18.73
+          ],
+          "address": "Hwange Main Camp",
+          "description": "Departure from Hwange Main Camp",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 8,
+      "price": 95,
+      "ratingsAverage": 4.7,
+      "ratingsQuantity": 3,
+      "slug": "hwange-game-drive-safari",
+      "startDates": [
+        "2027-05-08T09:00:00.000Z",
+        "2027-08-14T09:00:00.000Z",
+        "2027-11-06T09:00:00.000Z"
+      ],
+      "summary": "A full-day guided game drive through Hwange’s waterhole circuit.",
+      "priceDiscount": 90,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa472"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/victoria-falls-bungee-jump"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          25.858,
+          -17.928
+        ],
+        "address": "Victoria Falls Bridge",
+        "description": "Bridge jump centre",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Victoria Falls Bungee Jump",
+      "attraction": "6b1ad5d5e5d9a5247fbaa459",
+      "category": "Adventure",
+      "description": "Jump from the historic Victoria Falls Bridge above the Batoka Gorge. Includes safety briefing, harness and a certificate; photos and video are optional extras.",
+      "difficulty": "difficult",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "nomsa.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "guide",
+          "username": "Nomsa Dube",
+          "profile": {
+            "personal_info": {
+              "firstName": "Nomsa",
+              "lastName": "Dube"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Nomsa%20Dube&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48e"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa484"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/victoria-falls-bungee-jump-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            25.858,
+            -17.928
+          ],
+          "address": "Victoria Falls Bridge",
+          "description": "Bridge jump centre",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 4,
+      "price": 160,
+      "ratingsAverage": 4.7,
+      "ratingsQuantity": 3,
+      "slug": "victoria-falls-bungee-jump",
+      "startDates": [
+        "2027-04-16T09:00:00.000Z",
+        "2027-07-23T09:00:00.000Z",
+        "2027-10-14T09:00:00.000Z"
+      ],
+      "summary": "A 111-metre bungee jump from the Victoria Falls Bridge.",
+      "priceDiscount": 155,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa471"
+    },
+    {
+      "mainImage": {
+        "url": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80",
+        "publicId": "tourism/seed/tours/zambezi-sunset-cruise"
+      },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          25.84,
+          -17.92
+        ],
+        "address": "Zambezi River, Victoria Falls",
+        "description": "Sunset cruise departure point",
+        "day": 1
+      },
+      "currency": "USD",
+      "name": "Zambezi Sunset Cruise",
+      "attraction": "6b1ad5d5e5d9a5247fbaa458",
+      "category": "River Cruise",
+      "description": "Board a comfortable riverboat for a slow cruise upstream of Victoria Falls. Look for elephant, hippo and crocodile while the sun sets over the Zambezi.",
+      "difficulty": "easy",
+      "duration": 1,
+      "guides": [
+        {
+          "email": "farai.guide@zimbabwetourism.co.zw",
+          "isEmailVerified": true,
+          "role": "guide",
+          "username": "Farai Chikore",
+          "profile": {
+            "personal_info": {
+              "firstName": "Farai",
+              "lastName": "Chikore"
+            },
+            "photo": {
+              "url": "https://ui-avatars.com/api/?name=Farai%20Chikore&background=1f6f5c&color=ffffff&size=256"
+            },
+            "id": "6b1bdad7e5d9a5247fbaa48d"
+          },
+          "id": "6b1bdad7e5d9a5247fbaa483"
+        }
+      ],
+      "images": [
+        {
+          "url": "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1600&q=80",
+          "publicId": "tourism/seed/tours/zambezi-sunset-cruise-1"
+        }
+      ],
+      "locations": [
+        {
+          "type": "Point",
+          "coordinates": [
+            25.84,
+            -17.92
+          ],
+          "address": "Zambezi River, Victoria Falls",
+          "description": "Sunset cruise departure point",
+          "day": 1
+        }
+      ],
+      "maxGroupSize": 20,
+      "price": 65,
+      "ratingsAverage": 4.3,
+      "ratingsQuantity": 3,
+      "slug": "zambezi-sunset-cruise",
+      "startDates": [
+        "2027-04-14T09:00:00.000Z",
+        "2027-07-21T09:00:00.000Z",
+        "2027-10-12T09:00:00.000Z"
+      ],
+      "summary": "An evening cruise on the Zambezi with wildlife and sunset views.",
+      "priceDiscount": 60,
+      "durationWeeks": 0.14285714285714285,
+      "id": "6b1ad5d5e5d9a5247fbaa470"
+    }
+  ]
+}

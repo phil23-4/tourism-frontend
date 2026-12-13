@@ -1,6 +1,6 @@
-import Head from 'next/head';
 import { useMemo } from 'react';
 import Layout from '../../components/common/Layout/layout';
+import Seo, { absoluteUrl, summarize } from '../../components/common/Seo';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import Breadcrumbs from '../../components/common/BreadCrumbs';
 import TourDetailss from '../../components/tours/TourDetails';
@@ -8,104 +8,42 @@ import AttractionGallery from '../../components/attractions/AttractionGallery';
 import TourHeader from '../../components/tours/TourHeader';
 import Reviews from '../../components/attractions/Reviews/Review';
 import ExperienceCard from '../../components/common/ExperienceCard';
-import { apiUrl } from '../../lib/api';
+import {
+  loadAttractionById,
+  loadTourBySlug,
+  loadTours,
+  loadToursForAttraction,
+} from '../../lib/data';
 
-// Shared API origin — see lib/api.js for the env normalisation.
-
-// Fetch tour paths for static generation
 export async function getStaticPaths() {
-  try {
-    const url = apiUrl('/v1/tours?limit=100');
-    const res = await fetch(url);
+  const { tours } = await loadTours();
+  const paths = tours.map((tour) => ({ params: { slug: tour.slug } }));
 
-    if (!res.ok) {
-      throw new Error(`Tours request failed: ${res.status} for ${url}`);
-    }
-
-    const data = await res.json();
-    const paths = (data.tour?.results || []).map((tour) => ({
-      params: { slug: tour.slug },
-    }));
-
-    return { paths, fallback: 'blocking' };
-  } catch (error) {
-    console.error('Failed to fetch tours:', error);
-    return { paths: [], fallback: 'blocking' };
-  }
+  return { paths, fallback: 'blocking' };
 }
 
-// Update getStaticProps to include attraction data
 export async function getStaticProps({ params }) {
-  try {
-    const url = apiUrl(`/v1/tours/tour/${encodeURIComponent(params.slug)}`);
-    const res = await fetch(url);
+  const tour = await loadTourBySlug(params.slug);
 
-    if (res.status === 404) {
-      return { notFound: true, revalidate: 60 };
-    }
-
-    if (!res.ok) {
-      throw new Error(`Tour request failed: ${res.status} for ${url}`);
-    }
-
-    const data = await res.json();
-    const tour = data?.tour;
-
-    if (!tour) {
-      return { notFound: true, revalidate: 60 };
-    }
-
-    // `attraction` is an ObjectId string today, but tolerate a populated object.
-    const attractionId =
-      tour.attraction && typeof tour.attraction === 'object'
-        ? tour.attraction.id
-        : tour.attraction;
-
-    let relatedTours = [];
-
-    if (attractionId) {
-      const relatedRes = await fetch(
-        apiUrl(
-          `/v1/tours?attraction=${encodeURIComponent(
-            attractionId
-          )}&sortBy=price:asc`
-        )
-      );
-
-      if (relatedRes.ok) {
-        const relatedData = await relatedRes.json();
-        relatedTours = (relatedData.tour?.results || []).filter(
-          (relatedTour) => relatedTour.id !== tour.id
-        );
-      }
-    }
-
-    // Fetch attraction data if tour has an attraction
-    let attraction = null;
-
-    if (attractionId) {
-      const attractionRes = await fetch(
-        apiUrl(`/v1/attractions/${encodeURIComponent(attractionId)}`)
-      );
-
-      if (attractionRes.ok) {
-        const attractionData = await attractionRes.json();
-        attraction = attractionData.attraction || null;
-      }
-    }
-
-    return {
-      props: {
-        tour,
-        attraction,
-        relatedTours,
-      },
-      revalidate: 60,
-    };
-  } catch (error) {
-    console.error('Failed to fetch tour data:', error);
-    return { props: { tour: null, attraction: null, relatedTours: [] } };
+  if (!tour) {
+    return { notFound: true, revalidate: 60 };
   }
+
+  // `attraction` is an ObjectId string today, but tolerate a populated object.
+  const attractionId =
+    tour.attraction && typeof tour.attraction === 'object'
+      ? tour.attraction.id
+      : tour.attraction;
+
+  const [attraction, relatedTours] = await Promise.all([
+    loadAttractionById(attractionId),
+    loadToursForAttraction(attractionId, tour.id),
+  ]);
+
+  return {
+    props: { tour, attraction, relatedTours },
+    revalidate: 60,
+  };
 }
 
 // Update breadcrumbs data
@@ -132,9 +70,31 @@ function TourDetails({ tour, attraction, relatedTours }) {
 
   return (
     <Layout isTransparent>
-      <Head>
-        <title>{tour.name} | Visit Zimbabwe</title>
-      </Head>
+      <Seo
+        title={tour.name}
+        description={summarize(tour.summary || tour.description)}
+        path={`/tours/${tour.slug}`}
+        image={tour.mainImage?.url || '/images/og-image.jpg'}
+        type="article"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: tour.name,
+          description: summarize(tour.summary || tour.description, 300),
+          url: absoluteUrl(`/tours/${tour.slug}`),
+          image: tour.mainImage?.url ? [tour.mainImage.url] : undefined,
+          offers:
+            tour.priceDiscount != null || tour.price != null
+              ? {
+                  '@type': 'Offer',
+                  price: tour.priceDiscount ?? tour.price,
+                  priceCurrency: 'USD',
+                  availability: 'https://schema.org/InStock',
+                  url: absoluteUrl(`/tours/${tour.slug}`),
+                }
+              : undefined,
+        }}
+      />
       <div className='relative isolate overflow-hidden lg:overflow-visible lg:px-0'>
         <div className="absolute inset-0 -z-10 overflow-hidden">
           <svg

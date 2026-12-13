@@ -24,7 +24,7 @@ Zimbabwe's strategic position is enhanced by:
 • Railway systems linking major cities
 • Three international airports
 • Access to Indian Ocean ports through Mozambique`,
-    image: '/images/strategic-location.jpg',
+    image: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1745324904/harare-international_mgjcvb.jpg',
   },
   {
     title: 'Natural Resources',
@@ -43,7 +43,7 @@ Beyond minerals, Zimbabwe features:
 • Abundant wildlife and tourist attractions
 • Significant water resources and favorable climate
 • Vast forestry resources`,
-    image: '/images/natural-resources.jpg',
+    image: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744446810/wildlife-safari_gta6oh.jpg',
   },
   {
     title: 'Investment Benefits',
@@ -62,7 +62,7 @@ Additional Advantages:
 • Access to regional and international markets
 • Special Economic Zones with tax incentives
 • One-stop investment facilitation center`,
-    image: '/images/investment-benefits.jpg',
+    image: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1745323974/Website-Banner-1600-x-700-px-25_apv7ia_shfsgw.jpg',
   },
 ];
 

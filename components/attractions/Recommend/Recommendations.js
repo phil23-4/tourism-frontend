@@ -32,7 +32,7 @@ export default function Recommendations({ relatedAttractions = [] }) {
               <div className="aspect-h-3 aspect-w-4 overflow-hidden rounded-t-lg">
                 <Image
                   src={
-                    relatedAttraction.mainImage?.url || '/images/default.jpg'
+                    relatedAttraction.mainImage?.url || '/images/hero.svg'
                   }
                   alt={relatedAttraction.attractionName || 'Attraction'}
                   fill

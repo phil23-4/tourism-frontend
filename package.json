@@ -14,7 +14,8 @@
     "test:smoke": "node scripts/smoke.mjs",
     "audit:prod": "npm audit --omit=dev --audit-level=critical",
     "verify": "npm run lint && npm test && npm run build && npm run test:smoke",
-    "audit:report": "npm audit --omit=dev"
+    "audit:report": "npm audit --omit=dev",
+    "content:snapshot": "node scripts/snapshot-content.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",
