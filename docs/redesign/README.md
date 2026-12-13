@@ -22,6 +22,8 @@ Key patterns:
   floating translucent badges, and a circular affordance instead of overlay copy.
 - **Detail pages** with a mosaic gallery, title/meta row, save/share pills, a sticky
   sidebar card, and full-width enquiry section.
+- **Editorial page heroes** on Plan, Invest and About: warm header band, left-aligned
+  display type and a rounded supporting photo, matching the listing headers.
 - **Light, quiet forms** with warm surfaces, outlined fields and black/green pill CTAs.
 - **Minimal chrome**: translucent white nav, one search entry point, grouped menu.
 
@@ -33,9 +35,12 @@ Key patterns:
 | Home (mobile) | ![Home mobile](home-mobile.jpg) |
 | Attractions listing | ![Attractions](attractions-desktop.jpg) |
 | Tour detail | ![Tour detail](tour-detail-desktop.jpg) |
+| Plan your trip | ![Plan](plan-desktop.jpg) |
+| Plan (mobile) | ![Plan mobile](plan-mobile.jpg) |
+| Invest | ![Invest](invest-desktop.jpg) |
+| About | ![About](about-desktop.jpg) |
 | Meet in Zimbabwe | ![Meet in Zimbabwe](meet-in-zim-desktop.jpg) |
 | Contact | ![Contact](contact-desktop.jpg) |
-| About | ![About](about-desktop.jpg) |
 | Sign in | ![Sign in](login-desktop.jpg) |
 | Legal pages | ![Terms](terms-desktop.jpg) |
 

@@ -1,15 +1,19 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import PageTemplate from '../components/common/PageTemplate/PageTemplate';
+import Image from 'next/image';
 import { useState } from 'react';
+import Layout from '../components/common/Layout/layout';
+import Seo from '../components/common/Seo';
+import EditorialHero from '../components/common/EditorialHero';
+import SectionHeading from '../components/common/SectionHeading';
+import FactStrip from '../components/common/FactStrip';
 import {
+  ArrowUpRightIcon,
+  BuildingOffice2Icon,
+  CircleStackIcon,
+  Cog6ToothIcon,
+  CpuChipIcon,
   GlobeAltIcon,
-  LightBulbIcon,
-  CurrencyDollarIcon,
-  UserGroupIcon,
-  AcademicCapIcon,
-  ChartBarIcon,
+  SunIcon,
 } from '@heroicons/react/24/outline';
 
 const investmentContent = [
@@ -25,11 +29,11 @@ Zimbabwe's strategic position is enhanced by:
 • Railway systems linking major cities
 • Three international airports
 • Access to Indian Ocean ports through Mozambique`,
-    image: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1745324904/harare-international_mgjcvb.jpg',
+    image: '/images/plan/terminal.jpg',
   },
   {
     title: 'Natural Resources',
-    subtitle: 'Abundant Mineral and Agricultural Wealth',
+    subtitle: 'Abundant mineral and agricultural wealth',
     content: `Zimbabwe is endowed with vast natural resources, making it one of Africa's richest countries in terms of natural wealth. The country possesses over 40 different types of minerals in its geological formations.
 
 Key mineral resources include:
@@ -44,382 +48,334 @@ Beyond minerals, Zimbabwe features:
 • Abundant wildlife and tourist attractions
 • Significant water resources and favorable climate
 • Vast forestry resources`,
-    image: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744446810/wildlife-safari_gta6oh.jpg',
+    image: '/images/home/savannah.jpg',
   },
   {
     title: 'Investment Benefits',
-    subtitle: 'Attractive Investment Framework',
+    subtitle: 'Attractive investment framework',
     content: `Zimbabwe offers numerous advantages and incentives for investors looking to establish or expand their business operations in the country.
 
-Key Investment Benefits:
+Key investment benefits:
 • 100% ownership of investments permitted in most sectors
 • Free repatriation of capital and dividends
 • Double Taxation Agreements with several countries
 • Export Processing Zone incentives
 • Duty-free import of capital equipment
 
-Additional Advantages:
+Additional advantages:
 • Investment protection guarantees
 • Access to regional and international markets
 • Special Economic Zones with tax incentives
 • One-stop investment facilitation center`,
-    image: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1745323974/Website-Banner-1600-x-700-px-25_apv7ia_shfsgw.jpg',
+    image: '/images/events/event.jpg',
   },
 ];
 
 const quickFacts = [
-  {
-    title: 'Market Access',
-    value: '300M+',
-    subtitle: 'Regional Consumer Base',
-    icon: GlobeAltIcon,
-  },
-  {
-    title: 'Natural Resources',
-    value: '40+',
-    subtitle: 'Types of Minerals',
-    icon: LightBulbIcon,
-  },
-  {
-    title: 'Literacy Rate',
-    value: '94%',
-    subtitle: 'Skilled Workforce',
-    icon: AcademicCapIcon,
-  },
-  {
-    title: 'Investment Return',
-    value: '100%',
-    subtitle: 'Profit Repatriation',
-    icon: CurrencyDollarIcon,
-  },
+  { label: 'Market access', value: '300M+', note: 'Regional consumer base' },
+  { label: 'Natural resources', value: '40+', note: 'Types of minerals' },
+  { label: 'Literacy rate', value: '94%', note: 'Skilled workforce' },
+  { label: 'Profit repatriation', value: '100%', note: 'Capital and dividends' },
 ];
 
 const investmentSectors = [
   {
     title: 'Mining & Minerals',
-    content: `Zimbabwe has one of the largest deposits of platinum and chromium resources in the world. The country is rich in gold, diamonds, lithium, and various other minerals.`,
-    icon: '🏔️',
+    content:
+      'One of the largest deposits of platinum and chromium resources in the world, alongside gold, diamonds and lithium.',
+    icon: CircleStackIcon,
   },
   {
     title: 'Agriculture',
-    content: `The agricultural sector benefits from rich soils, favorable climate, and sophisticated farming systems, making it ideal for various crops and livestock.`,
-    icon: '🌾',
+    content:
+      'Rich soils, a favourable climate and sophisticated farming systems, from tobacco and horticulture to livestock.',
+    icon: SunIcon,
   },
   {
     title: 'Manufacturing',
-    content: `A well-developed manufacturing sector with opportunities in food processing, textiles, chemicals, and metal products.`,
-    icon: '🏭',
+    content:
+      'A well-developed base with opportunities in food processing, textiles, chemicals and metal products.',
+    icon: Cog6ToothIcon,
   },
   {
     title: 'Tourism',
-    content: `Home to Victoria Falls and diverse wildlife, Zimbabwe offers significant opportunities in hospitality and tourism infrastructure development.`,
-    icon: '🏞️',
+    content:
+      'Home to Victoria Falls and diverse wildlife, with opportunities across hospitality and tourism infrastructure.',
+    icon: GlobeAltIcon,
   },
   {
     title: 'Infrastructure',
-    content: `Major development opportunities in energy, transportation, telecommunications, and urban development projects.`,
-    icon: '🏗️',
+    content:
+      'Major development opportunities in energy, transportation, telecommunications and urban development.',
+    icon: BuildingOffice2Icon,
   },
   {
     title: 'Technology',
-    content: `Growing ICT sector with opportunities in digital infrastructure, software development, and tech services.`,
-    icon: '💻',
+    content:
+      'A growing ICT sector with opportunities in digital infrastructure, software development and tech services.',
+    icon: CpuChipIcon,
   },
 ];
 
-// Add QuickFact component from about.js
-const QuickFact = ({ title, value, subtitle, icon: Icon }) => (
-  <div
-    className="group bg-white backdrop-blur-sm rounded-xl p-6 
-                  hover:bg-[#f1efe9] transition-all duration-300 
-                  hover:shadow-xl hover:shadow-yellow-500/5 
-                  border border-transparent hover:border-[#ebe8e1]"
-  >
-    <div className="flex items-center gap-3 mb-4">
-      <Icon className="h-6 w-6 text-accent group-hover:scale-110 transition-transform duration-300" />
-      <h3 className="text-lg font-medium text-ink">{title}</h3>
+function InvestmentBody({ text }) {
+  const blocks = text.split('\n\n');
+
+  return (
+    <div className="space-y-4">
+      {blocks.map((block, index) => {
+        const lines = block.split('\n').filter(Boolean);
+        const bullets = lines.filter((line) => line.startsWith('•'));
+        const intro = lines.filter((line) => !line.startsWith('•'));
+
+        if (bullets.length > 0) {
+          return (
+            <div key={index}>
+              {intro.length > 0 && (
+                <p className="text-[0.9375rem] leading-7 text-ink-soft">
+                  {intro.join(' ')}
+                </p>
+              )}
+              <ul className="mt-3 space-y-2">
+                {bullets.map((bullet) => (
+                  <li
+                    key={bullet}
+                    className="flex gap-2.5 text-[0.9375rem] leading-6 text-ink-soft"
+                  >
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    {bullet.replace('• ', '')}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        }
+
+        return (
+          <p key={index} className="text-[0.9375rem] leading-7 text-ink-soft">
+            {block}
+          </p>
+        );
+      })}
     </div>
-    <div className="space-y-2">
-      <p className="text-2xl font-bold text-accent">{value}</p>
-      <p className="text-sm text-ink-muted">{subtitle}</p>
-    </div>
-  </div>
-);
+  );
+}
+
+function PlanNav() {
+  return (
+    <nav aria-label="Investment" className="border-b border-[#ebe8e1] bg-white">
+      <div className="wrap flex flex-wrap gap-2 py-3">
+        <span className="shrink-0 rounded-full bg-ink px-4 py-2 text-[0.8125rem] font-medium text-white">
+          Why invest
+        </span>
+        <Link
+          href="/special-economic-zones"
+          className="shrink-0 rounded-full px-4 py-2 text-[0.8125rem] font-medium text-ink-soft transition hover:bg-[#f3f1eb] hover:text-ink"
+        >
+          Special economic zones
+        </Link>
+        <Link
+          href="/meet-in-zim"
+          className="shrink-0 rounded-full px-4 py-2 text-[0.8125rem] font-medium text-ink-soft transition hover:bg-[#f3f1eb] hover:text-ink"
+        >
+          Meet in Zimbabwe
+        </Link>
+        <Link
+          href="/contact"
+          className="shrink-0 rounded-full px-4 py-2 text-[0.8125rem] font-medium text-ink-soft transition hover:bg-[#f3f1eb] hover:text-ink"
+        >
+          Talk to the team
+        </Link>
+      </div>
+    </nav>
+  );
+}
 
 export default function WhyInvest() {
   const [activeTab, setActiveTab] = useState(0);
-  const [expandedCards, setExpandedCards] = useState({});
-
-  const toggleCard = (index) => {
-    setExpandedCards((prev) => ({
-      ...prev,
-      [index]: !prev[index],
-    }));
-  };
 
   return (
-    <PageTemplate
-      title="Why Invest in Zimbabwe"
-      description="Discover the investment opportunities and advantages of doing business in Zimbabwe"
-    >
-      {/* Hero Section */}
-      <div className="rounded-[1.75rem] bg-[#f7f6f2] px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
-        <p className="eyebrow">Visit Zimbabwe</p>
-        <h1 className="display-sm mt-4 max-w-3xl">Why Invest in Zimbabwe</h1>
-        <p className="mt-5 max-w-2xl text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
-          A land of opportunities with abundant resources and strategic
-              advantages
-        </p>
-      </div>
+    <Layout>
+      <Seo
+        title="Why Invest in Zimbabwe"
+        description="Discover the investment opportunities and advantages of doing business in Zimbabwe."
+      />
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.section
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="pb-4"
+      <div className="pt-[72px]">
+        <EditorialHero
+          eyebrow="Investment"
+          title="Why invest in Zimbabwe."
+          description="A young, connected economy with abundant resources, a skilled workforce and open doors for private partners."
+          image="/images/events/event.jpg"
+          imageAlt="A modern conference hall set for a business event"
         >
-          {/* Quick Facts Section */}
-          <div className="py-12">
-            <div className="text-center mb-12">
-              <span className="inline-block px-4 py-1 rounded-full bg-[#eef3ee] text-accent text-sm font-medium mb-4">
-                Investment Overview
-              </span>
-              <h2 className="text-4xl font-bold text-ink mb-4">
-                Quick Facts
-              </h2>
-              <p className="text-ink-muted max-w-2xl mx-auto">
-                Key statistics about Zimbabwe&apos;s investment landscape
-              </p>
-            </div>
+          <Link href="/contact" className="btn-dark">
+            Talk to our team
+          </Link>
+          <Link href="/special-economic-zones" className="btn-outline">
+            Explore incentives
+          </Link>
+        </EditorialHero>
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              {quickFacts.map((fact) => (
-                <QuickFact
-                  key={fact.title}
-                  title={fact.title}
-                  value={fact.value}
-                  subtitle={fact.subtitle}
-                  icon={fact.icon}
-                />
-              ))}
-            </div>
+        <PlanNav />
+
+        <section className="bg-white">
+          <div className="wrap py-2">
+            <FactStrip items={quickFacts} />
           </div>
+        </section>
 
-          {/* Investment Content Tabs */}
-          {/* Copy the tab navigation and content structure from about.js */}
-          {/* Use investmentContent array instead of investmentContent */}
-          <div className="mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-ink mb-4">
-                Reasons to Invest in Zimbabwe{' '}
-              </h2>
-              <p className="text-ink-muted max-w-2xl mx-auto">
-                Zimbabwe is a country rich in mineral resources, good
-                transportation networks and a skilled labour force.{' '}
-              </p>
-            </div>
+        <section className="section">
+          <div className="wrap">
+            <SectionHeading
+              eyebrow="The case"
+              title="Reasons to invest."
+              description="Zimbabwe combines location, resources and a reform agenda. These are the fundamentals that make it worth a closer look."
+            />
 
-            {/* Tab Nav */}
-            <nav
-              className="max-w-6xl mx-auto flex flex-col sm:flex-row gap-4"
-              aria-label="Tabs"
-              role="tablist"
-            >
-              {investmentContent.map((content, index) => (
-                <button
-                  key={content.title}
-                  type="button"
-                  className={`
-                  relative overflow-hidden group flex items-center gap-3
-                  px-6 py-4 rounded-xl transition-all duration-300
-                  ${
-                    activeTab === index
-                      ? 'bg-[#f7f6f2] text-accent'
-                      : 'hover:bg-white text-ink-muted hover:text-ink'
-                  }
-                `}
-                  onClick={() => setActiveTab(index)}
-                  aria-selected={activeTab === index}
-                  aria-controls={`tabs-with-card-${index + 1}`}
-                  role="tab"
-                >
-                  {/* Background Gradient */}
-                  <div
-                    className={`
-                    absolute inset-0 bg-gradient-to-r from-yellow-500/10 to-transparent
-                    opacity-0 transition-opacity duration-300
-                    ${
+            <div className="mt-10 grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
+              <div role="tablist" aria-label="Reasons to invest" className="flex flex-col gap-2">
+                {investmentContent.map((content, index) => (
+                  <button
+                    key={content.title}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === index}
+                    aria-controls={`invest-panel-${index + 1}`}
+                    onClick={() => setActiveTab(index)}
+                    className={`w-full rounded-2xl border p-4 text-left transition ${
                       activeTab === index
-                        ? 'opacity-100'
-                        : 'group-hover:opacity-50'
-                    }
-                  `}
-                  />
-
-                  {/* Icon */}
-                  <div className="relative z-10">
-                    {' '}
-                    <svg
-                      className="shrink-0 hidden sm:block size-7 hs-tab-active:text-accent text-ink dark:hs-tab-active:text-accent dark:text-white"
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                        ? 'border-ink bg-ink text-white'
+                        : 'border-[#ebe8e1] bg-white text-ink hover:border-[#d8d3c9]'
+                    }`}
+                  >
+                    <span
+                      className={`text-[0.6875rem] font-medium tabular-nums ${
+                        activeTab === index ? 'text-white/55' : 'text-ink-muted'
+                      }`}
                     >
-                      <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z" />
-                      <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z" />
-                      <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z" />
-                      <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z" />
-                      <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z" />
-                    </svg>
-                  </div>
+                      0{index + 1}
+                    </span>
+                    <span className="mt-2 block text-[0.9375rem] font-medium">
+                      {content.title}
+                    </span>
+                    <span
+                      className={`mt-1 block text-xs ${
+                        activeTab === index ? 'text-white/60' : 'text-ink-muted'
+                      }`}
+                    >
+                      {content.subtitle}
+                    </span>
+                  </button>
+                ))}
+              </div>
 
-                  {/* Text */}
-                  <div className="relative z-10 text-left">
-                    <p className="font-semibold">{content.title}</p>
-                  </div>
-                </button>
-              ))}
-            </nav>
-            {/* End Tab Nav */}
-
-            {/* Tab Content */}
-            <div className="mt-12 md:mt-16">
-              {investmentContent.map((content, index) => (
-                <div
-                  key={content.title}
-                  id={`tabs-with-card-${index + 1}`}
-                  role="tabpanel"
-                  aria-labelledby={`tabs-with-card-item-${index + 1}`}
-                  className={activeTab !== index ? 'hidden' : ''}
-                >
-                  <div className="max-w-4xl mx-auto">
-                    <div className="grid md:grid-cols-2 gap-8 items-start">
-                      <div className="relative h-64 overflow-hidden rounded-lg group">
-                        <Image
-                          src={content.image}
-                          alt={content.title}
-                          fill
-                          style={{ objectFit: "cover" }}
-                          className="transition-transform duration-700 group-hover:scale-110"
-                        />
-                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
-                          <span className="text-white text-lg font-medium">
-                            View larger image
-                          </span>
-                        </div>
+              <div>
+                {investmentContent.map((content, index) => (
+                  <div
+                    key={content.title}
+                    id={`invest-panel-${index + 1}`}
+                    role="tabpanel"
+                    aria-label={content.title}
+                    className={activeTab === index ? 'grid gap-8 md:grid-cols-[1.05fr_1fr] md:items-start' : 'hidden'}
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#efede6]">
+                      <Image
+                        src={content.image}
+                        alt={content.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 45vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div>
+                      <p className="eyebrow">{content.subtitle}</p>
+                      <h3 className="mt-3 text-3xl font-semibold tracking-[-0.03em] sm:text-[2rem]">
+                        {content.title}
+                      </h3>
+                      <div className="mt-5">
+                        <InvestmentBody text={content.content} />
                       </div>
-                      <div className="space-y-6">
-                        <div className="space-y-3">
-                          <h3 className="text-3xl font-bold text-ink hover:text-accent transition-colors duration-300">
-                            {content.title}
-                          </h3>
-                          <h4 className="text-xl font-semibold text-accent">
-                            {content.subtitle}
-                          </h4>
-                        </div>
-                        <div className="prose prose-lg max-w-none">
-                          {content.content.split('\n\n').map((paragraph, i) => (
-                            <div key={i} className="group space-y-4">
-                              <p
-                                className="text-base text-ink-soft leading-relaxed 
-                                                     group-hover:text-ink transition-colors duration-300"
-                              >
-                                {paragraph
-                                  .split(
-                                    /([0-9]{4}|[0-9]{2}(?:th|st|nd|rd) century|\([^)]+\))/
-                                  )
-                                  .map((text, j) => {
-                                    const isDate =
-                                      /([0-9]{4}|[0-9]{2}(?:th|st|nd|rd) century)/.test(
-                                        text
-                                      );
-                                    const isParenthetical = /^\([^)]+\)$/.test(
-                                      text
-                                    );
-                                    return isDate ? (
-                                      <span
-                                        key={j}
-                                        className="text-accent font-semibold"
-                                      >
-                                        {text}
-                                      </span>
-                                    ) : isParenthetical ? (
-                                      <span
-                                        key={j}
-                                        className="text-ink-muted italic"
-                                      >
-                                        {text}
-                                      </span>
-                                    ) : (
-                                      <span key={j}>{text}</span>
-                                    );
-                                  })}
-                              </p>
-                              {i === 0 && (
-                                <div className="h-px w-full bg-gradient-to-r from-yellow-500/20 via-gray-600 to-transparent my-8" />
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                        <div className="flex flex-wrap gap-3 pt-4">
-                          <Link href="/contact" className="btn-dark btn-sm">
-                            Talk to our team
-                          </Link>
-                          <Link href="/special-economic-zones" className="btn-outline btn-sm">
-                            See incentives
-                          </Link>
-                        </div>
+                      <div className="mt-6 flex flex-wrap gap-3">
+                        <Link href="/contact" className="btn-dark btn-sm">
+                          Discuss this opportunity
+                        </Link>
+                        <Link href="/special-economic-zones" className="btn-outline btn-sm">
+                          See incentives
+                        </Link>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-            {/* End Tab Content */}
           </div>
+        </section>
 
-          {/* Investment Sectors Grid */}
-          <div className="py-12">
-            <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-ink mb-4">
-                Key Investment Sectors
-              </h2>
-              <p className="text-ink-muted max-w-2xl mx-auto">
-                Explore the diverse sectors offering investment opportunities
-              </p>
+        <section className="section surface-warm border-y border-[#ebe8e1]">
+          <div className="wrap">
+            <SectionHeading
+              eyebrow="Sectors"
+              title="Where the opportunity is."
+              description="Six sectors where Zimbabwe already has depth — and room for new partners."
+            />
+
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {investmentSectors.map((sector) => {
+                const Icon = sector.icon;
+                return (
+                  <article
+                    key={sector.title}
+                    className="group rounded-2xl border border-[#e3dfd7] bg-white p-6 transition hover:border-[#d0cbc1]"
+                  >
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f1efe9] text-ink transition group-hover:bg-ink group-hover:text-white">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-5 text-lg font-medium tracking-[-0.02em]">
+                      {sector.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-ink-soft">{sector.content}</p>
+                    <Link href="/contact" className="link-arrow mt-5 text-[0.8125rem]">
+                      Explore this sector
+                      <ArrowUpRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </article>
+                );
+              })}
             </div>
+          </div>
+        </section>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {investmentSectors.map((sector) => (
-                <div
-                  key={sector.title}
-                  className="group bg-white backdrop-blur-sm rounded-xl p-6 
-                           hover:bg-[#f1efe9] transition-all duration-300 
-                           hover:shadow-xl hover:shadow-yellow-500/5 
-                           border border-transparent hover:border-[#ebe8e1]"
+        <section className="section">
+          <div className="wrap">
+            <div className="grid gap-8 rounded-[2rem] bg-ink p-8 text-white sm:p-12 lg:grid-cols-[1fr_auto] lg:items-center">
+              <div>
+                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/55">
+                  Next step
+                </p>
+                <h2 className="display-sm mt-4 max-w-xl text-white">
+                  Bring the idea. We will help with the ground game.
+                </h2>
+                <p className="mt-4 max-w-lg text-sm leading-6 text-white/65">
+                  Ask about licensing, incentives or a site visit. The investment
+                  team will point you to the right people.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <Link href="/contact" className="btn-white">
+                  Contact the investment team
+                  <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/special-economic-zones"
+                  className="btn border border-white/25 text-white hover:bg-white/10"
                 >
-                  <span className="text-4xl mb-4 block">{sector.icon}</span>
-                  <h3 className="text-xl font-bold text-ink mb-4 group-hover:text-accent transition-colors duration-300">
-                    {sector.title}
-                  </h3>
-                  <p className="text-ink-soft group-hover:text-ink transition-colors duration-300">
-                    {sector.content}
-                  </p>
-                </div>
-              ))}
+                  Special economic zones
+                </Link>
+              </div>
             </div>
           </div>
-        </motion.section>
+        </section>
       </div>
-    </PageTemplate>
+    </Layout>
   );
 }
