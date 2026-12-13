@@ -128,7 +128,7 @@ export default function AttractionDetails({ attraction }) {
 
                                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10 mt-10 lg:mb-14">
                                     {(attraction.highlightSpots || []).map((location, index) => (
-                                        <a key={location.name || index} className="group focus:outline-hidden  rounded-xl p-5 transition hover:bg-white/10 focus:bg-white/10" href="#">
+                                        <div key={location.name || index} className="group focus:outline-hidden  rounded-xl p-5 transition hover:bg-white/10 focus:bg-white/10">
                                             <div className="relative pt-[50%] sm:pt-[70%] rounded-xl overflow-hidden">
                                                 <img className="size-full absolute top-0 start-0  object-cover group-hover:scale-125 group-focus:scale-105 group-hover:grayscale transition-transform duration-500 ease-in-out rounded-xl" src={location.image[0]?.url || '/images/profile.jpg'} onError={(e) => {
                                                     e.target.onerror = null; // Prevent infinite loop if fallback also fails
@@ -151,7 +151,7 @@ export default function AttractionDetails({ attraction }) {
                                                     <ArrowRightIcon className="w-4 h-4 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
                                                 </div>
                                             </div>
-                                        </a>
+                                        </div>
 
                                     ))}
                                 </div>

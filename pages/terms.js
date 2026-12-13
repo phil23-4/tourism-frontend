@@ -1,172 +1,169 @@
+import Link from 'next/link';
 import PageTemplate from '../components/common/PageTemplate/PageTemplate';
 
 export default function Terms() {
   return (
     <PageTemplate
       title="Terms & Conditions"
-      description="Visit Zimbabwe's terms and conditions of use. Understanding your rights and responsibilities when using our services."
+      description="The rules for using Visit Zimbabwe: tourism information and enquiries, accounts, acceptable use, liability and governing law."
     >
       <div className="prose prose-lg dark:prose-invert max-w-none">
-        {/* Add more sections as needed */}
-        <section>
-          {/* Title Container */}
-          <div className="flex h-auto w-full flex-col items-center justify-center bg-gray-900 py-6 md:h-64">
-            <div className="flex flex-col items-center gap-y-4 py-5">
-              <h1 className="text-4xl font-bold mb-6 md:text-6xl">
-                TERMS OF SERVICE
-              </h1>
-              <p className="text-sm text-gray-500 sm:text-base">
-                Last Updated as of October 17, 2022
-              </p>
-            </div>
+        {/* Page header, matching the existing legal page layout */}
+        <div className="flex h-auto w-full flex-col items-center justify-center rounded-lg bg-gray-900 py-6 md:h-56">
+          <div className="flex flex-col items-center gap-y-3 px-6 py-5 text-center">
+            <h1 className="mb-0 text-4xl font-bold text-white md:text-6xl">
+              TERMS OF SERVICE
+            </h1>
+            <p className="text-sm text-gray-300 sm:text-base">
+              Last updated: 13 December 2026
+            </p>
           </div>
+        </div>
 
-          <div className="flex flex-col items-center justify-center px-5 md:px-10">
-            {/* Content Container */}
-            <div className="mx-auto w-full max-w-5xl py-12 md:py-16 lg:py-20">
-              {/* Component */}
-              <div className="flex flex-col items-center gap-y-14">
-                <p className="max-w-3xl text-center text-sm sm:text-base">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                  Suspendisse varius enim in eros elementum tristique. Duis
-                  cursus, mi quis viverra ornare, eros dolor interdum nulla, ut
-                  commodo diam libero vitae erat. Aenean faucibus nibh et justo
-                  cursus id rutrum lorem imperdiet. Nunc ut sem vitae risus
-                  tristique posuere.
-                </p>
-                <div className="flex min-w-full flex-col gap-y-10">
-                  <div className="flex min-w-full py-4  border-b border-gray-300">
-                    <h6 className="text-base font-bold">
-                      GENERAL TERMS & CONDITIONS
-                    </h6>
-                  </div>
-                  <div className="flex flex-col gap-y-10">
-                    <div className="flex min-w-full flex-col items-start gap-y-6">
-                      <div className="flex flex-col items-start gap-y-3">
-                        <p className="text-sm font-bold">SERVICES</p>
-                        <p className="text-sm">
-                          Flowspark offers a comprehensive range of design
-                          services, including but not limited to graphic design,
-                          web design, branding, illustration, and user interface
-                          design. The Company will provide the agreed-upon
-                          services with professionalism, creativity, and
-                          technical expertise, while adhering to industry
-                          standards, design principles, and best practices. The
-                          specific details, deliverables, timelines, and pricing
-                          for each project will be outlined in a separate
-                          agreement or proposal, mutually agreed upon by the
-                          Company and the Client.
-                        </p>
-                      </div>
-                      <div className="flex flex-col items-start gap-y-3">
-                        <p className="text-sm font-bold">
-                          CLIENT RESPONSIBILITIES
-                        </p>
-                        <p className="text-sm">
-                          The Client agrees to provide accurate and timely
-                          information, materials, and feedback necessary for the
-                          successful completion of the project. The Client is
-                          responsible for obtaining any necessary permissions,
-                          licenses, or copyrights for materials provided to the
-                          Company for use in the project, including but not
-                          limited to logos, images, text, and any other
-                          intellectual property. The Client acknowledges that
-                          delays or failures in providing required materials or
-                          feedback may impact project timelines, deliverables,
-                          and the overall success of the project.
-                        </p>
-                      </div>
-                      <div className="flex flex-col items-start gap-y-3">
-                        <p className="text-sm font-bold">
-                          INTELLECTUAL PROPERTY
-                        </p>
-                        <p className="text-sm">
-                          Any intellectual property rights, including but not
-                          limited to copyrights and trademarks, in the final
-                          deliverables created by the Company shall be
-                          transferred to the Client upon receipt of full payment
-                          unless otherwise agreed upon in writing. The Client
-                          warrants that any materials provided to the Company
-                          for use in the project do not infringe upon the
-                          intellectual property rights of any third party.
-                        </p>
-                      </div>
-                      <div className="flex flex-col items-start gap-y-3">
-                        <p className="text-sm font-bold">PAYMENT</p>
-                        <p className="text-sm">
-                          The Client agrees to pay the Company the agreed-upon
-                          fees for the services rendered. Payment terms,
-                          including the amount, method, and schedule, will be
-                          specified in the separate agreement or proposal. The
-                          Company reserves the right to suspend or terminate
-                          services in the event of non-payment or late payment.
-                        </p>
-                      </div>
-                      <div className="flex flex-col items-start gap-y-3">
-                        <p className="text-sm font-bold">CONFIDENTIALITY</p>
-                        <p className="text-sm">
-                          The Company and the Client agree to keep confidential
-                          any proprietary or sensitive information disclosed
-                          during the course of the project. Both parties shall
-                          take reasonable measures to protect such information
-                          from unauthorized access or disclosure.
-                        </p>
-                      </div>
-                      <div className="flex flex-col items-start gap-y-3">
-                        <p className="text-sm font-bold">
-                          LIMITATION OF LIABILITY
-                        </p>
-                        <p className="text-sm">
-                          The Company shall not be liable for any direct,
-                          indirect, incidental, or consequential damages arising
-                          out of the use or inability to use the services
-                          provided. The Client acknowledges that the Company&apos;s
-                          liability is limited to the amount paid for the
-                          services rendered.
-                        </p>
-                      </div>
-                      <div className="flex flex-col items-start gap-y-3">
-                        <p className="text-sm font-bold">TERMINATION</p>
-                        <p className="text-sm">
-                          Either party may terminate this Agreement with written
-                          notice if the other party breaches any material
-                          provision and fails to remedy the breach within a
-                          reasonable time. In the event of termination, the
-                          Client shall pay the Company for the services provided
-                          up to the termination date.
-                        </p>
-                      </div>
-                      <div className="flex flex-col items-start gap-y-3">
-                        <p className="text-sm font-bold">GOVERNING LAW</p>
-                        <p className="text-sm">
-                          This Agreement shall be governed by and construed in
-                          accordance with the laws of [Your Jurisdiction]. Any
-                          disputes arising out of this Agreement shall be
-                          subject to the exclusive jurisdiction of the courts of
-                          [Your Jurisdiction].
-                        </p>
-                      </div>
-                    </div>
-                    <div className="min-h-[1px] min-w-full bg-gray-300"></div>
-                    <p className="text-sm">
-                      By accessing, browsing, or utilizing any design services,
-                      communication channels, or materials provided by
-                      Flowspark, including but not limited to graphic design,
-                      web design, branding, illustration, and user interface
-                      design, whether through our website, email, phone, or any
-                      other means, you expressly acknowledge, understand, and
-                      agree that you have carefully read, comprehended, and
-                      fully consent to be legally bound by all the provisions,
-                      terms, and conditions set forth in these Terms of Service,
-                      including any additional agreements, policies, guidelines,
-                      or amendments referenced or incorporated herein.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <div className="mt-10 space-y-10">
+          <section>
+            <h2>1. Acceptance and about us</h2>
+            <p>
+              By using the site you accept these terms; if you do not, please
+              stop using it. We run this informational tourism website for
+              Zimbabwe from Harare, Zimbabwe. Contact us at{' '}
+              <a href="mailto:info@zimbabwetourism.net">
+                info@zimbabwetourism.net
+              </a>{' '}
+              or through the <Link href="/contact">contact form</Link>.
+            </p>
+          </section>
+
+          <section>
+            <h2>2. What this service is, and what it is not</h2>
+            <p>
+              We publish information about Zimbabwean destinations, attractions,
+              tours, events and travel practicalities, with maps and guides. We
+              are not a travel agency, tour operator, booking platform or payment
+              processor; we do not sell tours, take reservations or hold money.
+            </p>
+            <ul>
+              <li>Listings, articles, maps and guide content.</li>
+              <li>
+                Email enquiries from a tour page (&ldquo;Check
+                availability&rdquo;) or the contact form.
+              </li>
+              <li>An optional account that keeps a signed-in session.</li>
+            </ul>
+            <p>
+              An enquiry is a request for information, not a booking. Any
+              arrangement with a supplier is a contract with them, and prices
+              must be confirmed with them.
+            </p>
+          </section>
+
+          <section>
+            <h2>3. Accounts</h2>
+            <p>
+              An account needs a username, an email address and a password; our
+              API stores the password only as a hash. Signing in sets the cookies
+              in the <Link href="/cookies">Cookie Policy</Link>. Keep your
+              password confidential and tell us promptly if someone else may have
+              access, as you are responsible for activity through your account.
+            </p>
+            <ul>
+              <li>Give accurate details and do not impersonate anyone.</li>
+              <li>
+                We may suspend an account that breaks these terms or puts the
+                site or other visitors at risk.
+              </li>
+              <li>
+                You can ask us to close your account; account data is covered by
+                the <Link href="/privacy">Privacy Policy</Link>.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>4. Acceptable use</h2>
+            <p>Use the site for lawful, personal travel research. Do not:</p>
+            <ul>
+              <li>break Zimbabwean law or plan anything harmful;</li>
+              <li>scrape content at scale or resell data without permission;</li>
+              <li>
+                send spam or misleading enquiries, or use the forms to advertise;
+              </li>
+              <li>impersonate anyone, or bypass security or rate limits;</li>
+              <li>upload malware, interfere with the site, or send abuse.</li>
+            </ul>
+            <p>We may block access and report serious misuse to the authorities.</p>
+          </section>
+
+          <section>
+            <h2>5. Enquiries, email and payments</h2>
+            <p>
+              The forms email our team through a transactional email provider.
+              Sending one does not create a booking, hold a place or fix a price,
+              and no payments are processed on this site. We never ask for card
+              numbers, passwords or identity documents; never send them, and
+              treat unexpected requests for money as suspicious.
+            </p>
+          </section>
+
+          <section>
+            <h2>6. Content and intellectual property</h2>
+            <p>
+              The text, photographs, maps, layout and logos here are ours or used
+              under licence. You may print pages for personal, non-commercial trip
+              planning and quote short extracts with a link back. Do not
+              republish or sell our content, or use it to populate another
+              service, without our written permission. If you believe something
+              here infringes your rights, email us with the details.
+            </p>
+          </section>
+
+          <section>
+            <h2>7. Information, links and disclaimers</h2>
+            <p>
+              Listings change quickly and some come from suppliers, so confirm
+              essentials before you pay. Maps, coordinates and distances are
+              approximate and not for navigation or rescue. Articles are general
+              information, not professional advice: check official sources for
+              visas, health and security. Links to other sites are for
+              convenience; their terms and privacy practices apply.
+            </p>
+            <p>
+              The site is provided &ldquo;as is&rdquo; and &ldquo;as
+              available&rdquo;. To the extent the law allows, we do not promise
+              that it will be uninterrupted, error-free or free of harmful code,
+              or that its information is complete, and nothing on it guarantees
+              the safety or quality of a supplier, tour or destination.
+            </p>
+            <h3>Limitation of liability</h3>
+            <p>
+              To the extent permitted by the laws of Zimbabwe, we are not liable
+              for indirect or consequential loss, loss of profit or opportunity,
+              or losses from travel arrangements or reliance on site content.
+              Because the site is free, our total liability is limited to the
+              maximum the law allows. Nothing here excludes liability for fraud,
+              for death or personal injury caused by negligence, or for anything
+              that cannot lawfully be excluded.
+            </p>
+          </section>
+
+          <section>
+            <h2>8. Changes, governing law and contact</h2>
+            <p>
+              We may update these terms; the new version will be posted here with
+              a new date, and continuing to use the site means you accept it.
+              These terms are governed by the laws of Zimbabwe, and the courts of
+              Zimbabwe have exclusive jurisdiction over disputes. Please email us
+              first so that we can try to resolve it informally.
+            </p>
+            <p>
+              Questions can be sent to{' '}
+              <a href="mailto:info@zimbabwetourism.net">
+                info@zimbabwetourism.net
+              </a>
+              ; we are based in Harare, Zimbabwe.
+            </p>
+          </section>
+        </div>
       </div>
     </PageTemplate>
   );

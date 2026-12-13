@@ -1,15 +1,10 @@
-import PageTemplate from '../components/common/PageTemplate/PageTemplate';
+import ComingSoon from '../components/common/ComingSoon/ComingSoon';
 
-export default function Culture() {
+export default function Page() {
   return (
-    <PageTemplate
+    <ComingSoon
       title="Culture & Heritage"
-      description="Explore Zimbabwe's rich cultural heritage"
-    >
-      <div className="prose prose-lg dark:prose-invert max-w-none">
-        <h1 className="text-3xl font-bold mb-6">Culture & Heritage</h1>
-        {/* Add your content here */}
-      </div>
-    </PageTemplate>
+      description="Guides to Zimbabwe's cultural heritage are being prepared."
+    />
   );
 }

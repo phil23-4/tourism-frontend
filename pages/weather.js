@@ -8,7 +8,6 @@ export default function Weather() {
     >
       <div className="prose prose-lg dark:prose-invert max-w-none">
         <h1 className="text-3xl font-bold mb-6">Weather Guide</h1>
-        {/* Add your content here */}
         <div className="max-w-md p-8 mx-auto mt-16 rounded-lg bg-slate-100 text-gray-800 border shadow-md">
           <div className="flex justify-between space-x-8">
             <div className="flex flex-col items-center">

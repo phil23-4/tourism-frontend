@@ -1,15 +1,10 @@
-import PageTemplate from '../components/common/PageTemplate/PageTemplate';
+import ComingSoon from '../components/common/ComingSoon/ComingSoon';
 
-export default function Sustainability() {
+export default function Page() {
   return (
-    <PageTemplate
+    <ComingSoon
       title="Sustainability"
-      description="Zimbabwe's commitment to sustainable tourism"
-    >
-      <div className="prose prose-lg dark:prose-invert max-w-none">
-        <h1 className="text-3xl font-bold mb-6">Sustainability</h1>
-        {/* Add your content here */}
-      </div>
-    </PageTemplate>
+      description="Our sustainability commitments and guidance are being prepared."
+    />
   );
 }
