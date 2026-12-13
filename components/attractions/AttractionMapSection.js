@@ -7,7 +7,9 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 export default function AttractionMapSection({ attraction, bounds }) {
   const [selectedLocation, setSelectedLocation] = useState(null);
 
-  if (!attraction?.location?.coordinates) return null;
+  const center = attraction?.highlightSpots?.[0] || attraction?.location;
+
+  if (!center?.coordinates) return null;
 
   return (
     <div className="mt-6">
