@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import Head from 'next/head';
 import Layout from '../components/common/Layout/layout';
 import HeroCarousel from '../components/home/HeroCarousel';
 import ExperienceSection from '../components/home/ExperienceSection';
@@ -11,6 +10,7 @@ import Header from '../components/home/SectionHeader';
 import MeetingSection from '../components/home/MeetingSection';
 import NewsletterSection from '../components/home/NewsletterSection';
 import PopularStays from '../components/home/AccomodationSection';
+import Seo, { SITE_URL } from '../components/common/Seo';
 import { loadDestinations } from '../lib/data';
 
 const headerData = [
@@ -43,80 +43,17 @@ export async function getStaticProps() {
 export default function Home({ destinations = [] }) {
   return (
     <Layout isTransparent={true}>
-      <Head>
-        {/* Primary Meta Tags */}
-        <title>Discover Zimbabwe | Your Ultimate Travel Companion</title>
-        <meta
-          name="title"
-          content="Discover Zimbabwe | Your Ultimate Travel Companion"
-        />
-        <meta
-          name="description"
-          content="Discover Zimbabwe's hidden treasures - from the majestic Victoria Falls to stunning safaris, rich cultural heritage, and thrilling adventures. Plan your perfect African journey today!"
-        />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, maximum-scale=1"
-        />
-        <meta
-          name="keywords"
-          content="Zimbabwe tourism, Victoria Falls, safari, African wildlife, adventure travel, cultural tours, Zimbabwe attractions, travel guide"
-        />
-        <meta name="author" content="Zimbabwe Tourism Authority" />
-
-        {/* Open Graph / Facebook */}
-        <meta property="og:type" content="website" />
-        <meta
-          property="og:url"
-          content="https://toursism-frontend.vercel.app/"
-        />
-        <meta
-          property="og:title"
-          content="Discover Zimbabwe | Experience Africa's Paradise"
-        />
-        <meta
-          property="og:description"
-          content="Explore Zimbabwe's diverse attractions - from World Heritage sites to wildlife safaris. Create unforgettable memories in the heart of Africa."
-        />
-        <meta
-          property="og:image"
-          content="https://toursism-frontend.vercel.app/images/og-image.jpg"
-        />
-
-        {/* Twitter */}
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta
-          property="twitter:url"
-          content="https://toursism-frontend.vercel.app/"
-        />
-        <meta
-          property="twitter:title"
-          content="Discover Zimbabwe | Experience Africa's Paradise"
-        />
-        <meta
-          property="twitter:description"
-          content="Explore Zimbabwe's diverse attractions - from World Heritage sites to wildlife safaris. Create unforgettable memories in the heart of Africa."
-        />
-        <meta
-          property="twitter:image"
-          content="https://toursism-frontend.vercel.app/images/twitter-image.jpg"
-        />
-
-        <meta name="twitter:site" content="@ZimbabweTourism" />
-        <meta name="twitter:creator" content="@ZimbabweTourism" />
-        <meta name="twitter:image:alt" content="Zimbabwe Tourism" />
-        <meta name="twitter:label1" content="Written by" />
-
-        {/* Additional SEO Tags */}
-        <meta name="robots" content="index, follow" />
-        <meta name="language" content="English" />
-        <meta name="reDiscover-after" content="7 days" />
-        <meta name="generator" content="Next.js" />
-        <link rel="canonical" href="https://toursism-frontend.vercel.app/" />
-
-        {/* Theme Color for Mobile Browsers */}
-        <meta name="theme-color" content="#EAB308" />
-      </Head>
+      <Seo
+        description="Discover Zimbabwe's hidden treasures - from the majestic Victoria Falls to stunning safaris, rich cultural heritage, and thrilling adventures. Plan your perfect African journey today!"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'Visit Zimbabwe',
+          url: SITE_URL,
+          description:
+            "Discover Zimbabwe's natural wonders, rich culture and unforgettable experiences.",
+        }}
+      />
 
       <main>
         {/* Hero Section */}

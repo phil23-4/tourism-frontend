@@ -1,9 +1,13 @@
-import Head from 'next/head';
 import Link from 'next/link';
 import { useState, useEffect, useMemo } from 'react';
 import Layout from '../../components/common/Layout/layout';
+import Seo, { absoluteUrl, summarize } from '../../components/common/Seo';
 import { useRouter } from 'next/router';
-import { apiUrl } from '../../lib/api';
+import {
+  loadAttraction,
+  loadAttractionBySlug,
+  loadRelatedAttractions,
+} from '../../lib/data';
 import { getCookie } from '../../lib/cookies';
 
 import 'mapbox-gl/dist/mapbox-gl.css';
@@ -25,87 +29,31 @@ const breadcrumbs = {
   ],
 };
 
-// Shared API origin — see lib/api.js for the env normalisation.
-
-// Fetch paths for static generation
 export async function getStaticPaths() {
-  try {
-    const url = apiUrl('/v1/attractions?limit=100');
-    const res = await fetch(url);
+  const { attractions } = await loadAttraction();
+  const paths = attractions.map((attraction) => ({
+    params: { slug: attraction.slug },
+  }));
 
-    if (!res.ok) {
-      throw new Error(`Attractions request failed: ${res.status} for ${url}`);
-    }
-
-    const data = await res.json();
-    const paths = (data.attractions?.results || []).map((attraction) => ({
-      params: { slug: attraction.slug },
-    }));
-
-    return { paths, fallback: 'blocking' };
-  } catch (error) {
-    console.error('Failed to fetch attractions:', error);
-    return { paths: [], fallback: 'blocking' };
-  }
+  return { paths, fallback: 'blocking' };
 }
 
-// Fetch data for a specific attraction
 export async function getStaticProps({ params }) {
-  try {
-    const url = apiUrl(
-      `/v1/attractions/attraction/${encodeURIComponent(params.slug)}`
-    );
-    const res = await fetch(url);
+  const attraction = await loadAttractionBySlug(params.slug);
 
-    if (res.status === 404) {
-      return { notFound: true, revalidate: 60 };
-    }
-
-    if (!res.ok) {
-      throw new Error(`Attraction request failed: ${res.status} for ${url}`);
-    }
-
-    const data = await res.json();
-    const attraction = data?.attraction;
-
-    if (!attraction) {
-      return { notFound: true, revalidate: 60 };
-    }
-
-    let relatedAttractions = [];
-
-    if (attraction.category) {
-      const query = new URLSearchParams({
-        category: attraction.category,
-        limit: '4',
-        sortBy: 'ratingsAverage:desc',
-      });
-      const relatedRes = await fetch(apiUrl(`/v1/attractions?${query}`));
-
-      if (relatedRes.ok) {
-        const relatedData = await relatedRes.json();
-        relatedAttractions = (relatedData.attractions?.results || []).filter(
-          (relatedAttraction) => relatedAttraction.id !== attraction.id
-        );
-      }
-    }
-
-    return {
-      props: {
-        attraction,
-        relatedAttractions,
-      },
-      revalidate: 300,
-    };
-  } catch (error) {
-    console.error('Failed to fetch attraction data:', error);
-    // Do not fail the request (and return 500) when the API is asleep; render a
-    // friendly placeholder and retry shortly instead.
-    return {
-      props: { attraction: null, relatedAttractions: [] },
-      revalidate: 30,
-    };
+  if (!attraction) {
+    return { notFound: true, revalidate: 60 };
   }
+
+  const relatedAttractions = await loadRelatedAttractions(
+    attraction.category,
+    attraction.id
+  );
+
+  return {
+    props: { attraction, relatedAttractions },
+    revalidate: 300,
+  };
 }
 
 // Check if the user is logged in
@@ -164,9 +112,7 @@ function Attraction({ attraction, relatedAttractions }) {
   if (!attraction) {
     return (
       <Layout isTransparent={false}>
-        <Head>
-          <title>Attraction unavailable | Visit Zimbabwe</title>
-        </Head>
+        <Seo title="Attraction unavailable" noindex />
         <div className="max-w-2xl mx-auto px-4 py-24 text-center">
           <h1 className="text-2xl font-bold text-gray-200">
             Attraction not available
@@ -189,57 +135,35 @@ function Attraction({ attraction, relatedAttractions }) {
 
   return (
     <Layout key={attraction.id} isTransparent={false}>
-      <Head>
-        <title>{attraction.attractionName} | Visit Zimbabwe</title>
-        <meta name="description" content={attraction.description} />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta property="og:title" content={attraction.attractionName} />
-        <meta property="og:description" content={attraction.description} />
-        {ogImage && <meta property="og:image" content={ogImage} />}
-        <meta
-          property="og:url"
-          content={`https://visit-zimbabwe.com/attractions/${attraction.slug}`}
-        />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Visit Zimbabwe" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={attraction.attractionName} />
-        <meta name="twitter:description" content={attraction.description} />
-        {ogImage && <meta name="twitter:image" content={ogImage} />}
-        <meta name="twitter:site" content="@VisitZimbabwe" />
-        <meta name="twitter:creator" content="@VisitZimbabwe" />
-        <meta
-          name="twitter:url"
-          content={`https://visit-zimbabwe.com/attractions/${attraction.slug}`}
-        />
-        <link
-          rel="canonical"
-          href={`https://visit-zimbabwe.com/attractions/${attraction.slug}`}
-        />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#000000" />
-        <meta
-          name="google-site-verification"
-          content="your-google-site-verification-code"
-        />
-        <meta name="robots" content="index, follow" />
-        <meta
-          name="keywords"
-          content="Zimbabwe, attractions, travel, tourism"
-        />
-        <meta name="author" content="Visit Zimbabwe" />
-        <meta name="copyright" content="Visit Zimbabwe" />
-        <meta name="language" content="English" />
-        <meta name="rating" content="General" />
-        <meta name="revisit-after" content="7 days" />
-        <meta name="distribution" content="global" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="Visit Zimbabwe" />
-        <meta name="application-name" content="Visit Zimbabwe" />
-      </Head>
+      <Seo
+        title={attraction.attractionName}
+        description={summarize(attraction.description)}
+        path={`/attractions/${attraction.slug}`}
+        image={ogImage || '/images/og-image.jpg'}
+        type="article"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'TouristAttraction',
+          name: attraction.attractionName,
+          description: summarize(attraction.description, 300),
+          url: absoluteUrl(`/attractions/${attraction.slug}`),
+          image: ogImage ? [ogImage] : undefined,
+          address: attraction.destination?.name
+            ? {
+                '@type': 'PostalAddress',
+                addressLocality: attraction.destination.name,
+                addressCountry: 'ZW',
+              }
+            : undefined,
+          geo: Array.isArray(attraction.location?.coordinates)
+            ? {
+                '@type': 'GeoCoordinates',
+                longitude: attraction.location.coordinates[0],
+                latitude: attraction.location.coordinates[1],
+              }
+            : undefined,
+        }}
+      />
       <div className="relative isolate overflow-hidden lg:overflow-visible lg:px-0">
         <div className="absolute inset-0 -z-10 overflow-hidden">
           <svg

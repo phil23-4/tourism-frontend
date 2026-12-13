@@ -11,8 +11,9 @@ This document complements [`API_REVIEW.md`](./API_REVIEW.md). That document cove
 frontend↔API contract; this one covers release engineering, security, quality, content and
 operations. API-contract items are cross-referenced, not repeated.
 
-> **Sprint 1 is implemented.** See [Implementation status — Sprint 1](#implementation-status--sprint-1)
-> at the end for what changed, the verification results, and what remains.
+> **Sprints 1 and 2 are implemented.** See [Implementation status — Sprint 1](#implementation-status--sprint-1)
+> and [Implementation status — Sprint 2](#implementation-status--sprint-2) at the end for what
+> changed, the verification results, and what remains.
 
 ---
 
@@ -639,3 +640,51 @@ Runtime spot checks against `next start`: `/`, `/attractions` (23 items), `/tour
 - **Build still fails open** if the API is unavailable (P0-8) — Sprint 2.
 - Sprint 2/3 scope is otherwise unchanged: content/legal, dead conversion forms, sitemap/SEO,
   fail-fast builds, BFF `HttpOnly` sessions, accessibility, performance budget.
+
+---
+
+## Implementation status — Sprint 2
+
+Applied on branch `chore/sprint-2-launch-readiness` (stacked on Sprint 1 so it can be reviewed
+and merged after PR #5).
+
+### What changed
+
+| Sprint 2 item | Result |
+| --- | --- |
+| Legal content (P0-6) | `pages/terms.js`, `pages/privacy.js` and `pages/cookies.js` were rewritten as complete, plain-language policies (acceptance; what the service is and is not; accounts; acceptable use; IP; disclaimers; privacy data map, legal bases, sharing, retention, rights; a real cookie table for `jwt`, `refresh`, `user`). No lorem ipsum remains. |
+| Unfinished pages (P0-6) | Eight unfinished routes (`/events`, `/investment`, `/news`, `/operators`, `/culture`, `/sustainability`, `/travel-tips`, `/zimbho`) now render a de-indexed "coming soon" page (`noindex, nofollow`) and are removed from the navigation and footer. The dead `/meet` prototype and `/accommodation` footer link were removed. |
+| Navigation (P0-6) | The mega-menu data was rewritten around real routes (Explore / Investment / About). The 44 `href="#"` links and the placeholder copy behind them are gone, the section "more" links use each section's real destination, and the footer social icons now point at the real accounts. Dead `navbars.js`, `navbar.js` and `Tabs.js` components were deleted. |
+| Conversion forms (P0-7) | The tour "Check availability" form submits to a new SMTP-backed `/api/booking-inquiry` route (validated, rate-limited, honeypot, generic errors) and confirms by email. The homepage and footer newsletter forms share a new `NewsletterForm` that submits to `/api/newsletter`, which forwards to `NEWSLETTER_WEBHOOK_URL` and returns a real error when it is not configured. Contact was refactored onto the shared `lib/email.js`. |
+| Build resilience (P0-8) | `content/snapshot.json` now holds the last known-good catalogue (10 destinations, 13 categories, 23 attractions, 18 tours). Loaders fall back to it on transport/5xx failures (a 404 still means deleted), and a production build **throws** if both the API and snapshot are empty instead of publishing an empty site. Detail `getStaticPaths`/`getStaticProps` now use the same loaders. `npm run content:snapshot` refreshes it. |
+| SEO (P1) | Removed the single-locale `i18n` config (no more duplicate `/en/*` URLs). Added `components/common/Seo.js` (title, description, canonical, Open Graph, Twitter, optional JSON-LD), used by `PageTemplate` and the main pages. Detail pages emit `TouristAttraction` / `Product` structured data. Added dynamic `sitemap.xml` and `robots.txt`, a branded `404` and a self-contained `500`. OG/Twitter images are real files now. |
+| Assets (P0-6) | All 14 missing local image references were replaced with existing Cloudinary/local assets; PWA icons (192/512), `apple-touch-icon` and the OG/Twitter cards were generated from the existing logo. `.gitignore` no longer ignores `public/*`, so new assets can actually be committed. |
+| Tests | 18 new unit tests (SEO builders, newsletter/booking validators and route handlers) bring the suite to **68 tests**. The smoke test now covers 16 routes and asserts sitemap/robots contents. |
+
+### Verification
+
+```
+npm run lint        -> 0 errors, 1 pre-existing warning (pages/attractions.js:239)
+npm test            -> 68 tests, 68 pass
+npm run build       -> success, 69 pages; 23 attraction + 18 tour details prerendered
+npm run test:smoke  -> 16/16 routes; sitemap/robots content present
+npm run audit:prod  -> exit 0 at critical; 2 high + 1 moderate remain (upstream, documented)
+```
+
+Also confirmed during the build/run: the content snapshot is not shipped in client bundles,
+`/robots.txt` and `/sitemap.xml` are dynamic and cached, and `/test`, `/accommodation` and the
+removed `/meet` page return 404.
+
+### Remaining after Sprint 2
+
+- **Sprint 3 scope:** same-origin BFF with `HttpOnly` cookies, nonce-based CSP enforcement,
+  accessibility audit + axe in CI, performance budget/Lighthouse CI, Next 16 and ESLint CLI
+  migration.
+- **Content:** the eight coming-soon routes still need real content (events, investment, news,
+  operators, culture, sustainability, travel tips, Zimbho). They are intentionally unlinked and
+  `noindex` until then.
+- **Configuration:** newsletter signup needs `NEWSLETTER_WEBHOOK_URL`; booking/contact need the
+  `SMTP_*` variables; `NEXT_PUBLIC_SITE_URL` should be set to the final custom domain so
+  canonicals/sitemap/OG URLs are correct (it defaults to the current Vercel domain).
+- **Manual infrastructure:** branch protection, Vercel branch settings and the uptime monitor
+  from the Sprint 1 list are still external steps.

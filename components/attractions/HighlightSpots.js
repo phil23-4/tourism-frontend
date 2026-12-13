@@ -18,7 +18,7 @@ export default function HighlightSpots({ spots = [] }) {
                   <div className="col-span-1">
                     <Image
                       className="w-full h-full object-cover lg:hover:scale-105 transition-transform duration-500 ease-in-out"
-                      src="/images/tours/SkyLine.jpg"
+                      src="https://res.cloudinary.com/deqtri7ja/image/upload/v1744446796/victoria-falls_kyek31.jpg"
                       height={700}
                       width={1060}
                       priority={true}
@@ -29,14 +29,14 @@ export default function HighlightSpots({ spots = [] }) {
                 <div className="grid grid-cols-2">
                   <Image
                     className="lg:hover:scale-105 transition-transform duration-500 ease-in-out"
-                    src="/images/tours/Bike-Tour-Victoria-Falls.jpg"
+                    src="https://res.cloudinary.com/deqtri7ja/image/upload/v1744446813/great-zimbabwe_uhtbrd.jpg"
                     height={300}
                     width={400}
                     alt="Image Description"
                   />
                   <Image
                     className="lg:hover:scale-105 transition-transform duration-500 ease-in-out"
-                    src="/images/tours/mountain-climbing.jpg"
+                    src="https://res.cloudinary.com/deqtri7ja/image/upload/v1744446813/great-zimbabwe_uhtbrd.jpg"
                     height={300}
                     width={400}
                     alt="Image Description"

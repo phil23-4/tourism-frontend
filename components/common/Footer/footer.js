@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import logo from "./../../../public/visit_zim_logo_white.png";
+import NewsletterForm from "../NewsletterForm";
 
 export default function Footer() {
   let currentYear = new Date().getFullYear();
@@ -45,14 +46,9 @@ export default function Footer() {
                   Tours
                 </a>
               </Link>
-              <Link href="/accommodation">
+              <Link href="/meet-in-zim">
                 <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
-                  Where to Stay
-                </a>
-              </Link>
-              <Link href="/events">
-                <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
-                  Events
+                  Meet in Zim
                 </a>
               </Link>
             </div>
@@ -68,9 +64,9 @@ export default function Footer() {
                   Getting Here
                 </a>
               </Link>
-              <Link href="/travel-tips">
+              <Link href="/practical-information">
                 <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
-                  Travel Tips
+                  Practical Info
                 </a>
               </Link>
               <Link href="/visa-information">
@@ -96,14 +92,14 @@ export default function Footer() {
                   About Zimbabwe
                 </a>
               </Link>
-              <Link href="/culture">
+              <Link href="/why-invest">
                 <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
-                  Culture & Heritage
+                  Why Invest
                 </a>
               </Link>
-              <Link href="/sustainability">
+              <Link href="/special-economic-zones">
                 <a className="text-gray-400 hover:text-yellow-500 transition duration-300">
-                  Sustainability
+                  Economic Zones
                 </a>
               </Link>
               <Link href="/contact">
@@ -121,28 +117,7 @@ export default function Footer() {
             <p className="text-sm text-gray-400 mb-4">
               Subscribe for travel tips and exclusive offers
             </p>
-            <form className="mt-4 sm:flex sm:max-w-md">
-              <label htmlFor="email-address" className="sr-only">
-                Email address
-              </label>
-              <input
-                type="email"
-                name="email-address"
-                id="email-address"
-                autoComplete="email"
-                required
-                className="w-full min-w-0 px-4 py-2 text-sm text-gray-900 bg-white/10 border border-gray-700 rounded-md focus:ring-2 focus:ring-yellow-500 focus:border-transparent placeholder-gray-500"
-                placeholder="Enter your email"
-              />
-              <div className="mt-3 sm:mt-0 sm:ml-3">
-                <button
-                  type="submit"
-                  className="w-full px-4 py-2 text-sm font-medium text-black bg-yellow-500 rounded-md hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500 transition duration-300"
-                >
-                  Subscribe
-                </button>
-              </div>
-            </form>
+            <NewsletterForm variant="footer" source="footer" />
           </div>
         </div>
 
@@ -168,7 +143,9 @@ export default function Footer() {
 
           <div className="flex mt-4 space-x-6 sm:mt-0">
             <a
-              href="#"
+              href="https://www.facebook.com/TourismZimbabwe/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-gray-400 hover:text-yellow-500 transition duration-300"
             >
               <span className="sr-only">Facebook</span>
@@ -177,7 +154,9 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="#"
+              href="https://www.instagram.com/tourismzimbabweofficial/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-gray-400 hover:text-yellow-500 transition duration-300"
             >
               <span className="sr-only">Instagram</span>
@@ -186,7 +165,9 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="#"
+              href="https://twitter.com/tourismzimbabwe"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-gray-400 hover:text-yellow-500 transition duration-300"
             >
               <span className="sr-only">Twitter</span>

@@ -12,20 +12,20 @@ const slides = [
   },
   {
     type: 'image',
-    src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner 16:9/v1744446796/victoria-falls_kyek31.jpg',
+    src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner%2016:9/v1744446796/victoria-falls_kyek31.jpg',
     title: 'Experience Victoria Falls',
     subtitle: 'Witness the power of one of the world&apos;s largest waterfalls',
   },
   {
     type: 'image',
-    src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner 16:9/v1744446810/wildlife-safari_gta6oh.jpg',
+    src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner%2016:9/v1744446810/wildlife-safari_gta6oh.jpg',
     title: 'Explore Wildlife Safaris',
     subtitle:
       'Get up close with Africa&apos;s majestic wildlife in their natural habitat',
   },
   {
     type: 'image',
-    src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner 16:9/v1744446813/great-zimbabwe_uhtbrd.jpg',
+    src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner%2016:9/v1744446813/great-zimbabwe_uhtbrd.jpg',
     title: 'Discover Ancient History',
     subtitle: 'Journey through time at the remarkable Great Zimbabwe ruins',
   },

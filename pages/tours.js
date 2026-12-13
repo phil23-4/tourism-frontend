@@ -1,5 +1,4 @@
 import { Fragment, useState, useEffect, useMemo, useRef } from 'react';
-import Head from 'next/head';
 import Image from 'next/image';
 import {
   FunnelIcon,
@@ -14,6 +13,7 @@ import {
 } from '@heroicons/react/24/solid';
 import { Dialog, Disclosure, Menu, Transition } from '@headlessui/react';
 import Layout from '../components/common/Layout/layout';
+import Seo from '../components/common/Seo';
 import { loadTours } from '../lib/data';
 import Pagination from '../components/Pagination';
 import SearchBar from '../components/common/SearchBar';
@@ -418,9 +418,10 @@ export default function Tours({ initialTours, categories = [] }) {
 
   return (
     <Layout isTransparent>
-      <Head>
-        <title>Tours | Visit Zimbabwe</title>
-      </Head>
+      <Seo
+        title="Tours & Experiences"
+        description="Find guided tours and experiences across Zimbabwe — safaris, hiking, city tours and heritage walks — with prices, difficulty and availability."
+      />
       <div className="relative bg-neutral-900">
         <div className="relative h-[200px] md:h-[250px] lg:h-[300px] xl:h-[350px]  overflow-hidden">
           <div className="absolute inset-0 overflow-hidden">

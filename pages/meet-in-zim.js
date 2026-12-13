@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- remote/arbitrary image sources; next/image needs allow-listed domains and known dimensions */
 import { motion } from "framer-motion";
 import Layout from "../components/common/Layout/layout";
+import Seo from "../components/common/Seo";
 import HeroCarousel from "../components/common/Hero/HeroSlider";
 import SocialIcons from "../components/common/SocialIcons";
 import HeroHeader from "../components/common/Hero/HeroHeader";
@@ -9,7 +10,6 @@ import Information from "../components/tours/InformationCard";
 import Link from "next/link";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import ImageOverlayCard from "../components/home/cards/ImageOverlayCard";
-import Navbar from "../components/common/Navbar/navbar";
 
 const slides = [
     {
@@ -21,20 +21,20 @@ const slides = [
     },
     {
         type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner 16:9/v1745069537/banner_immage_Little_Ruckomechi_s-scaled_oiehmr.jpg',
+        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner%2016:9/v1745069537/banner_immage_Little_Ruckomechi_s-scaled_oiehmr.jpg',
         title: 'Experience Victoria Falls',
         subtitle: 'Witness the power of one of the world&apos;s largest waterfalls',
     },
     {
         type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner 16:9/v1744552953/hicc_1_ps8uco.webp',
+        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner%2016:9/v1744552953/hicc_1_ps8uco.webp',
         title: 'Explore Wildlife Safaris',
         subtitle:
             'Get up close with Africa&apos;s majestic wildlife in their natural habitat',
     },
     {
         type: 'image',
-        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner 16:9/v1744446813/great-zimbabwe_uhtbrd.jpg',
+        src: 'https://res.cloudinary.com/deqtri7ja/image/upload/t_Banner%2016:9/v1744446813/great-zimbabwe_uhtbrd.jpg',
         title: 'Discover Ancient History',
         subtitle: 'Journey through time at the remarkable Great Zimbabwe ruins',
     },
@@ -132,6 +132,10 @@ const exhibitionVenues = [
 export default function MeetInZim() {
     return (
         <Layout isTransparent={true}>
+            <Seo
+                title="Meet in Zimbabwe"
+                description="Plan business events, conferences and incentive trips in Zimbabwe — venues, access and support for meeting planners."
+            />
             <main>
                 {/* Hero Section */}
                 <section

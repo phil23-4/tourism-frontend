@@ -1,9 +1,8 @@
 export default function Information({ item, index }) {
   return (
-    <a
+    <div
       key={index}
       className="group flex flex-col bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
-      href="#"
     >
       <div className="p-4 md:p-5">
         <div className="flex gap-x-5">
@@ -34,6 +33,6 @@ export default function Information({ item, index }) {
           </div>
         </div>
       </div>
-    </a>
+    </div>
   );
 }

@@ -1,15 +1,10 @@
-import PageTemplate from '../components/common/PageTemplate/PageTemplate';
+import ComingSoon from '../components/common/ComingSoon/ComingSoon';
 
-export default function TravelTips() {
+export default function Page() {
   return (
-    <PageTemplate
+    <ComingSoon
       title="Travel Tips"
-      description="Essential travel tips for visiting Zimbabwe"
-    >
-      <div className="prose prose-lg dark:prose-invert max-w-none">
-        <h1 className="text-3xl font-bold mb-6">Travel Tips</h1>
-        {/* Add your content here */}
-      </div>
-    </PageTemplate>
+      description="Practical travel tips are being prepared."
+    />
   );
 }

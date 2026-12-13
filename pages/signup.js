@@ -243,12 +243,12 @@ export default function Signup() {
                         className="text-sm pl-2 dark:text-white"
                       >
                         I accept the{" "}
-                        <a
+                        <Link
                           className="text-yellow-600 decoration-2 hover:underline focus:outline-none focus:underline font-medium dark:text-yellow-500"
-                          href="#"
+                          href="/terms"
                         >
                           Terms and Conditions
-                        </a>
+                        </Link>
                       </label>
                     </div>
                   </div>
