@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- remote/arbitrary image sources; next/image needs allow-listed domains and known dimensions */
 import { motion } from "framer-motion";
 import Layout from "../components/common/Layout/layout";
 import HeroCarousel from "../components/common/Hero/HeroSlider";
@@ -242,55 +243,55 @@ export default function MeetInZim() {
 
                                                 <div className="group col-span-2 lg:col-span-1  p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
                                                 >
-                                                    <div class="grow">
-                                                        <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
+                                                    <div className="grow">
+                                                        <h3 className="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
                                                             {servicesData[0].name}
                                                         </h3>
-                                                        <p class="text-sm text-gray-500 dark:text-gray-400">
+                                                        <p className="text-sm text-gray-500 dark:text-gray-400">
                                                             {servicesData[0].description}
                                                         </p>
                                                     </div>
                                                 </div>
                                                 <div className="group col-span-2 lg:col-span-1 p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
                                                 >
-                                                    <div class="grow">
-                                                        <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
+                                                    <div className="grow">
+                                                        <h3 className="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
                                                             {servicesData[1].name}
                                                         </h3>
-                                                        <p class="text-sm text-gray-500 dark:text-gray-400">
+                                                        <p className="text-sm text-gray-500 dark:text-gray-400">
                                                             {servicesData[1].description}
                                                         </p>
                                                     </div>
                                                 </div>
                                                 <div className="group  col-span-2 lg:col-span-1 p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
                                                 >
-                                                    <div class="grow">
-                                                        <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
+                                                    <div className="grow">
+                                                        <h3 className="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
                                                             {servicesData[4].name}
                                                         </h3>
-                                                        <p class="text-sm text-gray-500 dark:text-gray-400">
+                                                        <p className="text-sm text-gray-500 dark:text-gray-400">
                                                             {servicesData[4].description}
                                                         </p>
                                                     </div>
                                                 </div>
                                                 <div className="group col-span-2 lg:col-span-1 p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
                                                 >
-                                                    <div class="grow">
-                                                        <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
+                                                    <div className="grow">
+                                                        <h3 className="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
                                                             {servicesData[5].name}
                                                         </h3>
-                                                        <p class="text-sm text-gray-500 dark:text-gray-400">
+                                                        <p className="text-sm text-gray-500 dark:text-gray-400">
                                                             {servicesData[5].description}
                                                         </p>
                                                     </div>
                                                 </div>
                                                 <div className="group col-span-2  p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
                                                 >
-                                                    <div class="grow">
-                                                        <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
+                                                    <div className="grow">
+                                                        <h3 className="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
                                                             {servicesData[2].name}
                                                         </h3>
-                                                        <p class="text-sm text-gray-500 dark:text-gray-400">
+                                                        <p className="text-sm text-gray-500 dark:text-gray-400">
                                                             {servicesData[2].description}
                                                         </p>
                                                     </div>
@@ -298,11 +299,11 @@ export default function MeetInZim() {
 
                                                 <div className="group flex col-span-2  p-4 bg-white border border-gray-200 shadow-2xs rounded-xl hover:shadow-md focus:outline-hidden focus:shadow-md transition dark:bg-neutral-900 dark:border-neutral-800"
                                                 >
-                                                    <div class="grow">
-                                                        <h3 class="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
+                                                    <div className="grow">
+                                                        <h3 className="group-hover:text-yellow-600 font-semibold text-gray-800 dark:group-hover:text-gray-400 dark:text-gray-200">
                                                             {servicesData[3].name}
                                                         </h3>
-                                                        <p class="text-sm text-gray-500 dark:text-gray-400">
+                                                        <p className="text-sm text-gray-500 dark:text-gray-400">
                                                             {servicesData[3].description}
                                                         </p>
                                                     </div>

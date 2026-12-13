@@ -1,4 +1,11 @@
-import { Fragment, useState, useEffect, useMemo, useRef } from 'react';
+import {
+  Fragment,
+  useState,
+  useEffect,
+  useMemo,
+  useRef,
+  useCallback,
+} from 'react';
 import Head from 'next/head';
 import { Dialog, Disclosure, Menu, Transition } from '@headlessui/react';
 import { XIcon } from '@heroicons/react/outline';
@@ -148,6 +155,63 @@ const getSelectedFilters = (activeFilters, filters) => {
   return selected;
 };
 
+const hasActiveFilters = (filters) =>
+  Object.values(filters).some((filterGroup) =>
+    Object.values(filterGroup || {}).some((value) => value)
+  );
+
+const sortAttractions = (attractions, sort) => {
+  const sortedAttractions = [...attractions];
+
+  switch (sort) {
+    case 'name':
+      sortedAttractions.sort((a, b) =>
+        a.attractionName.localeCompare(b.attractionName)
+      );
+      break;
+    case '-name':
+      sortedAttractions.sort((a, b) =>
+        b.attractionName.localeCompare(a.attractionName)
+      );
+      break;
+    case 'ratingsAverage':
+      sortedAttractions.sort(
+        (a, b) => (a.ratingsAverage || 0) - (b.ratingsAverage || 0)
+      );
+      break;
+    case '-ratingsAverage':
+      sortedAttractions.sort(
+        (a, b) => (b.ratingsAverage || 0) - (a.ratingsAverage || 0)
+      );
+      break;
+    default:
+      return sortedAttractions;
+  }
+
+  return sortedAttractions;
+};
+
+const isWithinDistance = (attraction, userLocation, maxDistance) => {
+  if (!attraction.location || !userLocation) return false;
+
+  const earthRadiusKm = 6371;
+  const lat1 = (userLocation.lat * Math.PI) / 180;
+  const lat2 = (attraction.location.coordinates[1] * Math.PI) / 180;
+  const lon1 = (userLocation.lng * Math.PI) / 180;
+  const lon2 = (attraction.location.coordinates[0] * Math.PI) / 180;
+
+  const dLat = lat2 - lat1;
+  const dLon = lon2 - lon1;
+
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+  return earthRadiusKm * c <= maxDistance;
+};
+
 export default function Attractions({
   initialAttractions,
   destinations = [],
@@ -173,13 +237,7 @@ export default function Attractions({
   const [searchQuery, setSearchQuery] = useState('');
   const [layoutView, setLayoutView] = useState('grid');
 
-  const hasActiveFilters = (filters) => {
-    return Object.values(filters).some((filterGroup) =>
-      Object.values(filterGroup || {}).some((value) => value)
-    );
-  };
-
-  const applyFiltersAndSort = (attractions, filters, sort) => {
+  const applyFiltersAndSort = useCallback((attractions, filters, sort) => {
     let filteredAttractions = [...attractions];
 
     // If no filters are active, show all attractions
@@ -241,38 +299,7 @@ export default function Attractions({
     }
 
     return filteredAttractions;
-  };
-
-  const sortAttractions = (attractions, sort) => {
-    const sortedAttractions = [...attractions];
-
-    switch (sort) {
-      case 'name':
-        sortedAttractions.sort((a, b) =>
-          a.attractionName.localeCompare(b.attractionName)
-        );
-        break;
-      case '-name':
-        sortedAttractions.sort((a, b) =>
-          b.attractionName.localeCompare(a.attractionName)
-        );
-        break;
-      case 'ratingsAverage':
-        sortedAttractions.sort(
-          (a, b) => (a.ratingsAverage || 0) - (b.ratingsAverage || 0)
-        );
-        break;
-      case '-ratingsAverage':
-        sortedAttractions.sort(
-          (a, b) => (b.ratingsAverage || 0) - (a.ratingsAverage || 0)
-        );
-        break;
-      default:
-        return sortedAttractions;
-    }
-
-    return sortedAttractions;
-  };
+  }, [userLocation]);
 
   const getUserLocation = () => {
     setIsLoading(true);
@@ -356,28 +383,6 @@ export default function Attractions({
     }
   };
 
-  const isWithinDistance = (attraction, userLocation, maxDistance) => {
-    if (!attraction.location || !userLocation) return false;
-
-    const R = 6371; // Earth's radius in km
-    const lat1 = (userLocation.lat * Math.PI) / 180;
-    const lat2 = (attraction.location.coordinates[1] * Math.PI) / 180;
-    const lon1 = (userLocation.lng * Math.PI) / 180;
-    const lon2 = (attraction.location.coordinates[0] * Math.PI) / 180;
-
-    const dLat = lat2 - lat1;
-    const dLon = lon2 - lon1;
-
-    const a =
-      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-      Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    const distance = R * c;
-
-    return distance <= maxDistance;
-  };
-
   const handleSort = (sortValue) => {
     setIsLoading(true);
 
@@ -451,7 +456,14 @@ export default function Attractions({
     results = applyFiltersAndSort(results, activeFilters, activeSort);
 
     setAttractions(results);
-  }, [searchQuery, activeFilters, activeSort, initialAttractions, userLocation]);
+  }, [
+    searchQuery,
+    activeFilters,
+    activeSort,
+    initialAttractions,
+    userLocation,
+    applyFiltersAndSort,
+  ]);
 
   useEffect(() => {
     const pages = Math.max(1, Math.ceil(attractions.length / itemsPerPage));

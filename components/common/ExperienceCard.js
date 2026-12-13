@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { ArrowRightIcon } from '@heroicons/react/outline';
 import {
   LocationMarkerIcon,
@@ -17,22 +17,20 @@ export default function ExperienceCard({ experience, index, tag, height = 'defau
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef(null);
 
-  const goToNextSlide = () => {
-    setCurrentMediaIndex((prev) =>
-      prev === (experience.images?.length || 0) - 1 ? 0 : prev + 1
-    );
-  };
+  const mediaCount = experience.images?.length || 0;
+
+  const goToNextSlide = useCallback(() => {
+    setCurrentMediaIndex((prev) => (prev === mediaCount - 1 ? 0 : prev + 1));
+  }, [mediaCount]);
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.addEventListener('ended', goToNextSlide);
-      return () => {
-        if (videoRef.current) {
-          videoRef.current.removeEventListener('ended', goToNextSlide);
-        }
-      };
-    }
-  }, [currentMediaIndex]);
+    const video = videoRef.current;
+
+    if (!video) return undefined;
+
+    video.addEventListener('ended', goToNextSlide);
+    return () => video.removeEventListener('ended', goToNextSlide);
+  }, [currentMediaIndex, goToNextSlide]);
 
   const handleMuteToggle = (e) => {
     e.preventDefault();
