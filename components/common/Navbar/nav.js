@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '../../../hooks/useAuth';
+import GlobalSearch from '../GlobalSearch';
 
 import logo from './../../../public/visit_zim_logo_white.png';
 
@@ -133,6 +134,7 @@ const navigation = {
     { id: 1, name: 'Attractions', href: '/attractions' },
     { id: 2, name: 'Tours', href: '/tours' },
     { id: 3, name: 'Contact', href: '/contact' },
+    { id: 4, name: 'Saved', href: '/saved' },
   ],
 };
 
@@ -433,9 +435,13 @@ export default function Navbar({ isTransparent = false }) {
               })}
             </div>
 
+            <div className="ml-2 flex items-center lg:ml-6">
+              <GlobalSearch />
+            </div>
+
             <button
               type="button"
-              className="lg:hidden -my-1 ml-6 -mr-1 flex items-center justify-center"
+              className="lg:hidden -my-1 ml-3 -mr-1 flex items-center justify-center"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-expanded={isMobileMenuOpen}
               aria-label="Toggle menu"

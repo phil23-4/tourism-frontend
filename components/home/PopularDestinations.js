@@ -40,7 +40,7 @@ export default function PopularDestinations({ destinations = [] }) {
         attractionName: destination.name,
         description: destination.summary || '',
         image: destination.cover?.url || '/images/hero.svg',
-        href: `/attractions?destination=${destination.id}`,
+        href: `/attractions?region=${destination.id}`,
       }))
     : fallbackDestinations.map((destination) => ({
         id: destination.id,

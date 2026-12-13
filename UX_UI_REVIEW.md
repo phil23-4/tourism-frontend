@@ -4,7 +4,7 @@
 **Scope:** all public pages, the attraction/tour discovery journeys, detail pages, forms, authentication, and the shared navigation/footer.
 **Method:** source review of `pages/`, `components/`, `styles/` and `lib/`; a production build served with `next start`; desktop (1440×1000) and mobile (390×844) screenshots via Playwright; interaction tests for filters, pagination, search and the mobile menu; a crawl of every internal link reachable from the sitemap and detail pages; and computed colour/contrast checks on representative pages.
 
-> **Phase 0 status (13 Dec 2026):** the P0 fixes in §2 and several related P1 items have since been implemented. See [PHASE0_FIXES.md](PHASE0_FIXES.md) for the change record and verification results. This review remains the baseline for the Phase 1 work.
+> **Phase 0 status (13 Dec 2026):** the P0 fixes in §2 and several related P1 items have since been implemented. See [PHASE0_FIXES.md](PHASE0_FIXES.md) for the change record and verification results. Phase 1 (URL-synced discovery, global search, gallery lightbox, saved items and cookie consent) is recorded in [PHASE1_FIXES.md](PHASE1_FIXES.md).
 
 > **Screenshot note.** The sandbox's image optimiser timed out fetching Cloudinary/Unsplash images during capture, so several photos appear as dark or grey blocks in the screenshots. That is a local capture artefact, not a production image bug, and is not counted as a finding. The layout, contrast, overlap and behaviour findings below were verified independently from the DOM and computed styles.
 
