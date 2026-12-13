@@ -2,16 +2,16 @@ import { Fragment, useState, useEffect, useMemo, useRef } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
 import {
-  FilterIcon,
+  FunnelIcon,
   ChevronDownIcon,
-  MinusSmIcon,
-  PlusSmIcon,
-  LocationMarkerIcon,
-  XIcon,
-  SearchIcon,
-  ViewGridIcon,
-  ViewListIcon,
-} from '@heroicons/react/solid';
+  MinusIcon,
+  PlusIcon,
+  MapPinIcon,
+  XMarkIcon,
+  MagnifyingGlassIcon,
+  Squares2X2Icon,
+  Bars3BottomLeftIcon,
+} from '@heroicons/react/24/solid';
 import { Dialog, Disclosure, Menu, Transition } from '@headlessui/react';
 import Layout from '../components/common/Layout/layout';
 import { loadTours } from '../lib/data';
@@ -427,8 +427,8 @@ export default function Tours({ initialTours, categories = [] }) {
             <Image
               src="/images/big_five.png"
               alt="Zimbabwe Tours"
-              layout="fill"
-              objectFit="cover"
+              fill
+              style={{ objectFit: "cover" }}
               quality={100}
               priority
             />
@@ -508,7 +508,7 @@ export default function Tours({ initialTours, categories = [] }) {
                           onClick={() => setMobileFiltersOpen(false)}
                         >
                           <span className="sr-only">Close menu</span>
-                          <XIcon className="h-6 w-6" aria-hidden="true" />
+                          <XMarkIcon className="h-6 w-6" aria-hidden="true" />
                         </button>
                       </div>
 
@@ -531,12 +531,12 @@ export default function Tours({ initialTours, categories = [] }) {
                                     </span>
                                     <span className="ml-6 flex items-center">
                                       {open ? (
-                                        <MinusSmIcon
+                                        <MinusIcon
                                           className="h-5 w-5"
                                           aria-hidden="true"
                                         />
                                       ) : (
-                                        <PlusSmIcon
+                                        <PlusIcon
                                           className="h-5 w-5"
                                           aria-hidden="true"
                                         />
@@ -623,9 +623,9 @@ export default function Tours({ initialTours, categories = [] }) {
                               </span>
                               <span className="ml-6 flex items-center">
                                 {open ? (
-                                  <MinusSmIcon className="h-5 w-5 text-yellow-500" />
+                                  <MinusIcon className="h-5 w-5 text-yellow-500" />
                                 ) : (
-                                  <PlusSmIcon className="h-5 w-5 text-yellow-500" />
+                                  <PlusIcon className="h-5 w-5 text-yellow-500" />
                                 )}
                               </span>
                             </Disclosure.Button>
@@ -681,7 +681,7 @@ export default function Tours({ initialTours, categories = [] }) {
                             className="text-gray-200 hover:text-gray-400"
                             onClick={() => setMobileFiltersOpen(true)}
                           >
-                            <FilterIcon
+                            <FunnelIcon
                               className="h-5 w-5"
                               aria-hidden="true"
                             />
@@ -747,7 +747,7 @@ export default function Tours({ initialTours, categories = [] }) {
                       <div className="hidden lg:flex lg:items-center lg:justify-between py-2">
                         <div className="flex flex-col gap-2 flex-1">
                           <div className="flex items-center gap-2">
-                            <ViewGridIcon className="h-5 w-5 text-yellow-500" />
+                            <Squares2X2Icon className="h-5 w-5 text-yellow-500" />
                             <span className="text-gray-200">
                               {tours.length}{' '}
                               {tours.length === 1 ? 'tour' : 'tours'} found
@@ -764,7 +764,7 @@ export default function Tours({ initialTours, categories = [] }) {
                                   onClick={() => handleSearch('')}
                                   className="ml-1 hover:text-yellow-400"
                                 >
-                                  <XIcon className="h-4 w-4" />
+                                  <XMarkIcon className="h-4 w-4" />
                                 </button>
                               </span>
                             )}
@@ -787,7 +787,7 @@ export default function Tours({ initialTours, categories = [] }) {
                                     className="ml-1 hover:text-yellow-400"
                                     aria-label={`Remove ${filter.section} filter: ${filter.label}`}
                                   >
-                                    <XIcon className="h-4 w-4" />
+                                    <XMarkIcon className="h-4 w-4" />
                                   </button>
                                 </span>
                               )
@@ -806,7 +806,7 @@ export default function Tours({ initialTours, categories = [] }) {
                                   onClick={() => handleSort('')}
                                   className="ml-1 hover:text-yellow-400"
                                 >
-                                  <XIcon className="h-4 w-4" />
+                                  <XMarkIcon className="h-4 w-4" />
                                 </button>
                               </span>
                             )}
@@ -821,7 +821,7 @@ export default function Tours({ initialTours, categories = [] }) {
                               className="inline-flex items-center px-3 py-1.5 text-sm bg-neutral-700 hover:bg-neutral-600 
                                        text-gray-200 rounded-lg transition-colors gap-2"
                             >
-                              <XIcon className="h-4 w-4" />
+                              <XMarkIcon className="h-4 w-4" />
                               Clear all filters
                             </button>
                           )}
@@ -899,7 +899,7 @@ export default function Tours({ initialTours, categories = [] }) {
                             {isLoading ? (
                               <div className="animate-spin h-5 w-5 border-2 border-gray-400 border-t-transparent rounded-full" />
                             ) : (
-                              <LocationMarkerIcon className="h-5 w-5" />
+                              <MapPinIcon className="h-5 w-5" />
                             )}
                             {isLoading
                               ? 'Getting location...'
@@ -907,7 +907,7 @@ export default function Tours({ initialTours, categories = [] }) {
                           </button>
                         ) : locationError ? (
                           <span className="text-sm text-red-500 flex items-center gap-2">
-                            <XIcon className="h-5 w-5" />
+                            <XMarkIcon className="h-5 w-5" />
                             {locationError}
                           </span>
                         ) : null}
@@ -920,7 +920,7 @@ export default function Tours({ initialTours, categories = [] }) {
                               className="inline-flex lg:hidden items-center px-3 py-1 text-sm bg-neutral-700 hover:bg-neutral-600 
                 text-gray-200 rounded-lg transition-colors gap-2"
                             >
-                              <XIcon className="h-4 w-4" />
+                              <XMarkIcon className="h-4 w-4" />
                               Clear all
                             </button>
                           )}
@@ -954,7 +954,7 @@ export default function Tours({ initialTours, categories = [] }) {
                       ) : (
                         <div className="col-span-full text-center py-16">
                           <div className="bg-neutral-800/50 backdrop-blur-sm rounded-xl p-8 max-w-md mx-auto">
-                            <SearchIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                            <MagnifyingGlassIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                             <h3 className="text-xl font-semibold text-gray-200 mb-2">
                               No tours found
                             </h3>

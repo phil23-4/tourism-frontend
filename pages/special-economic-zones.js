@@ -2,11 +2,11 @@ import { motion } from 'framer-motion';
 import PageTemplate from '../components/common/PageTemplate/PageTemplate';
 import Image from 'next/image';
 import {
-  LocationMarkerIcon,
+  MapPinIcon,
   CurrencyDollarIcon,
   ShieldCheckIcon,
-  LightningBoltIcon,
-} from '@heroicons/react/outline';
+  BoltIcon,
+} from '@heroicons/react/24/outline';
 
 const sezBenefits = [
   {
@@ -23,12 +23,12 @@ const sezBenefits = [
   {
     title: 'Strategic Location',
     description: 'Access to major transport corridors and regional markets',
-    icon: LocationMarkerIcon,
+    icon: MapPinIcon,
   },
   {
     title: 'Fast-Track Processing',
     description: 'Expedited licensing and permit approvals',
-    icon: LightningBoltIcon,
+    icon: BoltIcon,
   },
 ];
 
@@ -228,8 +228,8 @@ export default function SpecialEconomicZones() {
                     <Image
                       src={location.image}
                       alt={location.name}
-                      layout="fill"
-                      objectFit="cover"
+                      fill
+                      style={{ objectFit: "cover" }}
                       className="transition-transform duration-500 group-hover:scale-110"
                     />
                   </div>

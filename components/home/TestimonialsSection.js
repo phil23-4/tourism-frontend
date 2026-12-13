@@ -56,8 +56,8 @@ export default function TestimonialsSection() {
                   <Image
                     src={testimonial.image}
                     alt={testimonial.author}
-                    layout="fill"
-                    objectFit="cover"
+                    fill
+                    style={{ objectFit: "cover" }}
                   />
                 </div>
                 <div>

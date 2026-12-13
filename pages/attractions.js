@@ -9,18 +9,18 @@ import {
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { Dialog, Disclosure, Menu, Transition } from '@headlessui/react';
-import { XIcon } from '@heroicons/react/outline';
+import { XMarkIcon } from '@heroicons/react/24/outline';
 import {
   StarIcon,
   ChevronDownIcon,
-  FilterIcon,
-  MinusSmIcon,
-  PlusSmIcon,
-  ViewGridIcon,
-  LocationMarkerIcon,
-  ViewListIcon,
-  SearchIcon,
-} from '@heroicons/react/solid';
+  FunnelIcon,
+  MinusIcon,
+  PlusIcon,
+  Squares2X2Icon,
+  MapPinIcon,
+  Bars3BottomLeftIcon,
+  MagnifyingGlassIcon,
+} from '@heroicons/react/24/solid';
 import Layout from '../components/common/Layout/layout';
 import {
   loadAttraction,
@@ -33,6 +33,7 @@ import SearchBar from '../components/common/SearchBar';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import TabNavigation from '../components/common/TabNav';
+import { isWithinDistance as isWithinDistanceKm } from '../lib/geo';
 
 const sortOptions = [
   {
@@ -192,26 +193,12 @@ const sortAttractions = (attractions, sort) => {
   return sortedAttractions;
 };
 
-const isWithinDistance = (attraction, userLocation, maxDistance) => {
-  if (!attraction.location || !userLocation) return false;
-
-  const earthRadiusKm = 6371;
-  const lat1 = (userLocation.lat * Math.PI) / 180;
-  const lat2 = (attraction.location.coordinates[1] * Math.PI) / 180;
-  const lon1 = (userLocation.lng * Math.PI) / 180;
-  const lon2 = (attraction.location.coordinates[0] * Math.PI) / 180;
-
-  const dLat = lat2 - lat1;
-  const dLon = lon2 - lon1;
-
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-
-  return earthRadiusKm * c <= maxDistance;
-};
+const isWithinDistance = (attraction, userLocation, maxDistance) =>
+  isWithinDistanceKm(
+    attraction?.location?.coordinates,
+    userLocation,
+    maxDistance
+  );
 
 export default function Attractions({
   initialAttractions,
@@ -503,8 +490,8 @@ export default function Attractions({
             <Image
               src="/images/attractions-hero.jpg"
               alt="Zimbabwe Attractions"
-              layout="fill"
-              objectFit="cover"
+              fill
+              style={{ objectFit: "cover" }}
               quality={100}
               priority
             />
@@ -586,7 +573,7 @@ export default function Attractions({
                             className="-mr-2 flex h-10 w-10 items-center justify-center rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
                             onClick={() => setMobileFiltersOpen(false)}
                           >
-                            <XIcon
+                            <XMarkIcon
                               className="h-6 w-6 text-gray-400"
                               aria-hidden="true"
                             />
@@ -603,7 +590,7 @@ export default function Attractions({
                                 className="w-full flex items-center justify-center px-3 py-2 text-sm bg-neutral-700 hover:bg-neutral-600 
                          text-gray-200 rounded-lg transition-colors gap-2"
                               >
-                                <XIcon className="h-4 w-4" />
+                                <XMarkIcon className="h-4 w-4" />
                                 Clear all
                               </button>
                             </div>
@@ -625,9 +612,9 @@ export default function Attractions({
                                     </span>
                                     <span className="ml-6 flex items-center">
                                       {open ? (
-                                        <MinusSmIcon className="h-5 w-5 text-yellow-500" />
+                                        <MinusIcon className="h-5 w-5 text-yellow-500" />
                                       ) : (
-                                        <PlusSmIcon className="h-5 w-5 text-yellow-500" />
+                                        <PlusIcon className="h-5 w-5 text-yellow-500" />
                                       )}
                                     </span>
                                   </Disclosure.Button>
@@ -704,9 +691,9 @@ export default function Attractions({
                                 </span>
                                 <span className="ml-6 flex items-center">
                                   {open ? (
-                                    <MinusSmIcon className="h-5 w-5 text-yellow-500" />
+                                    <MinusIcon className="h-5 w-5 text-yellow-500" />
                                   ) : (
-                                    <PlusSmIcon className="h-5 w-5 text-yellow-500" />
+                                    <PlusIcon className="h-5 w-5 text-yellow-500" />
                                   )}
                                 </span>
                               </Disclosure.Button>
@@ -764,7 +751,7 @@ export default function Attractions({
                               className="text-gray-200 hover:text-gray-400"
                               onClick={() => setMobileFiltersOpen(true)}
                             >
-                              <FilterIcon
+                              <FunnelIcon
                                 className="h-5 w-5"
                                 aria-hidden="true"
                               />
@@ -788,9 +775,9 @@ export default function Attractions({
                               className="p-2 text-gray-400 hover:text-yellow-500 transition-colors"
                             >
                               {layoutView === 'grid' ? (
-                                <ViewListIcon className="h-5 w-5" />
+                                <Bars3BottomLeftIcon className="h-5 w-5" />
                               ) : (
-                                <ViewGridIcon className="h-5 w-5" />
+                                <Squares2X2Icon className="h-5 w-5" />
                               )}
                             </button>
 
@@ -851,7 +838,7 @@ export default function Attractions({
                           {/* Left side */}
                           <div className="flex flex-col gap-2 flex-1">
                             <div className="flex items-center gap-2">
-                              {/* <ViewGridIcon className="h-5 w-5 text-yellow-500" /> */}
+                              {/* <Squares2X2Icon className="h-5 w-5 text-yellow-500" /> */}
                               <span className="text-gray-200">
                                 {attractions.length}{' '}
                                 {attractions.length === 1
@@ -871,7 +858,7 @@ export default function Attractions({
                                     onClick={() => setSearchQuery('')}
                                     className="ml-1 hover:text-yellow-400"
                                   >
-                                    <XIcon className="h-4 w-4" />
+                                    <XMarkIcon className="h-4 w-4" />
                                   </button>
                                 </span>
                               )}
@@ -895,7 +882,7 @@ export default function Attractions({
                                       className="ml-1 hover:text-yellow-400"
                                       aria-label={`Remove ${filter.section} filter: ${filter.label}`}
                                     >
-                                      <XIcon className="h-4 w-4" />
+                                      <XMarkIcon className="h-4 w-4" />
                                     </button>
                                   </span>
                                 )
@@ -914,7 +901,7 @@ export default function Attractions({
                                     onClick={() => handleSort('')}
                                     className="ml-1 hover:text-yellow-400"
                                   >
-                                    <XIcon className="h-4 w-4" />
+                                    <XMarkIcon className="h-4 w-4" />
                                   </button>
                                 </span>
                               )}
@@ -932,7 +919,7 @@ export default function Attractions({
                                   className="inline-flex items-center px-3 py-1.5 text-sm bg-neutral-700 hover:bg-neutral-600 
                  text-gray-200 rounded-lg transition-colors gap-2"
                                 >
-                                  <XIcon className="h-4 w-4" />
+                                  <XMarkIcon className="h-4 w-4" />
                                   Clear all
                                 </button>
                               )}
@@ -949,9 +936,9 @@ export default function Attractions({
                                 } view`}
                             >
                               {layoutView === 'grid' ? (
-                                <ViewListIcon className="h-5 w-5" />
+                                <Bars3BottomLeftIcon className="h-5 w-5" />
                               ) : (
-                                <ViewGridIcon className="h-5 w-5" />
+                                <Squares2X2Icon className="h-5 w-5" />
                               )}
                             </button>
 
@@ -1030,7 +1017,7 @@ export default function Attractions({
                               {isLoading ? (
                                 <div className="animate-spin h-5 w-5 border-2 border-gray-400 border-t-transparent rounded-full" />
                               ) : (
-                                <LocationMarkerIcon className="h-5 w-5" />
+                                <MapPinIcon className="h-5 w-5" />
                               )}
                               {isLoading
                                 ? 'Getting location...'
@@ -1040,7 +1027,7 @@ export default function Attractions({
 
                           {isLocationSet && locationError && (
                             <span className="text-sm text-red-500 flex items-center gap-2">
-                              <XIcon className="h-5 w-5" />
+                              <XMarkIcon className="h-5 w-5" />
                               {locationError}
                             </span>
                           )}
@@ -1053,7 +1040,7 @@ export default function Attractions({
                                 className="inline-flex lg:hidden items-center px-3 py-1 text-sm bg-neutral-700 hover:bg-neutral-600 
                  text-gray-200 rounded-lg transition-colors gap-2"
                               >
-                                <XIcon className="h-4 w-4" />
+                                <XMarkIcon className="h-4 w-4" />
                                 Clear all
                               </button>
                             )}
@@ -1119,7 +1106,7 @@ export default function Attractions({
                           className="text-center py-16"
                         >
                           <div className="bg-neutral-800/50 backdrop-blur-sm rounded-xl p-8 max-w-md mx-auto">
-                            <SearchIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                            <MagnifyingGlassIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                             <h3 className="text-xl font-semibold text-gray-200 mb-2">
                               No attractions found
                             </h3>

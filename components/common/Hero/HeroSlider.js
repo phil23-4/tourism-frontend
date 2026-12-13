@@ -50,8 +50,8 @@ export default function HeroCarousel({ slides = [] }) {
                         <Image
                             src={slides[currentSlide].src}
                             alt={slides[currentSlide].title}
-                            layout="fill"
-                            objectFit="cover"
+                            fill
+                            style={{ objectFit: "cover" }}
                             priority
                         />
                     )}

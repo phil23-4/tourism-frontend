@@ -1,4 +1,4 @@
-import { SearchIcon, XIcon } from '@heroicons/react/solid';
+import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/solid';
 import { useState, useRef, useEffect } from 'react';
 
 export default function SearchBar({
@@ -52,7 +52,7 @@ export default function SearchBar({
           ${isFocused ? 'ring-2  ring-yellow-500' : 'ring-1  ring-gray-600'}
           bg-neutral-800/90 backdrop-blur-sm rounded-xl`}
       >
-        <SearchIcon className="h-5 w-5 text-gray-400 absolute left-4" />
+        <MagnifyingGlassIcon className="h-5 w-5 text-gray-400 absolute left-4" />
 
         <input
           ref={inputRef}
@@ -74,7 +74,7 @@ export default function SearchBar({
               transition-colors rounded-full hover:bg-neutral-700"
             aria-label="Clear search"
           >
-            <XIcon className="h-4 w-4" />
+            <XMarkIcon className="h-4 w-4" />
           </button>
         )}
       </div>

@@ -2,9 +2,9 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { useState, useEffect, useMemo } from 'react';
 import Layout from '../../components/common/Layout/layout';
-import Cookies from 'js-cookie';
 import { useRouter } from 'next/router';
 import { apiUrl } from '../../lib/api';
+import { getCookie } from '../../lib/cookies';
 
 import 'mapbox-gl/dist/mapbox-gl.css';
 import LoadingSpinner from '../../components/common/LoadingSpinner/LoadingSpinner';
@@ -110,7 +110,7 @@ export async function getStaticProps({ params }) {
 
 // Check if the user is logged in
 function isUserLoggedIn() {
-  const token = Cookies.get('jwt');
+  const token = getCookie('jwt');
   return !!token;
 }
 

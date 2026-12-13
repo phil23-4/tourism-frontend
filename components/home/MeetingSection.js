@@ -2,7 +2,7 @@ import {
   ArrowRightIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
-} from '@heroicons/react/outline';
+} from '@heroicons/react/24/outline';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -151,8 +151,8 @@ export default function MeetindSection() {
                 <Image
                   src={meetingInfoSlides[currentSlide].image}
                   alt={meetingInfoSlides[currentSlide].title}
-                  layout="fill"
-                  objectFit="cover"
+                  fill
+                  style={{ objectFit: "cover" }}
                 />
                 <div className="absolute inset-0 bg-gray-900/50" />
               </div>
@@ -213,8 +213,8 @@ export default function MeetindSection() {
               <Image
                 src={item.image}
                 alt={item.title}
-                layout="fill"
-                objectFit="cover"
+                fill
+                style={{ objectFit: "cover" }}
                 className="transition-transform duration-300 group-hover:scale-110"
               />
             </div>

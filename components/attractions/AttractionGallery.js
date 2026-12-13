@@ -32,8 +32,8 @@ export default function AttractionGallery({ attraction }) {
         <Image
           alt={name}
           src={primaryImage}
-          layout="fill"
-          objectFit="cover"
+          fill
+          style={{ objectFit: "cover" }}
           priority
           className="h-full w-full object-cover transition-all duration-300 hover:scale-105 hover:grayscale"
         />
@@ -49,8 +49,8 @@ export default function AttractionGallery({ attraction }) {
               <Image
                 alt={`${name} ${index + 2}`}
                 src={imageUrl}
-                layout="fill"
-                objectFit="cover"
+                fill
+                style={{ objectFit: "cover" }}
                 className="object-cover transition-all duration-300 hover:scale-105 hover:grayscale"
               />
             </div>
@@ -63,8 +63,8 @@ export default function AttractionGallery({ attraction }) {
           <Image
             alt={`${name} ${imageUrls.length}`}
             src={sideImage}
-            layout="fill"
-            objectFit="cover"
+            fill
+            style={{ objectFit: "cover" }}
             className="object-cover transition-all duration-300 hover:scale-105 hover:grayscale"
           />
         </div>

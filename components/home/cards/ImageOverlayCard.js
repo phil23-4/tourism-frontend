@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from '@heroicons/react/outline';
+import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -35,8 +35,8 @@ export default function ImageOverlayCard({
         <Image
           src={item.image}
           alt={item.attractionName}
-          layout="fill"
-          objectFit="cover"
+          fill
+          style={{ objectFit: "cover" }}
           loading="lazy"
           className="transition-transform duration-300 group-hover:scale-110"
         />

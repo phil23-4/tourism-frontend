@@ -35,8 +35,8 @@ export default function Recommendations({ relatedAttractions = [] }) {
                     relatedAttraction.mainImage?.url || '/images/default.jpg'
                   }
                   alt={relatedAttraction.attractionName || 'Attraction'}
-                  layout="fill"
-                  objectFit="cover"
+                  fill
+                  style={{ objectFit: "cover" }}
                   className="image-hover"
                 />
               </div>

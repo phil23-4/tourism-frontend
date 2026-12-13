@@ -1,4 +1,4 @@
-import { LocationMarkerIcon } from '@heroicons/react/outline';
+import { MapPinIcon } from '@heroicons/react/24/outline';
 import RatingStars from '../common/RatingStars';
 
 export default function AttractionHeader({ attraction }) {
@@ -10,7 +10,7 @@ export default function AttractionHeader({ attraction }) {
          </h1>
    
          <div className="flex items-center mt-4">
-           <LocationMarkerIcon className="h-6 w-6 text-gray-300" />
+           <MapPinIcon className="h-6 w-6 text-gray-300" />
            <span className="ml-2 text-sm lg:text-xl font-medium text-gray-300  pr-3">
              {attraction.location.address}
            </span>

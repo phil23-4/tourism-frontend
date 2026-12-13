@@ -1,17 +1,17 @@
 import { useState } from "react";
 import TabNavigation from '../components/common/TabNav';
 import Layout from "../components/common/Layout/layout";
-import { HomeIcon, LocationMarkerIcon, ArchiveIcon, CashIcon, MoonIcon, OfficeBuildingIcon, HashtagIcon, HeartIcon, UserGroupIcon, StarIcon, SparklesIcon, PaperClipIcon } from "@heroicons/react/outline";
+import { HomeIcon, MapPinIcon, ArchiveBoxIcon, BanknotesIcon, MoonIcon, BuildingOfficeIcon, HashtagIcon, HeartIcon, UserGroupIcon, StarIcon, SparklesIcon, PaperClipIcon } from "@heroicons/react/24/outline";
 
 const tabIcons = {
 
-    nearby: LocationMarkerIcon,
-    beach: ArchiveIcon,
+    nearby: MapPinIcon,
+    beach: ArchiveBoxIcon,
     mountain: MoonIcon,
-    city: OfficeBuildingIcon,
+    city: BuildingOfficeIcon,
     cabin: HashtagIcon,
     luxury: SparklesIcon,
-    budget: CashIcon,
+    budget: BanknotesIcon,
     unique: StarIcon,
     family: UserGroupIcon,
     romantic: HeartIcon,

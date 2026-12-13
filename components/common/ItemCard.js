@@ -7,7 +7,7 @@ import {
   HeartIcon,
   ArrowRightIcon,
   InformationCircleIcon,
-} from '@heroicons/react/outline';
+} from '@heroicons/react/24/outline';
 import Link from 'next/link';
 
 export default function ItemCard({ item }) {

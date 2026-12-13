@@ -1,5 +1,5 @@
 import { Marker } from 'react-map-gl/mapbox';
-import { LocationMarkerIcon } from '@heroicons/react/solid';
+import { MapPinIcon } from '@heroicons/react/24/solid';
 
 export default function HighlightMarkers({ spots, onSelect }) {
   return spots.map((spot, index) => (
@@ -12,7 +12,7 @@ export default function HighlightMarkers({ spots, onSelect }) {
         className="cursor-pointer transition-transform hover:scale-110"
         onClick={() => onSelect(spot)}
       >
-        <LocationMarkerIcon className="h-8 w-8 text-yellow-500" />
+        <MapPinIcon className="h-8 w-8 text-yellow-500" />
       </div>
     </Marker>
   ));

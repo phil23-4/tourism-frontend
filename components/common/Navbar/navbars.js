@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-key */
 'use-client';
-import { MenuIcon, XIcon } from '@heroicons/react/outline';
+import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
@@ -640,7 +640,7 @@ export default function Navbar() {
                                       className="w-full object-cover rounded-lg sepia brightness-75"
                                       src={item.imageSrc}
                                       alt={item.imageAlt}
-                                      layout="fill"
+                                      fill
                                     />
                                   </div>
                                   <div className="mt-2">
@@ -694,9 +694,9 @@ export default function Navbar() {
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? (
-                <XIcon className="h-8 w-8 text-gray-100" />
+                <XMarkIcon className="h-8 w-8 text-gray-100" />
               ) : (
-                <MenuIcon className="h-8 w-8 text-gray-100" />
+                <Bars3Icon className="h-8 w-8 text-gray-100" />
               )}
             </button>
 
@@ -760,7 +760,7 @@ export default function Navbar() {
               onClick={() => setIsMobileMenuOpen(false)}
             >
               <span className="sr-only">Close menu</span>
-              <XIcon className="h-8 w-8 text-gray-100" aria-hidden="true" />
+              <XMarkIcon className="h-8 w-8 text-gray-100" aria-hidden="true" />
             </button>
           </div>
 

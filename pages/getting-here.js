@@ -13,8 +13,8 @@ const AirportCard = ({ airport }) => (
       <Image
         src={airport.image}
         alt={airport.name}
-        layout="fill"
-        objectFit="cover"
+        fill
+        style={{ objectFit: "cover" }}
         className="transition-transform duration-700 group-hover:scale-110"
       />
     </div>

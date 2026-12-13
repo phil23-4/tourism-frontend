@@ -1,15 +1,46 @@
 import { useEffect } from 'react';
 import '../styles/global.css';
+import ErrorBoundary from '../components/common/ErrorBoundary';
+import { captureException, reportWebVitals as reportVitals } from '../lib/monitoring';
 
 export function reportWebVitals(metric) {
-  console.log(metric);
+  reportVitals(metric);
 }
 
 function MyApp({ Component, pageProps }) {
   useEffect(() => {
     import('preline');
   }, []);
-  return <Component {...pageProps} />;
+
+  useEffect(() => {
+    const onError = (event) => {
+      // Resource load failures (images, scripts) have no `error`; ignore them
+      // rather than flooding the error stream with third-party noise.
+      if (!event.error) return;
+
+      captureException(event.error, { source: 'window.error' });
+    };
+
+    const onUnhandledRejection = (event) => {
+      const reason =
+        event.reason instanceof Error ? event.reason : new Error(String(event.reason));
+      captureException(reason, { source: 'unhandledrejection' });
+    };
+
+    window.addEventListener('error', onError);
+    window.addEventListener('unhandledrejection', onUnhandledRejection);
+
+    return () => {
+      window.removeEventListener('error', onError);
+      window.removeEventListener('unhandledrejection', onUnhandledRejection);
+    };
+  }, []);
+
+  return (
+    <ErrorBoundary>
+      <Component {...pageProps} />
+    </ErrorBoundary>
+  );
 }
 
 export default MyApp;

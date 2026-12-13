@@ -1,5 +1,5 @@
-import { StarIcon as SolidStarIcon } from '@heroicons/react/solid';
-import { StarIcon as OutlineStarIcon } from '@heroicons/react/outline';
+import { StarIcon as SolidStarIcon } from '@heroicons/react/24/solid';
+import { StarIcon as OutlineStarIcon } from '@heroicons/react/24/outline';
 
 export default function RatingDisplay({
   fullStars,

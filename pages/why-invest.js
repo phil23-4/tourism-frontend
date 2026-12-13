@@ -3,13 +3,13 @@ import { motion } from 'framer-motion';
 import PageTemplate from '../components/common/PageTemplate/PageTemplate';
 import { useState } from 'react';
 import {
-  GlobeIcon,
+  GlobeAltIcon,
   LightBulbIcon,
   CurrencyDollarIcon,
   UserGroupIcon,
   AcademicCapIcon,
   ChartBarIcon,
-} from '@heroicons/react/outline';
+} from '@heroicons/react/24/outline';
 
 const investmentContent = [
   {
@@ -71,7 +71,7 @@ const quickFacts = [
     title: 'Market Access',
     value: '300M+',
     subtitle: 'Regional Consumer Base',
-    icon: GlobeIcon,
+    icon: GlobeAltIcon,
   },
   {
     title: 'Natural Resources',
@@ -311,8 +311,8 @@ export default function WhyInvest() {
                         <Image
                           src={content.image}
                           alt={content.title}
-                          layout="fill"
-                          objectFit="cover"
+                          fill
+                          style={{ objectFit: "cover" }}
                           className="transition-transform duration-700 group-hover:scale-110"
                         />
                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
