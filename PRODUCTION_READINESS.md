@@ -11,9 +11,8 @@ This document complements [`API_REVIEW.md`](./API_REVIEW.md). That document cove
 frontend↔API contract; this one covers release engineering, security, quality, content and
 operations. API-contract items are cross-referenced, not repeated.
 
-> **Sprints 1–3 are implemented.** See [Implementation status — Sprint 1](#implementation-status--sprint-1),
-> [Sprint 2](#implementation-status--sprint-2) and [Sprint 3](#implementation-status--sprint-3) at the
-> end for what changed, the verification results, and what remains.
+> **Sprints 1–3 are implemented, plus a production-ops follow-up.** See the implementation
+> status sections at the end for what changed, the verification results, and what remains.
 
 ---
 
@@ -753,3 +752,40 @@ Mapbox is now in separate async chunks and is absent from the detail pages' init
   SMTP credentials in the environment.
 - **Manual infrastructure (unchanged):** branch protection, Vercel branch
   settings, the uptime monitor, and the production env vars from Sprints 1–2.
+
+---
+
+## Implementation status — production ops follow-up
+
+Closed the engineering gaps between "launch-ready" and "operations-ready".
+
+| Item | Result |
+| --- | --- |
+| Durable rate limiting | `lib/rate-limit.js` now uses **Upstash Redis / Vercel KV** over their REST API when `UPSTASH_REDIS_REST_URL` + `_TOKEN` (or `KV_REST_API_URL` + `_TOKEN`) are set. A single atomic Lua `EVAL` increments and expires the window; calls have a 1.5 s timeout, a 30 s cooldown after a failure, and fall back to the in-process window (with a one-time warning) so the site never fails closed. All route call sites now await the limiter. |
+| Sentry | `lib/sentry.js` implements DSN parsing, Sentry event/envelope construction and envelope ingestion via `fetch` — no SDK or install. `lib/monitoring.js` reports to Sentry when a DSN is configured (else the generic webhook), with stack frames, tags and `extra`. `next.config.js` inlines `NEXT_PUBLIC_RELEASE` (Vercel git SHA) and `NEXT_PUBLIC_ENVIRONMENT` (`VERCEL_ENV`) so events are tagged per deployment. Source maps are not uploaded (documented); add `@sentry/nextjs` later for de-minified traces/tracing. |
+| Environment validation | `lib/env-check.js` + `scripts/check-env.mjs` validate API/site URLs (including the `/v1` mistake), Mapbox token shape, SMTP host/port/credentials/from/contact email, newsletter webhook, Sentry DSN, and Redis pairs. Modes: report (default), `--ci` (build-critical only, wired into CI), and `--strict` (everything needed for launch). |
+| Deployment checklist | [`DEPLOYMENT.md`](./DEPLOYMENT.md) documents the Vercel variables, Sentry and Upstash setup, SPF/DKIM/DMARC and email verification, newsletter and Mapbox configuration, domain/SEO, branch protection, uptime monitoring, post-deploy `curl` checks and rollback. |
+
+### Verification
+
+```
+npm run lint        -> 0 errors, 1 pre-existing warning
+npm test            -> 117 tests, 117 pass (9 env-check, 9 Sentry, 4 Redis tests added)
+npm run build       -> success, 69 pages
+npm run test:smoke  -> 19/19 routes
+npm run test:a11y   -> 23/23 routes
+npm run test:bundle -> 34 pages within 230 kB
+```
+
+### What remains (external, not code)
+
+- Fill the production values from `DEPLOYMENT.md` and run
+  `node --env-file=.env.production.local scripts/check-env.mjs --strict`.
+- Create the Sentry project and set both DSN variables; add alert rules.
+- Create the Upstash/Vercel KV store for shared rate limits (optional but
+  recommended; without it limits are per instance).
+- Verify SMTP deliverability (SPF/DKIM/DMARC) with a real contact and booking
+  inquiry, and a real newsletter subscription.
+- Legal review of the policies; a browser-based axe/Lighthouse/real-device pass.
+- Branch protection, uptime monitor on `/api/health`, and a paid API tier or
+  keepalive.
