@@ -2,6 +2,10 @@
 
 const defaultTheme = require('tailwindcss/defaultTheme');
 module.exports = {
+  // The site is permanently dark. `class` makes every `dark:` utility apply
+  // from the `<html class="dark">` set in pages/_document.js, instead of
+  // depending on the visitor's operating-system colour scheme.
+  darkMode: 'class',
   content: [
     './pages/**/*.{js,ts,jsx,tsx}',
     './components/**/*.{js,ts,jsx,tsx}',

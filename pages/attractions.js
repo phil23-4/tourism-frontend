@@ -7,7 +7,7 @@ import {
   useCallback,
 } from 'react';
 import { useRouter } from 'next/router';
-import { Dialog, Disclosure, Menu, Transition } from '@headlessui/react';
+import { Disclosure, Menu, Transition } from '@headlessui/react';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 import {
   StarIcon,
@@ -30,6 +30,7 @@ import {
 import Pagination from '../components/Pagination';
 import AttractionCard from '../components/attractions/AttractionCard';
 import SearchBar from '../components/common/SearchBar';
+import FilterDrawer from '../components/common/FilterDrawer';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import TabNavigation from '../components/common/TabNav';
@@ -82,7 +83,10 @@ const buildFilterSections = (categories = [], destinations = []) => [
     name: 'Rating',
     options: [1, 2, 3, 4, 5].map((rating) => ({
       value: String(rating),
-      label: `${rating} Star${rating > 1 ? 's' : ''}`,
+      label:
+        rating === 5
+          ? '5 Stars'
+          : `${rating}+ Star${rating > 1 ? 's' : ''}`,
       checked: false,
     })),
   },
@@ -211,13 +215,13 @@ export default function Attractions({
   );
 
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const resultsRef = useRef(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [attractions, setAttractions] = useState(initialAttractions);
   const [activeFilters, setActiveFilters] = useState({});
   const [activeSort, setActiveSort] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [totalPages, setTotalPages] = useState(1);
-  const checkboxRefs = useRef(new Map());
 
   const [userLocation, setUserLocation] = useState(null);
   const [isLocationSet, setIsLocationSet] = useState(false);
@@ -227,16 +231,15 @@ export default function Attractions({
   const router = useRouter();
 
   // Deep-link from the homepage destination cards: /attractions?destination=<id>
+  const destinationParam = router.query.destination;
   useEffect(() => {
-    const { destination } = router.query;
-
-    if (typeof destination === 'string' && destination) {
+    if (typeof destinationParam === 'string' && destinationParam) {
       setActiveFilters((current) => ({
         ...current,
-        location: { [destination]: true },
+        location: { [destinationParam]: true },
       }));
     }
-  }, [router.query.destination]);
+  }, [destinationParam]);
 
   const applyFiltersAndSort = useCallback((attractions, filters, sort) => {
     let filteredAttractions = [...attractions];
@@ -289,7 +292,7 @@ export default function Attractions({
         Object.entries(filters.rating).some(
           ([rating, isActive]) =>
             isActive &&
-            Math.floor(attraction.ratingsAverage) === parseInt(rating)
+            (attraction.ratingsAverage || 0) >= parseInt(rating)
         )
       );
     }
@@ -353,18 +356,6 @@ export default function Attractions({
       if (sectionId === 'distance' && checked && !userLocation) {
         const location = await getUserLocation();
         if (!location) return;
-
-        // Distance is a single-select filter; clear the other checkboxes.
-        filterSections
-          .find((section) => section.id === 'distance')
-          ?.options.forEach((option) => {
-            if (option.value !== value) {
-              const checkbox = checkboxRefs.current.get(
-                `distance-${option.value}`
-              );
-              if (checkbox) checkbox.checked = false;
-            }
-          });
       }
 
       // The effect below recomputes the visible list from `initialAttractions`
@@ -411,13 +402,9 @@ export default function Attractions({
       });
       setActiveSort('');
       setSearchQuery('');
+      setLocationError(null);
       setAttractions(initialAttractions);
       setCurrentPage(1);
-
-      // Clear all checkboxes
-      checkboxRefs.current.forEach((checkbox) => {
-        if (checkbox) checkbox.checked = false;
-      });
     } finally {
       setIsLoading(false);
     }
@@ -474,6 +461,7 @@ export default function Attractions({
 
   const handlePageChange = (page) => {
     setCurrentPage(page);
+    resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const displayedAttractions = paginateResults(attractions, currentPage);
@@ -528,144 +516,29 @@ export default function Attractions({
                   setCurrentPage(1);
                 }}
                 className="max-w-2xl mx-auto transform transition-all duration-200 hover:scale-[1.01]"
-                placeholder="Search attractions by name, category, or location..."
+                placeholder="Search attractions…"
+                label="Search attractions"
               />
             </div>
           </div>
           {/* Other top attractions grid */}
           <div className="">
             <div>
-              {/* Mobile filter dialog */}
-              <Transition.Root show={mobileFiltersOpen} as={Fragment}>
-                <Dialog
-                  as="div"
-                  className="fixed inset-0 z-50 lg:hidden"
-                  onClose={setMobileFiltersOpen}
-                >
-                  <Transition.Child
-                    as={Fragment}
-                    enter="transition-opacity ease-linear duration-300"
-                    enterFrom="opacity-0"
-                    enterTo="opacity-100"
-                    leave="transition-opacity ease-linear duration-300"
-                    leaveFrom="opacity-100"
-                    leaveTo="opacity-0"
-                  >
-                    <div className="fixed inset-0 bg-black bg-opacity-75 backdrop-blur-sm" />
-                  </Transition.Child>
-
-                  <div className="fixed inset-0 z-40 flex">
-                    <Transition.Child
-                      as={Fragment}
-                      enter="transition ease-in-out duration-300 transform"
-                      enterFrom="translate-x-full"
-                      enterTo="translate-x-0"
-                      leave="transition ease-in-out duration-300 transform"
-                      leaveFrom="translate-x-0"
-                      leaveTo="translate-x-full"
-                    >
-                      <Dialog.Panel className="relative ml-auto flex h-full w-full max-w-xs flex-col overflow-y-auto bg-neutral-900/95 backdrop-blur-sm py-4 pb-6 shadow-xl">
-                        <div className="flex items-center justify-between px-4 mb-4">
-                          <Dialog.Title className="text-lg font-medium text-white">
-                            Filters
-                          </Dialog.Title>
-                          <button
-                            type="button"
-                            className="-mr-2 flex h-10 w-10 items-center justify-center rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
-                            onClick={() => setMobileFiltersOpen(false)}
-                            aria-label="Close filters"
-                          >
-                            <XMarkIcon
-                              className="h-6 w-6 text-gray-400"
-                              aria-hidden="true"
-                            />
-                          </button>
-                        </div>
-
-                        {/* Active Filters */}
-                        {(hasActiveFilters(activeFilters) ||
-                          activeSort ||
-                          searchQuery) && (
-                            <div className="px-4 mb-4">
-                              <button
-                                onClick={clearAllFilters}
-                                className="w-full flex items-center justify-center px-3 py-2 text-sm bg-neutral-700 hover:bg-neutral-600 
-                         text-gray-200 rounded-lg transition-colors gap-2"
-                              >
-                                <XMarkIcon className="h-4 w-4" />
-                                Clear all
-                              </button>
-                            </div>
-                          )}
-
-                        <div className="mt-2 border-t border-gray-800">
-                          {filterSections.map((section) => (
-                            <Disclosure
-                              as="div"
-                              key={section.id}
-                              className="border-b border-gray-800 px-4 py-6"
-                              defaultOpen={false}
-                            >
-                              {({ open }) => (
-                                <>
-                                  <Disclosure.Button className="flex w-full items-center justify-between text-gray-400 hover:text-gray-200">
-                                    <span className="text-base font-medium text-white">
-                                      {section.name}
-                                    </span>
-                                    <span className="ml-6 flex items-center">
-                                      {open ? (
-                                        <MinusIcon className="h-5 w-5 text-yellow-500" />
-                                      ) : (
-                                        <PlusIcon className="h-5 w-5 text-yellow-500" />
-                                      )}
-                                    </span>
-                                  </Disclosure.Button>
-
-                                  <Disclosure.Panel className="pt-6">
-                                    <div className="space-y-6">
-                                      {section.options.map((option) => (
-                                        <div
-                                          key={option.value}
-                                          className="flex items-center"
-                                        >
-                                          <input
-                                            type={
-                                              section.type === 'radio'
-                                                ? 'radio'
-                                                : 'checkbox'
-                                            }
-                                            defaultChecked={option.checked}
-                                            onChange={(e) =>
-                                              handleFilterChange(
-                                                section.id,
-                                                option.value,
-                                                e.target.checked
-                                              )
-                                            }
-                                            className="h-5 w-5 rounded border-gray-700 text-yellow-500 focus:ring-yellow-500"
-                                          />
-                                          <label className="ml-3 text-base text-gray-300">
-                                            {option.label}
-                                          </label>
-                                        </div>
-                                      ))}
-                                    </div>
-                                  </Disclosure.Panel>
-                                </>
-                              )}
-                            </Disclosure>
-                          ))}
-                        </div>
-                      </Dialog.Panel>
-                    </Transition.Child>
-                  </div>
-                </Dialog>
-              </Transition.Root>
+              <FilterDrawer
+                open={mobileFiltersOpen}
+                onClose={() => setMobileFiltersOpen(false)}
+                sections={filterSections}
+                activeFilters={activeFilters}
+                onChange={handleFilterChange}
+                onClear={clearAllFilters}
+                resultCount={attractions.length}
+              />
 
               <main className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
                 <section
+                  ref={resultsRef}
                   aria-labelledby="attractions-heading"
-                  className="pt-6 pb-24"
+                  className="scroll-mt-24 pt-6 pb-24"
                 >
                   <h2 id="attractions-heading" className="sr-only">
                     Attractions
@@ -673,7 +546,7 @@ export default function Attractions({
 
                   <div className="grid grid-cols-1 lg:grid-cols-4 gap-x-8 gap-y-10">
                     {/* Filters */}
-                    <form className="hidden lg:block bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 sticky top-24">
+                    <form className="hidden lg:block bg-neutral-800/50 backdrop-blur-sm rounded-xl p-6 sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
                       <h3 className="text-xl font-semibold text-gray-100 mb-6">
                         Filters
                       </h3>
@@ -683,7 +556,7 @@ export default function Attractions({
                           as="div"
                           key={section.id}
                           className="border-b border-gray-700 py-4 last:border-0"
-                          defaultOpen={true}
+                          defaultOpen={false}
                         >
                           {({ open }) => (
                             <>
@@ -709,16 +582,12 @@ export default function Attractions({
                                     <input
                                       id={`filter-${section.id}-${optionIdx}`}
                                       name={`${section.id}[]`}
-                                      defaultValue={option.value}
                                       type="checkbox"
-                                      defaultChecked={option.checked}
-                                      value={option.value}
-                                      ref={(el) =>
-                                        checkboxRefs.current.set(
-                                          `${section.id}-${option.value}`,
-                                          el
-                                        )
-                                      }
+                                      checked={Boolean(
+                                        activeFilters?.[section.id]?.[
+                                          option.value
+                                        ]
+                                      )}
                                       className="h-4 w-4 border-gray-500 text-yellow-500 focus:ring-yellow-500 rounded"
                                       onChange={(e) =>
                                         handleFilterChange(
@@ -759,7 +628,7 @@ export default function Attractions({
                               />
                               <span className="sr-only">Filters</span>
                             </button>
-                            <span className="text-sm text-gray-200">
+                            <span className="text-sm text-gray-200" aria-live="polite" aria-atomic="true">
                               {attractions.length}{' '}
                               {attractions.length === 1
                                 ? 'attraction'
@@ -846,7 +715,7 @@ export default function Attractions({
                           <div className="flex flex-col gap-2 flex-1">
                             <div className="flex items-center gap-2">
                               {/* <Squares2X2Icon className="h-5 w-5 text-yellow-500" /> */}
-                              <span className="text-gray-200">
+                              <span className="text-gray-200" aria-live="polite" aria-atomic="true">
                                 {attractions.length}{' '}
                                 {attractions.length === 1
                                   ? 'attraction'
@@ -1032,7 +901,7 @@ export default function Attractions({
                             </button>
                           )}
 
-                          {isLocationSet && locationError && (
+                          {locationError && (
                             <span className="text-sm text-red-500 flex items-center gap-2">
                               <XMarkIcon className="h-5 w-5" />
                               {locationError}

@@ -26,7 +26,6 @@ export default function ImageOverlayCard({
       <div className="absolute top-6 left-6 z-30">
         <div
           className="flex items-center gap-2 bg-white backdrop-blur-sm px-3 py-1.5 rounded-lg"
-          role="banner"
         >
           <span className="text-xs font-medium text-black">{tag}</span>
         </div>
@@ -47,12 +46,10 @@ export default function ImageOverlayCard({
           {item.attractionName}
         </h3>
         <p className="text-gray-200 mb-4 line-clamp-2">{item.description}</p>
-        <Link href={item.href}>
-          <a className="inline-flex gap-2 items-center text-white font-medium">
+        <Link href={item.href} className="inline-flex gap-2 items-center text-white font-medium">
             Explore
             <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-          </a>
-        </Link>
+          </Link>
       </div>
     </motion.div>
   );

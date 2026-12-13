@@ -205,8 +205,7 @@ export default function Navbar({ isTransparent = false }) {
         <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <Link key={'logo'} href="/">
-              <a className="flex-shrink-0" aria-label="Discover Zimbabwe Home">
+            <Link key={'logo'} href="/" className="flex-shrink-0" aria-label="Discover Zimbabwe Home">
                 <Image
                   src={logo}
                   alt="Discover Zimbabwe"
@@ -215,14 +214,12 @@ export default function Navbar({ isTransparent = false }) {
                   priority
                   quality={95}
                 />
-              </a>
-            </Link>
+              </Link>
             <div className="hidden lg:flex lg:mx-auto lg:items-center  lg:w-auto lg:space-x-10">
               {navigation.categories.map((category) => (
-                <div className="hs-dropdown group [--strategy:static] md:[--strategy:absolute] [--adaptive:none] md:[--trigger:hover] md:py-4">
+                <div key={category.id} className="hs-dropdown group [--strategy:static] md:[--strategy:absolute] [--adaptive:none] md:[--trigger:hover] md:py-4">
                   <>
-                    <Link key={category.id} href={category.href}>
-                      <a className="flex items-center group w-full text-sm font-semibold text-gray-100 hover:text-yellow-200 transition ease-in-out  duration-300  hover:underline hover:underline-offset-[24px] hover:decoration-4">
+                    <Link key={category.id} href={category.href} className="flex items-center group w-full text-sm font-semibold text-gray-100 hover:text-yellow-200 transition ease-in-out  duration-300  hover:underline hover:underline-offset-[24px] hover:decoration-4">
                         {category.name}
                         <svg
                           className="ml-2 w-2.5 h-2.5 text-gray-100 group-hover:rotate-180"
@@ -239,12 +236,11 @@ export default function Navbar({ isTransparent = false }) {
                             strokeLinecap="round"
                           ></path>
                         </svg>
-                      </a>
-                    </Link>
+                      </Link>
                     <div className="hs-dropdown-menu transition-[opacity,margin] duration-[0.1ms]  md:duration-[150ms] hs-dropdown-open:opacity-100  opacity-0 md:w-[705px] lg:w-[905px] hidden z-10 top-full left-10 overflow-hidden bg-dark  shadow-lg rounded-lg divide-white before:absolute before:-top-5 before:left-0 before:w-full before:h-5">
                       {category.sections_0.map((section) => (
-                        <div className="grid grid-cols-2 md:grid-cols-10">
-                          <div className="md:col-span-3">
+                        <div key={section.id} className="grid grid-cols-2 md:grid-cols-10">
+                          <div key={section.id} className="md:col-span-3">
                             <div className="flex flex-col py-6 px-3 md:px-6">
                               <div className="space-y-4">
                                 <span className="mb-2 text-sm font-medium text-gray-100">
@@ -277,11 +273,7 @@ export default function Navbar({ isTransparent = false }) {
                                 ))}
                               </div>
                               <div className="flex mt-4 group">
-                                <Link key={section.id} href={section.href}>
-                                  <a
-                                    key={22}
-                                    className="mt-3 inline-flex items-center gap-x-2 text-xs font-medium text-gray-100 hover:text-yellow-200"
-                                  >
+                                <Link key={section.id} href={section.href} className="mt-3 inline-flex items-center gap-x-2 text-xs font-medium text-gray-100 hover:text-yellow-200">
                                     {section.more}
                                     <svg
                                       className="w-2.5 h-2.5 transition ease-in-out group-hover:translate-x-1"
@@ -298,13 +290,12 @@ export default function Navbar({ isTransparent = false }) {
                                         fill="currentColor"
                                       />
                                     </svg>
-                                  </a>
-                                </Link>
+                                  </Link>
                               </div>
                             </div>
                           </div>
                           {category.sections_1.map((section) => (
-                            <div className="md:col-span-3">
+                            <div key={section.id} className="md:col-span-3">
                               <div className="flex flex-col py-6 px-3 md:px-6">
                                 <div className="space-y-4">
                                   <span className="mb-2 text-sm font-medium text-gray-100">
@@ -334,7 +325,7 @@ export default function Navbar({ isTransparent = false }) {
                                   ))}
                                 </div>
                                 {category.sections_2.map((section) => (
-                                  <div className="mt-7 space-y-4">
+                                  <div key={section.id} className="mt-7 space-y-4">
                                     <span className="mb-2 text-sm font-medium text-gray-100">
                                       {section.name}
                                     </span>
@@ -367,7 +358,7 @@ export default function Navbar({ isTransparent = false }) {
                           ))}
                           <div className="col-span-full md:col-span-4">
                             {category.featured.map((item) => (
-                              <div className="flex flex-col h-full bg-blend-overlay bg-yellow-300 p-6 ">
+                              <div key={item.name} className="flex flex-col h-full bg-blend-overlay bg-yellow-300 p-6 ">
                                 <span className="text-sm font-medium  text-dark/95">
                                   {item.name}
                                 </span>
@@ -419,17 +410,27 @@ export default function Navbar({ isTransparent = false }) {
                 </div>
               ))}
 
-              {navigation.nav.map((page) => (
-                <div className="ml-8 text-sm font-semibold text-gray-100 hover:text-yellow-200">
-                  <Link
+              {navigation.nav.map((page) => {
+                const isActive =
+                  router.pathname === page.href ||
+                  router.pathname.startsWith(`${page.href}/`);
+                return (
+                  <div
                     key={page.name}
-                    href={page.href}
-                    aria-current={page.href}
+                    className={classNames(
+                      'ml-8 text-sm font-semibold hover:text-yellow-200',
+                      isActive ? 'text-yellow-400' : 'text-gray-100'
+                    )}
                   >
-                    {page.name}
-                  </Link>
-                </div>
-              ))}
+                    <Link
+                      href={page.href}
+                      aria-current={isActive ? 'page' : undefined}
+                    >
+                      {page.name}
+                    </Link>
+                  </div>
+                );
+              })}
             </div>
 
             <button
@@ -461,8 +462,7 @@ export default function Navbar({ isTransparent = false }) {
                   </button>
                 </div>
               ) : (
-                <Link key={'login'} href={`/login`}>
-                  <a className="flex items-center gap-x-2  text-gray-100 hover:text-yellow-200 sm:border-l sm:border-gray-300 sm:my-6 sm:pl-6">
+                <Link key={'login'} href={`/login`} className="flex items-center gap-x-2  text-gray-100 hover:text-yellow-200 sm:border-l sm:border-gray-300 sm:my-6 sm:pl-6">
                     <svg
                       className="w-4 h-4"
                       xmlns="http://www.w3.org/2000/svg"
@@ -474,17 +474,14 @@ export default function Navbar({ isTransparent = false }) {
                       <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z" />
                     </svg>
                     Sign in
-                  </a>
-                </Link>
+                  </Link>
               )}
-              <Link key={'contact'} href="/contact">
-                <a className="group inline-flex justify-center rounded-lg py-2.5 px-4 bg-yellow-300 text-black hover:bg-yellow-200  gap-2 -my-2.5 ml-8">
+              <Link key={'contact'} href="/contact" className="group inline-flex justify-center rounded-lg py-2.5 px-4 bg-yellow-300 text-black hover:bg-yellow-200  gap-2 -my-2.5 ml-8">
                   <span className="transform transition-transform duration-300 group-hover:translate-x-1">
                     Contact us
                   </span>
                   <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                </a>
-              </Link>
+                </Link>
             </div>
           </div>
         </div>
@@ -498,8 +495,7 @@ export default function Navbar({ isTransparent = false }) {
         <div className="flex flex-col h-full">
           {/* Fixed header */}
           <div className="sticky top-0 z-[160] flex items-center justify-between px-4 py-4 bg-dark border-b border-gray-800">
-            <Link key={'logo'} href="/">
-              <a className="flex-none" onClick={handleMobileMenuClose}>
+            <Link key={'logo'} href="/" className="flex-none" onClick={handleMobileMenuClose}>
                 <span className="sr-only">Discover Zimbabwe</span>
                 <Image
                   src={logo}
@@ -508,8 +504,7 @@ export default function Navbar({ isTransparent = false }) {
                   height={40}
                   quality={90}
                 />
-              </a>
-            </Link>
+              </Link>
             <button
               type="button"
               className="-mr-2 inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500"
@@ -527,14 +522,10 @@ export default function Navbar({ isTransparent = false }) {
               {navigation.categories.map((category) => (
                 <div key={category.name} className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <Link key={category.name} href={category.href}>
-                      <a
-                        className="text-lg font-medium text-gray-100"
-                        onClick={handleMobileMenuClose}
-                      >
+                    <Link key={category.name} href={category.href} className="text-lg font-medium text-gray-100"
+                        onClick={handleMobileMenuClose}>
                         {category.name}
-                      </a>
-                    </Link>
+                      </Link>
                   </div>
                   <div className="grid grid-cols-2 gap-y-4 gap-x-4">
                     {category.sections_0.map((section) => (
@@ -545,14 +536,10 @@ export default function Navbar({ isTransparent = false }) {
                         <ul className="space-y-4">
                           {section.items.map((item) => (
                             <li key={item.name}>
-                              <Link key={item.name} href={item.href}>
-                                <a
-                                  className="text-sm text-gray-400 hover:text-yellow-500"
-                                  onClick={handleMobileMenuClose}
-                                >
+                              <Link key={item.name} href={item.href} className="text-sm text-gray-400 hover:text-yellow-500"
+                                  onClick={handleMobileMenuClose}>
                                   {item.name}
-                                </a>
-                              </Link>
+                                </Link>
                             </li>
                           ))}
                         </ul>
@@ -566,14 +553,10 @@ export default function Navbar({ isTransparent = false }) {
               <div className="space-y-6">
                 {navigation.nav.map((page) => (
                   <div key={page.name}>
-                    <Link key={page.name} href={page.href}>
-                      <a
-                        className="text-lg font-medium text-gray-100 hover:text-yellow-500"
-                        onClick={handleMobileMenuClose}
-                      >
+                    <Link key={page.name} href={page.href} className="text-lg font-medium text-gray-100 hover:text-yellow-500"
+                        onClick={handleMobileMenuClose}>
                         {page.name}
-                      </a>
-                    </Link>
+                      </Link>
                   </div>
                 ))}
               </div>
@@ -594,11 +577,8 @@ export default function Navbar({ isTransparent = false }) {
                     </button>
                   </div>
                 ) : (
-                  <Link key={'login'} href="/login">
-                    <a
-                      className="flex items-center justify-center gap-x-2 text-base font-medium text-gray-100 hover:text-yellow-500"
-                      onClick={handleMobileMenuClose}
-                    >
+                  <Link key={'login'} href="/login" className="flex items-center justify-center gap-x-2 text-base font-medium text-gray-100 hover:text-yellow-500"
+                      onClick={handleMobileMenuClose}>
                       <svg
                         className="w-4 h-4"
                         xmlns="http://www.w3.org/2000/svg"
@@ -614,20 +594,15 @@ export default function Navbar({ isTransparent = false }) {
                         />
                       </svg>
                       Sign in
-                    </a>
-                  </Link>
+                    </Link>
                 )}
-                <Link key={'contact'} href="/contact">
-                  <a
-                    className="group flex items-center gap-2 justify-center rounded-lg border border-transparent bg-yellow-300 px-4 py-2 text-base font-medium text-black hover:bg-yellow-200"
-                    onClick={handleMobileMenuClose}
-                  >
+                <Link key={'contact'} href="/contact" className="group flex items-center gap-2 justify-center rounded-lg border border-transparent bg-yellow-300 px-4 py-2 text-base font-medium text-black hover:bg-yellow-200"
+                    onClick={handleMobileMenuClose}>
                     <span className="transform transition-transform duration-300 group-hover:translate-x-1">
                       Contact us
                     </span>
                     <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                  </a>
-                </Link>
+                  </Link>
               </div>
             </div>
           </div>

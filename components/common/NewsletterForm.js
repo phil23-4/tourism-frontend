@@ -43,7 +43,7 @@ export default function NewsletterForm({ variant = 'section', source = 'website'
   }
 
   const inputClass = isFooter
-    ? 'w-full min-w-0 px-4 py-2 text-sm text-gray-900 bg-white/10 border border-gray-700 rounded-md focus:ring-2 focus:ring-yellow-500 focus:border-transparent placeholder-gray-500'
+    ? 'w-full min-w-0 px-4 py-2 text-sm text-white bg-white/10 border border-gray-700 rounded-md focus:ring-2 focus:ring-yellow-500 focus:border-transparent placeholder-gray-400'
     : 'flex-1 px-6 py-4 rounded-lg bg-white/10 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-yellow-500';
 
   const buttonClass = isFooter

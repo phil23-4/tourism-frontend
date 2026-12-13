@@ -15,8 +15,8 @@ const meetingInfoSlides = [
     subtitle: 'Premier Conference Venue',
     description: `Zimbabwe's largest convention center, offering world-class facilities for up to 4,500 delegates. Perfect for international conferences, exhibitions, and corporate events with state-of-the-art amenities and professional services.`,
     image:
-      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744503818/white-paper-texture-background_xhboec_reecnv.png',
-    href: '#',
+      'https://res.cloudinary.com/deqtri7ja/image/upload/v1744552953/hicc_1_ps8uco.webp',
+    href: '/contact',
   },
   {
     id: 2,
@@ -25,7 +25,7 @@ const meetingInfoSlides = [
     description: `Southern Africa's biggest New Year's Eve celebration. A 3-day festival featuring international and local artists, adventure activities, and cultural experiences set against the backdrop of Victoria Falls.`,
     image:
       'https://res.cloudinary.com/deqtri7ja/image/upload/v1744550480/vic_falls_carnival_mmdnpv.webp',
-    href: '#',
+    href: '/contact',
   },
   {
     id: 3,
@@ -34,7 +34,7 @@ const meetingInfoSlides = [
     description: `Zimbabwe's premier business-to-business tourism expo, showcasing the best of African tourism products, and facilitating meaningful partnerships between international buyers and African exhibitors.`,
     image:
       'https://res.cloudinary.com/deqtri7ja/image/upload/v1744552258/sanganai_1_ffkabo.webp',
-    href: '#',
+    href: '/contact',
   },
 ];
 
@@ -45,7 +45,7 @@ const meetingInfo = [
     subtitle: 'Premier Conference Venue',
     image:
       'https://res.cloudinary.com/deqtri7ja/image/upload/v1744552953/hicc_1_ps8uco.webp',
-    href: '#',
+    href: '/contact',
   },
   {
     id: 2,
@@ -53,7 +53,7 @@ const meetingInfo = [
     subtitle: 'Annual Festival',
     image:
       'https://res.cloudinary.com/deqtri7ja/image/upload/v1744550480/vic_falls_carnival_mmdnpv.webp',
-    href: '#',
+    href: '/contact',
   },
   {
     id: 3,
@@ -61,7 +61,7 @@ const meetingInfo = [
     subtitle: 'Tourism Trade Fair',
     image:
       'https://res.cloudinary.com/deqtri7ja/image/upload/v1744552258/sanganai_1_ffkabo.webp',
-    href: '#',
+    href: '/contact',
   },
   {
     id: 4,
@@ -69,7 +69,7 @@ const meetingInfo = [
     subtitle: 'National Event',
     image:
       'https://res.cloudinary.com/deqtri7ja/image/upload/v1744552270/national_cookout_1_t2vjh2.webp',
-    href: '#',
+    href: '/contact',
   },
 ];
 
@@ -166,16 +166,12 @@ export default function MeetindSection() {
                 <p className="text-gray-200 mt-4">
                   {meetingInfoSlides[currentSlide].description}
                 </p>
-                <Link href={meetingInfoSlides[currentSlide].href} passHref>
-                  <a
-                    target="_blank"
+                <Link href={meetingInfoSlides[currentSlide].href} passHref target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center mt-6 text-yellow-400 hover:text-yellow-300 transition-colors mx-auto lg:mx-0"
-                  >
+                    className="inline-flex items-center mt-6 text-yellow-400 hover:text-yellow-300 transition-colors mx-auto lg:mx-0">
                     <span className="mr-2">Learn More</span>
                     <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                  </a>
-                </Link>
+                  </Link>
 
                 {/* Move indicators here and center them */}
                 <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-3">
@@ -234,16 +230,12 @@ export default function MeetindSection() {
               >
                 {item.title}
               </h3>
-              <Link href={item.href} passHref>
-                <a
-                  target="_blank"
+              <Link href={item.href} passHref target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex gap-2 items-center text-xs group-hover:text-sm text-white group-hover:text-yellow-300 font-medium"
-                >
+                  className="inline-flex gap-2 items-center text-xs group-hover:text-sm text-white group-hover:text-yellow-300 font-medium">
                   More Info
                   <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                </a>
-              </Link>
+                </Link>
             </div>
           </motion.div>
         ))}

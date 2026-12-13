@@ -8,10 +8,8 @@ import PopularDestinations from '../components/home/PopularDestinations';
 import Investment from '../components/home/InvestmentSection';
 import Header from '../components/home/SectionHeader';
 import MeetingSection from '../components/home/MeetingSection';
-import NewsletterSection from '../components/home/NewsletterSection';
-import PopularStays from '../components/home/AccomodationSection';
 import Seo, { SITE_URL } from '../components/common/Seo';
-import { loadDestinations } from '../lib/data';
+import { loadDestinations, loadTours } from '../lib/data';
 
 const headerData = [
   {
@@ -32,15 +30,21 @@ const headerData = [
   },
 ];
 export async function getStaticProps() {
-  const destinations = await loadDestinations();
+  const [destinations, toursData] = await Promise.all([
+    loadDestinations(),
+    loadTours(),
+  ]);
 
   return {
-    props: { destinations },
+    props: {
+      destinations,
+      featuredTours: (toursData.tours || []).slice(0, 3),
+    },
     revalidate: 3600,
   };
 }
 
-export default function Home({ destinations = [] }) {
+export default function Home({ destinations = [], featuredTours = [] }) {
   return (
     <Layout isTransparent={true}>
       <Seo
@@ -101,9 +105,7 @@ export default function Home({ destinations = [] }) {
           {/* Popular Destinations */}
           <PopularDestinations destinations={destinations} />
           {/* Featured Experiences */}
-          <ExperienceSection />
-          {/* Where to Stay */}
-          <PopularStays />
+          <ExperienceSection tours={featuredTours} />
         </section>
         <section id="investment-section" className="py-16">
           <div className="mb-16">
@@ -125,7 +127,6 @@ export default function Home({ destinations = [] }) {
           </div>
           <MeetingSection />
         </section>
-        <NewsletterSection />
       </main>
     </Layout>
   );

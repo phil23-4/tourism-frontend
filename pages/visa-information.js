@@ -303,8 +303,7 @@ export default function VisaInformation() {
                   <p>Zimbabwe</p>
                 </div>
                 <div className="pt-4">
-                  <Link href="https://www.evisa.gov.zw">
-                    <a className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-500">
+                  <Link href="https://www.evisa.gov.zw" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-500">
                       Visit e-Visa Portal
                       <svg
                         className="w-4 h-4"
@@ -319,8 +318,7 @@ export default function VisaInformation() {
                           d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
                         />
                       </svg>
-                    </a>
-                  </Link>
+                    </Link>
                 </div>
               </div>
             </div>

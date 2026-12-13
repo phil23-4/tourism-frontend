@@ -45,7 +45,7 @@ const headerData = {
     button: 'Learn More',
     href: '#about-section',
     altButton: 'Plan Your Event',
-    altHref: '#'
+    altHref: '/contact'
 }
 const servicesData = [
     {
@@ -81,7 +81,7 @@ const conferenceVenues = [
         description: 'Centrally located in the resort town of Victoria Falls.',
         image:
             'https://res.cloudinary.com/deqtri7ja/image/upload/v1745940585/Victoria-Falls-Rainbow-Hotel-835x467_yl0elo.jpg',
-        href: '#',
+        href: '/contact',
     },
     {
         id: 2,
@@ -89,7 +89,7 @@ const conferenceVenues = [
         description: 'An international convention centre with unequalled conferencing capacity and is the venue of choice in Zimbabwe and Southern Africa.',
         image:
             'https://res.cloudinary.com/deqtri7ja/image/upload/v1745943748/GOL1441-scaled_pwpmbp.jpg',
-        href: '#',
+        href: '/contact',
     },
     {
         id: 3,
@@ -97,7 +97,7 @@ const conferenceVenues = [
         description: 'A reputable conference venue with accommodation, Teambuilding and sporting facilities as well as wildlife. ',
         image:
             'https://res.cloudinary.com/deqtri7ja/image/upload/v1745944142/Manna-Resorts-835x467_pitluh.jpg',
-        href: '#',
+        href: '/contact',
     },
 
 ];
@@ -108,7 +108,7 @@ const exhibitionVenues = [
         description: 'Centrally located in the resort town of Victoria Falls.',
         image:
             'https://res.cloudinary.com/deqtri7ja/image/upload/v1745947696/showandexh-1024x501_rivldi.png',
-        href: '#',
+        href: '/contact',
     },
     {
         id: 2,
@@ -116,7 +116,7 @@ const exhibitionVenues = [
         description: 'The venue offers an extensive exhibition centre which encompasses a 17-hectare site situated close to the city&apos;s central business district.',
         image:
             'https://res.cloudinary.com/deqtri7ja/image/upload/v1745945830/1024-about_a5pcgk.jpg',
-        href: '#',
+        href: '/contact',
     },
     {
         id: 3,
@@ -124,7 +124,7 @@ const exhibitionVenues = [
         description: 'Sango Conference Centre is a turnkey exhibition facility offering close to 180 sqm exhibition space which can comfortably house B2B exhibitions and desk shows',
         image:
             'https://res.cloudinary.com/deqtri7ja/image/upload/v1745947389/cresta_lodge-835x467_bqkrlj.jpg',
-        href: '#',
+        href: '/contact',
     },
 
 ];
@@ -376,14 +376,12 @@ export default function MeetInZim() {
                                     <p className="text-gray-200 tracking-wide mt-12 text-lg lg:text-xl font-bold">
                                         Conference Venues
                                     </p>
-                                    <Link href="/#">
-                                        <a className="group px-8 py-4 mt-12  text-white text-sm hover:text-yellow-300 rounded-lg font-medium transition-all duration-300 flex items-center gap-2 overflow-hidden">
+                                    <Link href="/contact" className="group px-8 py-4 mt-12  text-white text-sm hover:text-yellow-300 rounded-lg font-medium transition-all duration-300 flex items-center gap-2 overflow-hidden">
                                             <span className="transform transition-transform duration-300 group-hover:translate-x-1">
                                                 Explore Venues
                                             </span>
                                             <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                                        </a>
-                                    </Link>
+                                        </Link>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
                                     {conferenceVenues.map((venue, index) => (
@@ -400,14 +398,12 @@ export default function MeetInZim() {
                                     <p className="text-gray-200 tracking-wide mt-12 text-lg lg:text-xl font-bold">
                                         Exhibition Venues
                                     </p>
-                                    <Link href="/#">
-                                        <a className="group px-8 py-4 mt-12  text-white text-sm hover:text-yellow-300 rounded-lg font-medium transition-all duration-300 flex items-center gap-2 overflow-hidden">
+                                    <Link href="/contact" className="group px-8 py-4 mt-12  text-white text-sm hover:text-yellow-300 rounded-lg font-medium transition-all duration-300 flex items-center gap-2 overflow-hidden">
                                             <span className="transform transition-transform duration-300 group-hover:translate-x-1">
                                                 Explore Venues
                                             </span>
                                             <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-                                        </a>
-                                    </Link>
+                                        </Link>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
                                     {exhibitionVenues.map((exhibition, index) => (

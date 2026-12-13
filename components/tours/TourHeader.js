@@ -30,7 +30,7 @@ export default function TourHeader({ tour }) {
           </svg>
         </div>
         <span className="ml-2 text-sm lg:text-xl font-medium text-gray-300  pr-3">
-          {tour.duration} days
+          {tour.duration} {Number(tour.duration) === 1 ? 'day' : 'days'}
         </span>
         <div className="hidden lg:block pl-3 border-l border-gray-200  items-center">
           <RatingStars

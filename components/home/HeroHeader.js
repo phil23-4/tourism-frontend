@@ -24,22 +24,18 @@ export default function HeroHeader() {
         <div className="flex flex-wrap gap-4 justify-start">
           {' '}
           {/* Added justify-start */}
-          <Link href="/tours">
-            <a className="group px-8 py-4 bg-yellow-300 text-black rounded-lg font-medium hover:bg-yellow-200 transition-all duration-300 flex items-center gap-2 overflow-hidden">
+          <Link href="/tours" className="group px-8 py-4 bg-yellow-300 text-black rounded-lg font-medium hover:bg-yellow-200 transition-all duration-300 flex items-center gap-2 overflow-hidden">
               <span className="transform transition-transform duration-300 group-hover:translate-x-1">
                 Explore Tours
               </span>
               <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
-            </a>
-          </Link>
-          <Link href="/contact">
-            <a className="group px-8 py-4 border-2 border-yellow-300 text-yellow-300 rounded-lg font-medium hover:bg-yellow-200 hover:border-yellow-200 hover:text-black transition-all duration-300 flex items-center gap-2 overflow-hidden">
+            </Link>
+          <Link href="/contact" className="group px-8 py-4 border-2 border-yellow-300 text-yellow-300 rounded-lg font-medium hover:bg-yellow-200 hover:border-yellow-200 hover:text-black transition-all duration-300 flex items-center gap-2 overflow-hidden">
               <span className="transform transition-transform duration-300 group-hover:translate-x-1">
                 Plan Your Trip
               </span>
               <CalendarIcon className="w-5 h-5 transform transition-all duration-300 group-hover:rotate-12" />
-            </a>
-          </Link>
+            </Link>
         </div>
       </motion.div>
     </div>

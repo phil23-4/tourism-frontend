@@ -114,12 +114,12 @@ export default function BookingInquiryForm({ tour }) {
           className={inputClass}
           placeholder="eg. yourname@email.com"
         />
-        <p className="mt-2 text-sm text-neutral-500">We&apos;ll never share your details.</p>
+        <p className="mt-2 text-sm text-neutral-400">We&apos;ll never share your details.</p>
       </div>
 
       <div className="-mt-2">
         <label htmlFor="booking-date" className={labelClass}>
-          Preferred start date <span className="font-normal text-neutral-500">(optional)</span>
+          Preferred start date <span className="font-normal text-neutral-400">(optional)</span>
         </label>
         <div className="mt-1">
           <div className="relative mt-2">
@@ -137,7 +137,7 @@ export default function BookingInquiryForm({ tour }) {
 
       <div className="mt-4">
         <label htmlFor="booking-message" className={labelClass}>
-          Anything else? <span className="font-normal text-neutral-500">(optional)</span>
+          Anything else? <span className="font-normal text-neutral-400">(optional)</span>
         </label>
         <textarea
           id="booking-message"
@@ -186,7 +186,7 @@ export default function BookingInquiryForm({ tour }) {
         </p>
       )}
 
-      <p className="mt-3 text-xs text-neutral-500">
+      <p className="mt-3 text-xs text-neutral-400">
         This sends an availability inquiry by email. No payment is taken and no booking is
         created.
       </p>

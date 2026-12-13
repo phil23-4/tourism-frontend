@@ -119,11 +119,9 @@ function Attraction({ attraction, relatedAttractions }) {
             We couldn&apos;t load this attraction right now. Please try again
             shortly.
           </p>
-          <Link href="/attractions">
-            <a className="mt-6 inline-flex items-center px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-black font-medium rounded-lg">
+          <Link href="/attractions" className="mt-6 inline-flex items-center px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-black font-medium rounded-lg">
               Back to attractions
-            </a>
-          </Link>
+            </Link>
         </div>
       </Layout>
     );
