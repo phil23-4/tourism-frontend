@@ -11,9 +11,9 @@ This document complements [`API_REVIEW.md`](./API_REVIEW.md). That document cove
 frontend↔API contract; this one covers release engineering, security, quality, content and
 operations. API-contract items are cross-referenced, not repeated.
 
-> **Sprints 1 and 2 are implemented.** See [Implementation status — Sprint 1](#implementation-status--sprint-1)
-> and [Implementation status — Sprint 2](#implementation-status--sprint-2) at the end for what
-> changed, the verification results, and what remains.
+> **Sprints 1–3 are implemented.** See [Implementation status — Sprint 1](#implementation-status--sprint-1),
+> [Sprint 2](#implementation-status--sprint-2) and [Sprint 3](#implementation-status--sprint-3) at the
+> end for what changed, the verification results, and what remains.
 
 ---
 
@@ -688,3 +688,68 @@ removed `/meet` page return 404.
   canonicals/sitemap/OG URLs are correct (it defaults to the current Vercel domain).
 - **Manual infrastructure:** branch protection, Vercel branch settings and the uptime monitor
   from the Sprint 1 list are still external steps.
+
+---
+
+## Implementation status — Sprint 3
+
+Applied on branch `chore/sprint-3-hardening` (stacked on Sprint 2).
+
+### What changed
+
+| Sprint 3 item | Result |
+| --- | --- |
+| BFF / `HttpOnly` sessions (P0-3) | Auth moved behind same-origin `/api/session` routes (`login`, `register`, `logout`, `refresh`, `status`). The access/refresh tokens are now `HttpOnly; Secure; SameSite=Lax` cookies set by the server; browser JS only sees the non-sensitive `user` cookie used by the navbar. State-changing session routes check `Origin`, and login/register are rate-limited per IP. `lib/auth.js` no longer stores or reads tokens; `hooks/useAuth.js` derives state from the `user` cookie. |
+| CSP and header hardening (P0-4) | Added `script-src-attr 'none'` (blocks inline handler injection), `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, `X-Permitted-Cross-Domain-Policies`, a `Report-To` group, and a `/api/csp-report` sink (rate-limited, truncates report fields). All public form routes now reject mismatched origins as well. |
+| Accessibility (P1) | Added `pages/_document.js` (`lang="en"` — removing `i18n` had also removed Next's automatic lang), a skip link, a global `:focus-visible` ring, `MotionConfig reducedMotion="user"`, labels for the icon-only filter/layout/social controls, and description + `noindex` on the auth pages. The fake "Stockholm" weather widget was replaced with a real seasonal guide. |
+| Automated a11y check (P1) | Added `lib/a11y.js` + `scripts/a11y-check.mjs` (`npm run test:a11y`): boots the build and checks 23 routes for missing `lang`/title/description, heading structure, image `alt`, unnamed links/buttons, `href="#"` and zoom blocking. Runs in CI. |
+| Performance (P1) | Mapbox GL is no longer imported by the detail pages: the two map sections were extracted to `AttractionMapSection` / `TourMapSection` and loaded with `next/dynamic` (`ssr: false`). `npm run test:bundle` reads the build manifest and fails any page over 230 KB of gzipped initial JS. |
+| Dead code (P2) | Removed 20 unreachable files/directories (the two unused map trees, duplicate navbar/tab/hero variants, unused cards, breadcrumbs, hooks, `lib/loadAttractions.js`, etc.). |
+| Tests | 95 tests (20 session/cookie/origin tests and 7 a11y-auditor tests added). Smoke now covers 19 routes including `/api/session` and the 405 guards. |
+| CI | The workflow now runs the accessibility check and the initial-JS budget after the build. |
+
+### Verification
+
+```
+npm run lint        -> 0 errors, 1 pre-existing warning (pages/attractions.js:239)
+npm test            -> 95 tests, 95 pass
+npm run build       -> success, 69 pages; shared JS 116 kB
+npm run test:smoke  -> 19/19 routes
+npm run test:a11y   -> 23/23 routes
+npm run test:bundle -> 34 pages within 230 kB (largest: /attractions, 209.7 kB)
+```
+
+Live probe against `next start`:
+
+```
+GET  /               -> <html lang="en">, CSP + COOP + CORP + Report-To present
+GET  /api/session    -> {"authenticated":false,"user":null}
+POST /api/session/login (bad credentials) -> 401 AUTHENTICATION_FAILED, no cookies
+POST /api/session/login (evil Origin)     -> 403
+```
+
+Mapbox is now in separate async chunks and is absent from the detail pages' initial chunk lists.
+
+### Remaining after Sprint 3
+
+- **CSP nonces:** `script-src` still needs `'unsafe-inline'` because the Pages Router
+  cannot nonce Next's inline bootstrap scripts. Enforcing a nonce requires the App
+  Router (or a custom server); the CSP report sink is in place to support that
+  migration.
+- **Prettier / lint-staged:** deliberately deferred. A repo-wide format would add a
+  several-thousand-line whitespace diff that buries the hardening review; it should
+  be a standalone, mechanical PR.
+- **TypeScript:** migration plan is to add `tsconfig.json` with `allowJs`, convert
+  `lib/` and `hooks/` first, then wire the API's generated `sdk/schema.d.ts` for
+  typed responses, and finally convert components page by page.
+- **Next 16 / ESLint CLI:** `next lint` is deprecated in Next 16; migrate to
+  `eslint .` with the flat config when upgrading (the packages are already on
+  Next 15.5).
+- **Browser-level audits:** a full axe run and Lighthouse/real-device performance
+  pass still need a browser runner (Playwright); the current a11y and bundle
+  checks are fast, dependency-free guards.
+- **Authenticated E2E:** the session routes are unit-tested and probed with a real
+  401/403, but a full sign-in → refresh → sign-out flow needs a test account and
+  SMTP credentials in the environment.
+- **Manual infrastructure (unchanged):** branch protection, Vercel branch
+  settings, the uptime monitor, and the production env vars from Sprints 1–2.

@@ -573,6 +573,7 @@ export default function Attractions({
                             type="button"
                             className="-mr-2 flex h-10 w-10 items-center justify-center rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500"
                             onClick={() => setMobileFiltersOpen(false)}
+                            aria-label="Close filters"
                           >
                             <XMarkIcon
                               className="h-6 w-6 text-gray-400"
@@ -774,6 +775,11 @@ export default function Attractions({
                                 )
                               }
                               className="p-2 text-gray-400 hover:text-yellow-500 transition-colors"
+                              aria-label={
+                                layoutView === 'grid'
+                                  ? 'Switch to list view'
+                                  : 'Switch to grid view'
+                              }
                             >
                               {layoutView === 'grid' ? (
                                 <Bars3BottomLeftIcon className="h-5 w-5" />

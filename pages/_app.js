@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import '../styles/global.css';
 import ErrorBoundary from '../components/common/ErrorBoundary';
 import { captureException, reportWebVitals as reportVitals } from '../lib/monitoring';
@@ -38,7 +39,9 @@ function MyApp({ Component, pageProps }) {
 
   return (
     <ErrorBoundary>
-      <Component {...pageProps} />
+      <MotionConfig reducedMotion="user">
+        <Component {...pageProps} />
+      </MotionConfig>
     </ErrorBoundary>
   );
 }

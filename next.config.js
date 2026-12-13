@@ -31,6 +31,11 @@ const csp = [
   "worker-src 'self' blob:",
   "child-src 'self' blob:",
   "manifest-src 'self'",
+  // React attaches listeners in JS, so inline event-handler attributes are
+  // never needed and are a common injection target.
+  "script-src-attr 'none'",
+  'report-uri /api/csp-report',
+  'report-to csp',
 ]
   .concat(isDev ? [] : ["upgrade-insecure-requests"])
   .join('; ');
@@ -43,6 +48,17 @@ const securityHeaders = [
   {
     key: 'Permissions-Policy',
     value: 'camera=(), microphone=(), payment=(), geolocation=(self)',
+  },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+  { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
+  { key: 'X-Permitted-Cross-Domain-Policies', value: 'none' },
+  {
+    key: 'Report-To',
+    value: JSON.stringify({
+      group: 'csp',
+      max_age: 10800,
+      endpoints: [{ url: '/api/csp-report' }],
+    }),
   },
 ];
 

@@ -1,21 +1,13 @@
 import { useEffect, useState } from 'react';
-import {
-  AUTH_EVENT,
-  getSessionUser,
-  getTokens,
-  logout,
-} from '../lib/auth';
+import { AUTH_EVENT, getSessionUser, logout } from '../lib/auth';
 
+// Session state is derived from the non-sensitive `user` cookie that the BFF
+// writes on sign-in. Access/refresh tokens are HttpOnly and never read here.
 export function useAuth() {
   const [user, setUser] = useState(null);
-  const [authenticated, setAuthenticated] = useState(false);
 
   useEffect(() => {
-    const sync = () => {
-      const { accessToken, refreshToken } = getTokens();
-      setUser(getSessionUser());
-      setAuthenticated(Boolean(accessToken || refreshToken));
-    };
+    const sync = () => setUser(getSessionUser());
 
     sync();
 
@@ -31,8 +23,7 @@ export function useAuth() {
   const signOut = async () => {
     await logout();
     setUser(null);
-    setAuthenticated(false);
   };
 
-  return { user, isAuthenticated: authenticated, signOut };
+  return { user, isAuthenticated: Boolean(user), signOut };
 }

@@ -15,8 +15,8 @@ email-based contact and booking inquiries.
 | Styling | Tailwind CSS 3.4 |
 | Components | Headless UI 2, Heroicons 2, Preline |
 | Animation | Framer Motion |
-| Maps | Mapbox GL + react-map-gl |
-| Auth | JWT access/refresh tokens with cookie-backed session |
+| Maps | Mapbox GL + react-map-gl (lazy-loaded) |
+| Auth | HttpOnly session cookies via same-origin BFF routes |
 | Email | Nodemailer (contact + booking inquiry API routes) |
 | Newsletter | Webhook-backed (`NEWSLETTER_WEBHOOK_URL`) |
 
@@ -79,38 +79,56 @@ at build time, but the clean origin above is what should be configured.
 | `npm run lint` | ESLint (`next lint`) |
 | `npm test` | Unit tests (Node test runner, `test/unit/`) |
 | `npm run test:smoke` | Boot the build and smoke-test routes, headers, sitemap and robots |
+| `npm run test:a11y` | Boot the build and check key pages for accessibility regressions |
+| `npm run test:bundle` | Enforce the initial-JS budget per page |
 | `npm run content:snapshot` | Refresh `content/snapshot.json` from the API |
 | `npm run audit:prod` | Fail on critical production dependency advisories |
-| `npm run verify` | Lint → unit → build → smoke |
+| `npm run verify` | Lint → unit → build → smoke → a11y → bundle |
 
 ## Project structure
 
 ```
 components/     UI components (common, home, attractions, tours)
-pages/          Routes, API routes, sitemap.xml, robots.txt, 404/500
-  api/          contact, booking-inquiry, newsletter, health
-lib/            API client, auth, cookies, validation, geo, pricing, SEO, monitoring
+pages/          Routes, API routes, session BFF, sitemap.xml, robots.txt, 404/500
+  api/session/  login, register, logout, refresh, status (HttpOnly cookies)
+  api/          contact, booking-inquiry, newsletter, health, csp-report
+lib/            API client, session, auth, cookies, validation, geo, SEO, monitoring
 content/        snapshot.json — last known-good catalogue used as a build fallback
 hooks/          Reusable React hooks
 styles/         Tailwind entrypoint
 test/unit/      Node test-runner unit tests
-scripts/        Smoke test and content snapshot generator
+scripts/        Smoke, accessibility and bundle-budget checks; content snapshot
 .github/        CI workflow
 ```
 
+## Authentication
+
+Auth is handled by same-origin BFF routes; access and refresh tokens are never
+readable by browser JavaScript.
+
+- `POST /api/session/login` and `/register` call the tourism API server-side and
+  set `jwt` (30 min) and `refresh` (30 days) as `HttpOnly; Secure; SameSite=Lax`
+  cookies, plus a non-sensitive `user` cookie for rendering the navbar.
+- `POST /api/session/logout` revokes the refresh token and clears all cookies.
+- `POST /api/session/refresh` rotates both tokens.
+- `GET /api/session` returns the current user for the UI.
+- State-changing routes reject mismatched `Origin` requests and login/register
+  are rate-limited per IP.
+
+`hooks/useAuth.js` reads only the `user` cookie; no token ever reaches client JS.
+
 ## Forms and inquiries
 
-- **Contact** (`pages/api/contact.js`) — validated, length-bounded, HTML-escaped,
-  rate-limited, honeypot-protected; sends via SMTP.
-- **Booking inquiry** (`pages/api/booking-inquiry.js`) — the tour page's
-  "Check availability" form. Sends an email inquiry with the tour, visitor count
-  and preferred date. It does **not** create a booking or take payment.
-- **Newsletter** (`pages/api/newsletter.js`) — validates the address and forwards
-  it to `NEWSLETTER_WEBHOOK_URL`. Without that variable the endpoint returns
-  `503` rather than pretending to succeed.
+- **Contact** — validated, length-bounded, HTML-escaped, rate-limited,
+  honeypot-protected; sends via SMTP.
+- **Booking inquiry** — the tour page's "Check availability" form. Sends an email
+  inquiry with the tour, visitor count and preferred date. It does **not** create
+  a booking or take payment.
+- **Newsletter** — validates the address and forwards it to
+  `NEWSLETTER_WEBHOOK_URL`; without that variable it returns `503`.
 
-All three reject non-POST methods, enforce a per-IP rate limit and silently drop
-honeypot submissions.
+All three reject non-POST and cross-origin requests, enforce a per-IP rate limit
+and silently drop honeypot submissions.
 
 ## Content snapshot and build resilience
 
@@ -129,11 +147,40 @@ empty catalogue. Refresh with `npm run content:snapshot` and commit the result.
   `Product` structured data.
 - `pages/sitemap.xml.js` lists static routes plus every attraction and tour;
   `pages/robots.txt.js` advertises it and disallows private routes.
-- The single-locale `i18n` config was removed, so there are no duplicate `/en/*`
-  URLs.
-- Unfinished sections (`/events`, `/investment`, `/news`, `/operators`,
-  `/culture`, `/sustainability`, `/travel-tips`, `/zimbho`) render a de-indexed
-  "coming soon" page and are not linked from the navigation or footer.
+- Single-locale `i18n` was removed, so there are no duplicate `/en/*` URLs.
+- Unfinished sections render a de-indexed "coming soon" page and are not linked
+  from the navigation or footer.
+
+## Security
+
+- CSP (with a `/api/csp-report` violation sink), `X-Content-Type-Options`,
+  `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS,
+  `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy` and
+  `X-Permitted-Cross-Domain-Policies`.
+- `script-src` still needs `'unsafe-inline'` for Next's Pages Router bootstrap
+  scripts; nonce-based enforcement requires the App Router (or a custom server).
+  Inline event-handler attributes are blocked via `script-src-attr 'none'`.
+- All public forms are validated, rate-limited and origin-checked; cards are
+  never accepted by email.
+
+## Accessibility
+
+- Skip link, visible `:focus-visible` ring, labelled icon buttons, labelled form
+  fields and live-region form status messages.
+- Framer Motion honours `prefers-reduced-motion` via `MotionConfig`.
+- `npm run test:a11y` checks every key page for missing `lang`/title/description,
+  heading structure, image `alt`, unnamed links/buttons, `href="#"` and zoom
+  blocking. It runs in CI. It is a fast guard, not a replacement for a full
+  axe/manual audit.
+
+## Performance
+
+- Mapbox GL is split into `next/dynamic` (`ssr: false`) map sections, so it is not
+  in the initial JS of the attraction/tour pages.
+- `npm run test:bundle` computes the gzipped initial JS per page from the build
+  manifest and fails above a 230 KB budget (largest page ≈ 210 KB).
+- Images use `next/image` with allow-listed remote hosts; the API is cached via
+  ISR (`revalidate` 1–5 min).
 
 ## Health and monitoring
 
@@ -147,11 +194,11 @@ empty catalogue. Refresh with `npm run content:snapshot` and commit the result.
 ## CI and releases
 
 `.github/workflows/ci.yml` runs on every PR and on `main`: install, lint, unit
-tests, production build, smoke test, and the production dependency audit.
-`main` is expected to be the deployed branch — see
+tests, production build, smoke test, accessibility check, initial-JS budget and
+the production dependency audit. `main` is the deployed branch — see
 [`PRODUCTION_READINESS.md`](./PRODUCTION_READINESS.md) for the remaining
-hardening work (Sprint 3: `HttpOnly` sessions, nonce-based CSP, accessibility,
-performance budgets).
+follow-ups (Prettier rollout, TypeScript migration, Next 16/ESLint CLI, and a
+browser-based axe/Lighthouse pass).
 
 ## Contributing
 

@@ -26,6 +26,8 @@ export default function ForgotPassword() {
     <>
       <Head>
         <title>Forgot Password | Visit Zimbabwe</title>
+        <meta name="description" content="Reset the password for your Visit Zimbabwe account." />
+        <meta name="robots" content="noindex, nofollow" />
         <link rel="icon" href="/favicon.png" />
       </Head>
       <div className="flex items-center justify-center min-h-screen bg-gray-100 dark:bg-neutral-800">

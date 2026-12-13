@@ -10,6 +10,12 @@ export default function Layout({
 }) {
   return (
     <>
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[200] focus:rounded-md focus:bg-yellow-500 focus:px-4 focus:py-2 focus:font-medium focus:text-black"
+      >
+        Skip to main content
+      </a>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#111827" />
