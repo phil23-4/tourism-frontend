@@ -1,53 +1,79 @@
-import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '../Layout/layout';
+import Seo from '../Seo';
+import EditorialHero from '../EditorialHero';
+import SectionHeading from '../SectionHeading';
+import PlaceCard from '../PlaceCard';
 
 // Used by routes that are intentionally not built yet. They are de-indexed and
-// not linked from the navigation, so visitors cannot land on a dead end.
+// not linked from the primary navigation. The page still gives visitors a way
+// forward instead of a dead end.
 export default function ComingSoon({ title, description }) {
-  // React 19 hoists metadata; a <title> with multiple children renders empty,
-  // so the full string is built before it reaches the element.
-  const pageTitle = `${title} | Visit Zimbabwe`;
-
   return (
     <Layout>
-      <Head>
-        <title>{pageTitle}</title>
-        <meta name="description" content={description} />
-        <meta name="robots" content="noindex, nofollow" />
-      </Head>
+      <Seo title={title} description={description} noindex />
 
-      <section className="mx-auto max-w-3xl px-5 pb-32 pt-40 text-center sm:px-8">
-        <p className="eyebrow">
-          Coming soon
-        </p>
-        <h1 className="mt-5 text-5xl font-semibold tracking-[-0.04em] text-ink">{title}</h1>
-        <p className="mt-4 text-lg text-ink-soft">{description}</p>
-        <p className="mt-2 text-sm text-ink-muted">
-          This page is not published yet. Explore what is available today:
-        </p>
+      <div className="pt-[72px]">
+        <EditorialHero
+          eyebrow="Coming soon"
+          title={title}
+          description={description}
+          image="/images/home/hero.jpg"
+          imageAlt="Acacia trees on the Zimbabwean savannah at sunset"
+        >
+          <Link href="/attractions" className="btn-dark">
+            Explore what&apos;s live
+          </Link>
+          <Link href="/contact" className="btn-outline">
+            Suggest a resource
+          </Link>
+        </EditorialHero>
 
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <Link
-            href="/attractions"
-            className="btn-dark"
-          >
-            Browse attractions
-          </Link>
-          <Link
-            href="/tours"
-            className="btn-dark"
-          >
-            Browse tours
-          </Link>
-          <Link
-            href="/contact"
-            className="btn-outline"
-          >
-            Contact us
-          </Link>
-        </div>
-      </section>
+        <section className="section">
+          <div className="wrap">
+            <SectionHeading
+              eyebrow="While you wait"
+              title="Start with what is ready."
+              description="We would rather publish this properly than publish a placeholder. In the meantime, these pages are complete and worth your time."
+            />
+
+            <div className="mt-10 grid gap-6 sm:grid-cols-3">
+              <PlaceCard
+                href="/attractions"
+                image="/images/home/savannah.jpg"
+                title="Attractions"
+                badge="Places"
+                meta="Waterfalls, wildlife areas and heritage sites across Zimbabwe."
+                aspect="aspect-[4/3]"
+              />
+              <PlaceCard
+                href="/tours"
+                image="/images/plan/aircraft.jpg"
+                title="Tours & experiences"
+                badge="Experiences"
+                meta="Small-group safaris, river days and city walks led by local guides."
+                aspect="aspect-[4/3]"
+              />
+              <PlaceCard
+                href="/getting-here"
+                image="/images/plan/terminal.jpg"
+                title="Plan your trip"
+                badge="Practical"
+                meta="Getting here, visas, seasons and the details in between."
+                aspect="aspect-[4/3]"
+              />
+            </div>
+
+            <p className="mt-8 text-xs text-ink-muted">
+              Something specific you would like to see here?{' '}
+              <Link href="/contact" className="underline underline-offset-2 hover:text-ink">
+                Tell us
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
+      </div>
     </Layout>
   );
 }
