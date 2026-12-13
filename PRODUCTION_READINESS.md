@@ -11,6 +11,9 @@ This document complements [`API_REVIEW.md`](./API_REVIEW.md). That document cove
 frontend↔API contract; this one covers release engineering, security, quality, content and
 operations. API-contract items are cross-referenced, not repeated.
 
+> **Sprint 1 is implemented.** See [Implementation status — Sprint 1](#implementation-status--sprint-1)
+> at the end for what changed, the verification results, and what remains.
+
 ---
 
 ## Verdict
@@ -584,3 +587,55 @@ function assertNotSilentlyEmpty(name, rows) {
 
 Apply to `loadAttraction`, `loadTours`, `loadDestinations`, then fall back to a committed
 `content/snapshot.json` if you prefer availability over failing the build.
+
+---
+
+## Implementation status — Sprint 1
+
+Applied on branch `chore/sprint-1-production-hardening` (merged to `main`), verified with
+`npm run lint`, `npm test`, `npm run build`, `npm run test:smoke`, and `npm run audit:prod`.
+
+### What changed
+
+| Sprint 1 item | Result |
+| --- | --- |
+| Release process | `main` fast-forwarded to include the previously deployed work; the review and all Sprint 1 changes now live on `main`. Branch protection and the Vercel branch setting still need to be configured in GitHub/Vercel (manual). |
+| Dependency upgrade | Next.js **15.5.29**, React/React DOM **19.1.10**, Headless UI **2.2.10**, Heroicons **2.2.0**, Framer Motion **15.0.2**, nodemailer **7.0.13**, Mapbox GL **3.37.0**, react-map-gl **8.1.3**, Tailwind **3.4.19**, PostCSS **8.5.35**. |
+| Vulnerability removal | Dropped `js-cookie` (unfixed high advisory) in favour of `lib/cookies.js`; dropped unused `swr`, `sass`, `@tailwindcss/line-clamp`; moved build tooling to `devDependencies`. |
+| Code migration | 43 Heroicons imports moved to `/24/...`; 14 renamed icons (`XIcon`→`XMarkIcon`, `LocationMarkerIcon`→`MapPinIcon`, `FilterIcon`→`FunnelIcon`, …); 27 `layout="fill"` → `fill`; 25 `objectFit` → `style={{ objectFit }}`; 2 `layout="responsive"` removed. Deleted the public `pages/test.js` playground route. |
+| Security headers | `next.config.js` now sends CSP, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, and HSTS (production). CSP allow-lists the API, Mapbox, Cloudinary videos (`media-src`), Unsplash/Cloudinary/ui-avatars images, and blob workers. `images.domains` → `images.remotePatterns`. |
+| Secure cookies | `lib/auth.js` sets `Secure` in production via the new cookie helper; session read/write/delete is explicit and unit tested. |
+| Contact hardening | `pages/api/contact.js` validates and length-bounds every field, strips CRLF from header values, HTML-escapes the email body, adds a honeypot, rate-limits to 5 requests/IP/10 min, picks TLS by port (465 implicit / 587 STARTTLS), sets SMTP timeouts, and returns generic errors. Logic lives in `lib/validation.js` and `lib/rate-limit.js`. |
+| Health endpoint | `GET /api/health` checks the tourism API (30 s default, `HEALTHCHECK_TIMEOUT_MS`) and returns `200 {status:"ok"}` or `503 {status:"degraded"}`, `Cache-Control: no-store`. |
+| Error monitoring | `lib/monitoring.js` (console + optional `NEXT_PUBLIC_ERROR_REPORT_URL` / `NEXT_PUBLIC_ANALYTICS_URL` webhooks, no vendor SDK), an `ErrorBoundary` in `_app.js`, and `window.error` / `unhandledrejection` capture. Web Vitals are forwarded instead of `console.log`ged. |
+| Tests | 8 files / **50 tests** with the built-in Node test runner (`test/unit/`): API client normalisation/error mapping/retry, contact validation and escaping, rate limiter, geo distance, pricing, cookies, health handler, contact handler, monitoring. Plus `scripts/smoke.mjs` (12 routes + header assertions). |
+| CI | `.github/workflows/ci.yml`: Node 22, `npm ci`, lint, unit tests, build, smoke test, production audit gate. |
+| Tooling/docs | `.env.example`, `.nvmrc` (22), `engines` (`>=22.12.0`), `lint`/`test`/`test:smoke`/`audit:prod`/`verify` scripts, `.npm-cache` ignored, README rewritten to match reality. |
+
+### Verification results
+
+```
+npm run lint        -> 0 errors, 1 pre-existing warning (pages/attractions.js:239 exhaustive-deps)
+npm test            -> 50 tests, 50 pass
+npm run build       -> success, 96 pages; 23 attraction + 18 tour detail pages prerendered
+npm run test:smoke  -> 12/12 routes OK; CSP/nosniff/referrer headers present
+npm run audit:prod  -> exit 0 (gate = critical); 3 advisories remain: 2 high, 1 moderate
+```
+
+Runtime spot checks against `next start`: `/`, `/attractions` (23 items), `/tours`,
+`/attractions/victoria-falls` (200), `/api/health` (200), `/test` and `/accommodation` (404).
+
+### Remaining after Sprint 1
+
+- **Manual infrastructure:** enable branch protection on `main` (required CI + PR), confirm the
+  Vercel production branch, create the uptime monitor against `/api/health` (allow >30 s because
+  of the Render cold start), and set `NEXT_PUBLIC_ERROR_REPORT_URL` to a real ingest endpoint.
+- **Residual audit advisories:** nodemailer (address-parser/SMTP advisories, "no fix available"
+  upstream) and the PostCSS copy bundled inside Next 15 ("no fix available"). Both are documented
+  rather than ignored: the contact route only mails a fixed recipient with validated values, and
+  PostCSS runs at build time. Revisit with Next 16 / a provider HTTP API if the advisories persist.
+- **CSP still uses `'unsafe-inline'`** for scripts/styles; nonce-based enforcement is Sprint 3.
+- **`next lint` is deprecated in Next 16** — migrate to the ESLint CLI in Sprint 2.
+- **Build still fails open** if the API is unavailable (P0-8) — Sprint 2.
+- Sprint 2/3 scope is otherwise unchanged: content/legal, dead conversion forms, sitemap/SEO,
+  fail-fast builds, BFF `HttpOnly` sessions, accessibility, performance budget.

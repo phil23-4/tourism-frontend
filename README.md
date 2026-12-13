@@ -1,156 +1,130 @@
 # Visit Zimbabwe Tourism Platform
 
-A modern, responsive web application showcasing Zimbabwe's tourism offerings, built with Next.js and Tailwind CSS.
+A responsive Next.js frontend for Zimbabwe's tourism offerings: destination and
+tour catalogues, attraction maps, guides, and an authenticated user area.
 
 ![Visit Zimbabwe Preview](public/preview.png)
 
-## Features
+## Tech stack
 
-### Core Features
-- 🌅 Dynamic hero section with video/image carousel
-- 🎯 Interactive experience showcase
-- 🗺️ Comprehensive tour and destination guides
-- 🔍 Advanced search and filtering system
-- 📍 Location-based attraction discovery
-- 🎨 Modern, responsive design system
-- ⚡ Server-side rendering for optimal performance
-- 🔐 Authentication system
+| Area | Choice |
+| --- | --- |
+| Framework | Next.js 15 (Pages Router, SSG + ISR) |
+| UI | React 19 |
+| Styling | Tailwind CSS 3.4 |
+| Components | Headless UI 2, Heroicons 2, Preline |
+| Animation | Framer Motion |
+| Maps | Mapbox GL + react-map-gl |
+| Auth | JWT access/refresh tokens with cookie-backed session |
+| Email | Nodemailer (contact form API route) |
 
-### Key Sections
-- Destinations & Attractions
-- Tour Packages
-- Cultural Experiences
-- Practical Information
-- Travel Tips & Guides
-- Visa Information
-- Weather Guide
-- Investment Opportunities
+## Requirements
 
-## Tech Stack
+- Node.js **22.12+** (see `.nvmrc`)
+- npm (lockfile is committed; use `npm ci` in CI)
 
-### Frontend
-- **Framework:** Next.js 13+
-- **Styling:** Tailwind CSS
-- **Animations:** Framer Motion
-- **Icons:** Heroicons
-- **Media:** Cloudinary
-- **State Management:** React Hooks
-- **Forms:** React Hook Form
+## Getting started
 
-### Development Tools
-- **Package Manager:** npm/yarn
-- **Code Quality:** ESLint, Prettier
-- **Version Control:** Git
-- **IDE:** Visual Studio Code
-
-## Getting Started
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/tourism-frontend.git
+git clone https://github.com/phil23-4/tourism-frontend.git
 cd tourism-frontend
-```
-
-2. Install dependencies:
-```bash
-npm install
-# or
-yarn install
-```
-
-3. Set up environment variables:
-```bash
-cp .env.example .env.local
-```
-
-4. Start the development server:
-```bash
+npm ci
+cp .env.example .env.local   # fill in the values you need
 npm run dev
-# or
-yarn dev
 ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000.
 
-## Project Structure
+## Environment variables
 
-```
-tourism-frontend/
-├── components/
-│   ├── common/
-│   │   ├── Layout/
-│   │   ├── Navbar/
-│   │   └── SocialIcons/
-│   ├── home/
-│   │   ├── HeroCarousel/
-│   │   ├── ExperienceSection/
-│   │   └── PopularDestinations/
-│   └── tours/
-├── pages/
-│   ├── api/
-│   ├── tours/
-│   └── destinations/
-├── public/
-│   ├── images/
-│   └── videos/
-├── styles/
-├── lib/
-└── utils/
-```
-
-## Key Components
-
-### HeroCarousel
-- Dynamic hero section with video/image slideshow
-- Smooth transitions and animations
-- Mobile-responsive design
-
-### ExperienceSection 
-- Interactive tour experiences showcase
-- Hover animations
-- Image/video carousel
-
-### Navigation
-- Responsive navbar with dropdown menus
-- Mobile-friendly navigation
-
-## Authentication
-
-The platform includes:
-- User registration and login
-- Password reset functionality
-- JWT-based authentication
-- Secure session management
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m 'Add amazing feature'`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
-
-## Environment Variables
+All variables are documented in [`.env.example`](./.env.example). The important
+ones:
 
 ```env
 # API origin only — do NOT include /v1 (request paths already add it)
 NEXT_PUBLIC_API_URL=https://api-tourism.onrender.com
-NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+
+# Public Mapbox token (restrict it by URL in the Mapbox dashboard)
+NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN=
+
+# SMTP credentials for the contact form (server-only)
+SMTP_HOST=
+SMTP_PORT=465
+SMTP_USER=
+SMTP_PASS=
+SMTP_FROM=
+CONTACT_EMAIL=
 ```
 
-`NEXT_PUBLIC_API_URL` is inlined into the build, so it must be set before
-`next build` runs (on Vercel: Project → Settings → Environment Variables, then
-redeploy). The code defends against the common `/v1` or `/api/v1` suffix
-mistake by trimming it and logging a warning at build time, but the clean value
-above is what should be configured.
+`NEXT_PUBLIC_*` values are inlined into the build, so set them **before**
+`npm run build` (on Vercel: Project → Settings → Environment Variables, then
+redeploy). The API client trims a mistaken `/v1` or `/api/v1` suffix and warns
+at build time, but the clean origin above is what should be configured.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build (SSG + ISR) |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint (`next lint`) |
+| `npm test` | Unit tests (Node test runner, `test/unit/`) |
+| `npm run test:smoke` | Boot the build and smoke-test routes + headers |
+| `npm run audit:prod` | Fail on high/critical production dependency advisories |
+| `npm run verify` | Lint → unit → build → smoke |
+
+## Project structure
+
+```
+components/     UI components (common, home, attractions, tours)
+pages/          Routes, including pages/api/contact.js and pages/api/health.js
+  api/          Serverless API routes
+lib/            API client, auth, cookies, validation, geo, pricing, monitoring
+hooks/          Reusable React hooks
+styles/         Tailwind entrypoint
+test/unit/      Node test-runner unit tests
+scripts/        Smoke test
+.github/        CI workflow
+```
+
+## API integration
+
+All calls go through `lib/api.js`, which normalises the API origin, retries
+cold-start gateway errors, and maps the API's `{ code, errorCode, message }`
+error shape onto `ApiError`. The API contract (endpoints, envelopes, known
+quirks) is documented in [`API_REVIEW.md`](./API_REVIEW.md).
+
+## Authentication
+
+- Login/registration store an access token (30 min) and a refresh token
+  (30 days) in cookies; `Secure` is set in production.
+- `lib/auth.js` rotates the refresh token on a 401 and retries once.
+- `hooks/useAuth.js` exposes the session to the navbar.
+
+## Health and monitoring
+
+- `GET /api/health` returns `200` with `{ status: 'ok' }` when the tourism API
+  is reachable, `503` with `{ status: 'degraded' }` otherwise. Point uptime
+  monitors at it.
+- `lib/monitoring.js` captures render/API errors and Web Vitals. Set
+  `NEXT_PUBLIC_ERROR_REPORT_URL` / `NEXT_PUBLIC_ANALYTICS_URL` to forward them,
+  or leave empty to log only.
+
+## CI and releases
+
+`.github/workflows/ci.yml` runs on every PR and on `main`: install, lint, unit
+tests, production build, smoke test, and the production dependency audit.
+`main` is expected to be the deployed branch — see
+[`PRODUCTION_READINESS.md`](./PRODUCTION_READINESS.md) for the remaining
+hardening work.
+
+## Contributing
+
+1. Branch from `main`.
+2. Keep changes scoped; include tests for logic in `lib/`.
+3. Run `npm run verify` before opening a PR.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
-
-## Acknowledgments
-
-- Zimbabwe Tourism Authority for content references
-- [Next.js](https://nextjs.org/) team for the amazing framework
-- [Tailwind CSS](https://tailwindcss.com/) for the utility-first CSS framework
-- [Framer Motion](https://www.framer.com/motion/) for smooth animations
+No license file is currently included. Add one before distributing the code.

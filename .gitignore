@@ -30,3 +30,6 @@ yarn-error.log*
 .env.production.local
 
 public/*
+
+# local npm cache (sandboxed installs)
+/.npm-cache
