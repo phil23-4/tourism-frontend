@@ -22,9 +22,13 @@ const ROUTES = [
   { path: '/signup', statuses: [200] },
   { path: '/contact', statuses: [200] },
   { path: '/terms', statuses: [200] },
-  { path: '/robots.txt', statuses: [200] },
+  { path: '/privacy', statuses: [200] },
+  { path: '/cookies', statuses: [200] },
+  { path: '/meet-in-zim', statuses: [200] },
+  { path: '/robots.txt', statuses: [200], contains: ['Sitemap:', 'Disallow: /api/'] },
+  { path: '/sitemap.xml', statuses: [200], contains: ['<urlset', '/attractions/'] },
   { path: '/api/health', statuses: [200, 503], json: true },
-  { path: '/does-not-exist', statuses: [404] },
+  { path: '/does-not-exist', statuses: [404], contains: ['404'] },
   { path: '/test', statuses: [404] },
   { path: '/accommodation', statuses: [404] },
 ];
@@ -112,10 +116,23 @@ async function main() {
             failures.push(`${route.path} -> ${response.status} (expected ${route.statuses.join('/')})`);
           }
 
+          const text = await response.text();
+
           if (route.json) {
-            const body = await response.json().catch(() => null);
+            let body = null;
+            try {
+              body = JSON.parse(text);
+            } catch (error) {
+              body = null;
+            }
             if (!body || typeof body.status !== 'string') {
               failures.push(`${route.path} -> response was not health JSON`);
+            }
+          }
+
+          for (const needle of route.contains || []) {
+            if (!text.includes(needle)) {
+              failures.push(`${route.path} -> missing expected content "${needle}"`);
             }
           }
 
