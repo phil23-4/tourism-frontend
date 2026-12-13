@@ -15,7 +15,7 @@ export default async function handler(req, res) {
     return res.status(403).json({ ok: false, message: 'Cross-origin request refused' });
   }
 
-  const rate = checkAuthRateLimit(`register:${getClientIp(req)}`);
+  const rate = await checkAuthRateLimit(`register:${getClientIp(req)}`);
 
   if (rate.limited) {
     res.setHeader('Retry-After', String(Math.max(1, Math.ceil(rate.retryAfterMs / 1000))));

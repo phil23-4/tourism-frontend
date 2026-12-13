@@ -31,6 +31,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Environment check (build-critical)
+        run: node scripts/check-env.mjs --ci
+
       - name: Lint
         run: npm run lint
 

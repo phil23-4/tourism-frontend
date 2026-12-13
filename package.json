@@ -17,7 +17,9 @@
     "audit:report": "npm audit --omit=dev",
     "content:snapshot": "node scripts/snapshot-content.mjs",
     "test:a11y": "node scripts/a11y-check.mjs",
-    "test:bundle": "node scripts/bundle-budget.mjs"
+    "test:bundle": "node scripts/bundle-budget.mjs",
+    "check:env": "node scripts/check-env.mjs",
+    "check:env:strict": "node scripts/check-env.mjs --strict"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",

@@ -20,13 +20,13 @@ function summarize(body) {
   };
 }
 
-export default function handler(req, res) {
+export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ ok: false });
   }
 
-  const rate = checkRateLimit(`csp:${getClientIp(req)}`);
+  const rate = await checkRateLimit(`csp:${getClientIp(req)}`);
 
   res.setHeader('Cache-Control', 'no-store');
 

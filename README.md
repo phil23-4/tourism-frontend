@@ -82,6 +82,7 @@ at build time, but the clean origin above is what should be configured.
 | `npm run test:a11y` | Boot the build and check key pages for accessibility regressions |
 | `npm run test:bundle` | Enforce the initial-JS budget per page |
 | `npm run content:snapshot` | Refresh `content/snapshot.json` from the API |
+| `npm run check:env` | Report on production environment variables (`--strict` before launch) |
 | `npm run audit:prod` | Fail on critical production dependency advisories |
 | `npm run verify` | Lint → unit → build → smoke → a11y → bundle |
 
@@ -162,6 +163,8 @@ empty catalogue. Refresh with `npm run content:snapshot` and commit the result.
   Inline event-handler attributes are blocked via `script-src-attr 'none'`.
 - All public forms are validated, rate-limited and origin-checked; cards are
   never accepted by email.
+- Rate limits are shared across serverless instances when `UPSTASH_REDIS_REST_URL`
+  / `_TOKEN` (or Vercel KV) are set, with a per-instance in-memory fallback.
 
 ## Accessibility
 
@@ -188,14 +191,15 @@ empty catalogue. Refresh with `npm run content:snapshot` and commit the result.
   reachable, `503` with `{ status: 'degraded' }` otherwise. Point uptime monitors
   at it.
 - `lib/monitoring.js` captures render/API errors and Web Vitals. Set
-  `NEXT_PUBLIC_ERROR_REPORT_URL` / `NEXT_PUBLIC_ANALYTICS_URL` to forward them,
-  or leave empty to log only.
+  `SENTRY_DSN` + `NEXT_PUBLIC_SENTRY_DSN` to send events to Sentry (with release
+  and environment tags), or `NEXT_PUBLIC_ERROR_REPORT_URL` for a generic webhook.
+  Without either, errors are logged to the console only.
 
 ## CI and releases
 
-`.github/workflows/ci.yml` runs on every PR and on `main`: install, lint, unit
-tests, production build, smoke test, accessibility check, initial-JS budget and
-the production dependency audit. `main` is the deployed branch — see
+`.github/workflows/ci.yml` runs on every PR and on `main`: install, environment
+check, lint, unit tests, production build, smoke test, accessibility check,
+initial-JS budget and the production dependency audit. `main` is the deployed branch — see
 [`PRODUCTION_READINESS.md`](./PRODUCTION_READINESS.md) for the remaining
 follow-ups (Prettier rollout, TypeScript migration, Next 16/ESLint CLI, and a
 browser-based axe/Lighthouse pass).
@@ -205,6 +209,12 @@ browser-based axe/Lighthouse pass).
 1. Branch from `main`.
 2. Keep changes scoped; include tests for logic in `lib/`.
 3. Run `npm run verify` before opening a PR.
+
+## Deployment
+
+See [`DEPLOYMENT.md`](./DEPLOYMENT.md) for the production environment checklist,
+Sentry and Upstash setup, email deliverability, post-deploy verification and
+rollback.
 
 ## License
 
