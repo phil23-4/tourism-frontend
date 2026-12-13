@@ -10,7 +10,6 @@ import {
 } from '../../lib/data';
 import { getCookie } from '../../lib/cookies';
 
-import 'mapbox-gl/dist/mapbox-gl.css';
 import LoadingSpinner from '../../components/common/LoadingSpinner/LoadingSpinner';
 import AttractionGallery from '../../components/attractions/AttractionGallery';
 import AttractionHeader from '../../components/attractions/AttractionHeader';
@@ -58,8 +57,7 @@ export async function getStaticProps({ params }) {
 
 // Check if the user is logged in
 function isUserLoggedIn() {
-  const token = getCookie('jwt');
-  return !!token;
+  return Boolean(getCookie('user'));
 }
 
 // Attraction component
