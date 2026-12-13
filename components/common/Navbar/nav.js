@@ -4,6 +4,8 @@ import { MenuIcon, XIcon, ArrowRightIcon } from '@heroicons/react/outline';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/router';
+import { useAuth } from '../../../hooks/useAuth';
 
 import logo from './../../../public/visit_zim_logo_white.png';
 
@@ -358,6 +360,14 @@ const navigation = {
 export default function Navbar({ isTransparent = false }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const router = useRouter();
+  const { user, isAuthenticated, signOut } = useAuth();
+
+  const handleSignOut = async () => {
+    await signOut();
+    setIsMobileMenuOpen(false);
+    router.push('/');
+  };
 
   // Handle scroll effect
   useEffect(() => {
@@ -658,21 +668,36 @@ export default function Navbar({ isTransparent = false }) {
             </button>
 
             <div className="hidden text-sm font-medium lg:ml-8 lg:flex lg:items-center">
-              <Link key={'login'} href={`/login`}>
-                <a className="flex items-center gap-x-2  text-gray-100 hover:text-yellow-200 sm:border-l sm:border-gray-300 sm:my-6 sm:pl-6">
-                  <svg
-                    className="w-4 h-4"
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    fill="currentColor"
-                    viewBox="0 0 16 16"
+              {isAuthenticated ? (
+                <div className="flex items-center gap-x-3 sm:border-l sm:border-gray-300 sm:my-6 sm:pl-6">
+                  <span className="text-gray-100">
+                    {user?.username || 'Account'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleSignOut}
+                    className="text-gray-100 hover:text-yellow-200"
                   >
-                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z" />
-                  </svg>
-                  Sign in
-                </a>
-              </Link>
+                    Sign out
+                  </button>
+                </div>
+              ) : (
+                <Link key={'login'} href={`/login`}>
+                  <a className="flex items-center gap-x-2  text-gray-100 hover:text-yellow-200 sm:border-l sm:border-gray-300 sm:my-6 sm:pl-6">
+                    <svg
+                      className="w-4 h-4"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      fill="currentColor"
+                      viewBox="0 0 16 16"
+                    >
+                      <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z" />
+                    </svg>
+                    Sign in
+                  </a>
+                </Link>
+              )}
               <Link key={'contact'} href="/contact">
                 <a className="group inline-flex justify-center rounded-lg py-2.5 px-4 bg-yellow-300 text-black hover:bg-yellow-200  gap-2 -my-2.5 ml-8">
                   <span className="transform transition-transform duration-300 group-hover:translate-x-1">
@@ -776,28 +801,43 @@ export default function Navbar({ isTransparent = false }) {
 
               {/* Auth buttons */}
               <div className="space-y-6 border-t border-gray-800 pt-6">
-                <Link key={'login'} href="/login">
-                  <a
-                    className="flex items-center justify-center gap-x-2 text-base font-medium text-gray-100 hover:text-yellow-500"
-                    onClick={handleMobileMenuClose}
-                  >
-                    <svg
-                      className="w-4 h-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
+                {isAuthenticated ? (
+                  <div className="space-y-4">
+                    <p className="text-center text-base font-medium text-gray-100">
+                      Signed in as {user?.username || 'your account'}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={handleSignOut}
+                      className="flex w-full items-center justify-center gap-x-2 text-base font-medium text-gray-100 hover:text-yellow-500"
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                      />
-                    </svg>
-                    Sign in
-                  </a>
-                </Link>
+                      Sign out
+                    </button>
+                  </div>
+                ) : (
+                  <Link key={'login'} href="/login">
+                    <a
+                      className="flex items-center justify-center gap-x-2 text-base font-medium text-gray-100 hover:text-yellow-500"
+                      onClick={handleMobileMenuClose}
+                    >
+                      <svg
+                        className="w-4 h-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                        />
+                      </svg>
+                      Sign in
+                    </a>
+                  </Link>
+                )}
                 <Link key={'tours'} href="/tours">
                   <a
                     className="group flex items-center gap-2 justify-center rounded-lg border border-transparent bg-yellow-300 px-4 py-2 text-base font-medium text-black hover:bg-yellow-200"
