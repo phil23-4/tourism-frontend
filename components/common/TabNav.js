@@ -17,18 +17,13 @@ function TabNavigation({ tabs, tabIcons, selectedTab, setSelectedTab, spots }) {
     }, []);
 
     useEffect(() => {
-        filterSpots();
-    }, [selectedTab]);
-
-    const filterSpots = () => {
         const selectedCategory = tabs[selectedTab].id;
-        if (selectedCategory === 'all') {
-            setFilteredSpots(spots);
-        } else {
-            const filtered = spots.filter(spot => spot.category === selectedCategory);
-            setFilteredSpots(filtered);
-        }
-    };
+        setFilteredSpots(
+            selectedCategory === 'all'
+                ? spots
+                : spots.filter((spot) => spot.category === selectedCategory)
+        );
+    }, [selectedTab, tabs, spots]);
 
     const checkForScrollButtons = () => {
         const tabList = tabListRef.current;

@@ -6,12 +6,14 @@ export default function HeroCarousel({ slides = [] }) {
     const [currentSlide, setCurrentSlide] = useState(0);
 
     useEffect(() => {
+        if (!slides.length) return undefined;
+
         const timer = setInterval(() => {
             setCurrentSlide((prev) => (prev + 1) % slides.length);
         }, 15000); // Change slide every 15 seconds
 
         return () => clearInterval(timer);
-    }, []);
+    }, [slides.length]);
 
     const slideVariants = {
         enter: { y: '100%', opacity: 0 },

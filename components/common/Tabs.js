@@ -1,4 +1,5 @@
 'use client';
+/* eslint-disable @next/next/no-img-element -- remote/arbitrary image sources; next/image needs allow-listed domains and known dimensions */
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import ItemCard from './ItemCard';
@@ -26,8 +27,13 @@ export default function TabNavigation({
   }, []);
 
   useEffect(() => {
-    filterItems();
-  }, [selectedTab]);
+    const selectedCategory = tabs[selectedTab].id;
+    setFilteredItems(
+      selectedCategory === 'all'
+        ? items
+        : items.filter((item) => item.category === selectedCategory)
+    );
+  }, [selectedTab, tabs, items]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,18 +45,6 @@ export default function TabNavigation({
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const filterItems = () => {
-    const selectedCategory = tabs[selectedTab].id;
-    if (selectedCategory === 'all') {
-      setFilteredItems(items);
-    } else {
-      const filtered = items.filter(
-        (item) => item.category === selectedCategory
-      );
-      setFilteredItems(filtered);
-    }
-  };
 
   const checkForScrollButtons = () => {
     const tabList = tabListRef.current;

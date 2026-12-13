@@ -1,4 +1,5 @@
 'use client';
+/* eslint-disable @next/next/no-img-element -- remote/arbitrary image sources; next/image needs allow-listed domains and known dimensions */
 import { useState, useRef } from 'react';
 import {
   ChevronLeftIcon,
