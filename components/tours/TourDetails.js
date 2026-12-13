@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import Information from './InformationCard';
 import TourGuidesInfo from './TourGuidesInfo';
+import { getTourPricing } from '../../lib/pricing';
 
 const amenitiesData = [
   {
@@ -63,6 +64,7 @@ const addionalInfo = [
 ];
 
 export default function TourDetails({ tour }) {
+  const pricing = getTourPricing(tour);
   const [selectedLocation, setSelectedLocation] = useState(null);
 
   const bounds = useMemo(() => {
@@ -245,7 +247,6 @@ export default function TourDetails({ tour }) {
                         className="w-full size-40 object-cover group-hover:scale-105 transition-all duration-300 rounded-2xl bg-neutral-800"
                         src={image.url}
                         alt={`Tour Image ${index + 1}`}
-                        layout="responsive"
                         width={500}
                         height={300}
                       />
@@ -264,10 +265,10 @@ export default function TourDetails({ tour }) {
               <div className="border-b pb-4 border-gray-700">
                 <h3 className="text-xl font-medium text-gray-400">From</h3>
                 <p className="mt-4 text-4xl font-bold tracking-wider text-white">
-                  ${tour.priceDiscount ?? tour.price}
-                  {tour.priceDiscount != null && (
+                  ${pricing.current ?? tour.price}
+                  {pricing.hasDiscount && (
                     <span className="ml-2 text-sm text-gray-400 line-through">
-                      ${tour.price}
+                      ${pricing.original}
                     </span>
                   )}
                   <span className="text-lg tracking-wide font-normal text-gray-400 ml-2">
