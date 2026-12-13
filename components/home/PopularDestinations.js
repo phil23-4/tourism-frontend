@@ -2,7 +2,8 @@ import { ArrowRightIcon } from '@heroicons/react/outline';
 import Link from 'next/link';
 import ImageOverlayCard from './cards/ImageOverlayCard';
 
-const destinations = [
+// Rendered only when the API is unreachable at build time.
+const fallbackDestinations = [
   {
     id: 1,
     attractionName: 'Victoria Falls',
@@ -10,7 +11,7 @@ const destinations = [
     image: {
       url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1740931326/tourism/attractions/njmwkkfxblqx9osfungb.jpg',
     },
-    href: '/attractions/victoria-falls-zimbabwe',
+    href: '/attractions/victoria-falls',
   },
   {
     id: 2,
@@ -19,7 +20,7 @@ const destinations = [
     image: {
       url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744457638/safari-5_na4lgc.jpg',
     },
-    href: '/attractions/victoria-falls-zimbabwe',
+    href: '/attractions/hwange-main-camp',
   },
   {
     id: 3,
@@ -28,11 +29,27 @@ const destinations = [
     image: {
       url: 'https://res.cloudinary.com/deqtri7ja/image/upload/v1744446813/great-zimbabwe_uhtbrd.jpg',
     },
-    href: '/attractions/victoria-falls-zimbabwe',
+    href: '/attractions/great-zimbabwe-ruins',
   },
 ];
 
-export default function PopularDestinations() {
+export default function PopularDestinations({ destinations = [] }) {
+  const cards = destinations.length
+    ? destinations.slice(0, 3).map((destination) => ({
+        id: destination.id,
+        attractionName: destination.name,
+        description: destination.summary || '',
+        image: destination.cover?.url || '/images/hero.svg',
+        href: `/attractions?destination=${destination.id}`,
+      }))
+    : fallbackDestinations.map((destination) => ({
+        id: destination.id,
+        attractionName: destination.attractionName,
+        description: destination.description,
+        image: destination.image.url,
+        href: destination.href,
+      }));
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex justify-between items-center">
@@ -42,8 +59,13 @@ export default function PopularDestinations() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
-        {destinations.map((destination, index) => (
-          <ImageOverlayCard item={{ attractionName: destination.attractionName, image: destination.image.url, description: destination.description, href: destination.href }} key={destination.attractionName} index={index} tag={'Popular'} />
+        {cards.map((card, index) => (
+          <ImageOverlayCard
+            item={card}
+            key={card.id}
+            index={index}
+            tag={'Popular'}
+          />
         ))}
       </div>
       <div className="flex items-center justify-between">

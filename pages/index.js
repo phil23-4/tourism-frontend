@@ -11,6 +11,7 @@ import Header from '../components/home/SectionHeader';
 import MeetingSection from '../components/home/MeetingSection';
 import NewsletterSection from '../components/home/NewsletterSection';
 import PopularStays from '../components/home/AccomodationSection';
+import { loadDestinations } from '../lib/data';
 
 const headerData = [
   {
@@ -30,7 +31,16 @@ const headerData = [
     description: 'Your Ideal Destination for Business Events and Conferences',
   },
 ];
-export default function Home() {
+export async function getStaticProps() {
+  const destinations = await loadDestinations();
+
+  return {
+    props: { destinations },
+    revalidate: 3600,
+  };
+}
+
+export default function Home({ destinations = [] }) {
   return (
     <Layout isTransparent={true}>
       <Head>
@@ -152,7 +162,7 @@ export default function Home() {
             description={headerData[0].description}
           />
           {/* Popular Destinations */}
-          <PopularDestinations />
+          <PopularDestinations destinations={destinations} />
           {/* Featured Experiences */}
           <ExperienceSection />
           {/* Where to Stay */}
