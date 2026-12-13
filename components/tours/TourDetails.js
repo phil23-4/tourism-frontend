@@ -41,52 +41,6 @@ const amenitiesData = [
   },
 ];
 
-const tourGuides = [
-  {
-    name: 'John Wick',
-    language: 'English',
-    role: 'Lead Guide',
-    experience: 'Guided since 2012',
-    image: '/images/profile.jpg',
-    description:
-      'John is a seasoned tour guide with over a decade of experience. He is passionate about sharing his knowledge and love for travel with others.',
-
-    info: [
-      {
-        name: 'Reviews',
-        description:
-          'John is an amazing guide! He made our trip unforgettable.',
-      },
-      {
-        name: 'Cancellation Policy',
-        description:
-          'Free cancellation available 24 hours before the start time',
-      },
-    ],
-  },
-  {
-    name: 'Jane Doe',
-    language: 'Spanish',
-    role: 'Tour Guide',
-    experience: 'Guided since 2015',
-    image: '/images/profile.jpg',
-    description:
-      'Jane is an enthusiastic guide who loves to share the beauty of the region with her guests.',
-    info: [
-      {
-        name: 'Reviews',
-        description:
-          'Jane provided an incredible experience, full of insights and fun!',
-      },
-      {
-        name: 'Cancellation Policy',
-        description:
-          'Free cancellation available 24 hours before the start time',
-      },
-    ],
-  },
-];
-
 const addionalInfo = [
   {
     name: 'Not recommended for travelers with back problems and pregnant',
@@ -186,9 +140,18 @@ export default function TourDetails({ tour }) {
                   Tour Guide Information
                 </h2>
 
-                {tourGuides.map((guide, index) => (
-                  <TourGuidesInfo guide={guide} index={index} key={index} />
-                ))}
+                {tour.guides && tour.guides.length > 0 ? (
+                  tour.guides.map((guide) => (
+                    <TourGuidesInfo
+                      guide={guide}
+                      key={guide.id || guide.username}
+                    />
+                  ))
+                ) : (
+                  <p className="mt-4 text-sm text-gray-400">
+                    Guide information will be available soon.
+                  </p>
+                )}
               </div>
 
               {/* Map Section */}

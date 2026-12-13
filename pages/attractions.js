@@ -7,6 +7,7 @@ import {
   useCallback,
 } from 'react';
 import Head from 'next/head';
+import { useRouter } from 'next/router';
 import { Dialog, Disclosure, Menu, Transition } from '@headlessui/react';
 import { XIcon } from '@heroicons/react/outline';
 import {
@@ -236,6 +237,19 @@ export default function Attractions({
   const [locationError, setLocationError] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [layoutView, setLayoutView] = useState('grid');
+  const router = useRouter();
+
+  // Deep-link from the homepage destination cards: /attractions?destination=<id>
+  useEffect(() => {
+    const { destination } = router.query;
+
+    if (typeof destination === 'string' && destination) {
+      setActiveFilters((current) => ({
+        ...current,
+        location: { [destination]: true },
+      }));
+    }
+  }, [router.query.destination]);
 
   const applyFiltersAndSort = useCallback((attractions, filters, sort) => {
     let filteredAttractions = [...attractions];
