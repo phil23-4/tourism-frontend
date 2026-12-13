@@ -28,12 +28,21 @@ const ROUTES = [
   { path: '/robots.txt', statuses: [200], contains: ['Sitemap:', 'Disallow: /api/'] },
   { path: '/sitemap.xml', statuses: [200], contains: ['<urlset', '/attractions/'] },
   { path: '/api/health', statuses: [200, 503], json: true },
+  { path: '/api/session', statuses: [200] },
+  { path: '/api/session/login', statuses: [405] },
+  { path: '/api/csp-report', statuses: [405] },
   { path: '/does-not-exist', statuses: [404], contains: ['404'] },
   { path: '/test', statuses: [404] },
   { path: '/accommodation', statuses: [404] },
 ];
 
-const REQUIRED_HEADERS = ['content-security-policy', 'x-content-type-options', 'referrer-policy'];
+const REQUIRED_HEADERS = [
+  'content-security-policy',
+  'x-content-type-options',
+  'referrer-policy',
+  'cross-origin-opener-policy',
+  'cross-origin-resource-policy',
+];
 
 function log(message) {
   process.stdout.write(`${message}\n`);

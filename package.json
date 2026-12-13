@@ -13,9 +13,11 @@
     "test": "node --test test/unit/*.test.mjs",
     "test:smoke": "node scripts/smoke.mjs",
     "audit:prod": "npm audit --omit=dev --audit-level=critical",
-    "verify": "npm run lint && npm test && npm run build && npm run test:smoke",
+    "verify": "npm run lint && npm test && npm run build && npm run test:smoke && npm run test:a11y && npm run test:bundle",
     "audit:report": "npm audit --omit=dev",
-    "content:snapshot": "node scripts/snapshot-content.mjs"
+    "content:snapshot": "node scripts/snapshot-content.mjs",
+    "test:a11y": "node scripts/a11y-check.mjs",
+    "test:bundle": "node scripts/bundle-budget.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",
