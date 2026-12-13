@@ -1,6 +1,7 @@
-import nodemailer from 'nodemailer';
+import { getMissingEmailConfig, sendMail } from '../../lib/email.js';
 import { captureException } from '../../lib/monitoring.js';
 import { createRateLimiter } from '../../lib/rate-limit.js';
+import { getClientIp } from '../../lib/request.js';
 import {
   escapeHtml,
   isHoneypotFilled,
@@ -13,37 +14,6 @@ const checkRateLimit = createRateLimiter({
   windowMs: 10 * 60 * 1000,
   max: 5,
 });
-
-const SMTP_REQUIRED = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'SMTP_FROM', 'CONTACT_EMAIL'];
-
-function clientIp(req) {
-  const forwarded = req.headers['x-forwarded-for'];
-
-  if (typeof forwarded === 'string' && forwarded.length > 0) {
-    return forwarded.split(',')[0].trim();
-  }
-
-  return req.socket?.remoteAddress || 'unknown';
-}
-
-function createTransport() {
-  const port = Number(process.env.SMTP_PORT || 465);
-
-  return nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port,
-    // Implicit TLS on 465, STARTTLS on 587/25. Hard-coding `true` broke
-    // providers that expect STARTTLS.
-    secure: port === 465,
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    },
-    connectionTimeout: 10_000,
-    greetingTimeout: 10_000,
-    socketTimeout: 15_000,
-  });
-}
 
 function buildMessage(value) {
   const text = [
@@ -74,7 +44,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, message: 'Method not allowed' });
   }
 
-  const rate = checkRateLimit(clientIp(req));
+  const rate = checkRateLimit(getClientIp(req));
   res.setHeader('X-RateLimit-Limit', '5');
   res.setHeader('X-RateLimit-Remaining', String(rate.remaining));
 
@@ -104,7 +74,7 @@ export default async function handler(req, res) {
     });
   }
 
-  const missing = SMTP_REQUIRED.filter((key) => !process.env[key]);
+  const missing = getMissingEmailConfig();
 
   if (missing.length > 0) {
     captureException(new Error('Contact form is not configured'), {
@@ -120,9 +90,7 @@ export default async function handler(req, res) {
   const { text, html } = buildMessage(value);
 
   try {
-    await createTransport().sendMail({
-      from: process.env.SMTP_FROM,
-      to: process.env.CONTACT_EMAIL,
+    await sendMail({
       replyTo: value.email,
       subject: `Contact form: ${value.subject}`,
       text,

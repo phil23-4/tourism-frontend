@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Information from './InformationCard';
 import TourGuidesInfo from './TourGuidesInfo';
 import { getTourPricing } from '../../lib/pricing';
+import BookingInquiryForm from './BookingInquiryForm';
 
 const amenitiesData = [
   {
@@ -303,86 +304,7 @@ export default function TourDetails({ tour }) {
                   start your journey experience and tour with us!
                 </p>
 
-                <form>
-                  <div className="mt-4 mb-2 sm:mb-4">
-                    <label
-                      htmlFor="hs-tour-registration-name-1"
-                      className="block mb-2 text-sm font-medium dark:text-white"
-                    >
-                      Full name
-                    </label>
-                    <input
-                      type="text"
-                      id="hs-tour-registration-name-1"
-                      className="py-2.5 sm:py-3 px-4 block w-full border-gray-200 rounded-lg sm:text-sm focus:border-yellow-500 focus:ring-yellow-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600"
-                      placeholder="Full name"
-                    />
-                  </div>
-                  <div className="mb-2 sm:mb-4">
-                    <label
-                      htmlFor="hs-tour-registration-guests-1"
-                      className="block mb-2 text-sm font-medium dark:text-white"
-                    >
-                      Number of visitors
-                    </label>
-                    <input
-                      type="number"
-                      id="hs-tour-guests-name-1"
-                      className="py-2.5 sm:py-3 px-4 block w-full border-gray-200 rounded-lg sm:text-sm focus:border-yellow-500 focus:ring-yellow-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600"
-                      placeholder="Enter visitor total"
-                    />
-                  </div>
-
-                  <div className="mb-2 sm:mb-4">
-                    <label
-                      htmlFor="hs-tour-registration-email-1"
-                      className="block mb-2 text-sm font-medium dark:text-white"
-                    >
-                      Email address
-                    </label>
-                    <input
-                      type="email"
-                      id="hs-tour-registration-email-1"
-                      className="py-2.5 sm:py-3 px-4 block w-full border-gray-200 rounded-lg sm:text-sm focus:border-yellow-500 focus:ring-yellow-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600"
-                      placeholder="eg. yourname@email.com"
-                    />
-                    <p
-                      className="mt-2 text-sm text-neutral-500"
-                      id="hs-input-helper-text"
-                    >
-                      We&apos;ll never share your details.
-                    </p>
-                  </div>
-
-                  <div className="-mt-2">
-                    <label
-                      htmlFor="hs-tour-registration-start-date-1"
-                      className="block mb-2 text-sm font-medium dark:text-white"
-                    >
-                      Preferred Start Date
-                    </label>
-                    <div className="mt-1">
-                      {/* Datepicker */}
-                      <div className="relative mt-2">
-                        <input
-                          type="date"
-                          id="hs-tour-registration-start-date-1"
-                          className="py-2.5 sm:py-3 px-4 block w-full border-gray-200 rounded-lg sm:text-sm focus:border-yellow-500 focus:ring-yellow-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600"
-                        />
-                      </div>
-                      {/* End Datepicker */}
-                    </div>
-                  </div>
-
-                  <div className="mt-6 grid">
-                    <button
-                      type="submit"
-                      className="w-full py-3 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg border border-transparent bg-yellow-600 text-gray-900 hover:bg-yellow-700 focus:outline-hidden focus:bg-yellow-700 disabled:opacity-50 disabled:pointer-events-none"
-                    >
-                      Check Tour Availability
-                    </button>
-                  </div>
-                </form>
+                <BookingInquiryForm tour={tour} />
                 {/* End Comment Form */}
               </div>
             </div>
