@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import Layout from '../../components/common/Layout/layout';
 import Seo, { absoluteUrl, summarize } from '../../components/common/Seo';
-import 'mapbox-gl/dist/mapbox-gl.css';
 import Breadcrumbs from '../../components/common/BreadCrumbs';
 import TourDetailss from '../../components/tours/TourDetails';
 import AttractionGallery from '../../components/attractions/AttractionGallery';
