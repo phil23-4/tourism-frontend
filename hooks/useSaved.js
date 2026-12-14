@@ -3,9 +3,13 @@ import { isSavedIn, readSaved, SAVED_EVENT, toggleSaved } from '../lib/saved';
 
 export function useSaved() {
   const [saved, setSaved] = useState([]);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    const sync = () => setSaved(readSaved());
+    const sync = () => {
+      setSaved(readSaved());
+      setLoaded(true);
+    };
     sync();
 
     window.addEventListener('storage', sync);
@@ -19,5 +23,5 @@ export function useSaved() {
   const toggle = (item) => setSaved(toggleSaved(item));
   const isSaved = (item) => isSavedIn(saved, item);
 
-  return { saved, toggle, isSaved };
+  return { saved, toggle, isSaved, loaded };
 }
