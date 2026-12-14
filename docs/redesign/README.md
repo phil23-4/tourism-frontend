@@ -24,6 +24,7 @@ Key patterns:
   sidebar card, and full-width enquiry section.
 - **Editorial page heroes** on Plan, Invest and About: warm header band, left-aligned
   display type and a rounded supporting photo, matching the listing headers.
+- **Consistent transient states** for route loading, 404 and 500 pages.
 - **Light, quiet forms** with warm surfaces, outlined fields and black/green pill CTAs.
 - **Minimal chrome**: translucent white nav, one search entry point, grouped menu.
 
@@ -41,6 +42,10 @@ Key patterns:
 | Visa information | ![Visa information](visa-desktop.jpg) |
 | Invest | ![Invest](invest-desktop.jpg) |
 | Special economic zones | ![Special economic zones](sez-desktop.jpg) |
+| Weather guide | ![Weather guide](weather-desktop.jpg) |
+| Coming soon template | ![Coming soon](coming-soon-desktop.jpg) |
+| 404 | ![404](not-found-desktop.jpg) |
+| 500 | ![500](error-desktop.jpg) |
 | About | ![About](about-desktop.jpg) |
 | Meet in Zimbabwe | ![Meet in Zimbabwe](meet-in-zim-desktop.jpg) |
 | Contact | ![Contact](contact-desktop.jpg) |

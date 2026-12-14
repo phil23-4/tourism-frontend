@@ -48,7 +48,7 @@ export default function Seo({
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={imageUrl} />
 
-      <meta name="theme-color" content="#111827" />
+      <meta name="theme-color" content="#ffffff" />
 
       {jsonLd && (
         <script
