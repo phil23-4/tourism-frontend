@@ -71,6 +71,9 @@ if (!isDev) {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    cssChunking: true,
+  },
   reactStrictMode: true,
   images: {
     // Let Cloudinary/Unsplash return exactly the width the layout requests
@@ -85,7 +88,6 @@ const nextConfig = {
     minimumCacheTTL: 60 * 60 * 24,
     qualities: [75, 90, 95, 100],
   },
-  productionBrowserSourceMaps: false,
   poweredByHeader: false,
   env: {
     // Inlined at build time; used for Sentry release/environment tags.
