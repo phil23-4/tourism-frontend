@@ -50,7 +50,7 @@ const menuColumns = [
     links: [
       { name: 'About Zimbabwe', href: '/about' },
       { name: 'Special economic zones', href: '/special-economic-zones' },
-      { name: 'Saved trips', href: '/saved' },
+      { name: 'Wishlist', href: '/saved' },
       { name: 'Contact us', href: '/contact' },
     ],
   },
@@ -204,7 +204,7 @@ export default function Navbar({ isTransparent = false }) {
 
             <Link
               href="/saved"
-              aria-label="Saved trips"
+              aria-label="Wishlist"
               className={`hidden h-10 w-10 items-center justify-center rounded-full border transition sm:inline-flex ${
                 transparent
                   ? 'border-white/25 bg-white/15 text-white backdrop-blur-md hover:bg-white/25'
@@ -233,12 +233,24 @@ export default function Navbar({ isTransparent = false }) {
                   <Menu.Item>
                     {({ active }) => (
                       <Link
+                        href="/profile"
+                        className={`block rounded-xl px-3 py-2 text-sm ${
+                          active ? 'bg-[#f5f3ee]' : ''
+                        }`}
+                      >
+                        Profile &amp; settings
+                      </Link>
+                    )}
+                  </Menu.Item>
+                  <Menu.Item>
+                    {({ active }) => (
+                      <Link
                         href="/saved"
                         className={`block rounded-xl px-3 py-2 text-sm ${
                           active ? 'bg-[#f5f3ee]' : ''
                         }`}
                       >
-                        Saved trips
+                        Wishlist
                       </Link>
                     )}
                   </Menu.Item>
@@ -339,9 +351,18 @@ export default function Navbar({ isTransparent = false }) {
                   <ArrowRightIcon className="h-4 w-4" />
                 </Link>
                 {isAuthenticated ? (
-                  <button type="button" onClick={handleSignOut} className="btn-outline">
-                    Sign out
-                  </button>
+                  <>
+                    <Link
+                      href="/profile"
+                      onClick={() => setMenuOpen(false)}
+                      className="btn-outline"
+                    >
+                      My profile
+                    </Link>
+                    <button type="button" onClick={handleSignOut} className="btn-outline">
+                      Sign out
+                    </button>
+                  </>
                 ) : (
                   <Link
                     href="/login"

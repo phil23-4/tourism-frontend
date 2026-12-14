@@ -5,12 +5,22 @@ import Head from 'next/head';
 import AuthShell from '../components/auth/AuthShell';
 import { login } from '../lib/auth';
 
+function safeNextPath(value) {
+  if (typeof value !== 'string') return '/';
+  if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\')) {
+    return '/';
+  }
+  return value;
+}
+
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const nextPath = safeNextPath(router.query.next);
+  const passwordChanged = router.query.password === 'changed';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -19,7 +29,7 @@ export default function Login() {
 
     try {
       await login(email, password);
-      router.push('/');
+      router.push(nextPath);
     } catch (error) {
       if (error.name === 'TypeError' || error.status === 0) {
         setError('Server is unavailable. Please try again later.');
@@ -54,6 +64,15 @@ export default function Login() {
           </>
         }
       >
+        {passwordChanged && !error && (
+          <p
+            role="status"
+            className="mb-5 rounded-xl bg-accent-soft px-4 py-3 text-sm text-accent-dark"
+          >
+            Your password has been updated. Sign in with your new password.
+          </p>
+        )}
+
         {error && (
           <p role="alert" className="mb-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
             {error}

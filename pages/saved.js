@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Layout from '../components/common/Layout/layout';
 import Seo from '../components/common/Seo';
 import { useSaved } from '../hooks/useSaved';
+import { savedTypeLabel } from '../lib/saved';
 import { HeartIcon, XMarkIcon } from '@heroicons/react/24/outline';
 
 export default function Saved() {
@@ -11,19 +12,19 @@ export default function Saved() {
   return (
     <Layout>
       <Seo
-        title="Saved trips"
-        description="Attractions and tours you have saved in this browser."
+        title="Your wishlist"
+        description="Attractions, tours and experiences you have added to your wishlist in this browser."
         noindex
       />
 
       <div className="pt-[72px]">
         <div className="wrap py-14 lg:py-20">
-          <p className="eyebrow">Your shortlist</p>
+          <p className="eyebrow">Saved for later</p>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
-            <h1 className="display-sm">Saved trips</h1>
+            <h1 className="display-sm">Your wishlist</h1>
             {saved.length > 0 && (
               <p className="pb-2 text-sm text-ink-muted">
-                {saved.length} {saved.length === 1 ? 'place' : 'places'} saved
+                {saved.length} {saved.length === 1 ? 'item' : 'items'} saved
               </p>
             )}
           </div>
@@ -38,11 +39,12 @@ export default function Saved() {
                 <HeartIcon className="h-6 w-6" aria-hidden="true" />
               </span>
               <h2 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">
-                Your shortlist is empty
+                Your wishlist is empty
               </h2>
               <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-ink-muted">
-                Use the “Save” button on an attraction or tour to build a
-                shortlist, then come back here to compare your ideas.
+                Use the heart icon on an attraction, tour or experience card —
+                or the “Save” button on its page — to build your wishlist, then
+                come back here to compare your ideas.
               </p>
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link href="/attractions" className="btn-dark">
@@ -74,7 +76,7 @@ export default function Saved() {
                     <button
                       type="button"
                       onClick={() => toggle(item)}
-                      aria-label={`Remove ${item.title} from saved trips`}
+                      aria-label={`Remove ${item.title} from your wishlist`}
                       className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition hover:bg-white"
                     >
                       <XMarkIcon className="h-4 w-4" />
@@ -82,7 +84,7 @@ export default function Saved() {
                   </div>
                   <div className="p-5">
                     <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                      {item.type === 'tour' ? 'Tour' : 'Attraction'}
+                      {savedTypeLabel(item.type)}
                     </p>
                     <h2 className="mt-1.5 text-lg font-medium tracking-[-0.02em]">
                       <Link href={item.url} className="hover:underline">

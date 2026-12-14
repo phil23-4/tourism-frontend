@@ -9,7 +9,7 @@ const columns = [
       { name: 'Attractions', href: '/attractions' },
       { name: 'Tours & experiences', href: '/tours' },
       { name: 'Meet in Zimbabwe', href: '/meet-in-zim' },
-      { name: 'Saved trips', href: '/saved' },
+      { name: 'Wishlist', href: '/saved' },
     ],
   },
   {
