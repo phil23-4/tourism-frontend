@@ -85,6 +85,7 @@ const nextConfig = {
     minimumCacheTTL: 60 * 60 * 24,
     qualities: [75, 90, 95, 100],
   },
+  productionBrowserSourceMaps: false,
   poweredByHeader: false,
   env: {
     // Inlined at build time; used for Sentry release/environment tags.
