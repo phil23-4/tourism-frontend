@@ -3,6 +3,7 @@ import { checkAuthRateLimit } from '../../../lib/auth-rate-limit.js';
 import { captureException } from '../../../lib/monitoring.js';
 import { getClientIp, isSameOriginRequest } from '../../../lib/request.js';
 import { setSessionCookies, toPublicUser } from '../../../lib/session.js';
+import { validateNewPassword } from '../../../lib/password.js';
 import { isValidEmail, normalizeText } from '../../../lib/validation.js';
 
 export default async function handler(req, res) {
@@ -40,12 +41,12 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, message: 'Enter a valid email address' });
   }
 
-  // Mirror the API rule: at least 8 characters with one letter and one digit.
-  if (!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(password)) {
+  const passwordCheck = validateNewPassword(password);
+
+  if (!passwordCheck.valid) {
     return res.status(400).json({
       ok: false,
-      message:
-        'Password must be at least 8 characters long and contain at least one number and one letter.',
+      message: `${passwordCheck.message}.`,
     });
   }
 
@@ -58,14 +59,26 @@ export default async function handler(req, res) {
     const accessToken = data?.tokens?.access?.token;
     const refreshToken = data?.tokens?.refresh?.token;
 
-    if (!accessToken || !refreshToken) {
-      throw new Error('The API returned an unexpected registration response');
+    if (accessToken && refreshToken) {
+      const user = toPublicUser(data.user);
+      setSessionCookies(res, { accessToken, refreshToken, user });
+
+      return res.status(200).json({ ok: true, user });
     }
 
-    const user = toPublicUser(data.user);
-    setSessionCookies(res, { accessToken, refreshToken, user });
+    // Current API: 202 with no tokens. Registration is enumeration-safe, so the
+    // response only tells the visitor to check their inbox — it does not say
+    // whether an account was created, already exists, or is awaiting restore.
+    if (data?.status === 'success' || data?.message) {
+      return res.status(202).json({
+        ok: true,
+        checkEmail: true,
+        user: null,
+        message: data?.message || 'Check your inbox for the next steps.',
+      });
+    }
 
-    return res.status(200).json({ ok: true, user });
+    throw new Error('The API returned an unexpected registration response');
   } catch (error) {
     // Duplicate username/email comes back as a 400 from the API; preserve the
     // message so the sign-up form can explain which field is taken.

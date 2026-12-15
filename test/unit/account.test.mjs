@@ -74,6 +74,55 @@ test('validateProfileInput requires at least one section', () => {
   assert.match(result.errors.form, /Nothing to update/);
 });
 
+test('validateProfileInput normalises emergency contacts and allows clearing them', () => {
+  const result = validateProfileInput({
+    emergency_contacts: [
+      {
+        name: '  Rudo  ',
+        relationship: ' Partner ',
+        phone: ' +263 77 000 0000 ',
+        notes: '',
+      },
+      { name: '', relationship: '', phone: '', notes: '' },
+    ],
+  });
+
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.value, {
+    emergency_contacts: [
+      {
+        name: 'Rudo',
+        relationship: 'Partner',
+        phone: '+263 77 000 0000',
+      },
+    ],
+  });
+
+  const cleared = validateProfileInput({ emergency_contacts: [] });
+  assert.equal(cleared.valid, true);
+  assert.deepEqual(cleared.value, { emergency_contacts: [] });
+});
+
+test('validateProfileInput requires a name on a partly filled emergency contact', () => {
+  const result = validateProfileInput({
+    emergency_contacts: [{ phone: '+263 77 000 0000' }],
+  });
+
+  assert.equal(result.valid, false);
+  assert.match(result.errors.emergencyName, /name/);
+});
+
+test('validateProfileInput limits emergency contacts to five', () => {
+  const result = validateProfileInput({
+    emergency_contacts: Array.from({ length: 6 }, (_, index) => ({
+      name: `Contact ${index}`,
+    })),
+  });
+
+  assert.equal(result.valid, false);
+  assert.match(result.errors.emergency_contacts, /5/);
+});
+
 test('validatePasswordChange enforces the API password rules', () => {
   assert.equal(
     validatePasswordChange({ currentPassword: 'OldPass1', password: 'NewPass2' }).valid,

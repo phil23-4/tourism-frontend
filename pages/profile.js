@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import Layout from '../components/common/Layout/layout';
 import Seo from '../components/common/Seo';
@@ -6,6 +7,10 @@ import ProfileAvatar from '../components/account/ProfileAvatar';
 import AccountDetailsForm from '../components/account/AccountDetailsForm';
 import PersonalDetailsForm from '../components/account/PersonalDetailsForm';
 import ContactDetailsForm from '../components/account/ContactDetailsForm';
+import EmergencyContactsForm from '../components/account/EmergencyContactsForm';
+import ProfilePhotoForm from '../components/account/ProfilePhotoForm';
+import EmailVerificationPanel from '../components/account/EmailVerificationPanel';
+import AccountDangerZone from '../components/account/AccountDangerZone';
 import PasswordForm from '../components/account/PasswordForm';
 import WishlistSummary from '../components/account/WishlistSummary';
 import ProfileSection from '../components/account/ProfileSection';
@@ -22,9 +27,13 @@ const ROLE_LABELS = {
 
 const SECTIONS = [
   { id: 'account', label: 'Sign-in details' },
+  { id: 'photo', label: 'Profile photo' },
   { id: 'personal', label: 'Personal details' },
   { id: 'contact', label: 'Contact details' },
+  { id: 'emergency', label: 'Emergency contacts' },
   { id: 'security', label: 'Password & security' },
+  { id: 'notifications', label: 'Notifications', href: '/account/notifications' },
+  { id: 'access', label: 'Account access' },
 ];
 
 export async function getServerSideProps({ req }) {
@@ -179,17 +188,26 @@ export default function Profile({ initialUser }) {
               className="hidden rounded-3xl border border-[#ebe8e1] bg-white p-4 lg:block"
             >
               <p className="px-3 pt-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                On this page
+                Account settings
               </p>
               <ul className="mt-2 space-y-0.5">
                 {SECTIONS.map((section) => (
                   <li key={section.id}>
-                    <a
-                      href={`#${section.id}`}
-                      className="block rounded-xl px-3 py-2 text-sm text-ink-soft transition hover:bg-[#f7f6f2] hover:text-ink"
-                    >
-                      {section.label}
-                    </a>
+                    {section.href ? (
+                      <Link
+                        href={section.href}
+                        className="block rounded-xl px-3 py-2 text-sm text-ink-soft transition hover:bg-[#f7f6f2] hover:text-ink"
+                      >
+                        {section.label}
+                      </Link>
+                    ) : (
+                      <a
+                        href={`#${section.id}`}
+                        className="block rounded-xl px-3 py-2 text-sm text-ink-soft transition hover:bg-[#f7f6f2] hover:text-ink"
+                      >
+                        {section.label}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -257,6 +275,19 @@ export default function Profile({ initialUser }) {
                 </ProfileSection>
 
                 <ProfileSection
+                  id="photo"
+                  eyebrow="Profile"
+                  title="Profile photo"
+                  description="A photo helps guides and hosts recognise you. It appears beside your reviews."
+                >
+                  <ProfilePhotoForm
+                    profile={profile}
+                    name={displayName}
+                    onUpdated={handleProfileUpdated}
+                  />
+                </ProfileSection>
+
+                <ProfileSection
                   id="personal"
                   eyebrow="Profile"
                   title="Personal details"
@@ -281,12 +312,36 @@ export default function Profile({ initialUser }) {
                 </ProfileSection>
 
                 <ProfileSection
+                  id="emergency"
+                  eyebrow="Profile"
+                  title="Emergency contacts"
+                  description="Who we should contact if something happens while you are travelling. These stay private."
+                >
+                  <EmergencyContactsForm
+                    profile={profile}
+                    onUpdated={handleProfileUpdated}
+                  />
+                </ProfileSection>
+
+                <ProfileSection
                   id="security"
                   eyebrow="Security"
                   title="Password & security"
-                  description="Choose a strong password. Changing it signs you out on every device, including this one."
+                  description="Verify your email and choose a strong password. Changing your password signs you out on every device, including this one."
                 >
-                  <PasswordForm />
+                  <div className="space-y-6">
+                    <EmailVerificationPanel user={account} />
+                    <PasswordForm />
+                  </div>
+                </ProfileSection>
+
+                <ProfileSection
+                  id="access"
+                  eyebrow="Account"
+                  title="Account access"
+                  description="Deactivate or delete your account. Both actions sign you out immediately."
+                >
+                  <AccountDangerZone user={account} />
                 </ProfileSection>
               </div>
             ) : null}

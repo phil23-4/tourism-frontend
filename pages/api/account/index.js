@@ -2,7 +2,11 @@ import { validateAccountInput } from '../../../lib/account.js';
 import { isSameOriginRequest } from '../../../lib/request.js';
 import { sendAccountError } from '../../../lib/server-account.js';
 import { createServerSession } from '../../../lib/server-session.js';
-import { appendSessionCookies, toPublicUser } from '../../../lib/session.js';
+import {
+  appendSessionCookies,
+  clearSessionCookies,
+  toPublicUser,
+} from '../../../lib/session.js';
 
 function unauthorized(res) {
   return res.status(401).json({ ok: false, message: 'Please sign in again.' });
@@ -11,12 +15,12 @@ function unauthorized(res) {
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
-  if (req.method !== 'GET' && req.method !== 'PATCH') {
-    res.setHeader('Allow', 'GET, PATCH');
+  if (req.method !== 'GET' && req.method !== 'PATCH' && req.method !== 'DELETE') {
+    res.setHeader('Allow', 'GET, PATCH, DELETE');
     return res.status(405).json({ ok: false, message: 'Method not allowed' });
   }
 
-  if (req.method === 'PATCH' && !isSameOriginRequest(req)) {
+  if (req.method !== 'GET' && !isSameOriginRequest(req)) {
     return res.status(403).json({ ok: false, message: 'Cross-origin request refused' });
   }
 
@@ -54,6 +58,43 @@ export default async function handler(req, res) {
         res,
         error,
         'We could not load your account. Please try again.'
+      );
+    }
+  }
+
+  if (req.method === 'DELETE') {
+    try {
+      let userId = session.user?.id;
+
+      if (!userId) {
+        const me = await session.request('/v1/users/me');
+
+        if (!me.ok) return unauthorized(res);
+
+        userId = me.data?.user?.id;
+      }
+
+      if (!userId) {
+        throw new Error('Could not resolve the signed-in user');
+      }
+
+      const result = await session.request(
+        `/v1/users/${encodeURIComponent(userId)}`,
+        {
+          method: 'DELETE',
+          body: { reason: 'Deleted by the account owner from account settings' },
+        }
+      );
+
+      if (!result.ok) return unauthorized(res);
+
+      clearSessionCookies(res);
+      return res.status(200).json({ ok: true });
+    } catch (error) {
+      return sendAccountError(
+        res,
+        error,
+        'We could not delete your account. Please try again.'
       );
     }
   }

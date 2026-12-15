@@ -2,7 +2,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { useState } from 'react';
 import AuthShell from '../components/auth/AuthShell';
-import { apiRequest } from '../lib/api';
+import { clientRequest } from '../lib/client-request';
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -16,16 +16,18 @@ export default function ForgotPassword() {
     setMessage('');
 
     try {
-      // 204 on success, even when the account does not exist.
-      await apiRequest('/v1/auth/forgot-password', {
+      // The BFF always answers the same way, whether or not the account exists.
+      const payload = await clientRequest('/api/auth/forgot-password', {
         method: 'POST',
         body: { email },
       });
       setStatus('success');
-      setMessage('Please check your email for the reset link.');
+      setMessage(
+        payload?.message || 'Please check your email for the reset link.'
+      );
     } catch (error) {
       setStatus('error');
-      setMessage('Something went wrong. Please try again.');
+      setMessage(error.message || 'Something went wrong. Please try again.');
     }
   };
 

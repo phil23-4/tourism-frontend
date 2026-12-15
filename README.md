@@ -92,6 +92,8 @@ at build time, but the clean origin above is what should be configured.
 components/     UI components (common, home, attractions, tours)
 pages/          Routes, API routes, session BFF, sitemap.xml, robots.txt, 404/500
   api/session/  login, register, logout, refresh, status (HttpOnly cookies)
+  api/auth/     forgot/reset password, verify email, account restore (server-side)
+  api/account/  profile data, photo upload, notifications, verification, deletion
   api/          contact, booking-inquiry, newsletter, health, csp-report
 lib/            API client, session, auth, cookies, validation, geo, SEO, monitoring
 content/        snapshot.json — last known-good catalogue used as a build fallback
@@ -107,16 +109,33 @@ scripts/        Smoke, accessibility and bundle-budget checks; content snapshot
 Auth is handled by same-origin BFF routes; access and refresh tokens are never
 readable by browser JavaScript.
 
-- `POST /api/session/login` and `/register` call the tourism API server-side and
-  set `jwt` (30 min) and `refresh` (30 days) as `HttpOnly; Secure; SameSite=Lax`
-  cookies, plus a non-sensitive `user` cookie for rendering the navbar.
+- `POST /api/session/login` calls the tourism API server-side and sets `jwt`
+  (30 min) and `refresh` (30 days) as `HttpOnly; Secure; SameSite=Lax` cookies,
+  plus a non-sensitive `user` cookie for rendering the navbar.
+- `POST /api/session/register` is enumeration-safe like the API. The API answers
+  `202` without tokens and emails the next step, so the BFF normally leaves the
+  visitor signed out and the sign-up page asks them to check their inbox. The
+  BFF still supports an older API that returns tokens and signs in immediately.
 - `POST /api/session/logout` revokes the refresh token and clears all cookies.
 - `POST /api/session/refresh` rotates both tokens.
 - `GET /api/session` returns the current user for the UI.
-- State-changing routes reject mismatched `Origin` requests and login/register
-  are rate-limited per IP.
+- State-changing routes reject mismatched `Origin` requests and login, register,
+  password-reset and email-lifecycle routes are rate-limited per IP.
 
 `hooks/useAuth.js` reads only the `user` cookie; no token ever reaches client JS.
+
+### Account lifecycle
+
+The API emails links to `/reset-password`, `/verify-email` and `/restore-account`;
+all three pages now exist and submit through server-side BFF routes. The profile
+page adds photo upload, emergency contacts, email-verification status/resend, and
+account deactivation/deletion. Notification preferences live at
+`/account/notifications` (the URL the API puts in notification emails).
+
+Tokens and API secrets stay in the BFF. Multipart uploads are bounded and parsed
+locally with Node's built-in `Response.formData()` before being forwarded. See
+[`docs/phase-0-1-foundation.md`](./docs/phase-0-1-foundation.md) for the Phase 0
+conventions and the remaining API-side prerequisites.
 
 ## Forms and inquiries
 
