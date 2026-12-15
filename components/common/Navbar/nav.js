@@ -4,7 +4,7 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
-import { Menu } from '@headlessui/react';
+import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import {
   ArrowRightIcon,
   Bars3Icon,
@@ -216,7 +216,7 @@ export default function Navbar({ isTransparent = false }) {
 
             {isAuthenticated ? (
               <Menu as="div" className="relative hidden sm:block">
-                <Menu.Button
+                <MenuButton
                   className={`flex h-10 w-10 items-center justify-center rounded-full border text-sm font-semibold uppercase transition ${
                     transparent
                       ? 'border-white/30 bg-white/20 text-white backdrop-blur-md'
@@ -225,12 +225,12 @@ export default function Navbar({ isTransparent = false }) {
                   aria-label="Account menu"
                 >
                   {(user?.username || user?.email || 'V').slice(0, 1)}
-                </Menu.Button>
-                <Menu.Items className="absolute right-0 mt-2 w-52 overflow-hidden rounded-2xl border border-[#ebe8e1] bg-white p-1.5 shadow-soft focus:outline-none">
+                </MenuButton>
+                <MenuItems className="absolute right-0 mt-2 w-52 overflow-hidden rounded-2xl border border-[#ebe8e1] bg-white p-1.5 shadow-soft focus:outline-none">
                   <p className="truncate px-3 py-2 text-xs text-ink-muted">
                     {user?.email || user?.username || 'Signed in'}
                   </p>
-                  <Menu.Item>
+                  <MenuItem>
                     {({ active }) => (
                       <Link
                         href="/profile"
@@ -241,8 +241,8 @@ export default function Navbar({ isTransparent = false }) {
                         Profile &amp; settings
                       </Link>
                     )}
-                  </Menu.Item>
-                  <Menu.Item>
+                  </MenuItem>
+                  <MenuItem>
                     {({ active }) => (
                       <Link
                         href="/saved"
@@ -253,8 +253,8 @@ export default function Navbar({ isTransparent = false }) {
                         Wishlist
                       </Link>
                     )}
-                  </Menu.Item>
-                  <Menu.Item>
+                  </MenuItem>
+                  <MenuItem>
                     {({ active }) => (
                       <button
                         type="button"
@@ -266,8 +266,8 @@ export default function Navbar({ isTransparent = false }) {
                         Sign out
                       </button>
                     )}
-                  </Menu.Item>
-                </Menu.Items>
+                  </MenuItem>
+                </MenuItems>
               </Menu>
             ) : (
               <Link

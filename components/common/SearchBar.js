@@ -54,7 +54,7 @@ export default function SearchBar({
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           placeholder={placeholder}
-          className="w-full bg-transparent py-3.5 pl-12 pr-12 text-base text-ink 
+          className="w-full border-0 bg-transparent py-3.5 pl-12 pr-12 text-base text-ink 
           placeholder:text-ink-muted focus:outline-none focus:ring-0"
           aria-label={label}
         />
