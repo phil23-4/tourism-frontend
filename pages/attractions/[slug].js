@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import Layout from '../../components/common/Layout/layout';
 import Seo, { absoluteUrl, summarize } from '../../components/common/Seo';
 import { useRouter } from 'next/router';
@@ -8,7 +8,6 @@ import {
   loadAttractionBySlug,
   loadRelatedAttractions,
 } from '../../lib/data';
-import { getCookie } from '../../lib/cookies';
 
 import LoadingSpinner from '../../components/common/LoadingSpinner/LoadingSpinner';
 import AttractionGallery from '../../components/attractions/AttractionGallery';
@@ -18,7 +17,7 @@ import Breadcrumbs from '../../components/common/BreadCrumbs';
 import SaveButton from '../../components/common/SaveButton';
 import ShareButton from '../../components/common/ShareButton';
 import Tours from '../../components/attractions/Tours/Tour';
-import Reviews from '../../components/attractions/Reviews/Review';
+import ReviewsSection from '../../components/attractions/Reviews/ReviewsSection';
 import Recommendations from '../../components/attractions/Recommend/Recommendations';
 import PlaceCard from '../../components/common/PlaceCard';
 import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
@@ -58,22 +57,23 @@ export async function getStaticProps({ params }) {
   };
 }
 
-// Check if the user is logged in
-function isUserLoggedIn() {
-  return Boolean(getCookie('user'));
-}
-
 // Attraction component
 function Attraction({ attraction, relatedAttractions }) {
   const router = useRouter();
 
   // State declarations
   const [isLoading, setIsLoading] = useState(false);
-  const [loggedIn, setLoggedIn] = useState(false);
+  const [ratingSummary, setRatingSummary] = useState({
+    ratingsAverage: attraction?.ratingsAverage || 0,
+    ratingsQuantity: attraction?.ratingsQuantity || 0,
+  });
 
-  // Memoized values
-
-  // const reviews = useMemo(() => attraction.reviews, [attraction.reviews]);
+  useEffect(() => {
+    setRatingSummary({
+      ratingsAverage: attraction?.ratingsAverage || 0,
+      ratingsQuantity: attraction?.ratingsQuantity || 0,
+    });
+  }, [attraction?.id, attraction?.ratingsAverage, attraction?.ratingsQuantity]);
 
   // Effects
   useEffect(() => {
@@ -94,12 +94,6 @@ function Attraction({ attraction, relatedAttractions }) {
       router.events.off('routeChangeError', handleError);
     };
   }, [router]);
-
-  useEffect(() => {
-    setLoggedIn(isUserLoggedIn());
-  }, []);
-
-
 
   // Loading state check
   if (isLoading) {
@@ -179,7 +173,13 @@ function Attraction({ attraction, relatedAttractions }) {
 
         <div className="wrap mt-8">
           <div className="flex flex-wrap items-start justify-between gap-6">
-            <AttractionHeader attraction={attraction} />
+            <AttractionHeader
+              attraction={{
+                ...attraction,
+                ratingsAverage: ratingSummary.ratingsAverage,
+                ratingsQuantity: ratingSummary.ratingsQuantity,
+              }}
+            />
             <div className="flex shrink-0 gap-2">
               <SaveButton
                 item={{
@@ -227,8 +227,8 @@ function Attraction({ attraction, relatedAttractions }) {
                 <div className="flex items-center justify-between gap-4">
                   <dt className="text-ink-muted">Rating</dt>
                   <dd className="text-right font-medium text-ink">
-                    {attraction.ratingsAverage
-                      ? `${Number(attraction.ratingsAverage).toFixed(1)} / 5`
+                    {ratingSummary.ratingsAverage
+                      ? `${Number(ratingSummary.ratingsAverage).toFixed(1)} / 5`
                       : 'New'}
                   </dd>
                 </div>
@@ -261,38 +261,21 @@ function Attraction({ attraction, relatedAttractions }) {
           </aside>
         </div>
 
-        <section className="border-t border-[#ebe8e1]">
-          <div className="wrap py-14">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="eyebrow">Traveller reviews</p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em]">
-                  What visitors say
-                </h2>
-              </div>
-              {attraction.ratingsAverage ? (
-                <p className="text-sm text-ink-muted">
-                  {Number(attraction.ratingsAverage).toFixed(1)} average
-                  {attraction.ratingsQuantity
-                    ? ` from ${attraction.ratingsQuantity} reviews`
-                    : ''}
-                </p>
-              ) : null}
-            </div>
-
-            <div className="mt-8">
-              {(attraction.reviews?.length || 0) > 0 ? (
-                <Reviews reviews={attraction.reviews} attraction={attraction} />
-              ) : (
-                <div className="rounded-2xl border border-dashed border-[#dcd8d0] bg-[#fbfaf7] px-6 py-12 text-center">
-                  <p className="text-sm text-ink-muted">
-                    No reviews yet for {attraction.attractionName}.
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
+        <ReviewsSection
+          key={`attraction-reviews-${attraction.id}`}
+          target={{
+            type: 'attraction',
+            id: attraction.id,
+            name: attraction.attractionName,
+            slug: attraction.slug,
+          }}
+          heading="What visitors say"
+          emptyMessage={`No reviews yet for ${attraction.attractionName}.`}
+          initialReviews={attraction.reviews || []}
+          initialRatingsAverage={attraction.ratingsAverage}
+          initialRatingsQuantity={attraction.ratingsQuantity}
+          onSummaryChange={setRatingSummary}
+        />
 
         <section className="border-t border-[#ebe8e1] bg-[#fbfaf7]">
           <div className="wrap py-16">

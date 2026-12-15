@@ -32,6 +32,12 @@ const SECTIONS = [
   { id: 'contact', label: 'Contact details' },
   { id: 'emergency', label: 'Emergency contacts' },
   { id: 'security', label: 'Password & security' },
+  {
+    id: 'reviews',
+    label: 'My reviews',
+    href: '/account/reviews',
+    roles: ['user', 'admin'],
+  },
   { id: 'notifications', label: 'Notifications', href: '/account/notifications' },
   { id: 'access', label: 'Account access' },
 ];
@@ -117,7 +123,9 @@ export default function Profile({ initialUser }) {
     'Your account';
   const photoUrl = profile?.photo?.url || account?.profile?.photo?.url || '';
   const roleLabel = ROLE_LABELS[account?.role] || 'Member';
-  const verified = Boolean(account?.isEmailVerified);
+  const visibleSections = SECTIONS.filter(
+    (section) => !section.roles || section.roles.includes(account?.role)
+  );
 
   return (
     <Layout>
@@ -191,7 +199,7 @@ export default function Profile({ initialUser }) {
                 Account settings
               </p>
               <ul className="mt-2 space-y-0.5">
-                {SECTIONS.map((section) => (
+                {visibleSections.map((section) => (
                   <li key={section.id}>
                     {section.href ? (
                       <Link
@@ -210,6 +218,29 @@ export default function Profile({ initialUser }) {
                     )}
                   </li>
                 ))}
+              </ul>
+            </nav>
+
+            <nav
+              aria-label="Account pages"
+              className="rounded-3xl border border-[#ebe8e1] bg-white p-4 lg:hidden"
+            >
+              <p className="px-3 pt-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                Account pages
+              </p>
+              <ul className="mt-2 space-y-0.5">
+                {visibleSections
+                  .filter((section) => section.href)
+                  .map((section) => (
+                    <li key={section.id}>
+                      <Link
+                        href={section.href}
+                        className="block rounded-xl px-3 py-2 text-sm text-ink-soft transition hover:bg-[#f7f6f2] hover:text-ink"
+                      >
+                        {section.label}
+                      </Link>
+                    </li>
+                  ))}
               </ul>
             </nav>
 

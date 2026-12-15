@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { getTourPricing } from '../../lib/pricing';
 import BookingInquiryForm from '../../components/tours/BookingInquiryForm';
 import PlaceCard from '../../components/common/PlaceCard';
@@ -11,7 +12,7 @@ import ShareButton from '../../components/common/ShareButton';
 import TourDetailss from '../../components/tours/TourDetails';
 import AttractionGallery from '../../components/attractions/AttractionGallery';
 import TourHeader from '../../components/tours/TourHeader';
-import Reviews from '../../components/attractions/Reviews/Review';
+import ReviewsSection from '../../components/attractions/Reviews/ReviewsSection';
 import ExperienceCard from '../../components/common/ExperienceCard';
 import {
   loadAttractionById,
@@ -61,6 +62,18 @@ const breadcrumbs = {
 
 // Update TourDetails component props and breadcrumbs usage
 function TourDetails({ tour, attraction, relatedTours }) {
+  const [ratingSummary, setRatingSummary] = useState({
+    ratingsAverage: tour?.ratingsAverage || 0,
+    ratingsQuantity: tour?.ratingsQuantity || 0,
+  });
+
+  useEffect(() => {
+    setRatingSummary({
+      ratingsAverage: tour?.ratingsAverage || 0,
+      ratingsQuantity: tour?.ratingsQuantity || 0,
+    });
+  }, [tour?.id, tour?.ratingsAverage, tour?.ratingsQuantity]);
+
   if (!tour) {
     return (
       <Layout>
@@ -125,7 +138,8 @@ function TourDetails({ tour, attraction, relatedTours }) {
                 name: tour.name,
                 location: tour.location,
                 duration: tour.duration,
-                ratingsAverage: tour.ratingsAverage,
+                ratingsAverage: ratingSummary.ratingsAverage,
+                ratingsQuantity: ratingSummary.ratingsQuantity,
                 reviews: tour.reviews,
                 category: tour.category,
                 maxGroupSize: tour.maxGroupSize,
@@ -243,29 +257,21 @@ function TourDetails({ tour, attraction, relatedTours }) {
           </div>
         </section>
 
-        <section className="border-t border-[#ebe8e1]">
-          <div className="wrap py-14">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="eyebrow">Traveller reviews</p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em]">
-                  What travellers say
-                </h2>
-              </div>
-            </div>
-            <div className="mt-8">
-              {(tour.reviews?.length || 0) > 0 ? (
-                <Reviews reviews={tour.reviews} attraction={tour} />
-              ) : (
-                <div className="rounded-2xl border border-dashed border-[#dcd8d0] bg-[#fbfaf7] px-6 py-12 text-center">
-                  <p className="text-sm text-ink-muted">
-                    No reviews yet for {tour.name}.
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
+        <ReviewsSection
+          key={`tour-reviews-${tour.id}`}
+          target={{
+            type: 'tour',
+            id: tour.id,
+            name: tour.name,
+            slug: tour.slug,
+          }}
+          heading="What travellers say"
+          emptyMessage={`No reviews yet for ${tour.name}.`}
+          initialReviews={tour.reviews || []}
+          initialRatingsAverage={tour.ratingsAverage}
+          initialRatingsQuantity={tour.ratingsQuantity}
+          onSummaryChange={setRatingSummary}
+        />
 
         <section className="border-t border-[#ebe8e1] bg-[#fbfaf7]">
           <div className="wrap py-16">

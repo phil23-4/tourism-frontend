@@ -4,6 +4,7 @@ export default function TourHeader({ tour }) {
   const place =
     tour.location?.description || tour.location?.address || 'Zimbabwe';
   const duration = Number(tour.duration);
+  const reviewCount = Number(tour.ratingsQuantity ?? tour.reviews?.length ?? 0);
 
   return (
     <div>
@@ -17,8 +18,10 @@ export default function TourHeader({ tour }) {
             <span className="font-medium text-ink">
               {Number(tour.ratingsAverage).toFixed(1)}
             </span>
-            {tour.reviews?.length ? (
-              <span className="text-ink-muted">({tour.reviews.length} reviews)</span>
+            {reviewCount ? (
+              <span className="text-ink-muted">
+                ({reviewCount} {reviewCount === 1 ? 'review' : 'reviews'})
+              </span>
             ) : null}
           </span>
         ) : null}
