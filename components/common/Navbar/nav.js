@@ -118,6 +118,7 @@ export default function Navbar({ isTransparent = false }) {
   const transparent = isTransparent && !scrolled && !menuOpen;
   const isActive = (href) =>
     router.pathname === href || router.pathname.startsWith(`${href}/`);
+  const wishlistActive = isActive('/saved');
 
   const handleSignOut = async () => {
     await signOut();
@@ -205,10 +206,15 @@ export default function Navbar({ isTransparent = false }) {
             <Link
               href="/saved"
               aria-label="Wishlist"
+              aria-current={wishlistActive ? 'page' : undefined}
               className={`hidden h-10 w-10 items-center justify-center rounded-full border transition sm:inline-flex ${
                 transparent
-                  ? 'border-white/25 bg-white/15 text-white backdrop-blur-md hover:bg-white/25'
-                  : 'border-[#e3dfd7] bg-white text-ink hover:border-ink'
+                  ? wishlistActive
+                    ? 'border-white bg-white text-ink hover:bg-white'
+                    : 'border-white/25 bg-white/15 text-white backdrop-blur-md hover:bg-white/25'
+                  : wishlistActive
+                    ? 'border-ink bg-ink text-white'
+                    : 'border-[#e3dfd7] bg-white text-ink hover:border-ink'
               }`}
             >
               <HeartIcon className="h-[18px] w-[18px]" aria-hidden="true" />

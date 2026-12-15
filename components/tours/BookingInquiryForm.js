@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import DatePicker from '../common/DatePicker';
 
 const inputClass = 'field';
 const labelClass = 'label';
@@ -120,16 +121,15 @@ export default function BookingInquiryForm({ tour }) {
           Preferred start date <span className="font-normal text-ink-muted">(optional)</span>
         </label>
         <div className="mt-1">
-          <div className="relative mt-2">
-            <input
-              id="booking-date"
-              type="date"
-              min={today}
-              value={form.startDate}
-              onChange={update('startDate')}
-              className={inputClass}
-            />
-          </div>
+          <DatePicker
+            id="booking-date"
+            value={form.startDate}
+            onChange={(nextDate) =>
+              setForm((current) => ({ ...current, startDate: nextDate }))
+            }
+            min={today}
+            ariaLabel="Preferred start date (optional)"
+          />
         </div>
       </div>
 
