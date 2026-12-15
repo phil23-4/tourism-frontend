@@ -94,6 +94,7 @@ pages/          Routes, API routes, session BFF, sitemap.xml, robots.txt, 404/50
   api/session/  login, register, logout, refresh, status (HttpOnly cookies)
   api/auth/     forgot/reset password, verify email, account restore (server-side)
   api/account/  profile data, photo upload, notifications, verification, deletion
+  api/reviews/  review context, create/update/delete, "my reviews"
   api/          contact, booking-inquiry, newsletter, health, csp-report
 lib/            API client, session, auth, cookies, validation, geo, SEO, monitoring
 content/        snapshot.json — last known-good catalogue used as a build fallback
@@ -136,6 +137,26 @@ Tokens and API secrets stay in the BFF. Multipart uploads are bounded and parsed
 locally with Node's built-in `Response.formData()` before being forwarded. See
 [`docs/phase-0-1-foundation.md`](./docs/phase-0-1-foundation.md) for the Phase 0
 conventions and the remaining API-side prerequisites.
+
+### Reviews
+
+Traveller reviews are readable on attraction and tour detail pages. Signed-in
+travellers can write, edit and delete their own reviews from those pages and
+from `/account/reviews`; administrators can remove reviews from the same lists.
+Review authoring is restricted to roles the API grants `createReview` to, and
+editing/deleting follows the API's ownership rules.
+
+The Phase 2 product rule is enforced in the same-origin BFF and reflected in the
+UI:
+
+- the traveller must have a **completed booking** for the tour, or for a tour
+  linked to the attraction; and
+- the activity must be over, calculated from the booking's departure date and
+  the tour's duration.
+
+The API still accepts a direct `POST /v1/reviews` without this check, so
+server-side enforcement should also be added to the API for defence in depth.
+See [`docs/phase-2-reviews.md`](./docs/phase-2-reviews.md).
 
 ## Forms and inquiries
 

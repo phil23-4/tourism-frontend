@@ -5,9 +5,13 @@ import { AUTH_EVENT, getSessionUser, logout } from '../lib/auth';
 // writes on sign-in. Access/refresh tokens are HttpOnly and never read here.
 export function useAuth() {
   const [user, setUser] = useState(null);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const sync = () => setUser(getSessionUser());
+    const sync = () => {
+      setUser(getSessionUser());
+      setReady(true);
+    };
 
     sync();
 
@@ -25,5 +29,5 @@ export function useAuth() {
     setUser(null);
   };
 
-  return { user, isAuthenticated: Boolean(user), signOut };
+  return { user, ready, isAuthenticated: Boolean(user), signOut };
 }
