@@ -34,7 +34,7 @@ export default function SaveButton({ item, className = '', variant = 'pill' }) {
         } ${className}`}
       >
         {saved ? (
-          <HeartSolid className="h-[18px] w-[18px] text-accent/95" aria-hidden="true" />
+          <HeartSolid className="h-[18px] w-[18px] text-accent" aria-hidden="true" />
         ) : (
           <HeartOutline className="h-[18px] w-[18px]" aria-hidden="true" />
         )}
