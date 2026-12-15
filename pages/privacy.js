@@ -36,6 +36,13 @@ export default function Privacy() {
               The name, email, subject and message you submit, plus your IP
               address, used to rate-limit the form. Messages reach us by email.
             </p>
+            <h3>Booking data</h3>
+            <p>
+              The tour, departure date, party size, total price, booking and
+              payment status, optional notes, cancellation details and the
+              account it belongs to. These records are managed by our tourism
+              API and used to hold places and communicate about the booking.
+            </p>
             <h3>Technical and log data</h3>
             <p>
               IP address, browser and device type, pages requested, timestamps and
@@ -55,6 +62,7 @@ export default function Privacy() {
             <ul>
               <li>To run your account and keep you signed in.</li>
               <li>To answer your enquiry or message.</li>
+              <li>To manage bookings, holds, cancellations and related emails.</li>
               <li>To protect the forms and site from spam and abuse.</li>
               <li>To diagnose errors and measure performance.</li>
               <li>To meet legal obligations.</li>
@@ -65,7 +73,7 @@ export default function Privacy() {
           <section>
             <h2>4. Our legal bases</h2>
             <ul>
-              <li><strong>Contract:</strong> account data you asked us to process.</li>
+              <li><strong>Contract:</strong> account and booking data needed to manage your account and reservations.</li>
               <li><strong>Legitimate interests:</strong> enquiries and security.</li>
               <li><strong>Consent:</strong> location, and optional analytics.</li>
               <li><strong>Legal obligation:</strong> data the law says we must keep.</li>
@@ -87,8 +95,8 @@ export default function Privacy() {
             <h2>6. Who we share data with</h2>
             <p>We share data only with the providers that run this site:</p>
             <ul>
-              <li>our tourism API, which stores accounts and lists tours;</li>
-              <li>our email provider, which sends enquiry messages by SMTP;</li>
+              <li>our tourism API, which stores accounts, profiles, bookings, reviews and tour listings;</li>
+              <li>our email provider, which sends enquiry and booking messages by SMTP;</li>
               <li>Mapbox, which serves the interactive maps;</li>
               <li>Cloudinary, which delivers images and video;</li>
               <li>Vercel, which hosts the site and keeps request logs.</li>
@@ -100,6 +108,7 @@ export default function Privacy() {
             <h2>7. How long we keep it</h2>
             <ul>
               <li>Account details while open, plus a short backup and log tail.</li>
+              <li>Booking records while needed to manage your trip and for accounting, legal and dispute-handling obligations.</li>
               <li>Enquiries as long as needed to answer and record them.</li>
               <li>Logs for the period set by our hosting provider.</li>
               <li>Cookies per the <Link href="/cookies">Cookie Policy</Link>, or on sign-out.</li>
@@ -121,7 +130,7 @@ export default function Privacy() {
             <p>
               You can ask for a copy of your data, have it corrected or deleted,
               restrict or object to its use, withdraw consent, or ask for it in a
-              portable format. Email us with the account or enquiry concerned; we
+              portable format. Email us with the account, booking or enquiry concerned; we
               may verify your identity and reply within the period the law
               requires. You may also complain to Zimbabwe&rsquo;s data protection
               regulator.

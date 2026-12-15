@@ -38,6 +38,8 @@ const ROUTES = [
   { path: '/api/reviews', statuses: [405] },
   { path: '/api/reviews/mine', statuses: [401] },
   { path: '/api/reviews/eligibility?type=invalid&id=x', statuses: [400] },
+  { path: '/api/bookings', statuses: [401] },
+  { path: '/api/tours/not-a-tour/availability', statuses: [400] },
   { path: '/api/csp-report', statuses: [405] },
   { path: '/does-not-exist', statuses: [404], contains: ['404'] },
   { path: '/test', statuses: [404] },

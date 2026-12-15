@@ -5,7 +5,7 @@ export default function Terms() {
   return (
     <LegalPage
       title="Terms & Conditions"
-      description="The rules for using Visit Zimbabwe: tourism information and enquiries, accounts, acceptable use, liability and governing law."
+      description="The rules for using Visit Zimbabwe: tourism information, enquiries and reservations, accounts, acceptable use, liability and governing law."
     >
 
         <div className="space-y-10">
@@ -27,21 +27,29 @@ export default function Terms() {
             <p>
               We publish information about Zimbabwean destinations, attractions,
               tours, events and travel practicalities, with maps and guides. We
-              are not a travel agency, tour operator, booking platform or payment
-              processor; we do not sell tours, take reservations or hold money.
+              are not a travel agency or tour operator, and we do not process
+              payments on this site. For some tours, signed-in travellers can
+              make a reservation request online. The site records the selected
+              departure, party size and price snapshot and may hold places for a
+              short period before our team confirms the booking by email.
             </p>
             <ul>
               <li>Listings, articles, maps and guide content.</li>
               <li>
-                Email enquiries from a tour page (&ldquo;Check
-                availability&rdquo;) or the contact form.
+                Online reservation requests for tours with published
+                departures, plus email enquiries for other tours and the contact
+                form.
               </li>
-              <li>An optional account that keeps a signed-in session.</li>
+              <li>
+                An optional account that keeps a signed-in session, booking
+                history and reviews.
+              </li>
             </ul>
             <p>
-              An enquiry is a request for information, not a booking. Any
-              arrangement with a supplier is a contract with them, and prices
-              must be confirmed with them.
+              An online reservation is a request to book, not a confirmed
+              contract. A place is only confirmed once we tell you, and places
+              may be released when the hold shown in your account expires. Any
+              arrangement with a supplier is a contract with them.
             </p>
           </section>
 
@@ -83,13 +91,22 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2>5. Enquiries, email and payments</h2>
+            <h2>5. Enquiries, reservations and payments</h2>
             <p>
-              The forms email our team through a transactional email provider.
-              Sending one does not create a booking, hold a place or fix a price,
-              and no payments are processed on this site. We never ask for card
-              numbers, passwords or identity documents; never send them, and
+              The forms and booking flow email our team through a transactional
+              email provider. Sending an email enquiry does not create a
+              booking, hold a place or fix a price. A reservation request creates
+              a booking record, may hold places for a limited period and
+              records the price shown at the time you reserve. No payment is
+              processed on this site. We never ask for card numbers, passwords
+              or identity documents through the site; never send them, and
               treat unexpected requests for money as suspicious.
+            </p>
+            <p>
+              The cancellation window and refund percentage shown in your booking
+              record apply to amounts paid. Cancelling releases any held places.
+              Any payment arranged directly with our team and any resulting
+              refund are handled according to that booking record.
             </p>
           </section>
 
