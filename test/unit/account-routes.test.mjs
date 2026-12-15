@@ -336,6 +336,41 @@ test('PATCH /api/account/profile validates the payload before calling the API', 
   assert.equal(fetchMock.mock.callCount(), 0);
 });
 
+test('PATCH /api/account/profile forwards normalised emergency contacts', async (t) => {
+  let requestBody;
+
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.ok(url.endsWith('/v1/profiles/me'));
+    requestBody = JSON.parse(options.body);
+    return apiResponse({
+      status: 'success',
+      data: {
+        ...PROFILE,
+        emergency_contacts: [{ name: 'Rudo', phone: '+263 77 000 0000' }],
+      },
+    });
+  });
+
+  const res = mockRes();
+  await profileHandler(
+    makeReq({
+      method: 'PATCH',
+      body: {
+        emergency_contacts: [
+          { name: ' Rudo ', phone: ' +263 77 000 0000 ', notes: '' },
+        ],
+      },
+    }),
+    res
+  );
+
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(requestBody, {
+    emergency_contacts: [{ name: 'Rudo', phone: '+263 77 000 0000' }],
+  });
+  assert.equal(res.body.profile.emergency_contacts[0].name, 'Rudo');
+});
+
 test('PATCH /api/account/password changes the password and clears the session', async (t) => {
   let requestBody;
 

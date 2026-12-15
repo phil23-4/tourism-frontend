@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Head from 'next/head';
 import AuthShell from '../components/auth/AuthShell';
 import { register } from '../lib/auth';
+import { validateNewPassword } from '../lib/password';
 
 export default function Signup() {
   const [username, setUsername] = useState('');
@@ -11,17 +12,16 @@ export default function Signup() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [registered, setRegistered] = useState(null);
   const router = useRouter();
 
   const handleSignup = async (e) => {
     e.preventDefault();
 
-    // Mirror the API rule: at least 8 characters with one letter and one digit.
-    const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
-    if (!passwordRegex.test(password)) {
-      setError(
-        'Use at least 8 characters, including one letter and one number.'
-      );
+    const passwordCheck = validateNewPassword(password);
+
+    if (!passwordCheck.valid) {
+      setError(`${passwordCheck.message}.`);
       return;
     }
 
@@ -29,7 +29,13 @@ export default function Signup() {
     setLoading(true);
 
     try {
-      await register({ username, email, password });
+      const result = await register({ username, email, password });
+
+      if (result.checkEmail) {
+        setRegistered(result);
+        return;
+      }
+
       router.push('/');
     } catch (error) {
       if (error.name === 'TypeError' || error.status === 0) {
@@ -74,81 +80,101 @@ export default function Signup() {
           </>
         }
       >
-        {error && (
-          <p role="alert" className="mb-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
-            {error}
-          </p>
-        )}
-
-        <form onSubmit={handleSignup} className="space-y-5">
-          <div>
-            <label htmlFor="username" className="label">
-              Username
-            </label>
-            <input
-              type="text"
-              id="username"
-              name="username"
-              autoComplete="username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className="field"
-              required
-            />
-          </div>
-
-          <div>
-            <label htmlFor="email" className="label">
-              Email address
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="field"
-              required
-            />
-          </div>
-
-          <div>
-            <label htmlFor="password" className="label">
-              Password
-            </label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              autoComplete="new-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="field"
-              required
-              aria-describedby="password-hint"
-            />
-            <p id="password-hint" className="mt-2 text-xs text-ink-muted">
-              At least 8 characters, with one letter and one number.
+        {registered ? (
+          <>
+            <p
+              role="status"
+              className="mb-5 rounded-xl bg-accent-soft px-4 py-3 text-sm text-accent-dark"
+            >
+              {registered.message || 'Check your inbox for the next steps.'}
             </p>
-          </div>
+            <p className="text-sm leading-6 text-ink-soft">
+              Use the link in the email to continue. If you already have an
+              account, the email explains how to sign in or reset your password.
+            </p>
+            <Link href="/login" className="btn-dark mt-7 w-full">
+              Back to sign in
+            </Link>
+          </>
+        ) : (
+          <>
+            {error && (
+              <p role="alert" className="mb-5 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+                {error}
+              </p>
+            )}
 
-          <button type="submit" className="btn-dark w-full" disabled={loading}>
-            {loading ? 'Creating account…' : 'Create account'}
-          </button>
-        </form>
+            <form onSubmit={handleSignup} className="space-y-5">
+              <div>
+                <label htmlFor="username" className="label">
+                  Username
+                </label>
+                <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  autoComplete="username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  className="field"
+                  required
+                />
+              </div>
 
-        <p className="mt-6 text-center text-xs leading-5 text-ink-muted">
-          By creating an account you agree to our{' '}
-          <Link href="/terms" className="underline underline-offset-2">
-            terms
-          </Link>{' '}
-          and{' '}
-          <Link href="/privacy" className="underline underline-offset-2">
-            privacy policy
-          </Link>
-          .
-        </p>
+              <div>
+                <label htmlFor="email" className="label">
+                  Email address
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="field"
+                  required
+                />
+              </div>
+
+              <div>
+                <label htmlFor="password" className="label">
+                  Password
+                </label>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="field"
+                  required
+                  aria-describedby="password-hint"
+                />
+                <p id="password-hint" className="mt-2 text-xs text-ink-muted">
+                  At least 8 characters, with one letter and one number.
+                </p>
+              </div>
+
+              <button type="submit" className="btn-dark w-full" disabled={loading}>
+                {loading ? 'Creating account…' : 'Create account'}
+              </button>
+            </form>
+
+            <p className="mt-6 text-center text-xs leading-5 text-ink-muted">
+              By creating an account you agree to our{' '}
+              <Link href="/terms" className="underline underline-offset-2">
+                terms
+              </Link>{' '}
+              and{' '}
+              <Link href="/privacy" className="underline underline-offset-2">
+                privacy policy
+              </Link>
+              .
+            </p>
+          </>
+        )}
       </AuthShell>
     </>
   );

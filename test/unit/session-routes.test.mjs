@@ -130,6 +130,30 @@ test('register sets the session on success', async (t) => {
   assert.equal(res.headers['set-cookie'].length, 3);
 });
 
+test('register accepts the enumeration-safe 202 response without signing in', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () =>
+    apiResponse(
+      { status: 'success', message: 'Check your inbox for the next steps.' },
+      202
+    )
+  );
+
+  const res = mockRes();
+  await registerHandler(
+    makeReq(
+      { username: 'tendai', email: 't@example.com', password: 'secret123' },
+      { ip: '10.9.2.3' }
+    ),
+    res
+  );
+
+  assert.equal(res.statusCode, 202);
+  assert.equal(res.body.ok, true);
+  assert.equal(res.body.checkEmail, true);
+  assert.equal(res.body.user, null);
+  assert.equal(res.headers['set-cookie'], undefined);
+});
+
 test('logout calls the API and clears every cookie', async (t) => {
   t.mock.method(globalThis, 'fetch', async () => apiResponse({}));
 

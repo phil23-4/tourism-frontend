@@ -116,3 +116,19 @@ test('apiRequest retries gateway errors before succeeding', async (t) => {
   assert.deepEqual(payload, { status: 'success' });
   assert.equal(calls, 2);
 });
+
+test('apiRequest forwards FormData without setting a JSON content type', async (t) => {
+  let seen;
+  const body = new FormData();
+  body.append('photo', new Blob(['image'], { type: 'image/png' }), 'me.png');
+
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    seen = options;
+    return jsonResponse({ status: 'success' });
+  });
+
+  await apiRequest('/v1/profiles/me', { method: 'PATCH', body });
+
+  assert.equal(seen.body, body);
+  assert.equal(seen.headers['Content-Type'], undefined);
+});
