@@ -32,6 +32,7 @@ const SECTIONS = [
   { id: 'contact', label: 'Contact details' },
   { id: 'emergency', label: 'Emergency contacts' },
   { id: 'security', label: 'Password & security' },
+  { id: 'bookings', label: 'My bookings', href: '/account/bookings' },
   {
     id: 'reviews',
     label: 'My reviews',
@@ -39,6 +40,12 @@ const SECTIONS = [
     roles: ['user', 'admin'],
   },
   { id: 'notifications', label: 'Notifications', href: '/account/notifications' },
+  {
+    id: 'admin-bookings',
+    label: 'Booking admin',
+    href: '/admin/bookings',
+    roles: ['admin'],
+  },
   { id: 'access', label: 'Account access' },
 ];
 

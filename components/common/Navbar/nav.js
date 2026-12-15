@@ -251,6 +251,18 @@ export default function Navbar({ isTransparent = false }) {
                   <MenuItem>
                     {({ active }) => (
                       <Link
+                        href="/account/bookings"
+                        className={`block rounded-xl px-3 py-2 text-sm ${
+                          active ? 'bg-[#f5f3ee]' : ''
+                        }`}
+                      >
+                        My bookings
+                      </Link>
+                    )}
+                  </MenuItem>
+                  <MenuItem>
+                    {({ active }) => (
+                      <Link
                         href="/saved"
                         className={`block rounded-xl px-3 py-2 text-sm ${
                           active ? 'bg-[#f5f3ee]' : ''
@@ -364,6 +376,13 @@ export default function Navbar({ isTransparent = false }) {
                       className="btn-outline"
                     >
                       My profile
+                    </Link>
+                    <Link
+                      href="/account/bookings"
+                      onClick={() => setMenuOpen(false)}
+                      className="btn-outline"
+                    >
+                      My bookings
                     </Link>
                     <button type="button" onClick={handleSignOut} className="btn-outline">
                       Sign out

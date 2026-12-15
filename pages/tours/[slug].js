@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { getTourPricing } from '../../lib/pricing';
+import { formatMajorAmount } from '../../lib/money';
 import BookingInquiryForm from '../../components/tours/BookingInquiryForm';
+import BookingWidget from '../../components/tours/BookingWidget';
 import PlaceCard from '../../components/common/PlaceCard';
 import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 import Layout from '../../components/common/Layout/layout';
@@ -88,6 +90,8 @@ function TourDetails({ tour, attraction, relatedTours }) {
 
   const pricing = getTourPricing(tour);
   const duration = Number(tour.duration);
+  const hasStartDates = Array.isArray(tour.startDates) && tour.startDates.some(Boolean);
+  const currency = tour.currency || 'USD';
 
   return (
     <Layout>
@@ -172,12 +176,13 @@ function TourDetails({ tour, attraction, relatedTours }) {
               </p>
               <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
                 <span className="text-3xl font-semibold tracking-[-0.04em] text-ink">
-                  ${pricing.current ?? tour.price}
+                  {formatMajorAmount(pricing.current ?? tour.price, currency) ||
+                    'On request'}
                 </span>
                 <span className="text-sm text-ink-muted">per person</span>
                 {pricing.hasDiscount && (
                   <span className="text-sm text-ink-muted line-through">
-                    ${pricing.original}
+                    {formatMajorAmount(pricing.original, currency)}
                   </span>
                 )}
               </p>
@@ -210,10 +215,12 @@ function TourDetails({ tour, attraction, relatedTours }) {
               </dl>
 
               <a href="#booking" className="btn-accent mt-6 w-full">
-                Check availability
+                {hasStartDates ? 'Reserve a place' : 'Check availability'}
               </a>
               <p className="mt-3 text-center text-xs text-ink-muted">
-                No payment taken · Email enquiry
+                {hasStartDates
+                  ? 'No payment taken online · Places held briefly'
+                  : 'No payment taken · Email enquiry'}
               </p>
 
               <div className="mt-5 rounded-xl bg-[#f7f6f2] p-4">
@@ -233,27 +240,54 @@ function TourDetails({ tour, attraction, relatedTours }) {
 
         <section id="booking" className="scroll-mt-24 border-t border-[#ebe8e1] bg-[#f7f6f2]">
           <div className="wrap grid gap-10 py-16 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-            <div>
-              <p className="eyebrow">Enquire</p>
-              <h2 className="display-sm mt-4 max-w-md">Plan this experience.</h2>
-              <p className="mt-4 max-w-md text-base leading-7 text-ink-soft">
-                Tell us who is travelling and when. We&apos;ll check availability
-                with the operator and come back by email — usually within one
-                working day.
-              </p>
-              <ul className="mt-8 space-y-3 text-sm text-ink-soft">
-                <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />No booking or payment is created</li>
-                <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />Your details are not shared</li>
-                <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />A local operator replies directly</li>
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-[#ebe8e1] bg-white p-6 sm:p-8">
-              <h3 className="text-xl font-semibold tracking-[-0.02em]">
-                Check availability
-              </h3>
-              <p className="mt-1 text-sm text-ink-muted">{tour.name}</p>
-              <BookingInquiryForm tour={tour} />
-            </div>
+            {hasStartDates ? (
+              <>
+                <div>
+                  <p className="eyebrow">Reserve</p>
+                  <h2 className="display-sm mt-4 max-w-md">Reserve your place.</h2>
+                  <p className="mt-4 max-w-md text-base leading-7 text-ink-soft">
+                    Choose one of the published departures and reserve your
+                    places. Our team will confirm the booking by email.
+                  </p>
+                  <ul className="mt-8 space-y-3 text-sm text-ink-soft">
+                    <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />Real-time departure availability</li>
+                    <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />Places held temporarily after you reserve</li>
+                    <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />No payment is collected online yet</li>
+                  </ul>
+                </div>
+                <div className="rounded-2xl border border-[#ebe8e1] bg-white p-6 sm:p-8">
+                  <h3 className="text-xl font-semibold tracking-[-0.02em]">
+                    Reserve your place
+                  </h3>
+                  <p className="mt-1 text-sm text-ink-muted">{tour.name}</p>
+                  <BookingWidget tour={tour} />
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <p className="eyebrow">Enquire</p>
+                  <h2 className="display-sm mt-4 max-w-md">Plan this experience.</h2>
+                  <p className="mt-4 max-w-md text-base leading-7 text-ink-soft">
+                    Tell us who is travelling and when. We&apos;ll check availability
+                    with the operator and come back by email — usually within one
+                    working day.
+                  </p>
+                  <ul className="mt-8 space-y-3 text-sm text-ink-soft">
+                    <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />No booking or payment is created</li>
+                    <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />Your details are not shared</li>
+                    <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />A local operator replies directly</li>
+                  </ul>
+                </div>
+                <div className="rounded-2xl border border-[#ebe8e1] bg-white p-6 sm:p-8">
+                  <h3 className="text-xl font-semibold tracking-[-0.02em]">
+                    Check availability
+                  </h3>
+                  <p className="mt-1 text-sm text-ink-muted">{tour.name}</p>
+                  <BookingInquiryForm tour={tour} />
+                </div>
+              </>
+            )}
           </div>
         </section>
 

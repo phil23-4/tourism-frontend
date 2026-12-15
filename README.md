@@ -1,8 +1,8 @@
 # Visit Zimbabwe Tourism Platform
 
 A responsive Next.js frontend for Zimbabwe's tourism offerings: destination and
-tour catalogues, attraction maps, guides, an authenticated user area, and
-email-based contact and booking inquiries.
+tour catalogues, attraction maps, guides, an authenticated user area, online
+booking reservations, reviews, and email-based contact and inquiries.
 
 ![Visit Zimbabwe Preview](public/preview.png)
 
@@ -95,6 +95,9 @@ pages/          Routes, API routes, session BFF, sitemap.xml, robots.txt, 404/50
   api/auth/     forgot/reset password, verify email, account restore (server-side)
   api/account/  profile data, photo upload, notifications, verification, deletion
   api/reviews/  review context, create/update/delete, "my reviews"
+  api/bookings/ availability, reservations, cancellation, my bookings
+  api/admin/    admin-only booking state transitions
+  api/tours/    public tour availability
   api/          contact, booking-inquiry, newsletter, health, csp-report
 lib/            API client, session, auth, cookies, validation, geo, SEO, monitoring
 content/        snapshot.json — last known-good catalogue used as a build fallback
@@ -158,13 +161,29 @@ The API still accepts a direct `POST /v1/reviews` without this check, so
 server-side enforcement should also be added to the API for defence in depth.
 See [`docs/phase-2-reviews.md`](./docs/phase-2-reviews.md).
 
+### Bookings
+
+Tours with published departures show live availability and a reservation form
+on their detail page. A signed-in traveller chooses a departure and party size;
+the BFF creates a pending booking with an `Idempotency-Key`, and the API holds
+capacity for a limited period. `/account/bookings` lists the traveller's own
+bookings, and `/account/bookings/[bookingId]` shows the hold countdown,
+cancellation policy and cancel action.
+
+No payment is collected online yet. Administrators can confirm a pending hold
+or mark a confirmed booking completed/no-show from `/admin/bookings`; payment
+collection and provider checkout follow in Phase 4. On completion, the Phase 2
+review flow becomes available once the activity end date has passed. See
+[`docs/phase-3-bookings.md`](./docs/phase-3-bookings.md) for the implementation
+and remaining API/operations prerequisites.
+
 ## Forms and inquiries
 
 - **Contact** — validated, length-bounded, HTML-escaped, rate-limited,
   honeypot-protected; sends via SMTP.
-- **Booking inquiry** — the tour page's "Check availability" form. Sends an email
-  inquiry with the tour, visitor count and preferred date. It does **not** create
-  a booking or take payment.
+- **Booking inquiry** — the fallback "Check availability" form on tours without
+  published departures. Sends an email inquiry with the tour, visitor count and
+  preferred date. It does **not** create a booking or take payment.
 - **Newsletter** — validates the address and forwards it to
   `NEWSLETTER_WEBHOOK_URL`; without that variable it returns `503`.
 
