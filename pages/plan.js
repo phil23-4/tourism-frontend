@@ -4,8 +4,11 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import {
   ArrowRightIcon,
+  BookmarkIcon,
+  CheckIcon,
   InformationCircleIcon,
   MapPinIcon,
+  ShareIcon,
   SparklesIcon,
 } from '@heroicons/react/24/outline';
 import Layout from '../components/common/Layout/layout';
@@ -13,6 +16,7 @@ import Seo from '../components/common/Seo';
 import EditorialHero from '../components/common/EditorialHero';
 import SubNav from '../components/common/SubNav';
 import SaveButton from '../components/common/SaveButton';
+import { useSavedPlans } from '../hooks/useSavedPlans';
 import { PLAN_LINKS } from '../lib/section-nav';
 import { loadAttraction, loadDestinations, loadTours } from '../lib/data';
 import {
@@ -64,6 +68,28 @@ function wishlistItemFor(item) {
     url: item.url,
     image: item.image || null,
   };
+}
+
+function planTitle(result) {
+  const destinationName = result.input.destination?.name || 'Zimbabwe';
+  return `${result.input.days}-day ${destinationName} plan`;
+}
+
+function formFromResult(result) {
+  return {
+    days: String(result.input.days),
+    destination: result.input.destination?.slug || 'any',
+    pace: result.input.pace,
+    interests: result.input.interests,
+    budget: result.input.budget === null ? '' : String(result.input.budget),
+  };
+}
+
+function shareUrlForResult(result) {
+  if (typeof window === 'undefined') return '';
+
+  const query = new URLSearchParams(buildPlanQuery(formFromResult(result))).toString();
+  return `${window.location.origin}/plan?${query}`;
 }
 
 function PlannerItem({ item }) {
@@ -143,9 +169,8 @@ function ContinuationItem({ item }) {
   );
 }
 
-function PlanResult({ result }) {
-  const destinationName = result.input.destination?.name || 'Zimbabwe';
-  const title = `${result.input.days}-day ${destinationName} plan`;
+function PlanResult({ result, saved, onSavePlan, onSharePlan, statusMessage }) {
+  const title = planTitle(result);
   const interestCopy =
     result.selectedInterestLabels.length > 0
       ? ` Built around ${result.selectedInterestLabels.join(', ').toLowerCase()}.`
@@ -188,6 +213,37 @@ function PlanResult({ result }) {
         <p className="mt-3 max-w-2xl text-base leading-7 text-ink-soft">
           A day-by-day route built from places and tours in our catalogue.
           {interestCopy}
+        </p>
+
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          {saved ? (
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[0.8125rem] font-medium text-ink">
+              <CheckIcon className="h-4 w-4 text-accent" aria-hidden="true" />
+              Plan saved
+            </span>
+          ) : (
+            <button type="button" onClick={onSavePlan} className="btn-dark">
+              <BookmarkIcon className="h-4 w-4" aria-hidden="true" />
+              Save plan
+            </button>
+          )}
+          <button type="button" onClick={onSharePlan} className="btn-outline">
+            <ShareIcon className="h-4 w-4" aria-hidden="true" />
+            Share plan
+          </button>
+          {saved ? (
+            <Link href="/saved#plans" className="link-arrow">
+              View saved plans
+              <ArrowRightIcon className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          ) : null}
+        </div>
+        <p
+          role="status"
+          aria-live="polite"
+          className="mt-2 min-h-[1rem] text-xs text-ink-muted"
+        >
+          {statusMessage}
         </p>
 
         <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-[#e3dfd7] sm:grid-cols-4">
@@ -349,8 +405,11 @@ function PlannerEmptyState() {
 
 export default function Plan({ catalogue }) {
   const router = useRouter();
+  const { save, isSaved } = useSavedPlans();
   const [form, setForm] = useState(DEFAULT_PLAN_FORM);
   const [result, setResult] = useState(null);
+  const [saveStatus, setSaveStatus] = useState('');
+  const [shareStatus, setShareStatus] = useState('');
 
   const destinations = useMemo(
     () =>
@@ -381,6 +440,8 @@ export default function Plan({ catalogue }) {
     next.destination = chosen ? chosen.slug || chosen.id : 'any';
     setForm(next);
     setResult(planTrip(next, catalogue));
+    setSaveStatus('');
+    setShareStatus('');
   }, [router.isReady, router.query, catalogue, destinations]);
 
   const update = (patch) => setForm((current) => ({ ...current, ...patch }));
@@ -398,6 +459,8 @@ export default function Plan({ catalogue }) {
 
     const nextResult = planTrip(form, catalogue);
     setResult(nextResult);
+    setSaveStatus('');
+    setShareStatus('');
 
     const nextForm = {
       days: String(nextResult.input.days),
@@ -414,6 +477,71 @@ export default function Plan({ catalogue }) {
       undefined,
       { shallow: true, scroll: false }
     );
+  };
+
+  const currentPlanSaved =
+    result && result.days.length > 0 ? isSaved(formFromResult(result)) : false;
+
+  const handleSavePlan = () => {
+    if (!result || result.days.length === 0) return;
+
+    const outcome = save(formFromResult(result), { name: planTitle(result) });
+    setShareStatus('');
+    if (!outcome.saved) {
+      setSaveStatus('Could not save this plan in this browser.');
+      return;
+    }
+    setSaveStatus(
+      outcome.alreadySaved ? 'This plan is already saved.' : 'Plan saved in this browser.'
+    );
+  };
+
+  const handleSharePlan = async () => {
+    if (!result || result.days.length === 0) return;
+
+    const url = shareUrlForResult(result);
+    const title = planTitle(result);
+    setSaveStatus('');
+
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        await navigator.share({
+          title,
+          text: `My ${title} — built with the Visit Zimbabwe trip planner.`,
+          url,
+        });
+        setShareStatus('Plan shared.');
+        return;
+      }
+    } catch (error) {
+      if (error?.name === 'AbortError') return;
+      // Fall back to copying when the native share sheet is unavailable.
+    }
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        setShareStatus('Link copied to clipboard.');
+        return;
+      }
+
+      const textarea = document.createElement('textarea');
+      textarea.value = url;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      const copied = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      setShareStatus(
+        copied
+          ? 'Link copied to clipboard.'
+          : 'Could not copy the link. Please copy it from the address bar.'
+      );
+    } catch {
+      setShareStatus('Could not copy the link. Please copy it from the address bar.');
+    }
   };
 
   return (
@@ -583,12 +711,29 @@ export default function Plan({ catalogue }) {
                   Build my plan
                 </button>
                 <p className="mt-3 text-center text-xs leading-5 text-ink-muted">
-                  Your plan stays in this browser and its link can be shared.
+                  Build a plan, then save it to your{' '}
+                  <Link
+                    href="/saved#plans"
+                    className="underline underline-offset-2 hover:text-ink"
+                  >
+                    wishlist
+                  </Link>{' '}
+                  or share its link.
                 </p>
               </form>
 
               <div aria-live="polite">
-                {result ? <PlanResult result={result} /> : <PlannerEmptyState />}
+                {result ? (
+                  <PlanResult
+                    result={result}
+                    saved={currentPlanSaved}
+                    onSavePlan={handleSavePlan}
+                    onSharePlan={handleSharePlan}
+                    statusMessage={saveStatus || shareStatus}
+                  />
+                ) : (
+                  <PlannerEmptyState />
+                )}
               </div>
             </div>
           </div>
