@@ -195,6 +195,7 @@ export default function Contact() {
               type="submit"
               className="btn-dark mt-6 w-full sm:w-auto"
               disabled={status === 'sending'}
+              aria-busy={status === 'sending'}
             >
               {status === 'sending' ? 'Sending…' : 'Send message'}
             </button>

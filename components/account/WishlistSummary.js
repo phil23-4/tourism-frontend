@@ -7,6 +7,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { useSaved } from '../../hooks/useSaved';
 import { savedTypeLabel } from '../../lib/saved';
+import Spinner from '../common/Spinner';
 
 export default function WishlistSummary() {
   const { saved, toggle, loaded } = useSaved();
@@ -109,7 +110,14 @@ export default function WishlistSummary() {
       ) : null}
 
       {!loaded ? (
-        <p className="mt-3 text-sm text-ink-muted">Loading your wishlist…</p>
+        <p
+          role="status"
+          aria-live="polite"
+          className="mt-3 flex items-center gap-2 text-sm text-ink-muted"
+        >
+          <Spinner />
+          Loading your wishlist…
+        </p>
       ) : null}
     </section>
   );

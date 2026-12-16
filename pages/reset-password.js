@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import AuthShell from '../components/auth/AuthShell';
 import { clientRequest } from '../lib/client-request';
 import { validateNewPassword } from '../lib/password';
+import Spinner from '../components/common/Spinner';
 
 function firstQuery(value) {
   return Array.isArray(value) ? value[0] : value;
@@ -63,7 +64,12 @@ export default function ResetPassword() {
           <meta name="robots" content="noindex, nofollow" />
         </Head>
         <AuthShell title="Reset your password">
-          <p role="status" className="text-sm text-ink-muted">
+          <p
+            role="status"
+            aria-live="polite"
+            className="flex items-center gap-2 text-sm text-ink-muted"
+          >
+            <Spinner />
             Checking your reset link…
           </p>
         </AuthShell>
@@ -173,7 +179,12 @@ export default function ResetPassword() {
             Use at least 8 characters, including one letter and one number.
           </p>
 
-          <button type="submit" className="btn-dark w-full" disabled={status === 'saving'}>
+          <button
+            type="submit"
+            className="btn-dark w-full"
+            disabled={status === 'saving'}
+            aria-busy={status === 'saving'}
+          >
             {status === 'saving' ? 'Updating password…' : 'Update password'}
           </button>
         </form>

@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import ImageLightbox from '../common/ImageLightbox';
+import { collectImageUrls } from '../../lib/images';
 
 export default function AttractionGallery({ attraction }) {
-  const imageUrls = [attraction?.mainImage, ...(attraction?.images || [])]
-    .filter((image) => image?.url)
-    .map((image) => image.url)
-    .filter((url, index, all) => all.indexOf(url) === index);
+  const imageUrls = collectImageUrls(attraction?.mainImage, attraction?.images);
 
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const name = attraction?.attractionName || attraction?.name || 'Gallery';

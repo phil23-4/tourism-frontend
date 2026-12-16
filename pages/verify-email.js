@@ -4,6 +4,7 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import AuthShell from '../components/auth/AuthShell';
 import { clientRequest } from '../lib/client-request';
+import Spinner from '../components/common/Spinner';
 
 function firstQuery(value) {
   return Array.isArray(value) ? value[0] : value;
@@ -44,7 +45,12 @@ export default function VerifyEmail() {
 
       <AuthShell title="Verify your email">
         {!router.isReady || status === 'verifying' ? (
-          <p role="status" className="text-sm text-ink-muted">
+          <p
+            role="status"
+            aria-live="polite"
+            className="flex items-center gap-2 text-sm text-ink-muted"
+          >
+            <Spinner />
             Verifying your email address…
           </p>
         ) : null}

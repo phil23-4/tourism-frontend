@@ -100,7 +100,7 @@ export default function AccountDetailsForm({ user, onUpdated }) {
       </p>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <button type="submit" className="btn-dark" disabled={saving}>
+        <button type="submit" className="btn-dark" disabled={saving} aria-busy={saving}>
           {saving ? 'Saving…' : 'Save account details'}
         </button>
       </div>

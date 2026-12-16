@@ -81,6 +81,7 @@ export default function AccountDangerZone({ user }) {
                 onClick={handleDeactivate}
                 className="btn-dark bg-[#8f2d1e] hover:bg-[#7a2619]"
                 disabled={!acknowledged || saving}
+                aria-busy={saving}
               >
                 {saving ? 'Deactivating…' : 'Confirm deactivation'}
               </button>
@@ -136,6 +137,7 @@ export default function AccountDangerZone({ user }) {
                 onClick={handleDelete}
                 className="btn-dark bg-[#8f2d1e] hover:bg-[#7a2619]"
                 disabled={confirmName.trim() !== (user?.username || '') || saving}
+                aria-busy={saving}
               >
                 {saving ? 'Deleting…' : 'Confirm deletion'}
               </button>

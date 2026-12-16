@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import BookingInquiryForm from './BookingInquiryForm';
 import Calendar from '../common/Calendar';
+import Spinner from '../common/Spinner';
 import { useAuth } from '../../hooks/useAuth';
 import { clientRequest } from '../../lib/client-request';
 import { getTourPricing } from '../../lib/pricing';
@@ -269,7 +270,12 @@ export default function BookingWidget({ tour }) {
             </Link>
           </div>
         ) : !ready ? (
-          <p role="status" className="mt-5 text-sm text-ink-muted">
+          <p
+            role="status"
+            aria-live="polite"
+            className="mt-5 flex items-center gap-2 text-sm text-ink-muted"
+          >
+            <Spinner />
             Checking your account…
           </p>
         ) : !user ? (
@@ -353,6 +359,7 @@ export default function BookingWidget({ tour }) {
                 type="submit"
                 className="btn-accent w-full"
                 disabled={submitting || partyLimit < 1}
+                aria-busy={submitting}
               >
                 {submitting ? 'Reserving places…' : 'Reserve places'}
               </button>

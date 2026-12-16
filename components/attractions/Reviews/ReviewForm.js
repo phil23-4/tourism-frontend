@@ -169,7 +169,7 @@ export default function ReviewForm({
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <button type="submit" className="btn-dark" disabled={saving}>
+        <button type="submit" className="btn-dark" disabled={saving} aria-busy={saving}>
           {saving
             ? review
               ? 'Saving…'

@@ -93,7 +93,12 @@ export default function NewsletterForm({ variant = 'section', source = 'website'
         </div>
 
         <div className={isFooter ? 'mt-3 sm:mt-0 sm:ml-3' : ''}>
-          <button type="submit" disabled={status === 'loading'} className={buttonClass}>
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            className={buttonClass}
+            aria-busy={status === 'loading'}
+          >
             {status === 'loading' ? 'Subscribing…' : 'Subscribe'}
           </button>
         </div>

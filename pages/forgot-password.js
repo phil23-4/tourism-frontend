@@ -69,7 +69,12 @@ export default function ForgotPassword() {
             />
           </div>
 
-          <button type="submit" className="btn-dark w-full" disabled={status === 'loading'}>
+          <button
+            type="submit"
+            className="btn-dark w-full"
+            disabled={status === 'loading'}
+            aria-busy={status === 'loading'}
+          >
             {status === 'loading' ? 'Sending…' : 'Send reset link'}
           </button>
         </form>
