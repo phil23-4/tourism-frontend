@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import AdminBookingActions from './AdminBookingActions';
 import BookingStatusBadge, {
   BookingPaymentBadge,
 } from './BookingStatusBadge';
 import CancelBookingButton from './CancelBookingButton';
 import HoldCountdown from './HoldCountdown';
-import { useAuth } from '../../hooks/useAuth';
 import { clientRequest } from '../../lib/client-request';
 import {
   canCancelBooking,
@@ -43,21 +41,14 @@ function nextSteps(booking) {
   return 'Contact our team if you have questions about this booking.';
 }
 
-function travelerLabel(user) {
-  if (!user || typeof user !== 'object') return '';
-  return user.username || user.email || user.id || '';
-}
-
 export default function BookingDetail({ bookingId }) {
   const router = useRouter();
-  const { user: sessionUser } = useAuth();
   const [booking, setBooking] = useState(null);
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
   const [notice, setNotice] = useState('');
   const created = router.query.created === '1';
-  const isAdmin = sessionUser?.role === 'admin';
 
   useEffect(() => {
     let active = true;
@@ -134,7 +125,6 @@ export default function BookingDetail({ bookingId }) {
   const currency = booking.currency || 'USD';
   const unitPrice = formatMinorAmount(booking.unitPriceMinor, currency);
   const total = formatMinorAmount(booking.totalPriceMinor, currency);
-  const traveler = travelerLabel(booking.user);
   const policy = booking.cancellationPolicy || {};
   const holdUntil = booking.holdExpiresAt
     ? formatBookingDateTime(booking.holdExpiresAt)
@@ -143,11 +133,6 @@ export default function BookingDetail({ bookingId }) {
   const handleCanceled = (updated) => {
     setBooking(updated);
     setNotice('Your booking has been cancelled.');
-  };
-
-  const handleUpdated = (updated) => {
-    setBooking(updated);
-    setNotice('The booking has been updated.');
   };
 
   return (
@@ -198,16 +183,6 @@ export default function BookingDetail({ bookingId }) {
         <div className="mt-4">
           <HoldCountdown booking={booking} />
         </div>
-
-        {isAdmin && traveler ? (
-          <p className="mt-4 text-sm text-ink-soft">
-            Traveller:{' '}
-            <span className="font-medium text-ink">{traveler}</span>
-            {booking.user?.email && booking.user.email !== traveler ? (
-              <span className="text-ink-muted"> ({booking.user.email})</span>
-            ) : null}
-          </p>
-        ) : null}
 
         <dl className="mt-6 grid gap-5 border-t border-[#f0ede7] pt-6 text-sm sm:grid-cols-2">
           <div>
@@ -336,21 +311,6 @@ export default function BookingDetail({ bookingId }) {
         ) : null}
       </div>
 
-      {isAdmin ? (
-        <section className="mt-5 rounded-3xl border border-[#ebe8e1] bg-white p-6 sm:p-8">
-          <p className="eyebrow">Administrator</p>
-          <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em] text-ink">
-            Manage this booking
-          </h3>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">
-            Confirm a pending hold, mark a confirmed activity as completed, or
-            record a no-show. No payment is collected online yet.
-          </p>
-          <div className="mt-5">
-            <AdminBookingActions booking={booking} onUpdated={handleUpdated} />
-          </div>
-        </section>
-      ) : null}
     </div>
   );
 }

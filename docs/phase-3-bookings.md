@@ -14,38 +14,30 @@ availability fallback, keep the email inquiry form.
   pending booking.
 - Pending bookings hold capacity for the period returned in `holdExpiresAt`.
   The account booking list and detail page show a live hold countdown.
-- `/account/bookings` lists only the signed-in user's bookings. The BFF passes
-  `mine=1` and, for admin accounts, filters the admin-wide API list to the
-  admin's own records for this page.
+- `/account/bookings` lists only the signed-in user's bookings. The BFF fetches
+  the API list and filters it to the signed-in account, so broader API list
+  access is never exposed in this client app.
 - `/account/bookings/[bookingId]` shows the price snapshot, departure, party
   size, notes, payment status, hold expiry, cancellation policy and cancel
-  action.
+  action. The BFF verifies ownership before returning details or cancelling.
 - Cancelling calls `POST /api/bookings/:bookingId/cancel`; pending and confirmed
   bookings can be cancelled through the API, which releases capacity.
 
-## Admin flow
+## Admin functionality
 
-`/admin/bookings` is an admin-only queue with status filters. The BFF enriches
-the API's booking list with traveller details so operators can identify each
-reservation. Admins can:
-
-- confirm a pending booking (unless its hold has expired);
-- mark a confirmed booking completed; or
-- mark a confirmed booking as a no-show.
-
-Each transition goes through `/api/admin/bookings/:bookingId/:action`, which
-requires an admin role in the BFF and relies on the API's `manageBookings`
-authorization. Completed bookings feed the Phase 2 review eligibility rule; the
-review remains unavailable until the activity end date has passed.
+Administrator screens, booking transitions, review moderation and user/content
+management are intentionally **not** part of this client app. They will be built
+in a separate admin application later. The API retains its admin capabilities
+for that application.
 
 ## Payment status
 
 No payment is collected by the website in this phase:
 
 - bookings start as `pending` / `unpaid`;
-- the UI says so on tour, account and admin pages;
-- administrators confirm only after payment or arrangements have been agreed
-  directly with the traveller;
+- the UI says so on tour and account pages;
+- staff confirm bookings only after payment or arrangements have been agreed
+  directly with the traveller, from the future admin application;
 - Phase 4 will add provider checkout, payment state handling and refunds.
 
 The terms and privacy pages were updated to describe online reservation
@@ -61,15 +53,15 @@ are processed.
    `POST /v1/bookings/:id/confirm` for a pending booking even after
    `holdExpiresAt`. The UI hides the confirm action after expiry; the API should
    reject it too for defense in depth.
-3. **Admin notifications.** The API sends booking lifecycle notifications to
-   travellers, but the UI has no push/email alert to admins for new pending
-   bookings. Operators need to monitor `/admin/bookings` or add an API
-   notification until Phase 5.
+3. **Admin notifications and operations.** The API sends booking lifecycle
+   notifications to travellers, but there is no admin-facing notification UI in
+   this app. The future admin application should provide booking operations and
+   alerts.
 4. **Payments.** Phase 4 is still required before taking money online or
    replacing the manual confirmation path.
-5. **Admin account list filtering.** The API's admin list endpoint has no user
-   filter, so the BFF fetches the admin list and filters for `mine=1`. This is
-   correct for the account page but should become an API-level filter for large
+5. **Booking list scoping.** The BFF fetches the API booking list and filters it
+   to the signed-in account. This keeps the public client traveller-scoped, but
+   an API-level "my bookings" filter would be more efficient for large
    datasets.
 
 ## Verification
@@ -77,8 +69,8 @@ are processed.
 - `test/unit/bookings.test.mjs` covers money/date formatting, availability
   filtering, party limits, request/list/cancellation validation, hold countdown
   and state transitions.
-- `test/unit/booking-routes.test.mjs` covers availability, list/admin
-  enrichment, admin own-bookings filtering, create/idempotency, sold-out error
-  mapping, detail, cancellation and admin transition authorization.
+- `test/unit/booking-routes.test.mjs` covers availability, signed-in-user list
+  scoping, create/idempotency, sold-out error mapping, owner-scoped detail,
+  cancellation and ownership enforcement.
 - `npm run verify` covers lint, tests, build, smoke, accessibility and bundle
   budget.

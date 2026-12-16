@@ -5,7 +5,6 @@ export default function Reviews({
   reviews = [],
   currentUserId = null,
   canManage = false,
-  canModerate = false,
   onEdit,
   onDelete,
 }) {
@@ -29,7 +28,7 @@ export default function Reviews({
             review={review}
             isOwn={isOwn}
             canEdit={isOwn && canManage}
-            canDelete={(isOwn && canManage) || canModerate}
+            canDelete={isOwn && canManage}
             onEdit={onEdit}
             onDelete={onDelete}
           />

@@ -14,8 +14,8 @@ A traveller can only write a review when both conditions are true:
    `completedAt` timestamp from the API's completion transition.
 
 The same check drives the UI and the BFF's create guard. Completed
-bookings that belong to someone else are never counted, even when an admin's
-booking list contains every user's bookings.
+bookings that belong to someone else are never counted; the BFF always filters
+a broader booking response down to the signed-in traveller.
 
 ## What was added
 
@@ -25,32 +25,29 @@ booking list contains every user's bookings.
   booking and activity end date, then forwards the review to the API with an
   `Idempotency-Key`.
 - `PATCH /api/reviews/:reviewId` and `DELETE /api/reviews/:reviewId` — update or
-  remove a review through the BFF, respecting the API's author/admin rights.
+  remove the traveller's own review through the BFF. The BFF also enforces
+  author ownership on delete.
 - `GET /api/reviews/mine` — returns the signed-in user's reviews enriched with
   target names and links.
 - `components/attractions/Reviews/ReviewsSection.js` — interactive review
-  section with eligibility messaging, review composer, edit/delete controls and
-  moderation for administrators.
+  section with eligibility messaging, review composer and edit/delete controls
+  for the traveller's own review.
 - `components/attractions/Reviews/ReviewForm.js` — accessible rating and review
   form shared by the detail pages and `/account/reviews`.
 - `components/attractions/Reviews/ReviewCard.js` — shared display card with
-  optional owner and moderator actions.
+  optional owner actions.
 - `/account/reviews` — “My reviews” page, linked from the profile sidebar for
   the roles that can manage reviews.
 
-## Role behaviour
+## Client role behaviour
 
-The API grants `createReview` to `user`, `guide` and `leadGuide`, while only
-`user` and `admin` can read/update/delete via the review management routes.
-The UI follows those permissions:
+The public client is traveller-focused:
 
 - travellers can create, edit and delete their own reviews;
 - guides can create reviews but do not get edit/delete controls or the My
   Reviews entry;
-- admins cannot create reviews but can delete any review for moderation.
-
-If guide review management is required, the API role matrix needs revisiting
-before the UI can offer those controls consistently.
+- administrator moderation and management are not part of this app. Those
+  API capabilities belong in the separate admin application planned for later.
 
 ## API follow-up
 

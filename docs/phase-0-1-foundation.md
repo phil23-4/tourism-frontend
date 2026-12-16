@@ -58,8 +58,9 @@ later phases ship:
    account. Payout onboarding/account linking must be built or handled
    out-of-band.
 2. **Guide operations.** Guide roles can manage tours but cannot list the users
-   needed to assign guides, nor list bookings for their tours. The admin UI can
-   cover these until the API exposes guide-scoped access.
+   needed to assign guides, nor list bookings for their tours. The future
+   separate admin application can cover these until the API exposes
+   guide-scoped access.
 3. **Account reactivation.** `POST /v1/users/deactivate` disables sign-in but
    the restore-request workflow only applies to soft-deleted records. The UI
    warns users; a self-service reactivation route would be preferable if this
