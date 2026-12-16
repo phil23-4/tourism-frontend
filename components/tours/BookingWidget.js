@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import BookingInquiryForm from './BookingInquiryForm';
+import Calendar from '../common/Calendar';
 import { useAuth } from '../../hooks/useAuth';
 import { clientRequest } from '../../lib/client-request';
 import { getTourPricing } from '../../lib/pricing';
@@ -220,56 +221,40 @@ export default function BookingWidget({ tour }) {
       <form onSubmit={handleSubmit} noValidate>
         <fieldset>
           <legend className="label">Choose a departure</legend>
-          <div className="mt-2 space-y-2">
-            {availability.map((item) => {
-              const soldOut = item.remaining <= 0;
-              const selected = selectedDate === item.departureDate;
-              const low = !soldOut && item.remaining <= 3;
-
-              return (
-                <label
-                  key={item.departureDate}
-                  className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 transition ${
-                    soldOut
-                      ? 'cursor-not-allowed border-[#ebe8e1] bg-[#fbfaf8] opacity-65'
-                      : selected
-                        ? 'cursor-pointer border-ink bg-[#fbfaf8]'
-                        : 'cursor-pointer border-[#dedad2] bg-white hover:border-[#b8b2a6]'
+          <div className="mt-2 rounded-2xl border border-[#e3dfd7] bg-white p-4">
+            <Calendar
+              value={selectedDate}
+              availability={availability}
+              onSelect={(nextDate) => {
+                setSelectedDate(nextDate);
+                setSubmitError('');
+              }}
+              showFooter={false}
+            />
+          </div>
+          <div className="mt-3 rounded-xl bg-[#f7f6f2] px-4 py-3">
+            {selectedDeparture ? (
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                <p className="text-sm font-medium text-ink">
+                  {formatBookingDate(selectedDate)}
+                </p>
+                <p
+                  className={`text-xs ${
+                    selectedDeparture.remaining <= 3
+                      ? 'text-[#8a4b12]'
+                      : 'text-ink-muted'
                   }`}
                 >
-                  <span className="flex min-w-0 items-center gap-3">
-                    <input
-                      type="radio"
-                      name={`departure-${fieldId}`}
-                      value={item.departureDate}
-                      checked={selected}
-                      disabled={soldOut}
-                      onChange={() => {
-                        setSelectedDate(item.departureDate);
-                        setSubmitError('');
-                      }}
-                      className="h-4 w-4 shrink-0 text-accent focus:ring-accent"
-                    />
-                    <span className="min-w-0">
-                      <span className="block text-sm font-medium text-ink">
-                        {formatBookingDate(item.departureDate)}
-                      </span>
-                      <span
-                        className={`block text-xs ${
-                          soldOut || low ? 'text-[#8a4b12]' : 'text-ink-muted'
-                        }`}
-                      >
-                        {soldOut
-                          ? 'Sold out'
-                          : low
-                            ? `Only ${item.remaining} places left`
-                            : `${item.remaining} places available`}
-                      </span>
-                    </span>
-                  </span>
-                </label>
-              );
-            })}
+                  {selectedDeparture.remaining <= 3
+                    ? `Only ${selectedDeparture.remaining} places left`
+                    : `${selectedDeparture.remaining} places available`}
+                </p>
+              </div>
+            ) : (
+              <p className="text-xs leading-5 text-ink-muted">
+                Choose a highlighted date to see available places.
+              </p>
+            )}
           </div>
         </fieldset>
 

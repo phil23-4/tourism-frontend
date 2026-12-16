@@ -232,7 +232,7 @@ export default function Navbar({ isTransparent = false }) {
                 >
                   {(user?.username || user?.email || 'V').slice(0, 1)}
                 </MenuButton>
-                <MenuItems className="absolute right-0 mt-2 w-52 overflow-hidden rounded-2xl border border-[#ebe8e1] bg-white p-1.5 shadow-soft focus:outline-none">
+                <MenuItems className="absolute right-0 z-[110] mt-2 w-52 overflow-hidden rounded-2xl border border-[#ebe8e1] bg-white p-1.5 text-ink shadow-soft focus:outline-none">
                   <p className="truncate px-3 py-2 text-xs text-ink-muted">
                     {user?.email || user?.username || 'Signed in'}
                   </p>
