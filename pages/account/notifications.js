@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Layout from '../../components/common/Layout/layout';
 import Seo from '../../components/common/Seo';
+import AccountNav from '../../components/account/AccountNav';
 import ProfileSection from '../../components/account/ProfileSection';
 import NotificationPreferencesForm from '../../components/account/NotificationPreferencesForm';
 import { readSession } from '../../lib/session';
@@ -48,6 +49,8 @@ export default function NotificationPreferences() {
             </div>
           </div>
         </header>
+
+        <AccountNav />
 
         <div className="wrap max-w-3xl py-10 lg:py-14">
           <ProfileSection

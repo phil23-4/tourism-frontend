@@ -14,6 +14,7 @@ import AttractionGallery from '../../components/attractions/AttractionGallery';
 import AttractionHeader from '../../components/attractions/AttractionHeader';
 import AttractionDetails from '../../components/attractions/AttractionDetails';
 import Breadcrumbs from '../../components/common/BreadCrumbs';
+import DetailSectionNav from '../../components/common/DetailSectionNav';
 import SaveButton from '../../components/common/SaveButton';
 import ShareButton from '../../components/common/ShareButton';
 import Tours from '../../components/attractions/Tours/Tour';
@@ -158,7 +159,7 @@ function Attraction({ attraction, relatedAttractions }) {
         }}
       />
 
-      <div className="pt-[72px]">
+      <div className="pt-[72px] pb-24 lg:pb-0">
         <div className="wrap pt-6">
           <Breadcrumbs
             key={`breadcrumbs-${attraction.id}`}
@@ -196,6 +197,39 @@ function Attraction({ attraction, relatedAttractions }) {
             </div>
           </div>
         </div>
+
+        <DetailSectionNav
+          sections={[
+            { id: 'about', label: 'Overview' },
+            ...(attraction.highlightSpots?.length
+              ? [{ id: 'highlights', label: 'Highlights' }]
+              : []),
+            { id: 'location', label: 'Location' },
+            ...(attraction.tours?.length
+              ? [{ id: 'tours', label: 'Tours' }]
+              : []),
+            { id: 'reviews', label: 'Reviews' },
+          ]}
+          cta={
+            attraction.tours?.length
+              ? {
+                  href: '#tours',
+                  regionLabel: 'Plan your visit',
+                  label: 'See experiences here',
+                  meta: 'Tours at this place',
+                  note: 'Local advice · No booking fees',
+                  tone: 'dark',
+                }
+              : {
+                  href: '/contact',
+                  regionLabel: 'Plan your visit',
+                  label: 'Plan a visit',
+                  meta: 'Entry fees vary by site',
+                  note: 'Local advice · No booking fees',
+                  tone: 'dark',
+                }
+          }
+        />
 
         <div className="wrap mt-12 grid gap-14 pb-16 lg:grid-cols-[minmax(0,1fr)_356px] lg:gap-16">
           <AttractionDetails key={attraction.id} attraction={attraction} />

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import Layout from '../components/common/Layout/layout';
 import Seo from '../components/common/Seo';
+import AccountNav from '../components/account/AccountNav';
 import ProfileAvatar from '../components/account/ProfileAvatar';
 import AccountDetailsForm from '../components/account/AccountDetailsForm';
 import PersonalDetailsForm from '../components/account/PersonalDetailsForm';
@@ -158,6 +159,8 @@ export default function Profile({ initialUser }) {
             </div>
           </div>
         </header>
+
+        <AccountNav />
 
         <div className="wrap grid gap-8 py-10 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-12 lg:py-16">
           <aside className="space-y-6">

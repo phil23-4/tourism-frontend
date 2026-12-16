@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Layout from '../../components/common/Layout/layout';
 import Seo from '../../components/common/Seo';
+import AccountNav from '../../components/account/AccountNav';
 import ProfileSection from '../../components/account/ProfileSection';
 import ReviewHistory from '../../components/account/ReviewHistory';
 import { readSession } from '../../lib/session';
@@ -48,6 +49,8 @@ export default function AccountReviews() {
             </div>
           </div>
         </header>
+
+        <AccountNav />
 
         <div className="wrap max-w-4xl py-10 lg:py-14">
           <ProfileSection

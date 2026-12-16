@@ -6,6 +6,20 @@ export default function Privacy() {
     <LegalPage
       title="Privacy Policy"
       description="What personal data Visit Zimbabwe collects, why we use it, who we share it with, how long we keep it and the rights you have."
+      sections={[
+        { id: 'who-we-are', label: '1. Who we are' },
+        { id: 'data-we-collect', label: '2. Personal data we collect' },
+        { id: 'how-we-use', label: '3. How and why we use it' },
+        { id: 'legal-bases', label: '4. Our legal bases' },
+        { id: 'cookies', label: '5. Cookies' },
+        { id: 'sharing', label: '6. Who we share data with' },
+        { id: 'retention', label: '7. How long we keep it' },
+        { id: 'security', label: '8. Security' },
+        { id: 'rights', label: '9. Your rights' },
+        { id: 'children', label: '10. Children' },
+        { id: 'transfers', label: '11. International transfers' },
+        { id: 'changes', label: '12. Changes and contact' },
+      ]}
     >
 
         <div className="space-y-10">
@@ -16,7 +30,7 @@ export default function Privacy() {
           </p>
 
           <section>
-            <h2>1. Who we are</h2>
+            <h2 id="who-we-are">1. Who we are</h2>
             <p>
               We run this site from Harare, Zimbabwe and decide how the data below
               is used, so we are its controller. Privacy questions:{' '}
@@ -25,7 +39,7 @@ export default function Privacy() {
           </section>
 
           <section>
-            <h2>2. Personal data we collect</h2>
+            <h2 id="data-we-collect">2. Personal data we collect</h2>
             <h3>Account data</h3>
             <p>
               Your username, email address and password hash (never the plain one),
@@ -58,7 +72,7 @@ export default function Privacy() {
           </section>
 
           <section>
-            <h2>3. How and why we use it</h2>
+            <h2 id="how-we-use">3. How and why we use it</h2>
             <ul>
               <li>To run your account and keep you signed in.</li>
               <li>To answer your enquiry or message.</li>
@@ -71,7 +85,7 @@ export default function Privacy() {
           </section>
 
           <section>
-            <h2>4. Our legal bases</h2>
+            <h2 id="legal-bases">4. Our legal bases</h2>
             <ul>
               <li><strong>Contract:</strong> account and booking data needed to manage your account and reservations.</li>
               <li><strong>Legitimate interests:</strong> enquiries and security.</li>
@@ -81,7 +95,7 @@ export default function Privacy() {
           </section>
 
           <section>
-            <h2>5. Cookies</h2>
+            <h2 id="cookies">5. Cookies</h2>
             <p>
               Signing in sets three strictly necessary first-party cookies (
               <code>jwt</code>, <code>refresh</code> and <code>user</code>) that
@@ -94,7 +108,7 @@ export default function Privacy() {
           </section>
 
           <section>
-            <h2>6. Who we share data with</h2>
+            <h2 id="sharing">6. Who we share data with</h2>
             <p>We share data only with the providers that run this site:</p>
             <ul>
               <li>our tourism API, which stores accounts, profiles, bookings, reviews and tour listings;</li>
@@ -113,7 +127,7 @@ export default function Privacy() {
           </section>
 
           <section>
-            <h2>7. How long we keep it</h2>
+            <h2 id="retention">7. How long we keep it</h2>
             <ul>
               <li>Account details while open, plus a short backup and log tail.</li>
               <li>Booking records while needed to manage your trip and for accounting, legal and dispute-handling obligations.</li>
@@ -124,7 +138,7 @@ export default function Privacy() {
           </section>
 
           <section>
-            <h2>8. Security</h2>
+            <h2 id="security">8. Security</h2>
             <p>
               The site uses HTTPS, passwords are hashed, auth cookies use
               SameSite=Lax and Secure in production, and the forms are rate
@@ -134,7 +148,7 @@ export default function Privacy() {
           </section>
 
           <section>
-            <h2>9. Your rights</h2>
+            <h2 id="rights">9. Your rights</h2>
             <p>
               You can ask for a copy of your data, have it corrected or deleted,
               restrict or object to its use, withdraw consent, or ask for it in a
@@ -146,7 +160,7 @@ export default function Privacy() {
           </section>
 
           <section>
-            <h2>10. Children</h2>
+            <h2 id="children">10. Children</h2>
             <p>
               The site is intended for adults planning travel; accounts are not for
               under-18s, and we do not knowingly collect their data. If you think a
@@ -155,7 +169,7 @@ export default function Privacy() {
           </section>
 
           <section>
-            <h2>11. International transfers</h2>
+            <h2 id="transfers">11. International transfers</h2>
             <p>
               Some providers may process data outside Zimbabwe, so we transfer only
               what the service needs and rely on the safeguards they offer.
@@ -163,7 +177,7 @@ export default function Privacy() {
           </section>
 
           <section>
-            <h2>12. Changes and contact</h2>
+            <h2 id="changes">12. Changes and contact</h2>
             <p>
               We may update this policy as the site changes; the current version is
               always here with a new date. Privacy questions:{' '}

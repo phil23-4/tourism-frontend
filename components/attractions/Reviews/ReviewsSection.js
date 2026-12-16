@@ -169,7 +169,7 @@ export default function ReviewsSection({
   return (
     <section
       id="reviews"
-      className="scroll-mt-24 border-t border-[#ebe8e1]"
+      className="scroll-mt-36 border-t border-[#ebe8e1]"
       aria-labelledby={headingId}
     >
       <div className="wrap py-14">

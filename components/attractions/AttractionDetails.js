@@ -37,7 +37,11 @@ export default function AttractionDetails({ attraction }) {
 
   return (
     <div className="space-y-14">
-      <section aria-labelledby="about-heading">
+      <section
+        id="about"
+        aria-labelledby="about-heading"
+        className="scroll-mt-36"
+      >
         <h2 id="about-heading" className="text-2xl font-semibold tracking-[-0.03em]">
           About this place
         </h2>
@@ -53,8 +57,9 @@ export default function AttractionDetails({ attraction }) {
 
       {(attraction.highlightSpots || []).length > 0 && (
         <section
+          id="highlights"
           aria-labelledby="highlights-heading"
-          className="border-t border-[#ebe8e1] pt-12"
+          className="scroll-mt-36 border-t border-[#ebe8e1] pt-12"
         >
           <div className="flex items-end justify-between gap-6">
             <div>
@@ -100,7 +105,11 @@ export default function AttractionDetails({ attraction }) {
         </section>
       )}
 
-      <section aria-labelledby="location-heading" className="border-t border-[#ebe8e1] pt-12">
+      <section
+        id="location"
+        aria-labelledby="location-heading"
+        className="scroll-mt-36 border-t border-[#ebe8e1] pt-12"
+      >
         <p className="eyebrow">Getting there</p>
         <h2 id="location-heading" className="mt-3 text-2xl font-semibold tracking-[-0.03em]">
           Where you&apos;ll be
@@ -114,7 +123,11 @@ export default function AttractionDetails({ attraction }) {
       </section>
 
       {tours.length > 0 && (
-        <section id="tours" aria-labelledby="tours-here-heading" className="scroll-mt-24 border-t border-[#ebe8e1] pt-12">
+        <section
+          id="tours"
+          aria-labelledby="tours-here-heading"
+          className="scroll-mt-36 border-t border-[#ebe8e1] pt-12"
+        >
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">Experiences here</p>

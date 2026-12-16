@@ -9,6 +9,7 @@ import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 import Layout from '../../components/common/Layout/layout';
 import Seo, { absoluteUrl, summarize } from '../../components/common/Seo';
 import Breadcrumbs from '../../components/common/BreadCrumbs';
+import DetailSectionNav from '../../components/common/DetailSectionNav';
 import SaveButton from '../../components/common/SaveButton';
 import ShareButton from '../../components/common/ShareButton';
 import TourDetailss from '../../components/tours/TourDetails';
@@ -92,6 +93,9 @@ function TourDetails({ tour, attraction, relatedTours }) {
   const duration = Number(tour.duration);
   const hasStartDates = Array.isArray(tour.startDates) && tour.startDates.some(Boolean);
   const currency = tour.currency || 'USD';
+  const priceLabel =
+    formatMajorAmount(pricing.current ?? tour.price, currency) ||
+    'Price on request';
 
   return (
     <Layout>
@@ -121,7 +125,7 @@ function TourDetails({ tour, attraction, relatedTours }) {
         }}
       />
 
-      <div className="pt-[72px]">
+      <div className="pt-[72px] pb-24 lg:pb-0">
         <div className="wrap pt-6">
           <Breadcrumbs
             items={breadcrumbs.breadcrumbs}
@@ -165,6 +169,29 @@ function TourDetails({ tour, attraction, relatedTours }) {
             </div>
           </div>
         </div>
+
+        <DetailSectionNav
+          sections={[
+            { id: 'overview', label: 'Overview' },
+            ...(tour.locations?.length
+              ? [{ id: 'itinerary', label: 'Itinerary' }]
+              : []),
+            { id: 'guides', label: 'Guide' },
+            { id: 'meeting', label: 'Meeting point' },
+            { id: 'booking', label: hasStartDates ? 'Reserve' : 'Enquire' },
+            { id: 'reviews', label: 'Reviews' },
+          ]}
+          cta={{
+            href: '#booking',
+            regionLabel: 'Booking',
+            label: hasStartDates ? 'Reserve a place' : 'Check availability',
+            meta: priceLabel === 'Price on request'
+              ? priceLabel
+              : `From ${priceLabel} per person`,
+            note: 'No payment taken online',
+            tone: 'accent',
+          }}
+        />
 
         <div className="wrap mt-12 grid gap-14 pb-16 lg:grid-cols-[minmax(0,1fr)_356px] lg:gap-16">
           <TourDetailss tour={tour} />
@@ -238,7 +265,7 @@ function TourDetails({ tour, attraction, relatedTours }) {
           </aside>
         </div>
 
-        <section id="booking" className="scroll-mt-24 border-t border-[#ebe8e1] bg-[#f7f6f2]">
+        <section id="booking" className="scroll-mt-36 border-t border-[#ebe8e1] bg-[#f7f6f2]">
           <div className="wrap grid gap-10 py-16 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
             {hasStartDates ? (
               <>
