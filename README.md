@@ -199,8 +199,14 @@ optional budget, then assigns them to days (multi-day tours occupy consecutive
 days). Every recommendation links to a real attraction or tour page, and the
 chosen options are encoded in the URL so a plan can be shared or refreshed.
 
+Visitors can save the current plan to browser storage (listed on
+`/saved#plans`) or share it through the Web Share API with a clipboard
+fallback. Saved plans store the planner form values rather than a frozen
+itinerary, so reopening one runs the same deterministic engine again.
+
 The engine is covered by `test/unit/planner.test.mjs`, including a check that
 plans generated from `content/snapshot.json` contain no dead links.
+`test/unit/plans.test.mjs` covers saved-plan storage.
 
 ## Content snapshot and build resilience
 

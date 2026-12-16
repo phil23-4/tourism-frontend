@@ -3,18 +3,57 @@ import Link from 'next/link';
 import Layout from '../components/common/Layout/layout';
 import Seo from '../components/common/Seo';
 import { useSaved } from '../hooks/useSaved';
+import { useSavedPlans } from '../hooks/useSavedPlans';
 import { savedTypeLabel } from '../lib/saved';
-import { HeartIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { INTEREST_TAGS, PACE_OPTIONS, buildPlanQuery } from '../lib/planner';
+import {
+  ArrowRightIcon,
+  BookmarkIcon,
+  HeartIcon,
+  TrashIcon,
+  XMarkIcon,
+} from '@heroicons/react/24/outline';
 import Spinner from '../components/common/Spinner';
+
+function planDetails(form = {}) {
+  const days = Number(form.days) || 0;
+  const pace =
+    PACE_OPTIONS.find((option) => option.id === form.pace)?.label || 'Balanced';
+  const interests = INTEREST_TAGS.filter((tag) =>
+    (form.interests || []).includes(tag.id)
+  ).map((tag) => tag.label);
+  const budget = form.budget ? `Budget $${form.budget} pp` : null;
+
+  return [
+    `${days} ${days === 1 ? 'day' : 'days'}`,
+    `${pace} pace`,
+    ...interests,
+    budget,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+function savedOn(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+
+  return date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
 
 export default function Saved() {
   const { saved, toggle, loaded } = useSaved();
+  const { plans, remove, loaded: plansLoaded } = useSavedPlans();
 
   return (
     <Layout>
       <Seo
-        title="Your wishlist"
-        description="Attractions, tours and experiences you have added to your wishlist in this browser."
+        title="Your wishlist and trip plans"
+        description="Attractions, tours, experiences and trip plans you have saved in this browser."
         noindex
       />
 
@@ -30,8 +69,8 @@ export default function Saved() {
             )}
           </div>
           <p className="mt-4 max-w-2xl text-base leading-7 text-ink-soft">
-            Saved items live in this browser. They stay here when you close the
-            tab, but they are not shared across devices.
+            Saved items and trip plans live in this browser. They stay here
+            when you close the tab, but they are not shared across devices.
           </p>
 
           {!loaded ? (
@@ -114,6 +153,96 @@ export default function Saved() {
               ))}
             </ul>
           )}
+
+          <section
+            id="plans"
+            aria-labelledby="saved-plans-heading"
+            className="mt-16 scroll-mt-24 border-t border-[#ebe8e1] pt-12"
+          >
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Your plans</p>
+                <h2 id="saved-plans-heading" className="title-lg mt-3">
+                  Saved trip plans
+                </h2>
+              </div>
+              <Link href="/plan" className="btn-outline">
+                Build a new plan
+              </Link>
+            </div>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-ink-soft">
+              Plans you save from the trip planner appear here. They stay in
+              this browser and are not shared across devices.
+            </p>
+
+            {!plansLoaded ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="mt-10 flex items-center justify-center gap-3 rounded-[2rem] border border-[#ebe8e1] bg-white px-6 py-12 text-sm text-ink-muted"
+              >
+                <Spinner className="h-5 w-5 text-ink" />
+                Loading your saved plans…
+              </div>
+            ) : plans.length === 0 ? (
+              <div className="mt-10 rounded-[2rem] bg-[#f7f6f2] px-6 py-14 text-center">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white text-ink shadow-sm">
+                  <BookmarkIcon className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-2xl font-semibold tracking-[-0.03em]">
+                  No saved plans yet
+                </h3>
+                <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-ink-muted">
+                  Build a day-by-day itinerary with the trip planner, then use
+                  “Save plan” to keep it here.
+                </p>
+                <Link href="/plan" className="btn-dark mt-6">
+                  Open the trip planner
+                </Link>
+              </div>
+            ) : (
+              <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {plans.map((plan) => {
+                  const created = savedOn(plan.createdAt);
+
+                  return (
+                    <li
+                      key={plan.id}
+                      className="flex flex-col rounded-2xl border border-[#ebe8e1] bg-white p-5"
+                    >
+                      <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                        {created ? `Saved ${created}` : 'Saved plan'}
+                      </p>
+                      <h3 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-ink">
+                        {plan.name}
+                      </h3>
+                      <p className="mt-2 flex-1 text-sm leading-6 text-ink-muted">
+                        {planDetails(plan.form)}
+                      </p>
+                      <div className="mt-5 flex flex-wrap items-center gap-3">
+                        <Link
+                          href={{ pathname: '/plan', query: buildPlanQuery(plan.form) }}
+                          className="btn-dark btn-sm"
+                        >
+                          Open plan
+                          <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => remove(plan.id)}
+                          aria-label={`Remove ${plan.name} from saved plans`}
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+                        >
+                          <TrashIcon className="h-4 w-4" aria-hidden="true" />
+                          Remove
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
         </div>
       </div>
     </Layout>
