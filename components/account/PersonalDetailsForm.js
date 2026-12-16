@@ -125,7 +125,7 @@ export default function PersonalDetailsForm({ profile, onUpdated }) {
       </p>
 
       <div className="mt-6">
-        <button type="submit" className="btn-dark" disabled={saving}>
+        <button type="submit" className="btn-dark" disabled={saving} aria-busy={saving}>
           {saving ? 'Saving…' : 'Save personal details'}
         </button>
       </div>

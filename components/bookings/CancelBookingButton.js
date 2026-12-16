@@ -88,6 +88,7 @@ export default function CancelBookingButton({
           onClick={handleCancel}
           className="btn-dark btn-sm bg-[#8f2d1e] hover:bg-[#7a2619]"
           disabled={saving}
+          aria-busy={saving}
         >
           {saving ? 'Cancelling…' : 'Confirm cancellation'}
         </button>

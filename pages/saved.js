@@ -5,9 +5,10 @@ import Seo from '../components/common/Seo';
 import { useSaved } from '../hooks/useSaved';
 import { savedTypeLabel } from '../lib/saved';
 import { HeartIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import Spinner from '../components/common/Spinner';
 
 export default function Saved() {
-  const { saved, toggle } = useSaved();
+  const { saved, toggle, loaded } = useSaved();
 
   return (
     <Layout>
@@ -33,7 +34,16 @@ export default function Saved() {
             tab, but they are not shared across devices.
           </p>
 
-          {saved.length === 0 ? (
+          {!loaded ? (
+            <div
+              role="status"
+              aria-live="polite"
+              className="mt-12 flex items-center justify-center gap-3 rounded-[2rem] border border-[#ebe8e1] bg-white px-6 py-16 text-sm text-ink-muted"
+            >
+              <Spinner className="h-5 w-5 text-ink" />
+              Loading your wishlist…
+            </div>
+          ) : saved.length === 0 ? (
             <div className="mt-12 rounded-[2rem] bg-[#f7f6f2] px-6 py-20 text-center">
               <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white text-ink shadow-sm">
                 <HeartIcon className="h-6 w-6" aria-hidden="true" />

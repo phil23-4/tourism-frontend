@@ -73,6 +73,7 @@ export default function Navbar({ isTransparent = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const router = useRouter();
   const { user, isAuthenticated, signOut } = useAuth();
 
@@ -121,9 +122,17 @@ export default function Navbar({ isTransparent = false }) {
   const wishlistActive = isActive('/saved');
 
   const handleSignOut = async () => {
-    await signOut();
-    setMenuOpen(false);
-    router.push('/');
+    if (signingOut) return;
+
+    setSigningOut(true);
+
+    try {
+      await signOut();
+      setMenuOpen(false);
+      await router.push('/');
+    } finally {
+      setSigningOut(false);
+    }
   };
 
   return (
@@ -277,11 +286,13 @@ export default function Navbar({ isTransparent = false }) {
                       <button
                         type="button"
                         onClick={handleSignOut}
+                        disabled={signingOut}
+                        aria-busy={signingOut}
                         className={`block w-full rounded-xl px-3 py-2 text-left text-sm ${
                           active ? 'bg-[#f5f3ee]' : ''
                         }`}
                       >
-                        Sign out
+                        {signingOut ? 'Signing out…' : 'Sign out'}
                       </button>
                     )}
                   </MenuItem>
@@ -384,8 +395,14 @@ export default function Navbar({ isTransparent = false }) {
                     >
                       My bookings
                     </Link>
-                    <button type="button" onClick={handleSignOut} className="btn-outline">
-                      Sign out
+                    <button
+                      type="button"
+                      onClick={handleSignOut}
+                      className="btn-outline"
+                      disabled={signingOut}
+                      aria-busy={signingOut}
+                    >
+                      {signingOut ? 'Signing out…' : 'Sign out'}
                     </button>
                   </>
                 ) : (

@@ -3,6 +3,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Dialog, Combobox, Transition } from '@headlessui/react';
 import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import Spinner from './Spinner';
 
 const EMPTY_RESULTS = { attractions: [], tours: [], destinations: [] };
 
@@ -171,7 +172,10 @@ export default function SearchDialog({ open, onClose }) {
                   </button>
                 </div>
 
-                <div className="max-h-[60vh] overflow-y-auto p-2">
+                <div
+                  className="max-h-[60vh] overflow-y-auto p-2"
+                  aria-busy={loading}
+                >
                   {query.trim().length < 2 ? (
                     <div className="p-3">
                       <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-ink-muted">
@@ -195,7 +199,12 @@ export default function SearchDialog({ open, onClose }) {
                       </ul>
                     </div>
                   ) : loading ? (
-                    <p className="px-3 py-8 text-center text-sm text-ink-muted">
+                    <p
+                      role="status"
+                      aria-live="polite"
+                      className="flex items-center justify-center gap-2 px-3 py-8 text-center text-sm text-ink-muted"
+                    >
+                      <Spinner />
                       Searching…
                     </p>
                   ) : !hasResults ? (

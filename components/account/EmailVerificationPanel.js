@@ -50,6 +50,7 @@ export default function EmailVerificationPanel({ user }) {
         onClick={handleResend}
         className="btn-outline btn-sm mt-4"
         disabled={sending}
+        aria-busy={sending}
       >
         {sending ? 'Sending…' : 'Resend verification email'}
       </button>

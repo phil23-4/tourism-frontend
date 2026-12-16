@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import ImageLightbox from './ImageLightbox';
+import { collectImageUrls } from '../../lib/images';
 
 export default function PhotoGrid({ images = [], title = 'Photo gallery' }) {
   const [lightboxIndex, setLightboxIndex] = useState(null);
-  const urls = images.map((image) => image.url).filter(Boolean);
+  const urls = collectImageUrls(images);
 
   if (!urls.length) return null;
 

@@ -5,6 +5,7 @@ import Reviews from './Review';
 import ReviewForm from './ReviewForm';
 import { useAuth } from '../../../hooks/useAuth';
 import { clientRequest } from '../../../lib/client-request';
+import Spinner from '../../common/Spinner';
 import {
   canAuthorReviews,
   canManageReviews,
@@ -221,8 +222,10 @@ export default function ReviewsSection({
           {ready && user && contextStatus === 'loading' ? (
             <p
               role="status"
-              className="mb-8 rounded-2xl border border-[#ebe8e1] bg-[#fbfaf8] px-5 py-4 text-sm text-ink-muted"
+              aria-live="polite"
+              className="mb-8 flex items-center gap-2 rounded-2xl border border-[#ebe8e1] bg-[#fbfaf8] px-5 py-4 text-sm text-ink-muted"
             >
+              <Spinner />
               Checking your review options…
             </p>
           ) : null}

@@ -4,6 +4,7 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import AuthShell from '../components/auth/AuthShell';
 import { clientRequest } from '../lib/client-request';
+import Spinner from '../components/common/Spinner';
 
 function firstQuery(value) {
   return Array.isArray(value) ? value[0] : value;
@@ -97,6 +98,7 @@ function RequestForm() {
             type="submit"
             className="btn-dark w-full"
             disabled={status === 'sending'}
+            aria-busy={status === 'sending'}
           >
             {status === 'sending' ? 'Sending…' : 'Send restoration link'}
           </button>
@@ -142,7 +144,12 @@ function ConfirmRestore({ token }) {
   return (
     <AuthShell title="Confirm account restoration">
       {status === 'confirming' || status === 'idle' ? (
-        <p role="status" className="text-sm text-ink-muted">
+        <p
+          role="status"
+          aria-live="polite"
+          className="flex items-center gap-2 text-sm text-ink-muted"
+        >
+          <Spinner />
           Confirming your restoration request…
         </p>
       ) : null}
@@ -192,7 +199,12 @@ export default function RestoreAccount() {
           <meta name="robots" content="noindex, nofollow" />
         </Head>
         <AuthShell title="Restore your account">
-          <p role="status" className="text-sm text-ink-muted">
+          <p
+            role="status"
+            aria-live="polite"
+            className="flex items-center gap-2 text-sm text-ink-muted"
+          >
+            <Spinner />
             Loading…
           </p>
         </AuthShell>

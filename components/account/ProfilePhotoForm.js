@@ -130,6 +130,7 @@ export default function ProfilePhotoForm({ profile, name, onUpdated }) {
           type="submit"
           className="btn-dark self-end"
           disabled={saving || !file}
+          aria-busy={saving}
         >
           {saving ? 'Uploading…' : 'Upload photo'}
         </button>

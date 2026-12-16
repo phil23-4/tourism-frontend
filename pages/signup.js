@@ -157,7 +157,7 @@ export default function Signup() {
                 </p>
               </div>
 
-              <button type="submit" className="btn-dark w-full" disabled={loading}>
+              <button type="submit" className="btn-dark w-full" disabled={loading} aria-busy={loading}>
                 {loading ? 'Creating account…' : 'Create account'}
               </button>
             </form>

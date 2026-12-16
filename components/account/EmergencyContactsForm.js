@@ -219,7 +219,7 @@ export default function EmergencyContactsForm({ profile, onUpdated }) {
       </p>
 
       <div className="mt-6">
-        <button type="submit" className="btn-dark" disabled={saving}>
+        <button type="submit" className="btn-dark" disabled={saving} aria-busy={saving}>
           {saving ? 'Saving…' : 'Save emergency contacts'}
         </button>
       </div>

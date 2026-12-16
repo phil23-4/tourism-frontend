@@ -167,6 +167,7 @@ export default function BookingInquiryForm({ tour }) {
           type="submit"
           disabled={status === 'loading'}
           className="btn-accent w-full"
+          aria-busy={status === 'loading'}
         >
           {status === 'loading' ? 'Sending inquiry…' : 'Check Tour Availability'}
         </button>

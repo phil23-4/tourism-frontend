@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import PhotoGrid from '../common/PhotoGrid';
 import dynamic from 'next/dynamic';
 import TourGuidesInfo from './TourGuidesInfo';
+import { collectImageUrls } from '../../lib/images';
 
 const TourMapSection = dynamic(() => import('./TourMapSection'), {
   ssr: false,
@@ -30,9 +31,7 @@ export default function TourDetails({ tour }) {
     ];
   }, [tour.locations]);
 
-  const mediaImages = [tour.mainImage, ...(tour.images || [])].filter(
-    (image) => image?.url
-  );
+  const mediaImages = collectImageUrls(tour.mainImage, tour.images);
 
   return (
     <div className="space-y-14">

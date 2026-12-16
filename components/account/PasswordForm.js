@@ -139,7 +139,7 @@ export default function PasswordForm() {
       </p>
 
       <div className="mt-6">
-        <button type="submit" className="btn-dark" disabled={saving}>
+        <button type="submit" className="btn-dark" disabled={saving} aria-busy={saving}>
           {saving ? 'Updating…' : 'Update password'}
         </button>
       </div>

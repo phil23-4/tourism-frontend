@@ -66,6 +66,7 @@ export default function Profile({ initialUser }) {
   const [status, setStatus] = useState('loading');
   const [loadError, setLoadError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
+  const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -113,8 +114,16 @@ export default function Profile({ initialUser }) {
   }, []);
 
   const handleSignOut = async () => {
-    await signOut();
-    router.push('/');
+    if (signingOut) return;
+
+    setSigningOut(true);
+
+    try {
+      await signOut();
+      await router.push('/');
+    } catch {
+      setSigningOut(false);
+    }
   };
 
   const personal = profile?.personal_info || {};
@@ -186,8 +195,10 @@ export default function Profile({ initialUser }) {
                   type="button"
                   onClick={handleSignOut}
                   className="btn-outline w-full"
+                  disabled={signingOut}
+                  aria-busy={signingOut}
                 >
-                  Sign out
+                  {signingOut ? 'Signing out…' : 'Sign out'}
                 </button>
               </div>
             </section>

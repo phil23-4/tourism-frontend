@@ -131,7 +131,7 @@ export default function Login() {
             />
           </div>
 
-          <button type="submit" className="btn-dark w-full" disabled={loading}>
+          <button type="submit" className="btn-dark w-full" disabled={loading} aria-busy={loading}>
             {loading ? 'Signing in…' : 'Sign in'}
           </button>
         </form>

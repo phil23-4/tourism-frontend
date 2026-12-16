@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
 import '../styles/global.css';
 import ErrorBoundary from '../components/common/ErrorBoundary';
+import RouteProgress from '../components/common/RouteProgress';
 import { captureException, reportWebVitals as reportVitals } from '../lib/monitoring';
 
 export function reportWebVitals(metric) {
@@ -41,6 +42,7 @@ function MyApp({ Component, pageProps }) {
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
         <Component {...pageProps} />
+        <RouteProgress />
       </MotionConfig>
     </ErrorBoundary>
   );

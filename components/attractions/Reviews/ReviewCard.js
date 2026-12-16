@@ -146,6 +146,7 @@ export default function ReviewCard({
                   onClick={handleDelete}
                   className="text-sm font-semibold text-[#8f2d1e] underline-offset-4 hover:underline disabled:opacity-60"
                   disabled={deleting}
+                  aria-busy={deleting}
                 >
                   {deleting ? 'Deleting…' : 'Yes, delete review'}
                 </button>
