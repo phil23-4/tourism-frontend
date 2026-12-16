@@ -190,6 +190,18 @@ and remaining API/operations prerequisites.
 All three reject non-POST and cross-origin requests, enforce a per-IP rate limit
 and silently drop honeypot submissions.
 
+## Trip planner
+
+`/plan` builds a deterministic, day-by-day itinerary from the public catalogue —
+there is no LLM or external planning service involved. `lib/planner.js` scores
+destinations, attractions and tours against the visitor's interests, pace and
+optional budget, then assigns them to days (multi-day tours occupy consecutive
+days). Every recommendation links to a real attraction or tour page, and the
+chosen options are encoded in the URL so a plan can be shared or refreshed.
+
+The engine is covered by `test/unit/planner.test.mjs`, including a check that
+plans generated from `content/snapshot.json` contain no dead links.
+
 ## Content snapshot and build resilience
 
 `content/snapshot.json` holds the last known-good destinations, categories,

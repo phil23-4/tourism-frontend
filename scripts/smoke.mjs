@@ -25,6 +25,7 @@ const ROUTES = [
   { path: '/verify-email', statuses: [200] },
   { path: '/restore-account', statuses: [200] },
   { path: '/contact', statuses: [200] },
+  { path: '/plan', statuses: [200] },
   { path: '/terms', statuses: [200] },
   { path: '/privacy', statuses: [200] },
   { path: '/cookies', statuses: [200] },

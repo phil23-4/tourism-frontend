@@ -36,6 +36,7 @@ const STATIC_ROUTES = [
   '/privacy',
   '/cookies',
   '/getting-here',
+  '/plan',
   '/visa-information',
   '/practical-information',
   '/weather',

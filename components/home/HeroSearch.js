@@ -137,7 +137,7 @@ export default function HeroSearch({ destinations = [] }) {
     event.preventDefault();
 
     if (experience === 'plan') {
-      router.push('/getting-here');
+      router.push('/plan');
       return;
     }
 
