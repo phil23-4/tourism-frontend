@@ -15,6 +15,7 @@ const columns = [
   {
     title: 'Plan your trip',
     links: [
+      { name: 'Trip planner', href: '/plan' },
       { name: 'Getting here', href: '/getting-here' },
       { name: 'Visa information', href: '/visa-information' },
       { name: 'Practical information', href: '/practical-information' },

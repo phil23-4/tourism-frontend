@@ -30,7 +30,7 @@ export default function HeroHeader() {
               </span>
               <ArrowRightIcon className="w-5 h-5 transform rotate-[-45deg] transition-transform duration-300 group-hover:rotate-0 group-hover:translate-x-1" />
             </Link>
-          <Link href="/contact" className="group px-8 py-4 border-2 border-yellow-300 text-yellow-300 rounded-lg font-medium hover:bg-yellow-200 hover:border-yellow-200 hover:text-black transition-all duration-300 flex items-center gap-2 overflow-hidden">
+          <Link href="/plan" className="group px-8 py-4 border-2 border-yellow-300 text-yellow-300 rounded-lg font-medium hover:bg-yellow-200 hover:border-yellow-200 hover:text-black transition-all duration-300 flex items-center gap-2 overflow-hidden">
               <span className="transform transition-transform duration-300 group-hover:translate-x-1">
                 Plan Your Trip
               </span>

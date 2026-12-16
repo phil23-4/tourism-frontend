@@ -55,11 +55,11 @@ export default function ComingSoon({ title, description }) {
                 aspect="aspect-[4/3]"
               />
               <PlaceCard
-                href="/getting-here"
+                href="/plan"
                 image="/images/plan/terminal.jpg"
                 title="Plan your trip"
                 badge="Practical"
-                meta="Getting here, visas, seasons and the details in between."
+                meta="Build a day-by-day plan, then check getting here, visas and seasons."
                 aspect="aspect-[4/3]"
               />
             </div>

@@ -143,7 +143,7 @@ export default function Home({ destinations = [], featuredTours = [] }) {
                 <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/contact"
+                href="/plan"
                 className="btn border border-white/35 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"
               >
                 Plan your trip

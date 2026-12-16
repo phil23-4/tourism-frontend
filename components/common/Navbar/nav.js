@@ -21,7 +21,7 @@ const navLinks = [
   { name: 'Attractions', href: '/attractions' },
   { name: 'Tours', href: '/tours' },
   { name: 'Meet in Zim', href: '/meet-in-zim' },
-  { name: 'Plan', href: '/getting-here' },
+  { name: 'Plan', href: '/plan' },
   { name: 'Invest', href: '/why-invest' },
   { name: 'About', href: '/about' },
 ];
@@ -39,6 +39,7 @@ const menuColumns = [
   {
     title: 'Plan your trip',
     links: [
+      { name: 'Trip planner', href: '/plan' },
       { name: 'Getting here', href: '/getting-here' },
       { name: 'Visa information', href: '/visa-information' },
       { name: 'Practical information', href: '/practical-information' },
@@ -311,7 +312,7 @@ export default function Navbar({ isTransparent = false }) {
               </Link>
             )}
 
-            <Link href="/contact" className="btn-dark btn-sm hidden lg:inline-flex">
+            <Link href="/plan" className="btn-dark btn-sm hidden lg:inline-flex">
               Plan a trip
             </Link>
 
@@ -372,7 +373,7 @@ export default function Navbar({ isTransparent = false }) {
 
               <div className="mt-10 flex flex-wrap gap-3">
                 <Link
-                  href="/contact"
+                  href="/plan"
                   onClick={() => setMenuOpen(false)}
                   className="btn-dark"
                 >
