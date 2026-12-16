@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion';
 import '../styles/global.css';
 import ErrorBoundary from '../components/common/ErrorBoundary';
 import RouteProgress from '../components/common/RouteProgress';
+import ChannelTalkProvider from '../components/common/ChannelTalkProvider';
 import { captureException, reportWebVitals as reportVitals } from '../lib/monitoring';
 
 export function reportWebVitals(metric) {
@@ -43,6 +44,7 @@ function MyApp({ Component, pageProps }) {
       <MotionConfig reducedMotion="user">
         <Component {...pageProps} />
         <RouteProgress />
+        <ChannelTalkProvider />
       </MotionConfig>
     </ErrorBoundary>
   );

@@ -25,8 +25,9 @@ export default function Cookies() {
               appears on a page.
             </p>
             <p>
-              This site keeps no personal data in local or session storage;
-              everything is in the cookies below.
+              We keep your cookie choice in local storage. If live chat is
+              enabled, the chat widget may also use cookies and local storage as
+              described below.
             </p>
           </section>
 
@@ -76,6 +77,24 @@ export default function Cookies() {
               and carry the <code>Secure</code> attribute when the site runs in
               production.
             </p>
+            <p>
+              When live chat is enabled, the Channel Talk widget (provided by
+              Channel.io) may set its own cookies or local-storage entries to
+              identify the browser and keep a conversation between pages and
+              visits. These are functional chat storage, not advertising. When
+              you are signed in, the chat is linked to your account and your
+              display name and email address are shared with Channel. Channel
+              processes this data under its own{' '}
+              <a
+                href="https://channel.io/us/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-ink underline underline-offset-4"
+              >
+                privacy policy
+              </a>
+              .
+            </p>
           </section>
 
           <section>
@@ -103,10 +122,11 @@ export default function Cookies() {
           <section>
             <h2>5. Third-party content</h2>
             <p>
-              Pages load Mapbox maps, Cloudinary images and video, and are hosted
-              by Vercel. Those providers receive your IP address and basic request
-              data; we do not control any cookies they set, and their own policies
-              apply.
+              Pages load Mapbox maps, Cloudinary images and video, the Channel
+              Talk chat widget when chat is enabled, and are hosted by Vercel.
+              Those providers may set cookies and receive your IP address and
+              basic request data; we do not control any cookies they set, and
+              their own policies apply.
             </p>
           </section>
 

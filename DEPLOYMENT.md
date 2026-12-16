@@ -17,6 +17,8 @@ Set these in **Vercel → Project → Settings → Environment Variables** for t
 | `NEXT_PUBLIC_API_URL` | yes | `https://api-tourism.onrender.com` | API **origin only** — no `/v1` |
 | `NEXT_PUBLIC_SITE_URL` | yes | `https://visit-zimbabwe.com` | Final domain; drives canonicals, sitemap and OG |
 | `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN` | yes | `pk.…` | Restrict it by URL in the Mapbox dashboard |
+| `NEXT_PUBLIC_CHANNEL_PLUGIN_KEY` | yes | | Public Channel Talk plugin key for the live-chat widget |
+| `CHANNEL_SECRET_KEY` | yes | | Server-only member-hash secret; never expose to the browser |
 | `SMTP_HOST` | yes | `smtp.postmarkapp.com` | Transactional email provider |
 | `SMTP_PORT` | yes | `465` | 465 = implicit TLS, 587 = STARTTLS |
 | `SMTP_USER` | yes | | |

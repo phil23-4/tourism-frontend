@@ -87,7 +87,9 @@ export default function Privacy() {
               <code>jwt</code>, <code>refresh</code> and <code>user</code>) that
               keep you signed in. We set no advertising or cross-site tracking
               cookies; the <Link href="/cookies">Cookie Policy</Link> gives each
-              one&apos;s purpose and duration.
+              one&apos;s purpose and duration. If live chat is enabled, the
+              Channel Talk widget may also use cookies or local storage to keep
+              your conversation between pages.
             </p>
           </section>
 
@@ -99,6 +101,12 @@ export default function Privacy() {
               <li>our email provider, which sends enquiry and booking messages by SMTP;</li>
               <li>Mapbox, which serves the interactive maps;</li>
               <li>Cloudinary, which delivers images and video;</li>
+              <li>
+                Channel Talk (Channel.io), which provides the live-chat widget and
+                handles the conversations you start; it receives your chat
+                messages and, when you are signed in, your member id, display
+                name and email address;
+              </li>
               <li>Vercel, which hosts the site and keeps request logs.</li>
             </ul>
             <p>Each gets only what it needs; we do not sell data or share it for ads.</p>
