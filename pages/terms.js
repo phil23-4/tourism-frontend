@@ -6,11 +6,21 @@ export default function Terms() {
     <LegalPage
       title="Terms & Conditions"
       description="The rules for using Visit Zimbabwe: tourism information, enquiries and reservations, accounts, acceptable use, liability and governing law."
+      sections={[
+        { id: 'acceptance', label: '1. Acceptance and about us' },
+        { id: 'service', label: '2. What this service is, and what it is not' },
+        { id: 'accounts', label: '3. Accounts' },
+        { id: 'acceptable-use', label: '4. Acceptable use' },
+        { id: 'enquiries', label: '5. Enquiries, reservations and payments' },
+        { id: 'content', label: '6. Content and intellectual property' },
+        { id: 'disclaimers', label: '7. Information, links and disclaimers' },
+        { id: 'changes', label: '8. Changes, governing law and contact' },
+      ]}
     >
 
         <div className="space-y-10">
           <section>
-            <h2>1. Acceptance and about us</h2>
+            <h2 id="acceptance">1. Acceptance and about us</h2>
             <p>
               By using the site you accept these terms; if you do not, please
               stop using it. We run this informational tourism website for
@@ -23,7 +33,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2>2. What this service is, and what it is not</h2>
+            <h2 id="service">2. What this service is, and what it is not</h2>
             <p>
               We publish information about Zimbabwean destinations, attractions,
               tours, events and travel practicalities, with maps and guides. We
@@ -54,7 +64,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2>3. Accounts</h2>
+            <h2 id="accounts">3. Accounts</h2>
             <p>
               An account needs a username, an email address and a password; our
               API stores the password only as a hash. Signing in sets the cookies
@@ -76,7 +86,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2>4. Acceptable use</h2>
+            <h2 id="acceptable-use">4. Acceptable use</h2>
             <p>Use the site for lawful, personal travel research. Do not:</p>
             <ul>
               <li>break Zimbabwean law or plan anything harmful;</li>
@@ -91,7 +101,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2>5. Enquiries, reservations and payments</h2>
+            <h2 id="enquiries">5. Enquiries, reservations and payments</h2>
             <p>
               The forms and booking flow email our team through a transactional
               email provider. Sending an email enquiry does not create a
@@ -111,7 +121,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2>6. Content and intellectual property</h2>
+            <h2 id="content">6. Content and intellectual property</h2>
             <p>
               The text, photographs, maps, layout and logos here are ours or used
               under licence. You may print pages for personal, non-commercial trip
@@ -123,7 +133,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2>7. Information, links and disclaimers</h2>
+            <h2 id="disclaimers">7. Information, links and disclaimers</h2>
             <p>
               Listings change quickly and some come from suppliers, so confirm
               essentials before you pay. Maps, coordinates and distances are
@@ -152,7 +162,7 @@ export default function Terms() {
           </section>
 
           <section>
-            <h2>8. Changes, governing law and contact</h2>
+            <h2 id="changes">8. Changes, governing law and contact</h2>
             <p>
               We may update these terms; the new version will be posted here with
               a new date, and continuing to use the site means you accept it.

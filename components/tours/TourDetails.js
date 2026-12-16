@@ -35,7 +35,11 @@ export default function TourDetails({ tour }) {
 
   return (
     <div className="space-y-14">
-      <section aria-labelledby="tour-about-heading">
+      <section
+        id="overview"
+        aria-labelledby="tour-about-heading"
+        className="scroll-mt-36"
+      >
         <h2 id="tour-about-heading" className="text-2xl font-semibold tracking-[-0.03em]">
           About this experience
         </h2>
@@ -50,7 +54,11 @@ export default function TourDetails({ tour }) {
       </section>
 
       {(tour.locations || []).length > 0 && (
-        <section aria-labelledby="itinerary-heading" className="border-t border-[#ebe8e1] pt-12">
+        <section
+          id="itinerary"
+          aria-labelledby="itinerary-heading"
+          className="scroll-mt-36 border-t border-[#ebe8e1] pt-12"
+        >
           <p className="eyebrow">Day by day</p>
           <h2 id="itinerary-heading" className="mt-3 text-2xl font-semibold tracking-[-0.03em]">
             What you&apos;ll do
@@ -72,7 +80,11 @@ export default function TourDetails({ tour }) {
         </section>
       )}
 
-      <section aria-labelledby="guides-heading" className="border-t border-[#ebe8e1] pt-12">
+      <section
+        id="guides"
+        aria-labelledby="guides-heading"
+        className="scroll-mt-36 border-t border-[#ebe8e1] pt-12"
+      >
         <p className="eyebrow">Your guide</p>
         <h2 id="guides-heading" className="mt-3 text-2xl font-semibold tracking-[-0.03em]">
           Who you&apos;ll travel with
@@ -90,7 +102,11 @@ export default function TourDetails({ tour }) {
         )}
       </section>
 
-      <section aria-labelledby="meeting-heading" className="border-t border-[#ebe8e1] pt-12">
+      <section
+        id="meeting"
+        aria-labelledby="meeting-heading"
+        className="scroll-mt-36 border-t border-[#ebe8e1] pt-12"
+      >
         <p className="eyebrow">Logistics</p>
         <h2 id="meeting-heading" className="mt-3 text-2xl font-semibold tracking-[-0.03em]">
           Where we&apos;ll meet

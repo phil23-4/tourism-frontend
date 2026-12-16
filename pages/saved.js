@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import Layout from '../components/common/Layout/layout';
 import Seo from '../components/common/Seo';
+import AccountNav from '../components/account/AccountNav';
 import { useSaved } from '../hooks/useSaved';
 import { useSavedPlans } from '../hooks/useSavedPlans';
 import { savedTypeLabel } from '../lib/saved';
@@ -58,6 +59,8 @@ export default function Saved() {
       />
 
       <div className="pt-[72px]">
+        <AccountNav />
+
         <div className="wrap py-14 lg:py-20">
           <p className="eyebrow">Saved for later</p>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">

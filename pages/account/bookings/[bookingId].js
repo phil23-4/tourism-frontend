@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Layout from '../../../components/common/Layout/layout';
 import Seo from '../../../components/common/Seo';
+import AccountNav from '../../../components/account/AccountNav';
 import BookingDetail from '../../../components/bookings/BookingDetail';
 import { isObjectId } from '../../../lib/ids';
 import { readSession } from '../../../lib/session';
@@ -56,6 +57,8 @@ export default function BookingDetailsPage({ bookingId }) {
             </div>
           </div>
         </header>
+
+        <AccountNav />
 
         <div className="wrap max-w-4xl py-10 lg:py-14">
           <BookingDetail bookingId={bookingId} />

@@ -6,6 +6,16 @@ export default function Cookies() {
     <LegalPage
       title="Cookie Policy"
       description="The three first-party cookies Visit Zimbabwe uses to keep you signed in, how long they last, and how to manage or delete them."
+      sections={[
+        { id: 'what-cookies-are', label: '1. What cookies are' },
+        { id: 'cookies-we-set', label: '2. Cookies we set' },
+        { id: 'strictly-necessary', label: '3. Why they are strictly necessary' },
+        { id: 'no-tracking', label: '4. No advertising or tracking cookies' },
+        { id: 'third-party', label: '5. Third-party content' },
+        { id: 'manage-cookies', label: '6. How to manage or delete cookies' },
+        { id: 'changes', label: '7. Changes' },
+        { id: 'contact', label: '8. Contact' },
+      ]}
     >
 
         <div className="space-y-10">
@@ -16,7 +26,7 @@ export default function Cookies() {
           </p>
 
           <section>
-            <h2>1. What cookies are</h2>
+            <h2 id="what-cookies-are">1. What cookies are</h2>
             <p>
               A cookie is a small text file that a website asks your browser to
               store and sends back on later requests, so the site can remember
@@ -32,7 +42,7 @@ export default function Cookies() {
           </section>
 
           <section>
-            <h2>2. Cookies we set</h2>
+            <h2 id="cookies-we-set">2. Cookies we set</h2>
             <p>
               These three first-party cookies are set only when you sign in, and
               removed when you sign out.
@@ -98,7 +108,7 @@ export default function Cookies() {
           </section>
 
           <section>
-            <h2>3. Why they are strictly necessary</h2>
+            <h2 id="strictly-necessary">3. Why they are strictly necessary</h2>
             <p>
               The site cannot keep you signed in without these cookies. They do
               not track you across other websites, build a profile or feed
@@ -109,7 +119,7 @@ export default function Cookies() {
           </section>
 
           <section>
-            <h2>4. No advertising or tracking cookies</h2>
+            <h2 id="no-tracking">4. No advertising or tracking cookies</h2>
             <p>
               We set no advertising, social media or cross-site tracking cookies
               and run no advertising pixels. Optional analytics and error
@@ -120,7 +130,7 @@ export default function Cookies() {
           </section>
 
           <section>
-            <h2>5. Third-party content</h2>
+            <h2 id="third-party">5. Third-party content</h2>
             <p>
               Pages load Mapbox maps, Cloudinary images and video, the Channel
               Talk chat widget when chat is enabled, and are hosted by Vercel.
@@ -131,7 +141,7 @@ export default function Cookies() {
           </section>
 
           <section>
-            <h2>6. How to manage or delete cookies</h2>
+            <h2 id="manage-cookies">6. How to manage or delete cookies</h2>
             <p>
               You can view, block and delete cookies in your browser settings;
               menu names vary, but look under:
@@ -150,7 +160,7 @@ export default function Cookies() {
           </section>
 
           <section>
-            <h2>7. Changes</h2>
+            <h2 id="changes">7. Changes</h2>
             <p>
               If we add cookies or change how these are used, we will update this
               page and the date above so that the table matches what the site sets.
@@ -158,7 +168,7 @@ export default function Cookies() {
           </section>
 
           <section>
-            <h2>8. Contact</h2>
+            <h2 id="contact">8. Contact</h2>
             <p>
               Questions about cookies can be sent to{' '}
               <a href="mailto:info@zimbabwetourism.net">info@zimbabwetourism.net</a>.
