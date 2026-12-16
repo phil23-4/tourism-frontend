@@ -7,7 +7,6 @@ import {
   bookingMatchesTarget,
   canAuthorReviews,
   canManageReviews,
-  canModerateReviews,
   findReviewByAuthor,
   isCompletedActivity,
   reviewAuthorId,
@@ -147,14 +146,12 @@ test('assessReviewEligibility distinguishes booking states and activity completi
   );
 });
 
-test('review roles and display summaries stay consistent with the API matrix', () => {
+test('client review role helpers keep management traveller-focused', () => {
   assert.equal(canAuthorReviews('user'), true);
   assert.equal(canAuthorReviews('guide'), true);
   assert.equal(canAuthorReviews('admin'), false);
   assert.equal(canManageReviews('guide'), false);
-  assert.equal(canManageReviews('admin'), true);
-  assert.equal(canModerateReviews('admin'), true);
-  assert.equal(canModerateReviews('user'), false);
+  assert.equal(canManageReviews('admin'), false);
   assert.match(reviewEligibilityMessage('BOOKING_REQUIRED', 'tour'), /completed booking/);
 });
 

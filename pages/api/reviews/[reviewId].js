@@ -6,6 +6,7 @@ import {
 } from '../../../lib/review-server.js';
 import {
   isObjectId,
+  reviewAuthorId,
   reviewTargetId,
   reviewTargetType,
   validateReviewUpdate,
@@ -72,7 +73,7 @@ export default async function handler(req, res) {
     }
 
     // Fetch first so we know which target to refresh after a successful
-    // deletion. The API enforces author/admin ownership on the DELETE itself.
+    // deletion. The public client only deletes the traveller's own review.
     const existing = await session.request(`/v1/reviews/${reviewId}`);
 
     if (!existing.ok) {
@@ -80,6 +81,14 @@ export default async function handler(req, res) {
     }
 
     const existingReview = existing.data?.review || null;
+
+    if (!existingReview || reviewAuthorId(existingReview) !== actor.id) {
+      return res.status(403).json({
+        ok: false,
+        message: 'You can only delete your own reviews.',
+      });
+    }
+
     const targetType = reviewTargetType(existingReview);
     const targetId = reviewTargetId(existingReview);
 

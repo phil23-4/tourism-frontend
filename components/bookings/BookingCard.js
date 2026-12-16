@@ -10,21 +10,7 @@ import {
 } from '../../lib/bookings';
 import { formatMinorAmount } from '../../lib/money';
 
-function travelerName(user) {
-  if (!user || typeof user !== 'object') return '';
-  return user.username || user.email || user.id || '';
-}
-
-function travelerEmail(user) {
-  if (!user || typeof user !== 'object') return '';
-  return user.email || '';
-}
-
-export default function BookingCard({
-  booking,
-  showTraveler = false,
-  children,
-}) {
+export default function BookingCard({ booking, children }) {
   const tour = getBookingTour(booking);
   const tourName = tour?.name || 'Tour booking';
   const departure = formatBookingDate(booking?.departureDate);
@@ -33,9 +19,6 @@ export default function BookingCard({
     booking?.totalPriceMinor,
     booking?.currency || 'USD'
   );
-  const traveler = travelerName(booking?.user);
-  const email = travelerEmail(booking?.user);
-
   return (
     <article className="rounded-3xl border border-[#ebe8e1] bg-white p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -59,16 +42,6 @@ export default function BookingCard({
           <BookingPaymentBadge status={booking?.paymentStatus} />
         </div>
       </div>
-
-      {showTraveler && traveler ? (
-        <p className="mt-3 text-sm text-ink-soft">
-          Traveller:{' '}
-          <span className="font-medium text-ink">{traveler}</span>
-          {email && email !== traveler ? (
-            <span className="text-ink-muted"> ({email})</span>
-          ) : null}
-        </p>
-      ) : null}
 
       <dl className="mt-5 grid gap-4 border-t border-[#f0ede7] pt-5 text-sm sm:grid-cols-3">
         <div>

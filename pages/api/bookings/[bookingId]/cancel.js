@@ -1,5 +1,6 @@
 import {
   cancelBooking,
+  resolveBookingActor,
   sendBookingError,
 } from '../../../../lib/booking-server.js';
 import { validateCancellationReason } from '../../../../lib/bookings.js';
@@ -26,10 +27,12 @@ export default async function handler(req, res) {
   const session = createServerSession(req, res);
 
   try {
+    const actor = await resolveBookingActor(session);
     const booking = await cancelBooking(
       session,
       firstQuery(req.query.bookingId),
-      reason.value
+      reason.value,
+      actor
     );
     return res.status(200).json({ ok: true, booking });
   } catch (error) {

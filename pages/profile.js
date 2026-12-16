@@ -37,15 +37,9 @@ const SECTIONS = [
     id: 'reviews',
     label: 'My reviews',
     href: '/account/reviews',
-    roles: ['user', 'admin'],
+    roles: ['user'],
   },
   { id: 'notifications', label: 'Notifications', href: '/account/notifications' },
-  {
-    id: 'admin-bookings',
-    label: 'Booking admin',
-    href: '/admin/bookings',
-    roles: ['admin'],
-  },
   { id: 'access', label: 'Account access' },
 ];
 

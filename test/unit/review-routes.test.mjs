@@ -143,7 +143,6 @@ test('eligibility returns fresh reviews and the completed-booking decision', asy
   assert.equal(res.body.reviews.length, 1);
   assert.equal(res.body.canAuthor, true);
   assert.equal(res.body.canManage, true);
-  assert.equal(res.body.canModerate, false);
   assert.equal(res.body.existingReview, null);
   assert.equal(calls.length, 2);
   assert.ok(
@@ -400,6 +399,36 @@ test('deleting a review looks up its target, deletes it and returns remaining re
     res.body.context.reviews.map((review) => review.id),
     ['review-other']
   );
+});
+
+test('a review can only be deleted by its author through the BFF', async (t) => {
+  let deleteCalled = false;
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (url.endsWith(`/v1/reviews/${REVIEW_ID}`) && options.method === 'GET') {
+      return apiResponse({
+        status: 'success',
+        review: { ...OTHER_REVIEW, id: REVIEW_ID, tour: TOUR_ID },
+      });
+    }
+
+    if (url.endsWith(`/v1/reviews/${REVIEW_ID}`) && options.method === 'DELETE') {
+      deleteCalled = true;
+    }
+
+    throw new Error(`unexpected request ${url}`);
+  });
+
+  const res = mockRes();
+  await reviewHandler(
+    makeReq({
+      method: 'DELETE',
+      query: { reviewId: REVIEW_ID },
+    }),
+    res
+  );
+
+  assert.equal(res.statusCode, 403);
+  assert.equal(deleteCalled, false);
 });
 
 test('my reviews are enriched with their target links', async (t) => {

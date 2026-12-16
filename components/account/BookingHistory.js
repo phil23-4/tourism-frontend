@@ -25,7 +25,7 @@ export default function BookingHistory() {
 
       try {
         const payload = await clientRequest(
-          `/api/bookings?mine=1&page=${encodeURIComponent(page)}`
+          `/api/bookings?page=${encodeURIComponent(page)}`
         );
 
         if (!active) return;

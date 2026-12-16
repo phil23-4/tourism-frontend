@@ -3,9 +3,6 @@ import assert from 'node:assert/strict';
 
 import {
   canCancelBooking,
-  canCompleteBooking,
-  canConfirmBooking,
-  canMarkNoShow,
   findDeparture,
   formatBookingDate,
   formatBookingDateTime,
@@ -143,23 +140,10 @@ test('hold countdown helpers expose remaining time and expiry', () => {
   );
 });
 
-test('booking state and display helpers follow the API status machine', () => {
-  const now = Date.parse('2026-12-15T15:55:00.000Z');
-
+test('booking state and display helpers remain customer-facing', () => {
   assert.equal(bookingStatusLabel('pending'), 'Pending');
   assert.equal(paymentStatusLabel('unpaid'), 'Not paid online');
   assert.equal(getBookingReference(pendingBooking), '12345678');
   assert.equal(canCancelBooking('pending'), true);
   assert.equal(canCancelBooking('completed'), false);
-  assert.equal(canConfirmBooking(pendingBooking, now), true);
-  assert.equal(
-    canConfirmBooking(
-      pendingBooking,
-      Date.parse('2026-12-15T16:00:01.000Z')
-    ),
-    false
-  );
-  assert.equal(canCompleteBooking('confirmed'), true);
-  assert.equal(canCompleteBooking('pending'), false);
-  assert.equal(canMarkNoShow('confirmed'), true);
 });

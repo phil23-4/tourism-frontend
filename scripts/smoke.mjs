@@ -40,10 +40,15 @@ const ROUTES = [
   { path: '/api/reviews/eligibility?type=invalid&id=x', statuses: [400] },
   { path: '/api/bookings', statuses: [401] },
   { path: '/api/tours/not-a-tour/availability', statuses: [400] },
+  {
+    path: '/api/admin/bookings/000000000000000000000001/confirm',
+    statuses: [404],
+  },
   { path: '/api/csp-report', statuses: [405] },
   { path: '/does-not-exist', statuses: [404], contains: ['404'] },
   { path: '/test', statuses: [404] },
   { path: '/accommodation', statuses: [404] },
+  { path: '/admin/bookings', statuses: [404] },
 ];
 
 const REQUIRED_HEADERS = [

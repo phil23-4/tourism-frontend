@@ -8,7 +8,6 @@ import { clientRequest } from '../../../lib/client-request';
 import {
   canAuthorReviews,
   canManageReviews,
-  canModerateReviews,
   findReviewByAuthor,
   reviewEligibilityMessage,
 } from '../../../lib/reviews';
@@ -124,7 +123,6 @@ export default function ReviewsSection({
   const ownReview = user ? findReviewByAuthor(reviews, user.id) : null;
   const canAuthor = context?.canAuthor ?? canAuthorReviews(user?.role);
   const canManage = context?.canManage ?? canManageReviews(user?.role);
-  const canModerate = context?.canModerate ?? canModerateReviews(user?.role);
   const average = Number(summary.ratingsAverage) || 0;
   const quantity = Number(summary.ratingsQuantity) || 0;
 
@@ -314,13 +312,6 @@ export default function ReviewsSection({
                     {reviewEligibilityMessage(context?.reason, target.type)}
                   </p>
                 </div>
-              ) : canModerate ? (
-                <div className="mb-8 rounded-2xl border border-[#ebe8e1] bg-[#fbfaf8] px-5 py-4">
-                  <p className="text-sm leading-6 text-ink-soft">
-                    Administrators can remove reviews that break the
-                    guidelines. Reviews cannot be edited by moderators.
-                  </p>
-                </div>
               ) : null}
             </>
           ) : null}
@@ -332,7 +323,6 @@ export default function ReviewsSection({
               reviews={reviews}
               currentUserId={user?.id}
               canManage={canManage}
-              canModerate={canModerate}
               onEdit={(review) => {
                 setEditingReview(review);
                 setShowForm(false);

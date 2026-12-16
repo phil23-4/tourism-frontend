@@ -1,5 +1,6 @@
 import {
   getBooking,
+  resolveBookingActor,
   sendBookingError,
 } from '../../../../lib/booking-server.js';
 import { createServerSession } from '../../../../lib/server-session.js';
@@ -17,7 +18,12 @@ export default async function handler(req, res) {
   const session = createServerSession(req, res);
 
   try {
-    const booking = await getBooking(session, firstQuery(req.query.bookingId));
+    const actor = await resolveBookingActor(session);
+    const booking = await getBooking(
+      session,
+      firstQuery(req.query.bookingId),
+      actor
+    );
     return res.status(200).json({ ok: true, booking });
   } catch (error) {
     return sendBookingError(

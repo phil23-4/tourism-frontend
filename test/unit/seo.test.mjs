@@ -64,7 +64,6 @@ test('buildRobots disallows private routes and advertises the sitemap', () => {
   assert.match(robots, /Disallow: \/api\//);
   assert.match(robots, /Disallow: \/login/);
   assert.match(robots, /Disallow: \/profile/);
-  assert.match(robots, /Disallow: \/admin\//);
   assert.match(robots, /Disallow: \/saved/);
   assert.match(robots, /Sitemap: https:\/\/example.com\/sitemap\.xml/);
 });

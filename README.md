@@ -96,7 +96,6 @@ pages/          Routes, API routes, session BFF, sitemap.xml, robots.txt, 404/50
   api/account/  profile data, photo upload, notifications, verification, deletion
   api/reviews/  review context, create/update/delete, "my reviews"
   api/bookings/ availability, reservations, cancellation, my bookings
-  api/admin/    admin-only booking state transitions
   api/tours/    public tour availability
   api/          contact, booking-inquiry, newsletter, health, csp-report
 lib/            API client, session, auth, cookies, validation, geo, SEO, monitoring
@@ -145,9 +144,9 @@ conventions and the remaining API-side prerequisites.
 
 Traveller reviews are readable on attraction and tour detail pages. Signed-in
 travellers can write, edit and delete their own reviews from those pages and
-from `/account/reviews`; administrators can remove reviews from the same lists.
-Review authoring is restricted to roles the API grants `createReview` to, and
-editing/deleting follows the API's ownership rules.
+from `/account/reviews`. Review authoring and management follow the API's
+ownership rules. Administrator moderation is intentionally not part of this
+client app; it belongs in the separate admin application planned for later.
 
 The Phase 2 product rule is enforced in the same-origin BFF and reflected in the
 UI:
@@ -170,10 +169,11 @@ capacity for a limited period. `/account/bookings` lists the traveller's own
 bookings, and `/account/bookings/[bookingId]` shows the hold countdown,
 cancellation policy and cancel action.
 
-No payment is collected online yet. Administrators can confirm a pending hold
-or mark a confirmed booking completed/no-show from `/admin/bookings`; payment
-collection and provider checkout follow in Phase 4. On completion, the Phase 2
-review flow becomes available once the activity end date has passed. See
+No payment is collected online yet. Booking confirmation and other staff
+operations belong in the separate admin application planned for later; this
+client app only lets travellers reserve, view and cancel their own bookings.
+Payment collection and provider checkout follow in Phase 4. On completion, the
+Phase 2 review flow becomes available once the activity end date has passed. See
 [`docs/phase-3-bookings.md`](./docs/phase-3-bookings.md) for the implementation
 and remaining API/operations prerequisites.
 
