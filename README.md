@@ -52,6 +52,10 @@ NEXT_PUBLIC_SITE_URL=https://toursism-frontend.vercel.app
 # Public Mapbox token (restrict it by URL in the Mapbox dashboard)
 NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN=
 
+# Channel Talk live chat: public plugin key + server-only member-hash secret
+NEXT_PUBLIC_CHANNEL_PLUGIN_KEY=
+CHANNEL_SECRET_KEY=
+
 # SMTP credentials for contact and booking inquiries (server-only)
 SMTP_HOST=
 SMTP_PORT=465
