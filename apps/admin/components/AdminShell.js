@@ -6,11 +6,14 @@ import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
 import {
   ArrowTopRightOnSquareIcon,
   Bars3Icon,
+  BuildingStorefrontIcon,
   CalendarDaysIcon,
   ChatBubbleLeftRightIcon,
   Cog6ToothIcon,
   HomeIcon,
+  MapPinIcon,
   PowerIcon,
+  TicketIcon,
   UserGroupIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
@@ -28,6 +31,22 @@ const NAV_SECTIONS = [
       { href: '/bookings', label: 'Bookings', icon: CalendarDaysIcon },
       { href: '/reviews', label: 'Reviews', icon: ChatBubbleLeftRightIcon },
       { href: '/people', label: 'People', icon: UserGroupIcon },
+    ],
+  },
+  {
+    label: 'Content',
+    items: [
+      {
+        href: '/content/destinations',
+        label: 'Destinations',
+        icon: MapPinIcon,
+      },
+      {
+        href: '/content/attractions',
+        label: 'Attractions',
+        icon: BuildingStorefrontIcon,
+      },
+      { href: '/content/tours', label: 'Tours', icon: TicketIcon },
     ],
   },
   {

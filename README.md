@@ -6,8 +6,8 @@ A Next.js workspace monorepo with two independently deployed apps:
   attraction maps, guides, an authenticated user area, online booking
   reservations, reviews, and email-based contact and inquiries.
 - **`apps/admin`** — the Visit Zimbabwe Admin app: its own origin, session,
-  security headers and operations workspace for bookings, review moderation and
-  people management.
+  security headers and operations workspace for bookings, review moderation,
+  people and content management.
 
 Shared design tokens, UI primitives and client-safe helpers live in
 `packages/`. See [`docs/monorepo.md`](./docs/monorepo.md) for the boundaries.
