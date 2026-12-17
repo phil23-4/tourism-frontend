@@ -7,7 +7,8 @@ A Next.js workspace monorepo with two independently deployed apps:
   reservations, reviews, and email-based contact and inquiries.
 - **`apps/admin`** — the Visit Zimbabwe Admin app: its own origin, session,
   security headers and operations workspace for bookings, review moderation,
-  people, content, payments, refunds, payouts and the ledger.
+  people, content, payments, refunds, payouts, the ledger, restore requests,
+  deleted records and the audit log.
 
 Shared design tokens, UI primitives and client-safe helpers live in
 `packages/`. See [`docs/monorepo.md`](./docs/monorepo.md) for the boundaries.
@@ -137,7 +138,7 @@ apps/
   admin/        Admin app (its own origin and session)
     pages/        operations modules, sign-in, admin session and admin BFF routes
     components/   Admin shell, shared UI primitives and operations components
-    lib/          admin session/guards and booking, review, people, content and finance helpers
+    lib/          admin session/guards and booking, review, people, content, finance and recovery helpers
     test/unit/    Admin session, BFF and domain helper tests
     scripts/      Admin smoke test
     public/       robots.txt, fonts, icons
@@ -247,6 +248,16 @@ refund completion, payout creation and settlement, Stripe Connect payout-account
 onboarding, and the immutable charge/refund/payout/adjustment ledger with
 per-currency totals. The public app still does not offer online provider
 checkout; that belongs to the traveller-facing Phase 4 work.
+
+### Recovery and audit
+
+Administrators review restore requests in `apps/admin` under `/recovery`:
+requests are approved or rejected by a second administrator (the requester
+cannot decide their own request), with optional decision notes. Deleted records
+are inspectable by resource type, can be restored through an admin request and
+can be permanently purged only after the retention period and when no restore
+request is pending. The audit log provides a searchable, immutable record of
+content, account, finance and recovery activity with actor and resource links.
 
 ## Forms and inquiries
 

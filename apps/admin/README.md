@@ -129,6 +129,16 @@ allow-list include `res.cloudinary.com`.
 - `/finance/ledger` — immutable charge, refund, payout and adjustment ledger
   with type, currency, direction, date and sort filters and filtered per-currency
   totals.
+- `/recovery/restore-requests` — restore request queue with status, record type
+  and four-eyes checks; admins approve, reject or cancel pending requests with
+  optional decision notes.
+- `/recovery/deleted` — deleted records by resource type with retention
+  metadata, pagination and links to record detail. `/recovery/deleted/[resourceType]/[id]`
+  shows summary and deletion metadata, supports restore requests and permanent
+  purge, and links to the record's audit trail.
+- `/recovery/audit` — searchable audit log with action, resource type, resource
+  ID and batch ID filters, pagination, actor enrichment, resource links and
+  expandable metadata.
 - `/settings` — placeholder module; no operations are wired to the API yet.
 - `/api/session` — current admin session; `/api/session/login`, `logout`,
   `refresh` — session BFF.
@@ -175,6 +185,12 @@ allow-list include `res.cloudinary.com`.
   guarded account list/detail BFF; `/onboarding` starts onboarding for a user,
   `/[accountId]/onboarding-link` creates a hosted link and `/[accountId]/sync`
   refreshes Stripe state.
+- `/api/admin/restore-requests` — guarded restore request list/create BFF;
+  `/[requestId]` decides (PATCH) or cancels (DELETE) a request.
+- `/api/admin/restore-requests/deleted` — guarded deleted-record list BFF;
+  `/deleted/[resourceType]/[id]` returns one record and purges it on DELETE.
+- `/api/admin/audit-events` — guarded audit event list with filters, pagination
+  and actor enrichment.
 
 ## Checks
 
@@ -193,7 +209,7 @@ as `npm run audit:prod -w @visit-zimbabwe/admin`).
 This is the admin scaffold with the shared BFF guard, browser client, upload
 parser and UI primitives in place. The bookings, review moderation, people and
 content modules are wired, as are payments, refunds, payouts, payout accounts
-and the ledger. Restore/audit modules still need their admin API routes and
-screens. See
+and the ledger, plus restore requests, deleted records and the audit log.
+`/settings` remains a placeholder. See
 [`../../docs/monorepo.md`](../../docs/monorepo.md) and
 [`../../docs/admin-ui-design-guideline.md`](../../docs/admin-ui-design-guideline.md).

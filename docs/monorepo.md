@@ -76,8 +76,8 @@ its own CI job.
 server-verified page guard, shared admin BFF guard/client and UI primitives,
 the booking operations, review moderation, people and content modules and the
 payments, refunds, payouts, payout accounts and ledger modules, plus the
-smoke/unit tests. Restore/audit operations are not wired yet. Its visual system
-is documented in
+restore requests, deleted records and audit log modules and the smoke/unit
+tests. `/settings` remains a placeholder. Its visual system is documented in
 [`admin-ui-design-guideline.md`](./admin-ui-design-guideline.md).
 
 ## Adding shared code
