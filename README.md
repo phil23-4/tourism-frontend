@@ -8,7 +8,7 @@ A Next.js workspace monorepo with two independently deployed apps:
 - **`apps/admin`** — the Visit Zimbabwe Admin app: its own origin, session,
   security headers and operations workspace for bookings, review moderation,
   people, content, payments, refunds, payouts, the ledger, restore requests,
-  deleted records and the audit log.
+  deleted records, the audit log, the overview dashboard and account settings.
 
 Shared design tokens, UI primitives and client-safe helpers live in
 `packages/`. See [`docs/monorepo.md`](./docs/monorepo.md) for the boundaries.
@@ -138,7 +138,8 @@ apps/
   admin/        Admin app (its own origin and session)
     pages/        operations modules, sign-in, admin session and admin BFF routes
     components/   Admin shell, shared UI primitives and operations components
-    lib/          admin session/guards and booking, review, people, content, finance and recovery helpers
+    lib/          admin session/guards and booking, review, people, content,
+                  finance, recovery, overview and settings helpers
     test/unit/    Admin session, BFF and domain helper tests
     scripts/      Admin smoke test
     public/       robots.txt, fonts, icons
@@ -258,6 +259,16 @@ are inspectable by resource type, can be restored through an admin request and
 can be permanently purged only after the retention period and when no restore
 request is pending. The audit log provides a searchable, immutable record of
 content, account, finance and recovery activity with actor and resource links.
+
+### Admin overview and settings
+
+The admin overview dashboard shows live API totals for people, bookings,
+payments, payouts, review moderation, recovery queues and notification
+delivery, alongside the latest admin activity and links into the relevant
+workspaces. Settings covers the signed-in administrator's account details and
+profile, notification preferences, active-session management and password
+reset, with workspace links and an explicit note where reporting defaults are
+not exposed by the API yet.
 
 ## Forms and inquiries
 

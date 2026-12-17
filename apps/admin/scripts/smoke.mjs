@@ -16,6 +16,7 @@ const STARTUP_TIMEOUT_MS = 60_000;
 const ROUTES = [
   { path: '/signin', statuses: [200], contains: ['Sign in', 'Visit Zimbabwe Admin'] },
   { path: '/', statuses: [200], contains: ['Sign in'] },
+  { path: '/settings', statuses: [200], contains: ['Sign in'] },
   { path: '/bookings', statuses: [200], contains: ['Sign in'] },
   { path: '/reviews', statuses: [200], contains: ['Sign in'] },
   { path: '/reviews/reports', statuses: [200], contains: ['Sign in'] },
@@ -52,6 +53,9 @@ const ROUTES = [
   { path: '/api/admin/restore-requests', statuses: [401], contains: ['Please sign in again.'] },
   { path: '/api/admin/restore-requests/deleted', statuses: [401], contains: ['Please sign in again.'] },
   { path: '/api/admin/audit-events', statuses: [401], contains: ['Please sign in again.'] },
+  { path: '/api/admin/summary', statuses: [401], contains: ['Please sign in again.'] },
+  { path: '/api/admin/notifications', statuses: [401], contains: ['Please sign in again.'] },
+  { path: '/api/admin/notification-preferences', statuses: [401], contains: ['Please sign in again.'] },
   { path: '/robots.txt', statuses: [200], contains: ['Disallow: /'] },
   { path: '/does-not-exist', statuses: [404] },
 ];

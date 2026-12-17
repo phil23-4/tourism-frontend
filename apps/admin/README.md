@@ -89,7 +89,8 @@ allow-list include `res.cloudinary.com`.
 ## Routes
 
 - `/signin` — admin sign-in.
-- `/` — Overview shell (requires admin).
+- `/` — Overview dashboard with live people, booking, payment, payout,
+  moderation, recovery and notification counters, plus recent admin activity.
 - `/bookings` — operational booking queue with status, payment status and
   departure date filters, sorting and pagination.
 - `/bookings/[bookingId]` — booking detail with confirm, complete, no-show and
@@ -139,7 +140,9 @@ allow-list include `res.cloudinary.com`.
 - `/recovery/audit` — searchable audit log with action, resource type, resource
   ID and batch ID filters, pagination, actor enrichment, resource links and
   expandable metadata.
-- `/settings` — placeholder module; no operations are wired to the API yet.
+- `/settings` — account identity and profile, notification preferences, active
+  session management, password-reset email and workspace links. Account edits,
+  session revocation and password reset use the existing People account APIs.
 - `/api/session` — current admin session; `/api/session/login`, `logout`,
   `refresh` — session BFF.
 - `/api/admin/me` — verified admin identity through the guarded BFF.
@@ -191,6 +194,11 @@ allow-list include `res.cloudinary.com`.
   `/deleted/[resourceType]/[id]` returns one record and purges it on DELETE.
 - `/api/admin/audit-events` — guarded audit event list with filters, pagination
   and actor enrichment.
+- `/api/admin/summary` — guarded overview summary counters and recent activity.
+- `/api/admin/notifications` — guarded admin activity feed with pagination and
+  actor enrichment.
+- `/api/admin/notification-preferences` — guarded notification preference
+  read/update BFF.
 
 ## Checks
 
@@ -210,6 +218,6 @@ This is the admin scaffold with the shared BFF guard, browser client, upload
 parser and UI primitives in place. The bookings, review moderation, people and
 content modules are wired, as are payments, refunds, payouts, payout accounts
 and the ledger, plus restore requests, deleted records and the audit log.
-`/settings` remains a placeholder. See
+Overview and settings are wired as well. See
 [`../../docs/monorepo.md`](../../docs/monorepo.md) and
 [`../../docs/admin-ui-design-guideline.md`](../../docs/admin-ui-design-guideline.md).
