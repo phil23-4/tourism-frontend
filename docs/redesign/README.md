@@ -60,3 +60,12 @@ Key patterns:
 - `npm run test:smoke` — 20 routes pass, including `/api/search`.
 - `npm run test:bundle` — all pages within the 230 KB JS budget (largest 213 KB).
 - Visual checks at 1440 px and 390 px wide; no horizontal overflow.
+
+## Future Admin application
+
+The Admin application is a separate product surface, planned as its own app and
+deployment inside this repository rather than as routes inside the public site.
+It shares the public design tokens but will use its own origin, session and
+content-security policy. No admin code exists yet. Its visual system, including
+the additional application patterns it needs, is documented in the
+[Admin UI design guideline](../admin-ui-design-guideline.md).
