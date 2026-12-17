@@ -90,11 +90,20 @@ allow-list include `res.cloudinary.com`.
 
 - `/signin` — admin sign-in.
 - `/` — Overview shell (requires admin).
-- `/bookings`, `/reviews`, `/settings` — placeholder modules; no operations are
-  wired to the API yet.
+- `/bookings` — operational booking queue with status, payment status and
+  departure date filters, sorting and pagination.
+- `/bookings/[bookingId]` — booking detail with confirm, complete, no-show and
+  cancel actions.
+- `/reviews`, `/settings` — placeholder modules; no operations are wired to the
+  API yet.
 - `/api/session` — current admin session; `/api/session/login`, `logout`,
   `refresh` — session BFF.
 - `/api/admin/me` — verified admin identity through the guarded BFF.
+- `/api/admin/bookings` — guarded booking list BFF (admin list scoped by the API
+  to every traveller; traveller lookup is enriched server-side).
+- `/api/admin/bookings/[bookingId]` — guarded booking detail BFF.
+- `/api/admin/bookings/[bookingId]/[action]` — guarded `confirm`, `complete`,
+  `no-show` and `cancel` actions.
 
 ## Checks
 
@@ -111,7 +120,8 @@ as `npm run audit:prod -w @visit-zimbabwe/admin`).
 ## Status
 
 This is the admin scaffold with the shared BFF guard, browser client, upload
-parser and UI primitives in place. Booking, review, content and people modules
-still need their admin API routes and screens. See
+parser and UI primitives in place. The bookings module is wired; review,
+content, people, payments and restore/audit modules still need their admin API
+routes and screens. See
 [`../../docs/monorepo.md`](../../docs/monorepo.md) and
 [`../../docs/admin-ui-design-guideline.md`](../../docs/admin-ui-design-guideline.md).

@@ -230,8 +230,9 @@ bookings, and `/account/bookings/[bookingId]` shows the hold countdown,
 cancellation policy and cancel action.
 
 No payment is collected online yet. Booking confirmation and other staff
-operations belong in the admin app (`apps/admin`) and are not wired there yet;
-the public app only lets travellers reserve, view and cancel their own bookings.
+operations live in the admin app (`apps/admin`) under `/bookings`, where
+administrators can confirm, complete, mark no-show and cancel bookings; the
+public app only lets travellers reserve, view and cancel their own bookings.
 Payment collection and provider checkout follow in Phase 4. On completion, the
 Phase 2 review flow becomes available once the activity end date has passed. See
 [`docs/phase-3-bookings.md`](./docs/phase-3-bookings.md) for the implementation
