@@ -113,8 +113,36 @@
     @apply border border-line-strong bg-paper text-ink hover:bg-surface-hover;
   }
 
+  .admin-btn-accent {
+    @apply bg-accent text-white hover:bg-accent-dark;
+  }
+
+  .admin-btn-soft {
+    @apply bg-surface-soft text-ink hover:bg-surface-soft-hover;
+  }
+
+  .admin-btn-danger {
+    @apply bg-danger text-white hover:bg-danger-hover;
+  }
+
+  .admin-btn-danger-subtle {
+    @apply border border-danger-border-strong text-danger hover:bg-danger-panel;
+  }
+
   .admin-field {
     @apply h-11 w-full rounded-xl border border-field bg-paper px-3.5 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/10;
+  }
+
+  .admin-field[aria-invalid='true'] {
+    @apply border-danger focus:border-danger focus:ring-danger/10;
+  }
+
+  .admin-field:disabled {
+    @apply cursor-not-allowed bg-surface-muted text-ink-muted;
+  }
+
+  .admin-field:read-only:not(:disabled) {
+    @apply bg-paper-warm;
   }
 
   .admin-label {

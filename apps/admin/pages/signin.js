@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import Brand from '@visit-zimbabwe/ui/Brand';
 import { adminLogin } from '../lib/admin-auth';
 import { redirectSignedInAdmin } from '../lib/admin-page';
+import { Button, FormField, InlineMessage } from '../components/ui';
 
 const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL || 'https://visit-zimbabwe.com';
 
@@ -54,50 +55,46 @@ export default function SignInPage() {
 
             <form onSubmit={onSubmit} className="mt-6 space-y-5" noValidate>
               {error && (
-                <p className="admin-error" role="alert">
-                  {error}
-                </p>
+                <InlineMessage tone="error">{error}</InlineMessage>
               )}
 
-              <div>
-                <label htmlFor="email" className="admin-label">
-                  Email
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  autoComplete="username"
-                  required
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  className="admin-field mt-1.5"
-                />
-              </div>
+              <FormField id="email" label="Email" required>
+                {({ id, describedBy, invalid, required }) => (
+                  <input
+                    id={id}
+                    name="email"
+                    type="email"
+                    autoComplete="username"
+                    required={required}
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    className="admin-field"
+                    aria-invalid={invalid || undefined}
+                    aria-describedby={describedBy}
+                  />
+                )}
+              </FormField>
 
-              <div>
-                <label htmlFor="password" className="admin-label">
-                  Password
-                </label>
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  autoComplete="current-password"
-                  required
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  className="admin-field mt-1.5"
-                />
-              </div>
+              <FormField id="password" label="Password" required>
+                {({ id, describedBy, invalid, required }) => (
+                  <input
+                    id={id}
+                    name="password"
+                    type="password"
+                    autoComplete="current-password"
+                    required={required}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    className="admin-field"
+                    aria-invalid={invalid || undefined}
+                    aria-describedby={describedBy}
+                  />
+                )}
+              </FormField>
 
-              <button
-                type="submit"
-                className="admin-btn admin-btn-primary w-full"
-                disabled={submitting}
-              >
+              <Button type="submit" className="w-full" loading={submitting}>
                 {submitting ? 'Signing in…' : 'Sign in'}
-              </button>
+              </Button>
             </form>
           </div>
 
