@@ -105,6 +105,15 @@ allow-list include `res.cloudinary.com`.
   account.
 - `/people/[userId]` — account details, role changes, password reset, active
   session management and soft deletion.
+- `/content/destinations` — destination directory with search, sorting and
+  pagination; `/content/destinations/new` and
+  `/content/destinations/[destinationId]` create and edit destinations.
+- `/content/attractions` — attraction directory with name/destination filters;
+  `/content/attractions/new` and `/content/attractions/[attractionId]` manage
+  location, highlight spots and images.
+- `/content/tours` — tour directory with name, attraction and difficulty
+  filters; `/content/tours/new` and `/content/tours/[tourId]` manage pricing,
+  departures, itinerary locations, guides and images.
 - `/settings` — placeholder module; no operations are wired to the API yet.
 - `/api/session` — current admin session; `/api/session/login`, `logout`,
   `refresh` — session BFF.
@@ -131,6 +140,13 @@ allow-list include `res.cloudinary.com`.
 - `/api/admin/users/[userId]/reset-password` — guarded password-reset trigger.
 - `/api/admin/users/[userId]/sessions` — guarded session list and revoke-all
   actions; `/sessions/[sessionId]` revokes one session.
+- `/api/admin/destinations` and `/api/admin/destinations/[destinationId]` —
+  guarded destination list/create/detail/update/delete BFF routes (multipart
+  create/update, query-string delete reason).
+- `/api/admin/attractions` and `/api/admin/attractions/[attractionId]` — guarded
+  attraction list/create/detail/update/delete BFF routes with image forwarding.
+- `/api/admin/tours` and `/api/admin/tours/[tourId]` — guarded tour
+  list/create/detail/update/delete BFF routes with image forwarding.
 
 ## Checks
 
@@ -147,8 +163,8 @@ as `npm run audit:prod -w @visit-zimbabwe/admin`).
 ## Status
 
 This is the admin scaffold with the shared BFF guard, browser client, upload
-parser and UI primitives in place. The bookings, review moderation and people
-modules are wired; content, payments and restore/audit modules still need their
+parser and UI primitives in place. The bookings, review moderation, people and
+content modules are wired; payments and restore/audit modules still need their
 admin API routes and screens. See
 [`../../docs/monorepo.md`](../../docs/monorepo.md) and
 [`../../docs/admin-ui-design-guideline.md`](../../docs/admin-ui-design-guideline.md).
