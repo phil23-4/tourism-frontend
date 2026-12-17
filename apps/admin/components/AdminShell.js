@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
 import {
   ArrowTopRightOnSquareIcon,
+  ArrowPathIcon,
   BanknotesIcon,
   Bars3Icon,
   BookOpenIcon,
@@ -13,11 +14,13 @@ import {
   CalendarDaysIcon,
   ChatBubbleLeftRightIcon,
   Cog6ToothIcon,
+  ClipboardDocumentListIcon,
   CreditCardIcon,
   HomeIcon,
   MapPinIcon,
   PowerIcon,
   TicketIcon,
+  TrashIcon,
   UserGroupIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
@@ -64,6 +67,26 @@ const NAV_SECTIONS = [
         icon: BuildingLibraryIcon,
       },
       { href: '/finance/ledger', label: 'Ledger', icon: BookOpenIcon },
+    ],
+  },
+  {
+    label: 'Recovery & audit',
+    items: [
+      {
+        href: '/recovery/restore-requests',
+        label: 'Restore requests',
+        icon: ArrowPathIcon,
+      },
+      {
+        href: '/recovery/deleted',
+        label: 'Deleted records',
+        icon: TrashIcon,
+      },
+      {
+        href: '/recovery/audit',
+        label: 'Audit log',
+        icon: ClipboardDocumentListIcon,
+      },
     ],
   },
   {
