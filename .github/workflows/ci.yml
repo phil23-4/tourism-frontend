@@ -54,3 +54,27 @@ jobs:
 
       - name: Production dependency audit
         run: npm run audit:prod
+
+  newsletter-worker:
+    name: Newsletter worker typecheck
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workers/newsletter
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: workers/newsletter/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck

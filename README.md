@@ -66,6 +66,8 @@ CONTACT_EMAIL=
 
 # HTTPS webhook that receives { email, source, subscribedAt, userAgent }
 NEWSLETTER_WEBHOOK_URL=
+# Optional bearer token sent as Authorization: Bearer <token>
+NEWSLETTER_WEBHOOK_TOKEN=
 ```
 
 `NEXT_PUBLIC_*` values are inlined into the build, so set them **before**
@@ -108,6 +110,7 @@ hooks/          Reusable React hooks
 styles/         Tailwind entrypoint
 test/unit/      Node test-runner unit tests
 scripts/        Smoke, accessibility and bundle-budget checks; content snapshot
+workers/        Cloudflare Worker for newsletter signups (own package, typechecked in CI)
 .github/        CI workflow
 ```
 
@@ -189,7 +192,10 @@ and remaining API/operations prerequisites.
   published departures. Sends an email inquiry with the tour, visitor count and
   preferred date. It does **not** create a booking or take payment.
 - **Newsletter** — validates the address and forwards it to
-  `NEWSLETTER_WEBHOOK_URL`; without that variable it returns `503`.
+  `NEWSLETTER_WEBHOOK_URL` (with `NEWSLETTER_WEBHOOK_TOKEN` as a bearer token
+  when set); without the URL it returns `503`. The bundled
+  [`workers/newsletter`](./workers/newsletter/README.md) Worker sends the
+  welcome email through Cloudflare Email Service and requires the token.
 
 All three reject non-POST and cross-origin requests, enforce a per-IP rate limit
 and silently drop honeypot submissions.

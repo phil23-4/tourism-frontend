@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "newsletter-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-15",
+
+  // From address for welcome emails. The domain must be onboarded for Email
+  // Sending in Cloudflare, and the address must also be listed in
+  // allowed_sender_addresses below.
+  "vars": {
+    "FROM_ADDRESS": "welcome@app.phillipchapita.com"
+  },
+
+  // Cloudflare Email Service binding. The sender domain must be onboarded for
+  // sending in Cloudflare, and the from address must be in this allowlist.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["welcome@app.phillipchapita.com"]
+    }
+  ]
+
+  // Optional: bind a KV namespace to keep the subscriber list.
+  //   npx wrangler kv namespace create NEWSLETTER_SUBSCRIBERS
+  // Then uncomment and paste the namespace id printed by Wrangler:
+  // "kv_namespaces": [{ "binding": "SUBSCRIBERS", "id": "<namespace-id>" }]
+}

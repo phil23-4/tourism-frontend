@@ -121,3 +121,10 @@ test('warns when durable rate limiting is not configured', () => {
   assert.equal(report.ok, true);
   assert.ok(report.warnings.some((item) => item.name === 'RATE_LIMIT_REDIS'));
 });
+
+test('warns when the newsletter webhook token is not set', () => {
+  const report = validateEnv(validEnv(), { mode: 'strict' });
+
+  assert.equal(report.ok, true);
+  assert.ok(report.warnings.some((item) => item.name === 'NEWSLETTER_WEBHOOK_TOKEN'));
+});

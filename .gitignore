@@ -32,3 +32,11 @@ yarn-error.log*
 
 # local npm cache (sandboxed installs)
 /.npm-cache
+
+# local UX review output
+docs/ux-review/
+
+# Cloudflare Worker local dependencies, state and secrets
+workers/*/node_modules/
+workers/*/.wrangler/
+workers/*/.dev.vars

@@ -26,6 +26,7 @@ Set these in **Vercel → Project → Settings → Environment Variables** for t
 | `SMTP_FROM` | yes | `Visit Zimbabwe <no-reply@visit-zimbabwe.com>` | Must be a verified sender |
 | `CONTACT_EMAIL` | yes | `info@zimbabwetourism.net` | Receives contact and booking inquiries |
 | `NEWSLETTER_WEBHOOK_URL` | yes | `https://hooks.…` | HTTPS endpoint receiving `{ email, source, subscribedAt, userAgent }` |
+| `NEWSLETTER_WEBHOOK_TOKEN` | recommended | random secret | Sent as `Authorization: Bearer …`; required by the bundled Cloudflare Worker |
 | `SENTRY_DSN` | recommended | `https://key@o1.ingest.sentry.io/123` | Server-side error reporting |
 | `NEXT_PUBLIC_SENTRY_DSN` | recommended | same DSN | Browser-side error reporting |
 | `UPSTASH_REDIS_REST_URL` | recommended | `https://….upstash.io` | Durable rate limiting (or `KV_REST_API_URL`) |
@@ -88,9 +89,13 @@ Current limits: login/register 10 per 10 min, contact 5 per 10 min, booking 5 pe
 
 ## 6. Newsletter
 
-Point `NEWSLETTER_WEBHOOK_URL` at your list provider's HTTPS endpoint, then
-subscribe with a real address. Until it is set, the form shows a clear
-"temporarily unavailable" message rather than pretending to succeed.
+Point `NEWSLETTER_WEBHOOK_URL` at your list provider's HTTPS endpoint, or deploy
+the [`workers/newsletter`](./workers/newsletter/README.md) Cloudflare Worker
+that sends the welcome email through Cloudflare Email Service. Set the same
+random value in `NEWSLETTER_WEBHOOK_TOKEN` (site) and
+`NEWSLETTER_WEBHOOK_SECRET` (Worker secret), then subscribe with a real address.
+Until the URL is set, the form shows a clear "temporarily unavailable" message
+rather than pretending to succeed.
 
 ## 7. Maps
 

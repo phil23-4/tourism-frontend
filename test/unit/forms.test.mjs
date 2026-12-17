@@ -10,6 +10,7 @@ import {
 
 // Keep the "not configured" branches under test.
 delete process.env.NEWSLETTER_WEBHOOK_URL;
+delete process.env.NEWSLETTER_WEBHOOK_TOKEN;
 for (const key of ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'SMTP_FROM', 'CONTACT_EMAIL']) {
   delete process.env[key];
 }
@@ -147,4 +148,33 @@ test('newsletter returns 503 when no webhook is configured', async () => {
 
   assert.equal(res.statusCode, 503);
   assert.equal(res.body.ok, false);
+});
+
+test('newsletter forwards to the configured webhook with the bearer token', async () => {
+  process.env.NEWSLETTER_WEBHOOK_URL = 'https://hooks.example.com/newsletter';
+  process.env.NEWSLETTER_WEBHOOK_TOKEN = 'test-token';
+  const originalFetch = globalThis.fetch;
+  let captured;
+
+  globalThis.fetch = async (url, options) => {
+    captured = { url, options };
+    return { ok: true, status: 200 };
+  };
+
+  try {
+    const res = mockRes();
+    await newsletterHandler(
+      request({ email: 'reader@example.com', source: 'footer' }, '10.2.0.4'),
+      res
+    );
+
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.ok, true);
+    assert.equal(captured.options.headers.Authorization, 'Bearer test-token');
+    assert.deepEqual(JSON.parse(captured.options.body).email, 'reader@example.com');
+  } finally {
+    globalThis.fetch = originalFetch;
+    delete process.env.NEWSLETTER_WEBHOOK_URL;
+    delete process.env.NEWSLETTER_WEBHOOK_TOKEN;
+  }
 });

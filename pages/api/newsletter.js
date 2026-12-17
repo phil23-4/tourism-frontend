@@ -76,11 +76,17 @@ export default async function handler(req, res) {
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), WEBHOOK_TIMEOUT_MS);
+  const token = process.env.NEWSLETTER_WEBHOOK_TOKEN;
+  const headers = { 'Content-Type': 'application/json', Accept: 'application/json' };
+
+  // Optional shared secret for endpoints (such as a Cloudflare Worker) that
+  // must not be callable by the public without going through this route.
+  if (token) headers.Authorization = `Bearer ${token}`;
 
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers,
       body: JSON.stringify({
         email: value.email,
         source: normalizeText(req.body.source) || 'website',
