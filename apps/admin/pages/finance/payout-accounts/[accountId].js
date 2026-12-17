@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import AdminShell from '../../../components/AdminShell';
+import RecordAuditTimeline from '../../../components/audit/RecordAuditTimeline';
 import OnboardingLinkNotice from '../../../components/finance/OnboardingLinkNotice';
 import PayoutAccountActions from '../../../components/finance/PayoutAccountActions';
 import { PayoutAccountStatusBadge } from '../../../components/finance/FinanceBadges';
@@ -321,6 +322,13 @@ export default function PayoutAccountDetailPage({ admin, accountId }) {
             </div>
           </section>
         </aside>
+      </div>
+
+      <div className="mt-6">
+        <RecordAuditTimeline
+          resourceType="payout_account"
+          resourceId={account.id}
+        />
       </div>
     </AdminShell>
   );

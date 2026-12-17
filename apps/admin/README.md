@@ -199,6 +199,14 @@ allow-list include `res.cloudinary.com`.
   actor enrichment.
 - `/api/admin/notification-preferences` — guarded notification preference
   read/update BFF.
+- `/api/admin/search` — guarded global search BFF fanning out to people,
+  bookings, reviews, content, payments and payouts (up to 100 records per
+  workspace).
+
+Record detail screens for bookings, reviews, people, content, payments,
+payouts, payout accounts and deleted records show a recent audit timeline with
+links to the filtered audit log. The top-bar search trigger (Ctrl/Cmd+K) opens
+a command palette for cross-workspace search and quick navigation.
 
 ## Checks
 
@@ -218,6 +226,7 @@ This is the admin scaffold with the shared BFF guard, browser client, upload
 parser and UI primitives in place. The bookings, review moderation, people and
 content modules are wired, as are payments, refunds, payouts, payout accounts
 and the ledger, plus restore requests, deleted records and the audit log.
-Overview and settings are wired as well. See
+Overview and settings are wired as well, with record audit timelines and a
+global search command palette. See
 [`../../docs/monorepo.md`](../../docs/monorepo.md) and
 [`../../docs/admin-ui-design-guideline.md`](../../docs/admin-ui-design-guideline.md).

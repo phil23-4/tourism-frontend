@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import AdminShell from '../../../components/AdminShell';
+import RecordAuditTimeline from '../../../components/audit/RecordAuditTimeline';
 import AttractionForm from '../../../components/content/AttractionForm';
 import ContentDeleteAction from '../../../components/content/ContentDeleteAction';
 import ContentRecordMeta from '../../../components/content/ContentRecordMeta';
@@ -217,6 +218,13 @@ export default function AttractionDetailPage({ admin, attractionId }) {
             </div>
           </section>
         </aside>
+      </div>
+
+      <div className="mt-6">
+        <RecordAuditTimeline
+          resourceType="attraction"
+          resourceId={attraction.id}
+        />
       </div>
     </AdminShell>
   );

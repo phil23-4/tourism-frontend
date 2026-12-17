@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import AdminShell from '../../../components/AdminShell';
+import RecordAuditTimeline from '../../../components/audit/RecordAuditTimeline';
 import PaymentActions from '../../../components/finance/PaymentActions';
 import RefundPanel from '../../../components/finance/RefundPanel';
 import { PaymentStatusBadge } from '../../../components/finance/FinanceBadges';
@@ -444,6 +445,13 @@ export default function PaymentDetailPage({ admin, paymentId }) {
             </div>
           </section>
         </aside>
+      </div>
+
+      <div className="mt-6">
+        <RecordAuditTimeline
+          resourceType="payment"
+          resourceId={payment.id}
+        />
       </div>
     </AdminShell>
   );

@@ -56,6 +56,7 @@ const ROUTES = [
   { path: '/api/admin/summary', statuses: [401], contains: ['Please sign in again.'] },
   { path: '/api/admin/notifications', statuses: [401], contains: ['Please sign in again.'] },
   { path: '/api/admin/notification-preferences', statuses: [401], contains: ['Please sign in again.'] },
+  { path: '/api/admin/search', statuses: [401], contains: ['Please sign in again.'] },
   { path: '/robots.txt', statuses: [200], contains: ['Disallow: /'] },
   { path: '/does-not-exist', statuses: [404] },
 ];

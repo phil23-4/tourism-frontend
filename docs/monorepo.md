@@ -78,7 +78,8 @@ the booking operations, review moderation, people and content modules and the
 payments, refunds, payouts, payout accounts and ledger modules, plus the
 restore requests, deleted records and audit log modules and the smoke/unit
 tests. The overview dashboard and account, notification, security and workspace
-settings are wired as well. Its visual system is documented in
+settings are wired as well, along with per-record audit timelines and the
+global search command palette. Its visual system is documented in
 [`admin-ui-design-guideline.md`](./admin-ui-design-guideline.md).
 
 ## Adding shared code
