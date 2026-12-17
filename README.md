@@ -30,7 +30,7 @@ Shared design tokens, UI primitives and client-safe helpers live in
 
 ## Requirements
 
-- Node.js **22.12+** (see `.nvmrc`)
+- Node.js **24+** (see `.nvmrc`)
 - npm workspaces (one root lockfile; use `npm ci` in CI)
 
 ## Getting started
