@@ -15,6 +15,7 @@ import {
 } from '@heroicons/react/24/outline';
 import Brand from '@visit-zimbabwe/ui/Brand';
 import { adminLogout } from '../lib/admin-auth';
+import Badge from './ui/Badge';
 
 const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL || 'https://visit-zimbabwe.com';
 
@@ -182,7 +183,7 @@ export default function AdminShell({ admin, title, description, actions, childre
             </button>
             <span className="truncate text-sm font-medium text-ink">{title}</span>
             <span className="ml-auto flex items-center gap-2">
-              <span className="admin-badge">Administrator</span>
+              <Badge>Administrator</Badge>
             </span>
           </header>
 

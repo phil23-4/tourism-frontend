@@ -13,7 +13,7 @@ const csp = [
   "form-action 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://res.cloudinary.com",
   "font-src 'self' data:",
   `connect-src 'self'${isDev ? ' ws: http://localhost:*' : ''}`,
   "worker-src 'self' blob:",
@@ -52,6 +52,11 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   transpilePackages: ['@visit-zimbabwe/ui', '@visit-zimbabwe/shared'],
+  images: {
+    // Admin content thumbnails, review evidence and profile photos are
+    // Cloudinary URLs returned by the tourism API.
+    remotePatterns: [{ protocol: 'https', hostname: 'res.cloudinary.com' }],
+  },
   async headers() {
     return [
       {

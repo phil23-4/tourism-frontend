@@ -38,6 +38,54 @@ Use an account with the `admin` role. The public site runs separately with
 - Responses send a strict CSP (no third-party scripts), `X-Robots-Tag:
   noindex, nofollow`, and a disallow-all `robots.txt`.
 
+## Shared BFF and UI foundation
+
+Every `/api/admin/*` route uses the same guard and response helpers in
+`lib/admin-bff.js`:
+
+```js
+import {
+  callAdminApi,
+  requireAdminApi,
+  sendAdminError,
+} from '../../../lib/admin-bff.js';
+
+export default async function handler(req, res) {
+  const context = await requireAdminApi(req, res, { methods: ['GET'] });
+  if (!context) return;
+
+  try {
+    const data = await callAdminApi(
+      context.session,
+      '/v1/bookings?status=pending&limit=25'
+    );
+    return res.status(200).json({ ok: true, ...data });
+  } catch (error) {
+    return sendAdminError(res, error);
+  }
+}
+```
+
+`requireAdminApi` sets `Cache-Control: no-store`, enforces the route's allowed
+methods, checks same-origin for state-changing requests, and verifies the
+token-backed session against `/v1/users/me` before returning the admin actor.
+It never authorizes from the browser-readable `admin_user` cookie.
+`sendAdminError` maps API statuses to safe operator messages and clears the
+session on `401`.
+
+- `lib/admin-client.js` — browser request wrapper for `/api/admin/*` (JSON and
+  `FormData`) with typed `AdminClientError` status, `errorCode` and field errors.
+- `lib/multipart.js` — bounded multipart reader for upload BFF routes
+  (`maxBytes` default 6 MB; returns 413/415 `MultipartError`).
+- `lib/admin-bff.js` — the guard, method/origin checks, `callAdminApi` and error
+  mapping described above.
+- `components/ui/` — shared primitives: `Badge`, `Button`, `ConfirmDialog`,
+  `DataTable`, `EmptyState`, `ErrorState`, `FilterChips`, `FormField`,
+  `InlineMessage`, `Money`, `Pagination`, `Skeleton` and `Spinner`.
+
+Admin media is served from Cloudinary; the CSP and `next.config.js` image
+allow-list include `res.cloudinary.com`.
+
 ## Routes
 
 - `/signin` — admin sign-in.
@@ -46,6 +94,7 @@ Use an account with the `admin` role. The public site runs separately with
   wired to the API yet.
 - `/api/session` — current admin session; `/api/session/login`, `logout`,
   `refresh` — session BFF.
+- `/api/admin/me` — verified admin identity through the guarded BFF.
 
 ## Checks
 
@@ -61,8 +110,8 @@ as `npm run audit:prod -w @visit-zimbabwe/admin`).
 
 ## Status
 
-This is the admin scaffold: the shell, authentication, security posture and
-smoke coverage are in place; booking, review, content and people modules still
-need their admin API contracts and BFF routes. See
+This is the admin scaffold with the shared BFF guard, browser client, upload
+parser and UI primitives in place. Booking, review, content and people modules
+still need their admin API routes and screens. See
 [`../../docs/monorepo.md`](../../docs/monorepo.md) and
 [`../../docs/admin-ui-design-guideline.md`](../../docs/admin-ui-design-guideline.md).
