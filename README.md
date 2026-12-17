@@ -205,8 +205,8 @@ Traveller reviews are readable on attraction and tour detail pages. Signed-in
 travellers can write, edit and delete their own reviews from those pages and
 from `/account/reviews`. Review authoring and management follow the API's
 ownership rules. Administrator moderation is intentionally not part of the
-public app; it belongs in the admin app (`apps/admin`), where moderation modules
-are still to be built.
+public app; it lives in the admin app (`apps/admin`) under `/reviews`, including
+the reported-review queue and hide/restore/delete moderation actions.
 
 The Phase 2 product rule is enforced in the same-origin BFF and reflected in the
 UI:
