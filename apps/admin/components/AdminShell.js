@@ -11,6 +11,7 @@ import {
   Cog6ToothIcon,
   HomeIcon,
   PowerIcon,
+  UserGroupIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
 import Brand from '@visit-zimbabwe/ui/Brand';
@@ -26,6 +27,7 @@ const NAV_SECTIONS = [
       { href: '/', label: 'Overview', icon: HomeIcon },
       { href: '/bookings', label: 'Bookings', icon: CalendarDaysIcon },
       { href: '/reviews', label: 'Reviews', icon: ChatBubbleLeftRightIcon },
+      { href: '/people', label: 'People', icon: UserGroupIcon },
     ],
   },
   {
