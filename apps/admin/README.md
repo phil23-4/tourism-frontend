@@ -114,6 +114,21 @@ allow-list include `res.cloudinary.com`.
 - `/content/tours` — tour directory with name, attraction and difficulty
   filters; `/content/tours/new` and `/content/tours/[tourId]` manage pricing,
   departures, itinerary locations, guides and images.
+- `/finance/payments` — payment attempts with status, provider, date and sort
+  filters; `/finance/payments/[paymentId]` shows provider state, booking and
+  traveller links, sync/cancel/capture actions, refund creation and refund
+  history with manual refund completion.
+- `/finance/payouts` — payout queue with status, provider, currency and date
+  filters; `/finance/payouts/new` creates manual, Paynow or Stripe Connect
+  payouts; `/finance/payouts/[payoutId]` shows settlement details and
+  mark-paid/mark-failed actions.
+- `/finance/payout-accounts` — Stripe Connect Express accounts with status,
+  capability and requirement state; `/finance/payout-accounts/[accountId]`
+  shows full onboarding state and sync/onboarding-link actions. Admins can
+  start onboarding for a guide or lead guide from the list.
+- `/finance/ledger` — immutable charge, refund, payout and adjustment ledger
+  with type, currency, direction, date and sort filters and filtered per-currency
+  totals.
 - `/settings` — placeholder module; no operations are wired to the API yet.
 - `/api/session` — current admin session; `/api/session/login`, `logout`,
   `refresh` — session BFF.
@@ -147,6 +162,19 @@ allow-list include `res.cloudinary.com`.
   attraction list/create/detail/update/delete BFF routes with image forwarding.
 - `/api/admin/tours` and `/api/admin/tours/[tourId]` — guarded tour
   list/create/detail/update/delete BFF routes with image forwarding.
+- `/api/admin/payments` — guarded payment list BFF with traveller enrichment;
+  `/api/admin/payments/[paymentId]` returns detail, `/[action]` runs
+  sync/cancel/capture, and `/refunds` lists or creates refunds (with a
+  server-generated idempotency key).
+- `/api/admin/refunds/[refundId]/complete` — guarded manual refund completion.
+- `/api/admin/ledger` — guarded ledger list with totals.
+- `/api/admin/payouts` and `/api/admin/payouts/[payoutId]` — guarded payout
+  list/create/detail BFF; `/[payoutId]/mark-paid` and `/[payoutId]/fail`
+  settle or fail a payout.
+- `/api/admin/payout-accounts` and `/api/admin/payout-accounts/[accountId]` —
+  guarded account list/detail BFF; `/onboarding` starts onboarding for a user,
+  `/[accountId]/onboarding-link` creates a hosted link and `/[accountId]/sync`
+  refreshes Stripe state.
 
 ## Checks
 
@@ -164,7 +192,8 @@ as `npm run audit:prod -w @visit-zimbabwe/admin`).
 
 This is the admin scaffold with the shared BFF guard, browser client, upload
 parser and UI primitives in place. The bookings, review moderation, people and
-content modules are wired; payments and restore/audit modules still need their
-admin API routes and screens. See
+content modules are wired, as are payments, refunds, payouts, payout accounts
+and the ledger. Restore/audit modules still need their admin API routes and
+screens. See
 [`../../docs/monorepo.md`](../../docs/monorepo.md) and
 [`../../docs/admin-ui-design-guideline.md`](../../docs/admin-ui-design-guideline.md).

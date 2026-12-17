@@ -7,7 +7,7 @@ A Next.js workspace monorepo with two independently deployed apps:
   reservations, reviews, and email-based contact and inquiries.
 - **`apps/admin`** — the Visit Zimbabwe Admin app: its own origin, session,
   security headers and operations workspace for bookings, review moderation,
-  people and content management.
+  people, content, payments, refunds, payouts and the ledger.
 
 Shared design tokens, UI primitives and client-safe helpers live in
 `packages/`. See [`docs/monorepo.md`](./docs/monorepo.md) for the boundaries.
@@ -137,7 +137,7 @@ apps/
   admin/        Admin app (its own origin and session)
     pages/        operations modules, sign-in, admin session and admin BFF routes
     components/   Admin shell, shared UI primitives and operations components
-    lib/          admin session/guards, booking, review and people helpers
+    lib/          admin session/guards and booking, review, people, content and finance helpers
     test/unit/    Admin session, BFF and domain helper tests
     scripts/      Admin smoke test
     public/       robots.txt, fonts, icons
@@ -238,6 +238,15 @@ Payment collection and provider checkout follow in Phase 4. On completion, the
 Phase 2 review flow becomes available once the activity end date has passed. See
 [`docs/phase-3-bookings.md`](./docs/phase-3-bookings.md) for the implementation
 and remaining API/operations prerequisites.
+
+### Finance
+
+Administrators manage the payment and payout lifecycle in `apps/admin` under
+`/finance`: payment attempts and provider reconciliation, refunds and manual
+refund completion, payout creation and settlement, Stripe Connect payout-account
+onboarding, and the immutable charge/refund/payout/adjustment ledger with
+per-currency totals. The public app still does not offer online provider
+checkout; that belongs to the traveller-facing Phase 4 work.
 
 ## Forms and inquiries
 

@@ -5,11 +5,15 @@ import { useRouter } from 'next/router';
 import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
 import {
   ArrowTopRightOnSquareIcon,
+  BanknotesIcon,
   Bars3Icon,
+  BookOpenIcon,
   BuildingStorefrontIcon,
+  BuildingLibraryIcon,
   CalendarDaysIcon,
   ChatBubbleLeftRightIcon,
   Cog6ToothIcon,
+  CreditCardIcon,
   HomeIcon,
   MapPinIcon,
   PowerIcon,
@@ -47,6 +51,19 @@ const NAV_SECTIONS = [
         icon: BuildingStorefrontIcon,
       },
       { href: '/content/tours', label: 'Tours', icon: TicketIcon },
+    ],
+  },
+  {
+    label: 'Finance',
+    items: [
+      { href: '/finance/payments', label: 'Payments', icon: CreditCardIcon },
+      { href: '/finance/payouts', label: 'Payouts', icon: BanknotesIcon },
+      {
+        href: '/finance/payout-accounts',
+        label: 'Payout accounts',
+        icon: BuildingLibraryIcon,
+      },
+      { href: '/finance/ledger', label: 'Ledger', icon: BookOpenIcon },
     ],
   },
   {
