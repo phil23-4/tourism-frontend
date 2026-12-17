@@ -139,7 +139,7 @@ apps/
     pages/        operations modules, sign-in, admin session and admin BFF routes
     components/   Admin shell, shared UI primitives and operations components
     lib/          admin session/guards and booking, review, people, content,
-                  finance, recovery, overview and settings helpers
+                  finance, recovery, overview, search and settings helpers
     test/unit/    Admin session, BFF and domain helper tests
     scripts/      Admin smoke test
     public/       robots.txt, fonts, icons
@@ -268,7 +268,9 @@ delivery, alongside the latest admin activity and links into the relevant
 workspaces. Settings covers the signed-in administrator's account details and
 profile, notification preferences, active-session management and password
 reset, with workspace links and an explicit note where reporting defaults are
-not exposed by the API yet.
+not exposed by the API yet. Record detail views show per-record audit
+timelines, and the top bar exposes a Ctrl/Cmd+K command palette for
+cross-workspace search.
 
 ## Forms and inquiries
 

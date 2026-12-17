@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import AdminShell from '../../../../components/AdminShell';
+import RecordAuditTimeline from '../../../../components/audit/RecordAuditTimeline';
 import DeletedResourceActions from '../../../../components/recovery/DeletedResourceActions';
 import {
   Badge,
@@ -344,6 +345,13 @@ export default function DeletedRecordDetailPage({
             </div>
           </section>
         </aside>
+      </div>
+
+      <div className="mt-6">
+        <RecordAuditTimeline
+          resourceType={resourceType}
+          resourceId={recordId}
+        />
       </div>
     </AdminShell>
   );

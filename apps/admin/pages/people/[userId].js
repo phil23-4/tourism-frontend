@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import AdminShell from '../../components/AdminShell';
+import RecordAuditTimeline from '../../components/audit/RecordAuditTimeline';
 import UserAvatar from '../../components/people/UserAvatar';
 import UserRoleBadge, {
   EmailVerificationBadge,
@@ -365,6 +366,10 @@ export default function PersonDetailPage({ admin, userId }) {
             </div>
           </section>
         </aside>
+      </div>
+
+      <div className="mt-6">
+        <RecordAuditTimeline resourceType="user" resourceId={user.id} />
       </div>
     </AdminShell>
   );

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
 import AdminShell from '../../components/AdminShell';
+import RecordAuditTimeline from '../../components/audit/RecordAuditTimeline';
 import ReportActions from '../../components/reviews/ReportActions';
 import ReviewActions from '../../components/reviews/ReviewActions';
 import ReviewStatusBadge, {
@@ -376,6 +377,13 @@ export default function ReviewDetailPage({ admin, reviewId }) {
             </div>
           </section>
         </aside>
+      </div>
+
+      <div className="mt-6">
+        <RecordAuditTimeline
+          resourceType="review"
+          resourceId={review.id}
+        />
       </div>
     </AdminShell>
   );
