@@ -19,7 +19,7 @@ function validationError(errors) {
   return new AdminBffError(firstError(errors), 400, 'VALIDATION_ERROR', errors);
 }
 
-function normalizeIds(value) {
+export function normalizeIds(value) {
   if (Array.isArray(value)) return value.map(normalizeIds);
   if (!value || typeof value !== 'object') return value;
 
@@ -69,7 +69,7 @@ function entity(data, key) {
   return normalizeIds(value);
 }
 
-async function enrichAuditActors(session, events) {
+export async function enrichAuditActors(session, events) {
   const actorIds = new Set();
 
   for (const event of events) {

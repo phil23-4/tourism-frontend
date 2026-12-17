@@ -18,6 +18,10 @@ export default function SignInPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const notice =
+    router.query.notice === 'password-reset'
+      ? 'Password reset email sent. All admin sessions were signed out; sign in again to continue.'
+      : '';
 
   const onSubmit = async (event) => {
     event.preventDefault();
@@ -52,6 +56,12 @@ export default function SignInPage() {
             <p className="mt-2 text-sm leading-[22px] text-ink-soft">
               Use your Visit Zimbabwe administrator account.
             </p>
+
+            {notice ? (
+              <InlineMessage tone="info" className="mt-4">
+                {notice}
+              </InlineMessage>
+            ) : null}
 
             <form onSubmit={onSubmit} className="mt-6 space-y-5" noValidate>
               {error && (
