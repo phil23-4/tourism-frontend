@@ -10,8 +10,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Lint, test, build, smoke
+  web:
+    name: Web — lint, test, build, smoke
     runs-on: ubuntu-latest
     env:
       NEXT_TELEMETRY_DISABLED: '1'
@@ -32,28 +32,64 @@ jobs:
         run: npm ci
 
       - name: Environment check (build-critical)
-        run: node scripts/check-env.mjs --ci
+        run: node apps/web/scripts/check-env.mjs --ci
 
       - name: Lint
-        run: npm run lint
+        run: npm run lint -w @visit-zimbabwe/web
 
       - name: Unit tests
-        run: npm test
+        run: npm test -w @visit-zimbabwe/web
 
       - name: Build
-        run: npm run build
+        run: npm run build -w @visit-zimbabwe/web
 
       - name: Smoke test (production build)
-        run: npm run test:smoke
+        run: npm run test:smoke -w @visit-zimbabwe/web
 
       - name: Accessibility check
-        run: npm run test:a11y
+        run: npm run test:a11y -w @visit-zimbabwe/web
 
       - name: Initial JS budget
-        run: npm run test:bundle
+        run: npm run test:bundle -w @visit-zimbabwe/web
 
       - name: Production dependency audit
-        run: npm run audit:prod
+        run: npm run audit:prod -w @visit-zimbabwe/web
+
+  admin:
+    name: Admin — lint, test, build, smoke
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'https://api-tourism.onrender.com' }}
+      NEXT_PUBLIC_WEB_URL: https://visit-zimbabwe.com
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint -w @visit-zimbabwe/admin
+
+      - name: Unit tests
+        run: npm test -w @visit-zimbabwe/admin
+
+      - name: Build
+        run: npm run build -w @visit-zimbabwe/admin
+
+      - name: Smoke test (production build)
+        run: npm run test:smoke -w @visit-zimbabwe/admin
+
+      - name: Production dependency audit
+        run: npm run audit:prod -w @visit-zimbabwe/admin
 
   newsletter-worker:
     name: Newsletter worker typecheck

@@ -1,19 +1,21 @@
 # Visit Zimbabwe Admin — UI design guideline
 
-> **Status:** Canonical visual reference for the future Admin application.
+> **Status:** Canonical visual reference for the Admin application.
 >
 > **Derived from:** the public frontend at commit `b92c4da` (16 December 2026),
-> principally `styles/global.css`, `tailwind.config.js`, `components/common/Brand.js`
-> and the redesigned components.
+> principally `apps/web/styles/global.css`, `apps/web/tailwind.config.js`,
+> `packages/config/tailwind-preset.js`, `packages/ui/Brand.js` and the redesigned
+> components.
 >
 > **Use with:** [the redesign notes](redesign/README.md) for the public-site
 > context. This document adds the application patterns the public site does not
 > need: an app shell, tables, filters, moderation queues, dashboards and dense
 > forms.
 
-The Admin application is a separate product surface, planned as its own app and
-deployment in this repository rather than as routes inside the public site. It
-is still Visit Zimbabwe. It must look and feel like the same brand. It
+The Admin application is a separate product surface, implemented as its own app
+and deployment in this repository (`apps/admin`) rather than as routes inside
+the public site. It is still Visit Zimbabwe. It must look and feel like the
+same brand. It
 should not copy the marketing page compositions, and it should not invent a
 second visual language.
 
@@ -240,11 +242,10 @@ values.
 
 ### 2.7 Legacy colour names to ignore
 
-The current `tailwind.config.js` still defines pre-redesign scales: `primary`,
-`secondary`, `green`, `yellow`, `glass`, `dark`, plus a generic `gray` scale.
-They are not part of this design system. Do not use them in the Admin app, and
-do not copy them into a new Tailwind config. Likewise, do not use default
-Tailwind `blue`, `indigo`, `red-600` or `yellow-300` for UI.
+The shared preset still carries pre-redesign scales: `primary`, `secondary`,
+`green`, `yellow`, `glass`, `dark`, plus a generic `gray` scale. They are not
+part of this design system. Do not use them in the Admin app. Likewise, do not
+use default Tailwind `blue`, `indigo`, `red-600` or `yellow-300` for UI.
 
 ---
 
@@ -513,7 +514,7 @@ layer. It is never decorative or attention-seeking.
 
 ### Brand mark
 
-- The canonical brand is [Brand.js](../components/common/Brand.js): a 36px ink
+- The canonical brand is [Brand.js](../packages/ui/Brand.js): a 36px ink
   circle containing the white globe mark, followed by the "Visit Zimbabwe"
   wordmark at roughly 18px, semibold, −0.045em.
 - The light variant uses a white circle, an ink mark, and white text. Use it
@@ -553,7 +554,7 @@ layer. It is never decorative or attention-seeking.
 ## 8. Components
 
 These specifications describe the shared primitives. Use the existing classes
-in `styles/global.css` where they fit; use the Admin layout and data-density
+in `apps/web/styles/global.css` where they fit; use the Admin layout and data-density
 specs where they do not. Do not restyle a primitive just because a screen is
 an Admin screen.
 
@@ -1378,14 +1379,15 @@ following are non-negotiable.
 
 ### 12.1 Stack and assets to reuse
 
-- Copy the two Instrument Sans WOFF2 files into the Admin project's public
-  fonts directory. Reuse the public `@font-face` declarations, including both
-  unicode ranges and `font-display: swap`.
-- If the Admin uses React, use Heroicons and Headless UI for accessible
+- The Admin app ships the two Instrument Sans WOFF2 files in
+  `apps/admin/public/fonts/` (copied from the public app). Keep them in sync,
+  and reuse the public `@font-face` declarations, including both unicode ranges
+  and `font-display: swap`.
+- The Admin app uses React 19 with Heroicons and Headless UI for accessible
   primitives. Framer Motion is optional and should be limited to state
   transitions, with reduced-motion support.
-- Copy the existing favicon, apple-touch-icon and 192/512px icons. Do not
-  generate a new brand mark.
+- The Admin app ships the existing favicon, apple-touch-icon and 192/512px
+  icons copied from the public app. Do not generate a new brand mark.
 - Keep the Admin build light-only: set `color-scheme: light` and do not ship a
   dark-mode toggle. Remove unused dark-mode utilities rather than leaving
   them half-wired.
@@ -1516,12 +1518,14 @@ textarea {
 
 ### 12.3 Tailwind theme
 
-If the Admin uses Tailwind (the public site uses Tailwind 3.4 with the forms
-plugin), this is the minimal theme. The class names in the component sections
-assume these names.
+The Admin uses Tailwind 3.4 with the forms plugin and consumes the shared preset
+`@visit-zimbabwe/config/tailwind-preset` (`packages/config/tailwind-preset.js`),
+so it already carries the tokens below. The class names in the component
+sections assume these names. The minimal theme is kept here as a reference; the
+app config only adds its content paths and plugins.
 
 ```js
-// tailwind.config.js
+// Reference Tailwind theme (the admin consumes the shared preset)
 const defaultTheme = require("tailwindcss/defaultTheme");
 
 module.exports = {
@@ -1611,7 +1615,7 @@ colours.
 
 ### 12.4 Component recipes to port from the public site
 
-The public `styles/global.css` contains working definitions for `.wrap`,
+The public `apps/web/styles/global.css` contains working definitions for `.wrap`,
 `.section`, `.display`, `.display-sm`, `.title-lg`, `.lede`, `.meta`,
 `.eyebrow`, `.btn` and its variants, `.icon-btn`, `.field`, `.field-warm`,
 `.label`, `.chip`, `.chip-active`, `.card`, `.card-soft`, `.badge-glass`,
@@ -1669,21 +1673,21 @@ one-off colours, fonts or radii.
 
 | Concern | Public source |
 | --- | --- |
-| Colour, type and component classes | [`styles/global.css`](../styles/global.css) |
-| Theme tokens and legacy palette | [`tailwind.config.js`](../tailwind.config.js) |
-| Brand mark | [`components/common/Brand.js`](../components/common/Brand.js) |
-| Fonts | [`public/fonts/`](../public/fonts/) |
-| Primary button and field recipes | `.btn*`, `.field*`, `.label` in `styles/global.css` |
-| Status tones | [`components/bookings/BookingStatusBadge.js`](../components/bookings/BookingStatusBadge.js) |
-| Cards and metadata | [`components/common/PlaceCard.js`](../components/common/PlaceCard.js) |
-| Panel form section | [`components/account/ProfileSection.js`](../components/account/ProfileSection.js) |
-| Menus and search | [`components/common/Navbar/nav.js`](../components/common/Navbar/nav.js), [`components/common/SearchDialog.js`](../components/common/SearchDialog.js) |
-| Drawers and dialogs | [`components/common/FilterDrawer.js`](../components/common/FilterDrawer.js) |
-| Maps | [`components/common/MapView.js`](../components/common/MapView.js) |
-| Media upload | [`components/account/ProfilePhotoForm.js`](../components/account/ProfilePhotoForm.js) |
-| Legal-page prose (future rich-text baseline) | [`components/common/LegalPage.js`](../components/common/LegalPage.js), `.prose` / `.prose-lg` in `styles/global.css` |
-| Toast style | [`components/common/WishlistToast.js`](../components/common/WishlistToast.js) |
-| Empty states | [`pages/saved.js`](../pages/saved.js) |
-| Editorial hero | [`components/common/EditorialHero.js`](../components/common/EditorialHero.js) |
+| Colour, type and component classes | [`apps/web/styles/global.css`](../apps/web/styles/global.css) |
+| Theme tokens and legacy palette | [`packages/config/tailwind-preset.js`](../packages/config/tailwind-preset.js) |
+| Brand mark | [`packages/ui/Brand.js`](../packages/ui/Brand.js) |
+| Fonts | [`public/fonts/`](../apps/web/public/fonts/) |
+| Primary button and field recipes | `.btn*`, `.field*`, `.label` in `apps/web/styles/global.css` |
+| Status tones | [`components/bookings/BookingStatusBadge.js`](../apps/web/components/bookings/BookingStatusBadge.js) |
+| Cards and metadata | [`components/common/PlaceCard.js`](../apps/web/components/common/PlaceCard.js) |
+| Panel form section | [`components/account/ProfileSection.js`](../apps/web/components/account/ProfileSection.js) |
+| Menus and search | [`components/common/Navbar/nav.js`](../apps/web/components/common/Navbar/nav.js), [`components/common/SearchDialog.js`](../apps/web/components/common/SearchDialog.js) |
+| Drawers and dialogs | [`components/common/FilterDrawer.js`](../apps/web/components/common/FilterDrawer.js) |
+| Maps | [`components/common/MapView.js`](../apps/web/components/common/MapView.js) |
+| Media upload | [`components/account/ProfilePhotoForm.js`](../apps/web/components/account/ProfilePhotoForm.js) |
+| Legal-page prose (future rich-text baseline) | [`apps/web/components/common/LegalPage.js`](../apps/web/components/common/LegalPage.js), `.prose` / `.prose-lg` in `apps/web/styles/global.css` |
+| Toast style | [`components/common/WishlistToast.js`](../apps/web/components/common/WishlistToast.js) |
+| Empty states | [`pages/saved.js`](../apps/web/pages/saved.js) |
+| Editorial hero | [`components/common/EditorialHero.js`](../apps/web/components/common/EditorialHero.js) |
 
 _Last updated: 16 December 2026._

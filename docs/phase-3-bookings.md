@@ -26,9 +26,9 @@ availability fallback, keep the email inquiry form.
 ## Admin functionality
 
 Administrator screens, booking transitions, review moderation and user/content
-management are intentionally **not** part of this client app. They will be built
-in a separate admin application later. The API retains its admin capabilities
-for that application.
+management are intentionally **not** part of the public app. They will be built
+in the admin app (`apps/admin`); the module pages there are still placeholders.
+The API retains its admin capabilities for that application.
 
 ## Payment status
 
@@ -72,5 +72,5 @@ are processed.
 - `test/unit/booking-routes.test.mjs` covers availability, signed-in-user list
   scoping, create/idempotency, sold-out error mapping, owner-scoped detail,
   cancellation and ownership enforcement.
-- `npm run verify` covers lint, tests, build, smoke, accessibility and bundle
+- `npm run verify:web` covers lint, tests, build, smoke, accessibility and bundle
   budget.
