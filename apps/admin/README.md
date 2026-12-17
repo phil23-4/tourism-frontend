@@ -94,8 +94,12 @@ allow-list include `res.cloudinary.com`.
   departure date filters, sorting and pagination.
 - `/bookings/[bookingId]` — booking detail with confirm, complete, no-show and
   cancel actions.
-- `/reviews`, `/settings` — placeholder modules; no operations are wired to the
-  API yet.
+- `/reviews` — review moderation queue with status, rating and sort filters.
+- `/reviews/[reviewId]` — review detail with hide, restore and delete actions,
+  plus the reports filed against that review.
+- `/reviews/reports` — review report moderation queue with status and reason
+  filters, report resolution and review hide/restore actions.
+- `/settings` — placeholder module; no operations are wired to the API yet.
 - `/api/session` — current admin session; `/api/session/login`, `logout`,
   `refresh` — session BFF.
 - `/api/admin/me` — verified admin identity through the guarded BFF.
@@ -104,6 +108,13 @@ allow-list include `res.cloudinary.com`.
 - `/api/admin/bookings/[bookingId]` — guarded booking detail BFF.
 - `/api/admin/bookings/[bookingId]/[action]` — guarded `confirm`, `complete`,
   `no-show` and `cancel` actions.
+- `/api/admin/reviews` — guarded review moderation list BFF (including hidden
+  reviews, with target names enriched server-side).
+- `/api/admin/reviews/[reviewId]` — guarded review detail (GET) and soft delete
+  (DELETE) BFF.
+- `/api/admin/reviews/[reviewId]/status` — guarded hide/restore moderation BFF.
+- `/api/admin/reviews/reports` — guarded report moderation queue BFF.
+- `/api/admin/reviews/reports/[reportId]` — guarded report resolution BFF.
 
 ## Checks
 
@@ -120,8 +131,8 @@ as `npm run audit:prod -w @visit-zimbabwe/admin`).
 ## Status
 
 This is the admin scaffold with the shared BFF guard, browser client, upload
-parser and UI primitives in place. The bookings module is wired; review,
-content, people, payments and restore/audit modules still need their admin API
-routes and screens. See
+parser and UI primitives in place. The bookings and review moderation modules
+are wired; content, people, payments and restore/audit modules still need their
+admin API routes and screens. See
 [`../../docs/monorepo.md`](../../docs/monorepo.md) and
 [`../../docs/admin-ui-design-guideline.md`](../../docs/admin-ui-design-guideline.md).

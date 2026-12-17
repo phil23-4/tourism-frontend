@@ -47,8 +47,8 @@ The public client is traveller-focused:
 - guides can create reviews but do not get edit/delete controls or the My
   Reviews entry;
 - administrator moderation and management are not part of this app. Those
-  API capabilities belong in the admin app (`apps/admin`), where the moderation
-  module still needs to be built.
+  API capabilities live in the admin app (`apps/admin`) under `/reviews`,
+  including the review report queue and hide/restore/delete moderation actions.
 
 ## API follow-up
 
