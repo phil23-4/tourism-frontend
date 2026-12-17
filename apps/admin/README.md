@@ -99,6 +99,12 @@ allow-list include `res.cloudinary.com`.
   plus the reports filed against that review.
 - `/reviews/reports` — review report moderation queue with status and reason
   filters, report resolution and review hide/restore actions.
+- `/people` — people directory with role and username filters, sorting and
+  avatars.
+- `/people/new` — create a traveller, guide, lead guide or administrator
+  account.
+- `/people/[userId]` — account details, role changes, password reset, active
+  session management and soft deletion.
 - `/settings` — placeholder module; no operations are wired to the API yet.
 - `/api/session` — current admin session; `/api/session/login`, `logout`,
   `refresh` — session BFF.
@@ -115,6 +121,16 @@ allow-list include `res.cloudinary.com`.
 - `/api/admin/reviews/[reviewId]/status` — guarded hide/restore moderation BFF.
 - `/api/admin/reviews/reports` — guarded report moderation queue BFF.
 - `/api/admin/reviews/reports/[reportId]` — guarded report resolution BFF.
+- `/api/admin/users` — guarded people list (GET) and account creation (POST)
+  BFF.
+- `/api/admin/users/guide-options` — guarded guide and lead-guide options for
+  content assignment pickers.
+- `/api/admin/users/[userId]` — guarded account detail (GET), identity update
+  (PATCH) and soft delete (DELETE) BFF.
+- `/api/admin/users/[userId]/role` — guarded role change.
+- `/api/admin/users/[userId]/reset-password` — guarded password-reset trigger.
+- `/api/admin/users/[userId]/sessions` — guarded session list and revoke-all
+  actions; `/sessions/[sessionId]` revokes one session.
 
 ## Checks
 
@@ -131,8 +147,8 @@ as `npm run audit:prod -w @visit-zimbabwe/admin`).
 ## Status
 
 This is the admin scaffold with the shared BFF guard, browser client, upload
-parser and UI primitives in place. The bookings and review moderation modules
-are wired; content, people, payments and restore/audit modules still need their
+parser and UI primitives in place. The bookings, review moderation and people
+modules are wired; content, payments and restore/audit modules still need their
 admin API routes and screens. See
 [`../../docs/monorepo.md`](../../docs/monorepo.md) and
 [`../../docs/admin-ui-design-guideline.md`](../../docs/admin-ui-design-guideline.md).

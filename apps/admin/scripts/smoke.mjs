@@ -19,6 +19,8 @@ const ROUTES = [
   { path: '/bookings', statuses: [200], contains: ['Sign in'] },
   { path: '/reviews', statuses: [200], contains: ['Sign in'] },
   { path: '/reviews/reports', statuses: [200], contains: ['Sign in'] },
+  { path: '/people', statuses: [200], contains: ['Sign in'] },
+  { path: '/people/new', statuses: [200], contains: ['Sign in'] },
   { path: '/api/session', statuses: [200], json: true },
   { path: '/api/session/login', statuses: [405] },
   { path: '/api/session/logout', statuses: [405] },
@@ -27,6 +29,8 @@ const ROUTES = [
   { path: '/api/admin/bookings', statuses: [401], contains: ['Please sign in again.'] },
   { path: '/api/admin/reviews', statuses: [401], contains: ['Please sign in again.'] },
   { path: '/api/admin/reviews/reports', statuses: [401], contains: ['Please sign in again.'] },
+  { path: '/api/admin/users', statuses: [401], contains: ['Please sign in again.'] },
+  { path: '/api/admin/users/guide-options', statuses: [401], contains: ['Please sign in again.'] },
   { path: '/robots.txt', statuses: [200], contains: ['Disallow: /'] },
   { path: '/does-not-exist', statuses: [404] },
 ];
