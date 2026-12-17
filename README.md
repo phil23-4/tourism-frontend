@@ -1,29 +1,37 @@
 # Visit Zimbabwe Tourism Platform
 
-A responsive Next.js frontend for Zimbabwe's tourism offerings: destination and
-tour catalogues, attraction maps, guides, an authenticated user area, online
-booking reservations, reviews, and email-based contact and inquiries.
+A Next.js workspace monorepo with two independently deployed apps:
 
-![Visit Zimbabwe Preview](public/preview.png)
+- **`apps/web`** — the traveller-facing site: destination and tour catalogues,
+  attraction maps, guides, an authenticated user area, online booking
+  reservations, reviews, and email-based contact and inquiries.
+- **`apps/admin`** — the Visit Zimbabwe Admin app: its own origin, session,
+  security headers and scaffolded operations shell.
+
+Shared design tokens, UI primitives and client-safe helpers live in
+`packages/`. See [`docs/monorepo.md`](./docs/monorepo.md) for the boundaries.
+
+![Visit Zimbabwe Preview](apps/web/public/preview.png)
 
 ## Tech stack
 
 | Area | Choice |
 | --- | --- |
+| Repository | npm workspaces monorepo (`apps/*`, `packages/*`) |
 | Framework | Next.js 15 (Pages Router, SSG + ISR) |
 | UI | React 19 |
 | Styling | Tailwind CSS 3.4 |
 | Components | Headless UI 2, Heroicons 2, Preline |
 | Animation | Framer Motion |
 | Maps | Mapbox GL + react-map-gl (lazy-loaded) |
-| Auth | HttpOnly session cookies via same-origin BFF routes |
+| Auth | HttpOnly session cookies via same-origin BFF routes; separate session per app |
 | Email | Nodemailer (contact + booking inquiry API routes) |
 | Newsletter | Webhook-backed (`NEWSLETTER_WEBHOOK_URL`) |
 
 ## Requirements
 
-- Node.js **22.12+** (see `.nvmrc`)
-- npm (lockfile is committed; use `npm ci` in CI)
+- Node.js **24+** (see `.nvmrc`)
+- npm workspaces (one root lockfile; use `npm ci` in CI)
 
 ## Getting started
 
@@ -31,15 +39,22 @@ booking reservations, reviews, and email-based contact and inquiries.
 git clone https://github.com/phil23-4/tourism-frontend.git
 cd tourism-frontend
 npm ci
-cp .env.example .env.local   # fill in the values you need
-npm run dev
+
+cp apps/web/.env.example apps/web/.env.local      # fill in the values you need
+cp apps/admin/.env.example apps/admin/.env.local
+
+npm run dev:web     # public site  -> http://localhost:3000
+npm run dev:admin   # admin app    -> http://localhost:3001
 ```
 
-Open http://localhost:3000.
+Run either app on its own during development. The admin talks to the API
+through its own BFF routes and signs in with an administrator account.
 
 ## Environment variables
 
-All variables are documented in [`.env.example`](./.env.example). The important
+Variables are documented per app in
+[`apps/web/.env.example`](./apps/web/.env.example) and
+[`apps/admin/.env.example`](./apps/admin/.env.example). The important public-site
 ones:
 
 ```env
@@ -66,55 +81,80 @@ CONTACT_EMAIL=
 
 # HTTPS webhook that receives { email, source, subscribedAt, userAgent }
 NEWSLETTER_WEBHOOK_URL=
+# Optional bearer token sent as Authorization: Bearer <token>
+NEWSLETTER_WEBHOOK_TOKEN=
 ```
 
 `NEXT_PUBLIC_*` values are inlined into the build, so set them **before**
-`npm run build` (on Vercel: Project → Settings → Environment Variables, then
-redeploy). The API client trims a mistaken `/v1` or `/api/v1` suffix and warns
-at build time, but the clean origin above is what should be configured.
+`npm run build:web` or `npm run build:admin` (on Vercel: Project → Settings →
+Environment Variables, then redeploy). The API client trims a mistaken `/v1` or
+`/api/v1` suffix and warns at build time, but the clean origin above is what
+should be configured.
+
+The admin needs `NEXT_PUBLIC_API_URL` (and `NEXT_PUBLIC_WEB_URL` for its "View
+website" link); it does not need SMTP, Mapbox, Channel Talk or newsletter
+secrets.
 
 ## Scripts
 
-| Command | What it does |
+| Root command | What it does |
 | --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` | Production build (SSG + ISR) |
-| `npm start` | Serve the production build |
-| `npm run lint` | ESLint (`next lint`) |
-| `npm test` | Unit tests (Node test runner, `test/unit/`) |
-| `npm run test:smoke` | Boot the build and smoke-test routes, headers, sitemap and robots |
-| `npm run test:a11y` | Boot the build and check key pages for accessibility regressions |
-| `npm run test:bundle` | Enforce the initial-JS budget per page |
-| `npm run content:snapshot` | Refresh `content/snapshot.json` from the API |
-| `npm run check:env` | Report on production environment variables (`--strict` before launch) |
-| `npm run audit:prod` | Fail on critical production dependency advisories |
-| `npm run verify` | Lint → unit → build → smoke → a11y → bundle |
+| `npm run dev:web` / `dev:admin` | Development server for one app (ports 3000 / 3001) |
+| `npm run build:web` / `build:admin` | Production build for one app |
+| `npm run lint` | ESLint (`next lint`) for both apps |
+| `npm test` / `npm run test:admin` | Unit tests for the web / admin app |
+| `npm run verify:web` / `verify:admin` | Lint → unit → build → smoke (→ a11y, bundle for web) |
+| `npm run typecheck:worker` | Typecheck the newsletter Cloudflare Worker |
+
+App-specific checks live in each workspace, for example
+`npm run test:smoke -w @visit-zimbabwe/web`, `npm run test:a11y -w @visit-zimbabwe/web`,
+`npm run test:bundle -w @visit-zimbabwe/web`, `npm run content:snapshot -w @visit-zimbabwe/web`
+and `npm run check:env -w @visit-zimbabwe/web -- --strict`. The web app also has
+`audit:prod`; the admin has its own `audit:prod` and `test:smoke`.
 
 ## Project structure
 
 ```
-components/     UI components (common, home, attractions, tours)
-pages/          Routes, API routes, session BFF, sitemap.xml, robots.txt, 404/500
-  api/session/  login, register, logout, refresh, status (HttpOnly cookies)
-  api/auth/     forgot/reset password, verify email, account restore (server-side)
-  api/account/  profile data, photo upload, notifications, verification, deletion
-  api/reviews/  review context, create/update/delete, "my reviews"
-  api/bookings/ availability, reservations, cancellation, my bookings
-  api/tours/    public tour availability
-  api/          contact, booking-inquiry, newsletter, health, csp-report
-lib/            API client, session, auth, cookies, validation, geo, SEO, monitoring
-content/        snapshot.json — last known-good catalogue used as a build fallback
-hooks/          Reusable React hooks
-styles/         Tailwind entrypoint
-test/unit/      Node test-runner unit tests
-scripts/        Smoke, accessibility and bundle-budget checks; content snapshot
+apps/
+  web/          Traveller-facing Next.js app
+    pages/      Routes, API routes, session BFF, sitemap.xml, robots.txt, 404/500
+      api/session/  login, register, logout, refresh, status (HttpOnly cookies)
+      api/auth/     forgot/reset password, verify email, account restore (server-side)
+      api/account/  profile data, photo upload, notifications, verification, deletion
+      api/reviews/  review context, create/update/delete, "my reviews"
+      api/bookings/ availability, reservations, cancellation, my bookings
+      api/tours/    public tour availability
+      api/          contact, booking-inquiry, newsletter, health, csp-report
+    components/       UI components (common, home, attractions, tours)
+    lib/              API client, session, auth, cookies, validation, geo, SEO, monitoring
+    content/          snapshot.json — last known-good catalogue used as a build fallback
+    hooks/            Reusable React hooks
+    styles/           Tailwind entrypoint
+    test/unit/        Node test-runner unit tests
+    scripts/          Smoke, accessibility and bundle-budget checks; content snapshot
+    public/           Images, fonts, icons, preview
+  admin/        Admin app (its own origin and session)
+    pages/        shell, sign-in, module placeholders, admin session BFF
+    components/   Admin shell and shared-shell pieces
+    lib/          admin session (admin_* cookies), page guards, rate limiting
+    test/unit/    Admin session tests
+    scripts/      Admin smoke test
+    public/       robots.txt, fonts, icons
+packages/
+  config/       Shared Tailwind preset (design tokens)
+  shared/       Client-safe API and money helpers
+  ui/           Shared UI primitives (Brand)
+workers/        Cloudflare Worker for newsletter signups (own package, typechecked in CI)
 .github/        CI workflow
 ```
 
 ## Authentication
 
-Auth is handled by same-origin BFF routes; access and refresh tokens are never
-readable by browser JavaScript.
+Each app handles auth through its own same-origin BFF routes and its own cookie
+names; access and refresh tokens are never readable by browser JavaScript and
+are never shared between the two origins.
+
+### Public site (`apps/web`)
 
 - `POST /api/session/login` calls the tourism API server-side and sets `jwt`
   (30 min) and `refresh` (30 days) as `HttpOnly; Secure; SameSite=Lax` cookies,
@@ -129,7 +169,22 @@ readable by browser JavaScript.
 - State-changing routes reject mismatched `Origin` requests and login, register,
   password-reset and email-lifecycle routes are rate-limited per IP.
 
-`hooks/useAuth.js` reads only the `user` cookie; no token ever reaches client JS.
+`apps/web/hooks/useAuth.js` reads only the `user` cookie; no token ever reaches
+client JS.
+
+### Admin (`apps/admin`)
+
+- `POST /api/session/login` verifies the credentials with the API and only sets
+  cookies when the returned user has the `admin` role. A non-admin login is
+  refused with `403` and its refresh token is revoked.
+- Cookies are `admin_jwt` (15 min), `admin_refresh` (7 days) and a readable
+  `admin_user` cookie used to render the shell. All three are `SameSite=Strict`
+  and host-only on the admin domain.
+- The admin page guard re-checks the signed-in user against `/v1/users/me` on
+  each request; it never authorizes from the browser-readable `admin_user`
+  cookie. The tourism API remains the authority on the admin role.
+- The admin serves no third-party scripts, has its own tighter CSP and sends
+  `X-Robots-Tag: noindex, nofollow` plus a disallow-all `robots.txt`.
 
 ### Account lifecycle
 
@@ -149,8 +204,9 @@ conventions and the remaining API-side prerequisites.
 Traveller reviews are readable on attraction and tour detail pages. Signed-in
 travellers can write, edit and delete their own reviews from those pages and
 from `/account/reviews`. Review authoring and management follow the API's
-ownership rules. Administrator moderation is intentionally not part of this
-client app; it belongs in the separate admin application planned for later.
+ownership rules. Administrator moderation is intentionally not part of the
+public app; it belongs in the admin app (`apps/admin`), where moderation modules
+are still to be built.
 
 The Phase 2 product rule is enforced in the same-origin BFF and reflected in the
 UI:
@@ -174,8 +230,8 @@ bookings, and `/account/bookings/[bookingId]` shows the hold countdown,
 cancellation policy and cancel action.
 
 No payment is collected online yet. Booking confirmation and other staff
-operations belong in the separate admin application planned for later; this
-client app only lets travellers reserve, view and cancel their own bookings.
+operations belong in the admin app (`apps/admin`) and are not wired there yet;
+the public app only lets travellers reserve, view and cancel their own bookings.
 Payment collection and provider checkout follow in Phase 4. On completion, the
 Phase 2 review flow becomes available once the activity end date has passed. See
 [`docs/phase-3-bookings.md`](./docs/phase-3-bookings.md) for the implementation
@@ -189,7 +245,10 @@ and remaining API/operations prerequisites.
   published departures. Sends an email inquiry with the tour, visitor count and
   preferred date. It does **not** create a booking or take payment.
 - **Newsletter** — validates the address and forwards it to
-  `NEWSLETTER_WEBHOOK_URL`; without that variable it returns `503`.
+  `NEWSLETTER_WEBHOOK_URL` (with `NEWSLETTER_WEBHOOK_TOKEN` as a bearer token
+  when set); without the URL it returns `503`. The bundled
+  [`workers/newsletter`](./workers/newsletter/README.md) Worker sends the
+  welcome email through Cloudflare Email Service and requires the token.
 
 All three reject non-POST and cross-origin requests, enforce a per-IP rate limit
 and silently drop honeypot submissions.
@@ -197,7 +256,7 @@ and silently drop honeypot submissions.
 ## Trip planner
 
 `/plan` builds a deterministic, day-by-day itinerary from the public catalogue —
-there is no LLM or external planning service involved. `lib/planner.js` scores
+there is no LLM or external planning service involved. `apps/web/lib/planner.js` scores
 destinations, attractions and tours against the visitor's interests, pace and
 optional budget, then assigns them to days (multi-day tours occupy consecutive
 days). Every recommendation links to a real attraction or tour page, and the
@@ -208,27 +267,28 @@ Visitors can save the current plan to browser storage (listed on
 fallback. Saved plans store the planner form values rather than a frozen
 itinerary, so reopening one runs the same deterministic engine again.
 
-The engine is covered by `test/unit/planner.test.mjs`, including a check that
-plans generated from `content/snapshot.json` contain no dead links.
-`test/unit/plans.test.mjs` covers saved-plan storage.
+The engine is covered by `apps/web/test/unit/planner.test.mjs`, including a check
+that plans generated from `apps/web/content/snapshot.json` contain no dead links.
+`apps/web/test/unit/plans.test.mjs` covers saved-plan storage.
 
 ## Content snapshot and build resilience
 
-`content/snapshot.json` holds the last known-good destinations, categories,
-attractions and tours. `lib/data.js` reads the API first and falls back to the
+`apps/web/content/snapshot.json` holds the last known-good destinations, categories,
+attractions and tours. `apps/web/lib/data.js` reads the API first and falls back to the
 snapshot on transport/5xx failures; a 404 still means "deleted". If both are
 empty during a production build, the build **fails** instead of publishing an
-empty catalogue. Refresh with `npm run content:snapshot` and commit the result.
+empty catalogue. Refresh with `npm run content:snapshot -w @visit-zimbabwe/web`
+and commit the result.
 
 `ALLOW_EMPTY_CONTENT=1` is the escape hatch for an intentional content freeze.
 
 ## SEO
 
-- `components/common/Seo.js` sets title, description, canonical, Open Graph,
+- `apps/web/components/common/Seo.js` sets title, description, canonical, Open Graph,
   Twitter cards and optional JSON-LD. Detail pages emit `TouristAttraction` /
   `Product` structured data.
-- `pages/sitemap.xml.js` lists static routes plus every attraction and tour;
-  `pages/robots.txt.js` advertises it and disallows private routes.
+- `apps/web/pages/sitemap.xml.js` lists static routes plus every attraction and tour;
+  `apps/web/pages/robots.txt.js` advertises it and disallows private routes.
 - Single-locale `i18n` was removed, so there are no duplicate `/en/*` URLs.
 - Unfinished sections render a de-indexed "coming soon" page and are not linked
   from the navigation or footer.
@@ -246,13 +306,17 @@ empty catalogue. Refresh with `npm run content:snapshot` and commit the result.
   never accepted by email.
 - Rate limits are shared across serverless instances when `UPSTASH_REDIS_REST_URL`
   / `_TOKEN` (or Vercel KV) are set, with a per-instance in-memory fallback.
+- The admin app uses a smaller CSP with no third-party script/style origins, its
+  own `admin_*` cookies (`SameSite=Strict`, shorter lifetimes) and
+  `noindex, nofollow`; it does not share cookies or sessions with the public
+  origin.
 
 ## Accessibility
 
 - Skip link, visible `:focus-visible` ring, labelled icon buttons, labelled form
   fields and live-region form status messages.
 - Framer Motion honours `prefers-reduced-motion` via `MotionConfig`.
-- `npm run test:a11y` checks every key page for missing `lang`/title/description,
+- `npm run test:a11y -w @visit-zimbabwe/web` checks every key page for missing `lang`/title/description,
   heading structure, image `alt`, unnamed links/buttons, `href="#"` and zoom
   blocking. It runs in CI. It is a fast guard, not a replacement for a full
   axe/manual audit.
@@ -261,7 +325,7 @@ empty catalogue. Refresh with `npm run content:snapshot` and commit the result.
 
 - Mapbox GL is split into `next/dynamic` (`ssr: false`) map sections, so it is not
   in the initial JS of the attraction/tour pages.
-- `npm run test:bundle` computes the gzipped initial JS per page from the build
+- `npm run test:bundle -w @visit-zimbabwe/web` computes the gzipped initial JS per page from the build
   manifest and fails above a 230 KB budget (largest page ≈ 210 KB).
 - Images use `next/image` with allow-listed remote hosts; the API is cached via
   ISR (`revalidate` 1–5 min).
@@ -271,16 +335,18 @@ empty catalogue. Refresh with `npm run content:snapshot` and commit the result.
 - `GET /api/health` returns `200` with `{ status: 'ok' }` when the tourism API is
   reachable, `503` with `{ status: 'degraded' }` otherwise. Point uptime monitors
   at it.
-- `lib/monitoring.js` captures render/API errors and Web Vitals. Set
+- `apps/web/lib/monitoring.js` captures render/API errors and Web Vitals. Set
   `SENTRY_DSN` + `NEXT_PUBLIC_SENTRY_DSN` to send events to Sentry (with release
   and environment tags), or `NEXT_PUBLIC_ERROR_REPORT_URL` for a generic webhook.
   Without either, errors are logged to the console only.
 
 ## CI and releases
 
-`.github/workflows/ci.yml` runs on every PR and on `main`: install, environment
-check, lint, unit tests, production build, smoke test, accessibility check,
-initial-JS budget and the production dependency audit. `main` is the deployed branch — see
+`.github/workflows/ci.yml` runs on every PR and on `main` with three jobs: the
+web app (environment check, lint, unit tests, production build, smoke test,
+accessibility check, initial-JS budget and dependency audit), the admin app
+(lint, unit tests, build, smoke test and audit) and the newsletter Worker
+typecheck. `main` is the deployed branch — see
 [`PRODUCTION_READINESS.md`](./PRODUCTION_READINESS.md) for the remaining
 follow-ups (Prettier rollout, TypeScript migration, Next 16/ESLint CLI, and a
 browser-based axe/Lighthouse pass).
@@ -288,14 +354,18 @@ browser-based axe/Lighthouse pass).
 ## Contributing
 
 1. Branch from `main`.
-2. Keep changes scoped; include tests for logic in `lib/`.
-3. Run `npm run verify` before opening a PR.
+2. Keep changes scoped; include tests for logic in the relevant app's `lib/`
+   (or in the shared package when it is used by both apps).
+3. Run `npm run verify:web` (and `npm run verify:admin` when you touch the admin
+   or shared packages) before opening a PR.
 
 ## Deployment
 
-See [`DEPLOYMENT.md`](./DEPLOYMENT.md) for the production environment checklist,
-Sentry and Upstash setup, email deliverability, post-deploy verification and
-rollback.
+The two apps are deployed as two separate Vercel projects from this repository
+(root directories `apps/web` and `apps/admin`) on different domains. See
+[`DEPLOYMENT.md`](./DEPLOYMENT.md) for the production environment checklist,
+Sentry and Upstash setup, email deliverability, admin deployment, post-deploy
+verification and rollback.
 
 ## License
 

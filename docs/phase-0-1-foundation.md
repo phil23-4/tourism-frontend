@@ -58,9 +58,8 @@ later phases ship:
    account. Payout onboarding/account linking must be built or handled
    out-of-band.
 2. **Guide operations.** Guide roles can manage tours but cannot list the users
-   needed to assign guides, nor list bookings for their tours. The future
-   separate admin application can cover these until the API exposes
-   guide-scoped access.
+   needed to assign guides, nor list bookings for their tours. The admin app
+   (`apps/admin`) can cover these until the API exposes guide-scoped access.
 3. **Account reactivation.** `POST /v1/users/deactivate` disables sign-in but
    the restore-request workflow only applies to soft-deleted records. The UI
    warns users; a self-service reactivation route would be preferable if this
@@ -73,7 +72,8 @@ later phases ship:
 
 ## Verification
 
-`npm test` covers the new BFF routes, multipart parsing, browser request
-handling, password/preference/profile validation and the registration `202`
-path. `npm run build`, `npm run test:smoke` and `npm run test:a11y` include the
-new public auth pages.
+`npm test -w @visit-zimbabwe/web` covers the new BFF routes, multipart parsing,
+browser request handling, password/preference/profile validation and the
+registration `202` path. `npm run build -w @visit-zimbabwe/web`,
+`npm run test:smoke -w @visit-zimbabwe/web` and
+`npm run test:a11y -w @visit-zimbabwe/web` include the new public auth pages.

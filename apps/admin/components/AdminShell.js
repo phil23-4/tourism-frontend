@@ -1,0 +1,213 @@
+import { useState } from 'react';
+import Head from 'next/head';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
+import {
+  ArrowTopRightOnSquareIcon,
+  Bars3Icon,
+  CalendarDaysIcon,
+  ChatBubbleLeftRightIcon,
+  Cog6ToothIcon,
+  HomeIcon,
+  PowerIcon,
+  XMarkIcon,
+} from '@heroicons/react/24/outline';
+import Brand from '@visit-zimbabwe/ui/Brand';
+import { adminLogout } from '../lib/admin-auth';
+
+const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL || 'https://visit-zimbabwe.com';
+
+const NAV_SECTIONS = [
+  {
+    label: 'Operations',
+    items: [
+      { href: '/', label: 'Overview', icon: HomeIcon },
+      { href: '/bookings', label: 'Bookings', icon: CalendarDaysIcon },
+      { href: '/reviews', label: 'Reviews', icon: ChatBubbleLeftRightIcon },
+    ],
+  },
+  {
+    label: 'Workspace',
+    items: [{ href: '/settings', label: 'Settings', icon: Cog6ToothIcon }],
+  },
+];
+
+function isActive(router, href) {
+  if (href === '/') return router.pathname === '/';
+  return router.pathname === href || router.pathname.startsWith(`${href}/`);
+}
+
+function SidebarContent({ admin, onNavigate }) {
+  const router = useRouter();
+
+  const signOut = async () => {
+    await adminLogout();
+    await router.replace('/signin');
+  };
+
+  const initial = (admin?.username || admin?.email || 'A').slice(0, 1).toUpperCase();
+
+  return (
+    <div className="flex h-full flex-col bg-paper">
+      <div className="flex h-[72px] shrink-0 items-center border-b border-line-soft px-6">
+        <Brand />
+        <span className="ml-2.5 rounded-full bg-surface-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+          Admin
+        </span>
+      </div>
+
+      <nav className="flex-1 overflow-y-auto px-4 py-5" aria-label="Admin navigation">
+        {NAV_SECTIONS.map((section) => (
+          <div key={section.label} className="mb-6">
+            <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+              {section.label}
+            </p>
+            <ul className="space-y-1">
+              {section.items.map((item) => {
+                const Icon = item.icon;
+                const active = isActive(router, item.href);
+
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={onNavigate}
+                      aria-current={active ? 'page' : undefined}
+                      className={`admin-nav-item ${active ? 'admin-nav-item-active' : ''}`}
+                    >
+                      <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                      <span>{item.label}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      <div className="shrink-0 border-t border-line-soft p-4">
+        <div className="flex items-center gap-3 px-1">
+          <span
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-muted text-sm font-semibold text-ink-soft"
+            aria-hidden="true"
+          >
+            {initial}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-medium text-ink">
+              {admin?.username || 'Administrator'}
+            </span>
+            <span className="block truncate text-xs text-ink-muted">{admin?.email}</span>
+          </span>
+        </div>
+
+        <div className="mt-3 space-y-1">
+          <a
+            href={WEB_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="admin-nav-item"
+          >
+            <ArrowTopRightOnSquareIcon
+              className="h-[18px] w-[18px] shrink-0"
+              aria-hidden="true"
+            />
+            <span>View website</span>
+          </a>
+          <button type="button" onClick={signOut} className="admin-nav-item w-full">
+            <PowerIcon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+            <span>Sign out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function AdminShell({ admin, title, description, actions, children }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  return (
+    <>
+      <Head>
+        <title>{`${title} | Visit Zimbabwe Admin`}</title>
+      </Head>
+
+      <a
+        href="#admin-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+      >
+        Skip to content
+      </a>
+
+      <div className="min-h-screen bg-paper-warm">
+        <aside className="fixed inset-y-0 left-0 hidden w-[264px] border-r border-line-soft lg:block">
+          <SidebarContent admin={admin} />
+        </aside>
+
+        <Dialog open={mobileOpen} onClose={setMobileOpen} className="relative z-50 lg:hidden">
+          <DialogBackdrop
+            transition
+            className="fixed inset-0 bg-ink/30 transition-opacity duration-200 data-[closed]:opacity-0"
+          />
+          <div className="fixed inset-0 flex">
+            <DialogPanel
+              transition
+              className="relative flex w-full max-w-[288px] flex-col bg-paper shadow-soft transition-transform duration-200 data-[closed]:-translate-x-full"
+            >
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="absolute right-3 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-soft hover:bg-surface-muted"
+              >
+                <span className="sr-only">Close navigation</span>
+                <XMarkIcon className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <SidebarContent admin={admin} onNavigate={() => setMobileOpen(false)} />
+            </DialogPanel>
+          </div>
+        </Dialog>
+
+        <div className="lg:pl-[264px]">
+          <header className="sticky top-0 z-30 flex h-[72px] items-center gap-3 border-b border-line-soft bg-paper px-4 lg:px-8">
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-soft hover:bg-surface-muted lg:hidden"
+            >
+              <span className="sr-only">Open navigation</span>
+              <Bars3Icon className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <span className="truncate text-sm font-medium text-ink">{title}</span>
+            <span className="ml-auto flex items-center gap-2">
+              <span className="admin-badge">Administrator</span>
+            </span>
+          </header>
+
+          <main id="admin-main" className="px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+            <div className="mx-auto max-w-6xl">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p className="admin-eyebrow">Admin</p>
+                  <h1 className="mt-1.5 text-[1.875rem] leading-tight sm:text-4xl">
+                    {title}
+                  </h1>
+                  {description && (
+                    <p className="mt-2 max-w-2xl text-sm leading-[22px] text-ink-soft">
+                      {description}
+                    </p>
+                  )}
+                </div>
+                {actions}
+              </div>
+
+              <div className="mt-6">{children}</div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </>
+  );
+}

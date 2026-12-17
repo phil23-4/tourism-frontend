@@ -54,9 +54,20 @@ Key patterns:
 
 ## Verification
 
-- `npm run build` — succeeds (35 routes prerendered).
-- `npm run test` — 129 unit tests pass.
-- `npm run test:a11y` — all 23 checked routes pass.
-- `npm run test:smoke` — 20 routes pass, including `/api/search`.
-- `npm run test:bundle` — all pages within the 230 KB JS budget (largest 213 KB).
+- `npm run build -w @visit-zimbabwe/web` — succeeds.
+- `npm run test -w @visit-zimbabwe/web` — unit tests pass.
+- `npm run test:a11y -w @visit-zimbabwe/web` — all checked routes pass.
+- `npm run test:smoke -w @visit-zimbabwe/web` — routes pass, including `/api/search`.
+- `npm run test:bundle -w @visit-zimbabwe/web` — all pages within the 230 KB JS budget.
 - Visual checks at 1440 px and 390 px wide; no horizontal overflow.
+
+## Admin application
+
+The Admin application is a separate product surface, implemented as its own app
+and deployment in this repository (`apps/admin`) rather than as routes inside the
+public site. It shares the public design tokens through `packages/config` and
+`packages/ui` but uses its own origin, `admin_*` session cookies and
+content-security policy. The app currently has the shell, sign-in/session BFF
+and placeholder modules. Its visual system, including the additional application
+patterns it needs, is documented in the
+[Admin UI design guideline](../admin-ui-design-guideline.md).

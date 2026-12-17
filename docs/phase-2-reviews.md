@@ -47,7 +47,8 @@ The public client is traveller-focused:
 - guides can create reviews but do not get edit/delete controls or the My
   Reviews entry;
 - administrator moderation and management are not part of this app. Those
-  API capabilities belong in the separate admin application planned for later.
+  API capabilities belong in the admin app (`apps/admin`), where the moderation
+  module still needs to be built.
 
 ## API follow-up
 
@@ -67,5 +68,5 @@ its existing ISR schedule for visitors without a session.
   completion, eligibility reasons and rating summaries.
 - `test/unit/review-routes.test.mjs` covers eligibility, blocked creation,
   create/update/delete forwarding, idempotency and My Reviews enrichment.
-- `npm run verify` covers lint, tests, production build, smoke, accessibility
+- `npm run verify:web` covers lint, tests, production build, smoke, accessibility
   and bundle budget.
