@@ -74,8 +74,9 @@ its own CI job.
 
 `apps/admin` currently contains the app shell, sign-in/sign-out session BFF,
 server-verified page guard, shared admin BFF guard/client and UI primitives,
-placeholder module pages and the smoke/unit tests. Booking, review, content and
-people operations are not wired yet. Its visual system is documented in
+the booking operations module and the smoke/unit tests. Review, content, people,
+payments and restore/audit operations are not wired yet. Its visual system is
+documented in
 [`admin-ui-design-guideline.md`](./admin-ui-design-guideline.md).
 
 ## Adding shared code

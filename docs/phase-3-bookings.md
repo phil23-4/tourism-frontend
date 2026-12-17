@@ -26,9 +26,10 @@ availability fallback, keep the email inquiry form.
 ## Admin functionality
 
 Administrator screens, booking transitions, review moderation and user/content
-management are intentionally **not** part of the public app. They will be built
-in the admin app (`apps/admin`); the module pages there are still placeholders.
-The API retains its admin capabilities for that application.
+management are intentionally **not** part of the public app. Booking operations
+are now implemented in the admin app (`apps/admin`) under `/bookings`; review
+moderation and user/content management modules still need to be built there.
+The API remains the authority on admin capabilities.
 
 ## Payment status
 
