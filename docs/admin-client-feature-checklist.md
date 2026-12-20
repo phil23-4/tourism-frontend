@@ -84,21 +84,25 @@ do not understand the expanded schemas yet.
   `mfaEnrollmentRequired`, route to MFA setup and keep other admin pages
   inaccessible until enrollment completes. Map `MFA_ENROLLMENT_REQUIRED` and
   `ADMIN_IP_DENIED` API errors clearly.
-- [ ] **P1 — MFA settings:** Settings → Security should expose MFA status,
+- [x] **P1 — MFA settings:** Settings → Security should expose MFA status,
   TOTP setup (`secret`/`otpauth` URI), confirm, recovery codes, disable and
-  regenerate recovery codes.
-- [ ] **P1 — security policy:** Settings screen for MFA-required roles/challenge
+  regenerate recovery codes. The Security tab now loads live status and adds
+  setup/confirm, disable and recovery-code regeneration BFF routes.
+- [x] **P1 — security policy:** Settings screen for MFA-required roles/challenge
   settings, admin IP allowlist (including static environment CIDRs as
   read-only), session policy, and audit retention. Confirm high-risk changes;
-  show the policy version.
-- [ ] **P1 — roles and permissions:** built-in/custom role list with user counts,
+  show the policy version. The Security tab shows the version and requires
+  confirmation before saving only changed sections.
+- [x] **P1 — roles and permissions:** built-in/custom role list with user counts,
   grouped permission catalogue, create/edit/delete custom roles, and role
   assignment. Built-in roles are read-only. Surface the “cannot grant
   permissions you do not hold” rule and warn that role changes revoke the
-  target’s sessions.
+  target’s sessions. The new `/roles` screen manages roles and links into
+  People for assignment; People accepts a `role` filter from those links.
 - [ ] **P1 — permission-aware UI:** gate navigation, pages, and action buttons
   by effective permission once custom roles are supported. This depends on the
   API exposing effective permissions to the signed-in user; see API follow-ups.
+  This remains blocked on that API endpoint.
 
 ### 2. Existing admin finance/booking/audit updates
 

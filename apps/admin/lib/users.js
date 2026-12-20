@@ -66,6 +66,12 @@ export function normalizeRoles(roles) {
         typeof role.description === 'string' ? role.description : '',
       isSystem: role.isSystem === true,
       userCount: Number(role.userCount) || 0,
+      permissions: Array.isArray(role.permissions)
+        ? role.permissions.filter((permission) => typeof permission === 'string')
+        : [],
+      version: Math.max(1, Number(role.version) || 1),
+      createdAt: role.createdAt || null,
+      updatedAt: role.updatedAt || null,
     }));
 }
 

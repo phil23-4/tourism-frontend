@@ -5,6 +5,9 @@ import loginHandler from '../../pages/api/session/login.js';
 import verifyHandler from '../../pages/api/session/mfa/verify.js';
 import setupHandler from '../../pages/api/session/mfa/setup.js';
 import confirmHandler from '../../pages/api/session/mfa/confirm.js';
+import statusHandler from '../../pages/api/session/mfa/status.js';
+import disableHandler from '../../pages/api/session/mfa/disable.js';
+import recoveryCodesHandler from '../../pages/api/session/mfa/recovery-codes.js';
 import { buildAdminSessionCookies } from '../../lib/admin-session.js';
 
 process.env.NODE_ENV = 'test';
@@ -332,4 +335,113 @@ test('admin MFA confirmation maps an invalid code without clearing the session',
   assert.equal(res.statusCode, 401);
   assert.equal(res.body.errorCode, 'MFA_CODE_INVALID');
   assert.equal(res.headers['set-cookie'], undefined);
+});
+
+test('admin MFA status returns the enrollment and recovery-code state', async (t) => {
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    assert.match(String(url), /\/v1\/auth\/mfa\/status$/);
+    return apiResponse({
+      status: 'success',
+      mfa: {
+        enabled: true,
+        recoveryCodesRemaining: 7,
+        confirmedAt: '2026-12-20T10:00:00.000Z',
+      },
+    });
+  });
+
+  const res = mockRes();
+  await statusHandler(
+    makeReq(null, { method: 'GET', ip: '10.8.5.1', cookie: cookieHeader() }),
+    res
+  );
+
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.body.mfa, {
+    enabled: true,
+    recoveryCodesRemaining: 7,
+    confirmedAt: '2026-12-20T10:00:00.000Z',
+  });
+});
+
+test('admin MFA disable forwards password and code and returns revoked sessions', async (t) => {
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.match(String(url), /\/v1\/auth\/mfa\/disable$/);
+    assert.equal(options.method, 'POST');
+    assert.deepEqual(JSON.parse(options.body), {
+      password: 'password1',
+      code: '123456',
+    });
+    return apiResponse({
+      status: 'success',
+      enabled: false,
+      method: 'totp',
+      revokedSessions: 2,
+    });
+  });
+
+  const res = mockRes();
+  await disableHandler(
+    makeReq(
+      { password: 'password1', code: ' 123456 ' },
+      { ip: '10.8.5.2', cookie: cookieHeader() }
+    ),
+    res
+  );
+
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.enabled, false);
+  assert.equal(res.body.revokedSessions, 2);
+});
+
+test('admin MFA disable maps the policy refusal clearly', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () =>
+    apiResponse(
+      {
+        message: 'MFA is required for this role by the security policy',
+        errorCode: 'MFA_REQUIRED_BY_POLICY',
+      },
+      409
+    )
+  );
+
+  const res = mockRes();
+  await disableHandler(
+    makeReq(
+      { password: 'password1', code: '123456' },
+      { ip: '10.8.5.3', cookie: cookieHeader() }
+    ),
+    res
+  );
+
+  assert.equal(res.statusCode, 409);
+  assert.equal(res.body.errorCode, 'MFA_REQUIRED_BY_POLICY');
+  assert.match(res.body.message, /required for your role/);
+});
+
+test('admin MFA recovery codes are regenerated with password and code', async (t) => {
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.match(String(url), /\/v1\/auth\/mfa\/recovery-codes$/);
+    assert.equal(options.method, 'POST');
+    assert.deepEqual(JSON.parse(options.body), {
+      password: 'password1',
+      code: '123456',
+    });
+    return apiResponse({
+      status: 'success',
+      recoveryCodes: ['AAAA-BBBB', 'CCCC-DDDD'],
+    });
+  });
+
+  const res = mockRes();
+  await recoveryCodesHandler(
+    makeReq(
+      { password: 'password1', code: '123456' },
+      { ip: '10.8.5.4', cookie: cookieHeader() }
+    ),
+    res
+  );
+
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.body.recoveryCodes, ['AAAA-BBBB', 'CCCC-DDDD']);
 });

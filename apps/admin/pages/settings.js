@@ -9,6 +9,8 @@ import UserProfileSummary from '../components/people/UserProfileSummary';
 import UserSessions from '../components/people/UserSessions';
 import NotificationPreferencesForm from '../components/settings/NotificationPreferencesForm';
 import PasswordResetAction from '../components/settings/PasswordResetAction';
+import MfaSettings from '../components/settings/MfaSettings';
+import SecurityPolicyForm from '../components/settings/SecurityPolicyForm';
 import {
   ErrorState,
   InlineMessage,
@@ -328,6 +330,8 @@ export default function SettingsPage({ admin }) {
 
         {activeTab === 'security' ? (
           <>
+            <MfaSettings />
+
             <section className="admin-panel p-5 sm:p-6">
               <h2 className="text-lg font-semibold">Password</h2>
               <p className="mt-1 text-[13px] leading-[18px] text-ink-muted">
@@ -382,16 +386,27 @@ export default function SettingsPage({ admin }) {
             <section className="admin-panel p-5 sm:p-6">
               <h2 className="text-lg font-semibold">Administrator access</h2>
               <p className="mt-1 text-[13px] leading-[18px] text-ink-muted">
+                Create and edit custom roles from Roles &amp; permissions.
                 Role changes and account deletion must be performed by another
                 administrator from the People module.
               </p>
-              <Link
-                href="/people"
-                className="mt-4 inline-block text-sm font-medium text-ink underline underline-offset-4"
-              >
-                Open People
-              </Link>
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                <Link
+                  href="/roles"
+                  className="text-sm font-medium text-ink underline underline-offset-4"
+                >
+                  Open roles &amp; permissions
+                </Link>
+                <Link
+                  href="/people"
+                  className="text-sm font-medium text-ink underline underline-offset-4"
+                >
+                  Open People
+                </Link>
+              </div>
             </section>
+
+            <SecurityPolicyForm />
           </>
         ) : null}
 
@@ -400,15 +415,24 @@ export default function SettingsPage({ admin }) {
             <section className="admin-panel p-5 sm:p-6">
               <h2 className="text-lg font-semibold">Team access</h2>
               <p className="mt-1 text-[13px] leading-[18px] text-ink-muted">
-                Administrator, guide and traveller roles, password resets and
-                active sessions for the whole team are managed in People.
+                Built-in and custom roles are managed from Roles &amp;
+                permissions. Password resets and active sessions for the
+                whole team are managed in People.
               </p>
-              <Link
-                href="/people"
-                className="mt-4 inline-block text-sm font-medium text-ink underline underline-offset-4"
-              >
-                Open People
-              </Link>
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                <Link
+                  href="/roles"
+                  className="text-sm font-medium text-ink underline underline-offset-4"
+                >
+                  Open roles &amp; permissions
+                </Link>
+                <Link
+                  href="/people"
+                  className="text-sm font-medium text-ink underline underline-offset-4"
+                >
+                  Open People
+                </Link>
+              </div>
             </section>
 
             <section className="admin-panel p-5 sm:p-6">

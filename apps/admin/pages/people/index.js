@@ -82,6 +82,20 @@ export default function PeoplePage({ admin }) {
   }, [router, router.query.notice]);
 
   useEffect(() => {
+    if (!router.isReady) return;
+
+    const queryRole =
+      typeof router.query.role === 'string' ? router.query.role : '';
+
+    if (!queryRole) return;
+
+    setFilters((current) =>
+      current.role === queryRole ? current : { ...current, role: queryRole }
+    );
+    setPage(1);
+  }, [router.isReady, router.query.role]);
+
+  useEffect(() => {
     let active = true;
     const controller = new AbortController();
 

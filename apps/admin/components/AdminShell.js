@@ -19,6 +19,7 @@ import {
   HomeIcon,
   MapPinIcon,
   PowerIcon,
+  ShieldCheckIcon,
   TicketIcon,
   TrashIcon,
   UserGroupIcon,
@@ -92,7 +93,10 @@ const NAV_SECTIONS = [
   },
   {
     label: 'Workspace',
-    items: [{ href: '/settings', label: 'Settings', icon: Cog6ToothIcon }],
+    items: [
+      { href: '/settings', label: 'Settings', icon: Cog6ToothIcon },
+      { href: '/roles', label: 'Roles & permissions', icon: ShieldCheckIcon },
+    ],
   },
 ];
 
