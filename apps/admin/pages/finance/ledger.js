@@ -28,6 +28,7 @@ import {
   LEDGER_TYPES,
   LEDGER_TYPE_LABELS,
   formatFinanceDateTime,
+  ledgerAccountLabel,
   ledgerDirectionLabel,
   ledgerTypeLabel,
 } from '../../lib/finance';
@@ -188,7 +189,7 @@ export default function LedgerPage({ admin }) {
             {entry.description || ledgerTypeLabel(entry.type)}
           </p>
           <p className="mt-1 text-[13px] leading-[18px] text-ink-muted">
-            {entry.account || '—'}
+            {ledgerAccountLabel(entry.account)}
           </p>
         </div>
       ),
@@ -229,6 +230,13 @@ export default function LedgerPage({ admin }) {
             key: 'payment',
             label: 'Payment',
             href: `/finance/payments/${encodeURIComponent(entry.payment)}`,
+          });
+        }
+        if (entry.booking) {
+          links.push({
+            key: 'booking',
+            label: 'Booking',
+            href: `/bookings/${encodeURIComponent(entry.booking)}`,
           });
         }
         if (entry.refund && entry.payment) {
@@ -273,7 +281,7 @@ export default function LedgerPage({ admin }) {
     <AdminShell
       admin={admin}
       title="Ledger"
-      description="Immutable record of charges, refunds, payouts and adjustments."
+      description="Immutable record of charges, refunds, payouts, promotions, gift cards and adjustments."
       actions={
         <Button
           variant="secondary"
@@ -362,6 +370,11 @@ export default function LedgerPage({ admin }) {
       {totals.length > 0 ? (
         <div className="mt-6">
           <LedgerSummary totals={totals} />
+          <p className="mt-3 text-[13px] leading-[18px] text-ink-muted">
+            Filtered totals currently cover charges, refunds, payouts and
+            adjustments. Promotion and gift-card entries are listed but are not
+            yet included in these totals.
+          </p>
         </div>
       ) : null}
 

@@ -25,6 +25,55 @@ export const USER_ROLE_DESCRIPTIONS = Object.freeze({
   admin: 'Full access to the admin workspace',
 });
 
+export const DEFAULT_ROLES = Object.freeze(
+  USER_ROLES.map((key) =>
+    Object.freeze({
+      key,
+      name: USER_ROLE_LABELS[key],
+      description: USER_ROLE_DESCRIPTIONS[key],
+      isSystem: true,
+      userCount: 0,
+    })
+  )
+);
+
+const ROLE_KEY_PATTERN = /^[a-z][a-zA-Z0-9_-]{1,63}$/;
+
+// Role definitions come from GET /v1/admin/roles so custom roles are
+// assignable, filterable and labelled correctly. The built-in labels above
+// remain the offline fallback for a legacy API or a failed role fetch.
+export function isRoleKey(value) {
+  return typeof value === 'string' && ROLE_KEY_PATTERN.test(value);
+}
+
+export function normalizeRoles(roles) {
+  if (!Array.isArray(roles)) return [];
+
+  return roles
+    .filter(
+      (role) =>
+        role &&
+        typeof role === 'object' &&
+        isRoleKey(role.key)
+    )
+    .map((role) => ({
+      key: role.key,
+      name:
+        typeof role.name === 'string' && role.name.trim()
+          ? role.name.trim()
+          : roleLabel(role.key),
+      description:
+        typeof role.description === 'string' ? role.description : '',
+      isSystem: role.isSystem === true,
+      userCount: Number(role.userCount) || 0,
+    }));
+}
+
+export function findRole(role, roles) {
+  if (!Array.isArray(roles)) return null;
+  return roles.find((entry) => entry?.key === role) || null;
+}
+
 export const USER_SORT_OPTIONS = Object.freeze([
   { value: 'username:asc', label: 'Username A–Z' },
   { value: 'username:desc', label: 'Username Z–A' },
@@ -68,12 +117,23 @@ export function isObjectId(value) {
   return typeof value === 'string' && OBJECT_ID_PATTERN.test(value);
 }
 
-export function roleLabel(role) {
-  return USER_ROLE_LABELS[role] || role || 'Role unknown';
+export function roleLabel(role, roles) {
+  const definition = findRole(role, roles);
+  return (
+    definition?.name ||
+    USER_ROLE_LABELS[role] ||
+    role ||
+    'Role unknown'
+  );
 }
 
-export function roleDescription(role) {
-  return USER_ROLE_DESCRIPTIONS[role] || '';
+export function roleDescription(role, roles) {
+  const definition = findRole(role, roles);
+  return (
+    definition?.description ||
+    USER_ROLE_DESCRIPTIONS[role] ||
+    ''
+  );
 }
 
 export function userProfileFullName(user) {
@@ -153,7 +213,7 @@ export function validateUserListQuery(input = {}) {
   }
 
   if (role) {
-    if (USER_ROLES.includes(role)) {
+    if (isRoleKey(role)) {
       value.role = role;
     } else {
       errors.role = 'Unknown role';
@@ -224,13 +284,16 @@ function validateEmail(value, errors) {
   return email;
 }
 
-export function validateUserCreate(input = {}) {
+export function validateUserCreate(input = {}, roles = null) {
   const errors = {};
   const username = validateUsername(input.username, errors);
   const email = validateEmail(input.email, errors);
   const password =
     typeof input.password === 'string' ? input.password : '';
   const role = normalizeText(input.role);
+  const knownRoles = Array.isArray(roles)
+    ? new Set(roles.map((entry) => entry?.key).filter(Boolean))
+    : null;
 
   if (password.length < PASSWORD_MIN_LENGTH) {
     errors.password = `Password must be at least ${PASSWORD_MIN_LENGTH} characters`;
@@ -238,7 +301,7 @@ export function validateUserCreate(input = {}) {
     errors.password = 'Password must contain at least one letter and one number';
   }
 
-  if (!USER_ROLES.includes(role)) {
+  if (!isRoleKey(role) || (knownRoles && !knownRoles.has(role))) {
     errors.role = 'Choose a role';
   }
 
@@ -279,11 +342,14 @@ export function validateUserUpdate(input = {}) {
   return { valid: Object.keys(errors).length === 0, errors, value };
 }
 
-export function validateUserRoleUpdate(input = {}) {
+export function validateUserRoleUpdate(input = {}, roles = null) {
   const errors = {};
   const role = normalizeText(input.role);
+  const knownRoles = Array.isArray(roles)
+    ? new Set(roles.map((entry) => entry?.key).filter(Boolean))
+    : null;
 
-  if (!USER_ROLES.includes(role)) {
+  if (!isRoleKey(role) || (knownRoles && !knownRoles.has(role))) {
     errors.role = 'Choose a valid role';
   }
 

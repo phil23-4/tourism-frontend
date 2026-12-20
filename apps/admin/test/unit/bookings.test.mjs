@@ -20,6 +20,7 @@ import {
   getBookingUser,
   getHoldRemainingMs,
   isHoldExpired,
+  paymentStatusLabel,
   validateBookingListQuery,
   validateCancellationReason,
 } from '../../lib/bookings.js';
@@ -157,6 +158,18 @@ test('booking action availability matches the API status machine', () => {
     paymentStatus: 'paid',
   };
   assert.equal(canConfirmBooking(expiredPaid), true);
+
+  const depositPaid = {
+    status: 'pending',
+    holdExpiresAt: pastHold,
+    paymentStatus: 'deposit_paid',
+  };
+  assert.equal(canConfirmBooking(depositPaid), true);
+  assert.equal(paymentStatusLabel('deposit_paid'), 'Deposit paid');
+  assert.equal(
+    validateBookingListQuery({ paymentStatus: 'deposit_paid' }).valid,
+    true
+  );
 
   const confirmed = { status: 'confirmed' };
   assert.equal(canCompleteBooking(confirmed.status), true);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
@@ -7,9 +7,10 @@ import { Button, FormField, InlineMessage } from '../../components/ui';
 import { adminRequest } from '../../lib/admin-client';
 import { requireAdminPage } from '../../lib/admin-page';
 import {
-  USER_ROLES,
-  USER_ROLE_LABELS,
+  DEFAULT_ROLES,
+  normalizeRoles,
   roleDescription,
+  roleLabel,
   validateUserCreate,
 } from '../../lib/users';
 
@@ -30,6 +31,25 @@ export default function NewPersonPage({ admin }) {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [roles, setRoles] = useState(DEFAULT_ROLES);
+
+  useEffect(() => {
+    let active = true;
+
+    adminRequest('/api/admin/roles')
+      .then((payload) => {
+        if (active && Array.isArray(payload?.roles)) {
+          setRoles(normalizeRoles(payload.roles));
+        }
+      })
+      .catch(() => {
+        // Keep the built-in fallback labels; the API still validates the role.
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const updateField = (field, value) => {
     setForm((current) => ({ ...current, [field]: value }));
@@ -40,7 +60,7 @@ export default function NewPersonPage({ admin }) {
 
     if (saving) return;
 
-    const validation = validateUserCreate(form);
+    const validation = validateUserCreate(form, roles);
 
     if (!validation.valid) {
       setErrors(validation.errors);
@@ -90,7 +110,7 @@ export default function NewPersonPage({ admin }) {
     <AdminShell
       admin={admin}
       title="Add person"
-      description="Create a traveller, guide, lead guide or administrator account."
+      description="Create a traveller, guide, administrator or custom-role account."
     >
       <Link
         href="/people"
@@ -183,7 +203,7 @@ export default function NewPersonPage({ admin }) {
             id="new-person-role"
             label="Role"
             error={errors.role}
-            hint={roleDescription(form.role)}
+            hint={roleDescription(form.role, roles)}
           >
             {({ id, describedBy, invalid }) => (
               <select
@@ -195,9 +215,9 @@ export default function NewPersonPage({ admin }) {
                 aria-invalid={invalid || undefined}
                 aria-describedby={describedBy}
               >
-                {USER_ROLES.map((role) => (
-                  <option key={role} value={role}>
-                    {USER_ROLE_LABELS[role]}
+                {roles.map((role) => (
+                  <option key={role.key} value={role.key}>
+                    {roleLabel(role.key, roles)}
                   </option>
                 ))}
               </select>

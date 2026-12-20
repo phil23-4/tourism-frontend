@@ -49,6 +49,14 @@ export const PAYMENT_METHOD_LABELS = Object.freeze({
   innbucks: 'InnBucks',
 });
 
+export const PAYMENT_PURPOSES = Object.freeze(['full', 'deposit', 'balance']);
+
+export const PAYMENT_PURPOSE_LABELS = Object.freeze({
+  full: 'Full payment',
+  deposit: 'Deposit',
+  balance: 'Remaining balance',
+});
+
 export const PAYOUT_STATUSES = Object.freeze([
   'pending',
   'processing',
@@ -106,6 +114,10 @@ export const LEDGER_TYPES = Object.freeze([
   'refund',
   'payout',
   'adjustment',
+  'promo_discount',
+  'gift_card_issue',
+  'gift_card_redeem',
+  'gift_card_void',
 ]);
 
 export const LEDGER_TYPE_LABELS = Object.freeze({
@@ -113,6 +125,28 @@ export const LEDGER_TYPE_LABELS = Object.freeze({
   refund: 'Refund',
   payout: 'Payout',
   adjustment: 'Adjustment',
+  promo_discount: 'Promotion discount',
+  gift_card_issue: 'Gift card issued',
+  gift_card_redeem: 'Gift card redeemed',
+  gift_card_void: 'Gift card voided',
+});
+
+export const LEDGER_ACCOUNTS = Object.freeze([
+  'platform_cash',
+  'operator_payable',
+  'customer_refund',
+  'operator_payout',
+  'gift_card_liability',
+  'promo_discount',
+]);
+
+export const LEDGER_ACCOUNT_LABELS = Object.freeze({
+  platform_cash: 'Platform cash',
+  operator_payable: 'Operator payable',
+  customer_refund: 'Customer refund',
+  operator_payout: 'Operator payout',
+  gift_card_liability: 'Gift card liability',
+  promo_discount: 'Promotion discount',
 });
 
 export const LEDGER_DIRECTIONS = Object.freeze(['in', 'out']);
@@ -308,6 +342,14 @@ export function paymentStatusLabel(status) {
   return PAYMENT_STATUS_LABELS[status] || status || 'Payment';
 }
 
+export function paymentPurposeLabel(purpose) {
+  return (
+    PAYMENT_PURPOSE_LABELS[purpose] ||
+    purpose ||
+    'Full payment'
+  );
+}
+
 export function paymentProviderLabel(provider) {
   return PAYMENT_PROVIDER_LABELS[provider] || provider || 'Unknown provider';
 }
@@ -338,6 +380,14 @@ export function ledgerTypeLabel(type) {
 
 export function ledgerDirectionLabel(direction) {
   return LEDGER_DIRECTION_LABELS[direction] || direction || '—';
+}
+
+export function ledgerAccountLabel(account) {
+  return (
+    LEDGER_ACCOUNT_LABELS[account] ||
+    account ||
+    '—'
+  );
 }
 
 export function payoutAccountStatusLabel(status) {

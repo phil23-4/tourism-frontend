@@ -171,6 +171,13 @@ export default function BookingDetailPage({ admin, bookingId }) {
   const travellerEmail = bookingTravellerEmail(user);
   const currency = booking.currency || 'USD';
   const policy = booking.cancellationPolicy || {};
+  const referenceId = (value) =>
+    value && typeof value === 'object'
+      ? value.id || value._id || ''
+      : value || '';
+  const promoCodeId = referenceId(booking.promoCode);
+  const promoRedemptionId = referenceId(booking.promoRedemption);
+  const depositScheduleId = referenceId(booking.depositSchedule);
   const policyHours = Number(policy.freeCancellationHours);
   const policyPercentage = Number(policy.refundPercentage);
   const policyText =
@@ -296,6 +303,70 @@ export default function BookingDetailPage({ admin, bookingId }) {
                   minor
                 />
               </DetailItem>
+              {booking.subtotalMinor != null ? (
+                <DetailItem label="Subtotal">
+                  <Money
+                    amount={booking.subtotalMinor}
+                    currency={currency}
+                    minor
+                  />
+                </DetailItem>
+              ) : null}
+              {booking.promoDiscountMinor != null ? (
+                <DetailItem label="Promotion discount">
+                  <Money
+                    amount={booking.promoDiscountMinor}
+                    currency={currency}
+                    minor
+                  />
+                </DetailItem>
+              ) : null}
+              {booking.giftCardCreditMinor != null ? (
+                <DetailItem label="Gift-card credit">
+                  <Money
+                    amount={booking.giftCardCreditMinor}
+                    currency={currency}
+                    minor
+                  />
+                </DetailItem>
+              ) : null}
+              {booking.amountDueMinor != null ? (
+                <DetailItem label="Amount due">
+                  <Money
+                    amount={booking.amountDueMinor}
+                    currency={currency}
+                    minor
+                  />
+                </DetailItem>
+              ) : null}
+              {booking.paidAmountMinor != null ? (
+                <DetailItem label="Paid amount">
+                  <Money
+                    amount={booking.paidAmountMinor}
+                    currency={currency}
+                    minor
+                  />
+                </DetailItem>
+              ) : null}
+              {booking.fullyPaidAt ? (
+                <DetailItem label="Fully paid">
+                  {formatBookingDateTime(booking.fullyPaidAt)}
+                </DetailItem>
+              ) : null}
+              {promoCodeId || promoRedemptionId ? (
+                <DetailItem label="Promotion">
+                  <span className="break-all">
+                    {[promoCodeId, promoRedemptionId]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </span>
+                </DetailItem>
+              ) : null}
+              {depositScheduleId ? (
+                <DetailItem label="Deposit schedule">
+                  <span className="break-all">{depositScheduleId}</span>
+                </DetailItem>
+              ) : null}
               {Number(booking.refundAmountMinor) > 0 ? (
                 <DetailItem label="Refund amount">
                   <Money

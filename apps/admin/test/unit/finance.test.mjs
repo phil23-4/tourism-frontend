@@ -14,10 +14,12 @@ import {
   getPaymentReference,
   getPayoutReference,
   getRefundReference,
+  ledgerAccountLabel,
   ledgerDirectionLabel,
   ledgerTypeLabel,
   majorToMinor,
   paymentMethodLabel,
+  paymentPurposeLabel,
   paymentProviderLabel,
   paymentStatusLabel,
   payoutAccountStatusLabel,
@@ -78,6 +80,10 @@ test('finance list validators apply defaults and validate filters', () => {
   });
   assert.equal(ledger.valid, true);
   assert.equal(ledger.value.direction, 'in');
+  assert.equal(
+    validateLedgerListQuery({ type: 'promo_discount' }).valid,
+    true
+  );
   assert.ok(validateLedgerListQuery({ type: 'fee' }).errors.type);
   assert.ok(validateLedgerListQuery({ currency: 'EUR' }).errors.currency);
 
@@ -202,6 +208,13 @@ test('finance presentation and action helpers work', () => {
   assert.equal(refundStatusLabel('pending'), 'Pending');
   assert.equal(refundTriggerLabel('chargeback'), 'Chargeback');
   assert.equal(ledgerTypeLabel('payout'), 'Payout');
+  assert.equal(ledgerTypeLabel('promo_discount'), 'Promotion discount');
+  assert.equal(ledgerTypeLabel('gift_card_issue'), 'Gift card issued');
+  assert.equal(ledgerTypeLabel('gift_card_redeem'), 'Gift card redeemed');
+  assert.equal(ledgerTypeLabel('gift_card_void'), 'Gift card voided');
+  assert.equal(ledgerAccountLabel('gift_card_liability'), 'Gift card liability');
+  assert.equal(paymentPurposeLabel('deposit'), 'Deposit');
+  assert.equal(paymentPurposeLabel('balance'), 'Remaining balance');
   assert.equal(ledgerDirectionLabel('out'), 'Out');
   assert.equal(payoutAccountStatusLabel('active'), 'Active');
   assert.ok(formatFinanceDateTime('2026-12-17T12:00:00.000Z'));

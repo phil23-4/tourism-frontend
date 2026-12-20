@@ -32,12 +32,27 @@ function serializeCookie(name, value, { maxAge, httpOnly = true } = {}) {
 export function toPublicUser(user) {
   if (!user || typeof user !== 'object') return null;
 
-  return {
+  const publicUser = {
     id: user.id,
     username: user.username,
     email: user.email,
     role: user.role,
   };
+
+  // The API issues tokens but blocks every account route with
+  // MFA_ENROLLMENT_REQUIRED when the account's role requires MFA and it has
+  // not been enrolled yet. Remember the gate in the readable session cookie so
+  // account pages can route to setup instead of flashing an error state. The
+  // API remains the enforcing layer.
+  if (user.mfaEnrollmentRequired === true) {
+    publicUser.mfaEnrollmentRequired = true;
+  }
+
+  return publicUser;
+}
+
+export function isMfaEnrollmentRequired(user) {
+  return Boolean(user && user.mfaEnrollmentRequired === true);
 }
 
 export function buildSessionCookies({ accessToken, refreshToken, user } = {}) {

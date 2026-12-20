@@ -12,6 +12,7 @@ import {
   getPartySizeLimit,
   isHoldExpired,
   paymentStatusLabel,
+  PAYMENT_STATUSES,
   upcomingAvailability,
   validateBookingListQuery,
   validateBookingRequest,
@@ -36,6 +37,11 @@ test('money helpers format major and minor amounts with currency', () => {
   assert.equal(formatMajorAmount(25, 'ZiG'), 'ZiG 25.00');
   assert.equal(formatMinorAmount(12345, 'USD'), '$123.45');
   assert.equal(formatMajorAmount(null, 'USD'), '');
+});
+
+test('deposit paid is a known booking payment status', () => {
+  assert.ok(PAYMENT_STATUSES.includes('deposit_paid'));
+  assert.equal(paymentStatusLabel('deposit_paid'), 'Deposit paid');
 });
 
 test('booking date helpers stabilise API timestamps to calendar dates', () => {

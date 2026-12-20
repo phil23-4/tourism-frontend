@@ -30,15 +30,31 @@ function serializeCookie(name, value, { maxAge, httpOnly = true } = {}) {
   return parts.join('; ');
 }
 
+// Only the built-in `admin` role may enter the admin panel for now. Custom
+// roles are deliberately refused until the API exposes the caller's effective
+// permissions and lets a custom role resolve /v1/users/me: that endpoint still
+// requires the legacy `manageUser` right, which custom roles cannot be granted.
+// Revisit this single gate when the API follow-up lands.
 export function toAdminUser(user) {
   if (!user || typeof user !== 'object' || user.role !== 'admin') return null;
 
-  return {
+  const admin = {
     id: user.id,
     username: user.username,
     email: user.email,
     role: 'admin',
   };
+
+  // The API keeps issuing a usable token pair when an administrator has not
+  // enrolled in MFA yet, but blocks every route except /v1/auth/mfa/* with
+  // MFA_ENROLLMENT_REQUIRED. Carry that state so the admin shell can route the
+  // operator to enrollment before it tries to load any other page. The flag is
+  // only a navigation hint; the API remains the enforcement point.
+  if (user.mfaEnrollmentRequired === true) {
+    admin.mfaEnrollmentRequired = true;
+  }
+
+  return admin;
 }
 
 export function buildAdminSessionCookies({ accessToken, refreshToken, user } = {}) {
@@ -81,6 +97,21 @@ export function buildClearAdminCookies() {
 
 export function setAdminSessionCookies(res, session) {
   res.setHeader('Set-Cookie', buildAdminSessionCookies(session));
+}
+
+export function appendAdminSessionCookies(res, session) {
+  const previous =
+    typeof res.getHeader === 'function' ? res.getHeader('Set-Cookie') : undefined;
+  const existing = Array.isArray(previous)
+    ? previous
+    : previous
+      ? [String(previous)]
+      : [];
+
+  res.setHeader('Set-Cookie', [
+    ...existing,
+    ...buildAdminSessionCookies(session),
+  ]);
 }
 
 export function clearAdminSessionCookies(res) {

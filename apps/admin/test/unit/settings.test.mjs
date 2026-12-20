@@ -13,7 +13,8 @@ test('notification preference options cover every default key', () => {
     NOTIFICATION_PREFERENCE_OPTIONS.map((option) => option.key).sort(),
     Object.keys(DEFAULT_NOTIFICATION_PREFERENCES).sort()
   );
-  assert.equal(NOTIFICATION_PREFERENCE_OPTIONS.length, 5);
+  assert.equal(NOTIFICATION_PREFERENCE_OPTIONS.length, 6);
+  assert.equal(DEFAULT_NOTIFICATION_PREFERENCES.marketing, false);
 });
 
 test('normalizeNotificationPreferences fills defaults and coerces bad values', () => {
@@ -23,6 +24,7 @@ test('normalizeNotificationPreferences fills defaults and coerces bad values', (
     reviewRequests: true,
     sms: false,
     whatsapp: false,
+    marketing: false,
   });
   assert.deepEqual(
     normalizeNotificationPreferences({
@@ -37,6 +39,7 @@ test('normalizeNotificationPreferences fills defaults and coerces bad values', (
       reviewRequests: true,
       sms: true,
       whatsapp: false,
+      marketing: false,
     }
   );
 });
@@ -48,6 +51,7 @@ test('notification preference input validation is strict and partial-friendly', 
     reviewRequests: false,
     sms: true,
     whatsapp: false,
+    marketing: true,
   });
   assert.equal(full.valid, true);
   assert.deepEqual(full.value, {
@@ -56,6 +60,7 @@ test('notification preference input validation is strict and partial-friendly', 
     reviewRequests: false,
     sms: true,
     whatsapp: false,
+    marketing: true,
   });
 
   const partial = validateNotificationPreferencesInput({ sms: true });

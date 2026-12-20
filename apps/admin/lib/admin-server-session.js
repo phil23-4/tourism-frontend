@@ -11,6 +11,7 @@ import {
   readAdminSession,
   setAdminSessionCookies,
 } from './admin-session.js';
+import { MFA_AUTH_ERROR_CODES } from './mfa.js';
 
 export function createAdminServerSession(req, res) {
   const initial = readAdminSession(req);
@@ -79,7 +80,9 @@ export function createAdminServerSession(req, res) {
       const data = await apiRequest(path, { ...options, token: accessToken });
       return { ok: true, data };
     } catch (error) {
-      if (error?.status !== 401) throw error;
+      if (error?.status !== 401 || MFA_AUTH_ERROR_CODES.has(error?.errorCode)) {
+        throw error;
+      }
 
       if (!(await refreshTokens())) {
         return { ok: false, unauthorized: true };
@@ -89,7 +92,10 @@ export function createAdminServerSession(req, res) {
         const data = await apiRequest(path, { ...options, token: accessToken });
         return { ok: true, data };
       } catch (retryError) {
-        if (retryError?.status === 401) {
+        if (
+          retryError?.status === 401 &&
+          !MFA_AUTH_ERROR_CODES.has(retryError?.errorCode)
+        ) {
           clear();
           return { ok: false, unauthorized: true };
         }

@@ -14,8 +14,8 @@ import { requireAdminPage } from '../../lib/admin-page';
 import { userDisplayName } from '../../lib/users';
 import {
   AUDIT_ACTIONS,
+  AUDIT_FILTER_RESOURCE_TYPES,
   AUDIT_PAGE_SIZE,
-  AUDIT_RESOURCE_TYPES,
   auditResourceHref,
   formatRecoveryDateTime,
   resourceTypeLabel,
@@ -44,7 +44,7 @@ export default function AuditLogPage({ admin }) {
     action: initialFilter(router.query, 'action'),
     resourceType:
       initialFilter(router.query, 'resourceType') &&
-      AUDIT_RESOURCE_TYPES.includes(
+      AUDIT_FILTER_RESOURCE_TYPES.includes(
         initialFilter(router.query, 'resourceType')
       )
         ? initialFilter(router.query, 'resourceType')
@@ -376,6 +376,7 @@ export default function AuditLogPage({ admin }) {
               label="Resource type"
               optional
               error={fieldErrors.resourceType}
+              hint="Newer resource types are shown in events; the API filter accepts the original types until its validator is updated."
             >
               {({ id, describedBy, invalid }) => (
                 <select
@@ -389,7 +390,7 @@ export default function AuditLogPage({ admin }) {
                   aria-describedby={describedBy}
                 >
                   <option value="">All resource types</option>
-                  {AUDIT_RESOURCE_TYPES.map((type) => (
+                  {AUDIT_FILTER_RESOURCE_TYPES.map((type) => (
                     <option key={type} value={type}>
                       {resourceTypeLabel(type)}
                     </option>

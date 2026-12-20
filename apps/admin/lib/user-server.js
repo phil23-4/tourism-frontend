@@ -3,6 +3,7 @@
 import { AdminBffError, callAdminApi } from './admin-bff.js';
 import {
   isObjectId,
+  normalizeRoles,
   userDisplayName,
   userPhotoUrl,
   validateUserCreate,
@@ -31,6 +32,21 @@ function userFromResponse(data) {
   }
 
   return user;
+}
+
+// Custom roles are managed through the roles API; every role picker and role
+// validation reads the live catalogue instead of the old four-value list.
+export async function listAdminRoles(session) {
+  const data = await callAdminApi(session, '/v1/admin/roles');
+
+  if (!Array.isArray(data?.roles)) {
+    throw new AdminBffError(
+      'The API returned an unexpected role list response.',
+      502
+    );
+  }
+
+  return normalizeRoles(data.roles);
 }
 
 export async function listAdminUsers(session, input = {}) {
@@ -145,7 +161,8 @@ export async function getAdminUser(session, userId) {
 }
 
 export async function createAdminUser(session, input = {}) {
-  const validation = validateUserCreate(input);
+  const roles = await listAdminRoles(session);
+  const validation = validateUserCreate(input, roles);
 
   if (!validation.valid) {
     throw validationError(validation.errors);
@@ -183,7 +200,8 @@ export async function updateAdminUserRole(session, userId, input = {}) {
     throw new AdminBffError('Invalid user id', 400);
   }
 
-  const validation = validateUserRoleUpdate(input);
+  const roles = await listAdminRoles(session);
+  const validation = validateUserRoleUpdate(input, roles);
 
   if (!validation.valid) {
     throw validationError(validation.errors);

@@ -18,20 +18,13 @@ import {
 import { adminRequest } from '../../lib/admin-client';
 import { requireAdminPage } from '../../lib/admin-page';
 import {
+  DEFAULT_ROLES,
   USER_PAGE_SIZE,
-  USER_ROLES,
   USER_SORT_OPTIONS,
+  normalizeRoles,
   roleLabel,
   userDisplayName,
 } from '../../lib/users';
-
-const ROLE_FILTERS = [
-  { value: '', label: 'All' },
-  ...USER_ROLES.map((role) => ({
-    value: role,
-    label: roleLabel(role),
-  })),
-];
 
 const DEFAULT_FILTERS = { username: '', role: '' };
 const DEFAULT_SORT = 'username:asc';
@@ -53,6 +46,33 @@ export default function PeoplePage({ admin }) {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
+  const [roles, setRoles] = useState(DEFAULT_ROLES);
+
+  useEffect(() => {
+    let active = true;
+
+    adminRequest('/api/admin/roles')
+      .then((payload) => {
+        if (active && Array.isArray(payload?.roles)) {
+          setRoles(normalizeRoles(payload.roles));
+        }
+      })
+      .catch(() => {
+        // Keep the built-in fallback labels; the people list still loads.
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const roleFilters = [
+    { value: '', label: 'All' },
+    ...roles.map((role) => ({
+      value: role.key,
+      label: roleLabel(role.key, roles),
+    })),
+  ];
 
   useEffect(() => {
     if (router.query.notice !== 'deleted') return;
@@ -178,7 +198,7 @@ export default function PeoplePage({ admin }) {
       key: 'role',
       header: 'Role',
       cellClassName: 'align-middle',
-      render: (user) => <UserRoleBadge role={user.role} />,
+      render: (user) => <UserRoleBadge role={user.role} roles={roles} />,
     },
     {
       key: 'email',
@@ -224,8 +244,8 @@ export default function PeoplePage({ admin }) {
         <div>
           <p className="mb-2 text-[13px] font-medium text-ink-soft">Role</p>
           <FilterChips
-            label="Filter people by role"
-            options={ROLE_FILTERS}
+              label="Filter people by role"
+              options={roleFilters}
             value={filters.role}
             onChange={(value) => updateFilters({ role: value })}
           />

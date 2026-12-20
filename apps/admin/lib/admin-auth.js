@@ -44,8 +44,21 @@ async function postSession(path, body) {
 
 export async function adminLogin(email, password) {
   const data = await postSession('/api/session/login', { email, password });
+
+  if (!data?.mfaRequired && data?.user) emitAdminAuthChange();
+
+  return data || null;
+}
+
+// Complete a login that the API paused for a second factor. The BFF sets the
+// HttpOnly session cookies only after the challenge is verified.
+export async function adminVerifyMfa(mfaToken, code) {
+  const data = await postSession('/api/session/mfa/verify', {
+    mfaToken,
+    code,
+  });
   emitAdminAuthChange();
-  return data?.user || null;
+  return data || null;
 }
 
 export async function adminLogout() {

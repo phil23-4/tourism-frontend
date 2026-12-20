@@ -20,6 +20,8 @@ import {
 import { adminRequest } from '../../lib/admin-client';
 import { requireAdminPage } from '../../lib/admin-page';
 import {
+  DEFAULT_ROLES,
+  normalizeRoles,
   roleDescription,
   userDisplayName,
 } from '../../lib/users';
@@ -48,6 +50,25 @@ export default function PersonDetailPage({ admin, userId }) {
   const [notice, setNotice] = useState('');
   const [userReloadKey, setUserReloadKey] = useState(0);
   const [sessionsReloadKey, setSessionsReloadKey] = useState(0);
+  const [roles, setRoles] = useState(DEFAULT_ROLES);
+
+  useEffect(() => {
+    let active = true;
+
+    adminRequest('/api/admin/roles')
+      .then((payload) => {
+        if (active && Array.isArray(payload?.roles)) {
+          setRoles(normalizeRoles(payload.roles));
+        }
+      })
+      .catch(() => {
+        // Keep the built-in fallback labels; account management still works.
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (router.query.notice !== 'created') return;
@@ -269,12 +290,12 @@ export default function PersonDetailPage({ admin, userId }) {
                     @{user.username || 'unknown'} · {user.email || '—'}
                   </p>
                   <p className="mt-1 text-[13px] leading-[18px] text-ink-muted">
-                    {roleDescription(user.role)}
+                    {roleDescription(user.role, roles)}
                   </p>
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <UserRoleBadge role={user.role} />
+                <UserRoleBadge role={user.role} roles={roles} />
                 <EmailVerificationBadge
                   verified={Boolean(user.isEmailVerified)}
                 />
@@ -357,6 +378,7 @@ export default function PersonDetailPage({ admin, userId }) {
             <div className="mt-4">
               <UserActions
                 user={user}
+                roles={roles}
                 isSelf={isSelf}
                 onUpdated={handleRoleUpdated}
                 onSessionsChanged={handleSessionsChanged}

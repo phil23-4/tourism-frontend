@@ -23,6 +23,7 @@ export const BOOKING_STATUS_LABELS = Object.freeze({
 export const BOOKING_PAYMENT_STATUSES = Object.freeze([
   'unpaid',
   'requires_payment',
+  'deposit_paid',
   'paid',
   'failed',
   'refunded',
@@ -32,6 +33,7 @@ export const BOOKING_PAYMENT_STATUSES = Object.freeze([
 export const BOOKING_PAYMENT_STATUS_LABELS = Object.freeze({
   unpaid: 'Not paid online',
   requires_payment: 'Awaiting payment',
+  deposit_paid: 'Deposit paid',
   paid: 'Paid',
   failed: 'Payment failed',
   refunded: 'Refunded',
@@ -77,6 +79,7 @@ const SORT_BY_PATTERN =
   /^(createdAt|departureDate|totalPriceMinor)(:(asc|desc))?$/;
 
 const PAID_PAYMENT_STATUSES = Object.freeze([
+  'deposit_paid',
   'paid',
   'partially_refunded',
   'refunded',

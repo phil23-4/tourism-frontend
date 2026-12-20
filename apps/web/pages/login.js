@@ -3,7 +3,8 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Head from 'next/head';
 import AuthShell from '../components/auth/AuthShell';
-import { login } from '../lib/auth';
+import { login, verifyMfa } from '../lib/auth';
+import { mfaChallengeExpiry } from '../lib/mfa';
 
 function safeNextPath(value) {
   if (typeof value !== 'string') return '/';
@@ -16,6 +17,8 @@ function safeNextPath(value) {
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [challenge, setChallenge] = useState(null);
+  const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -29,7 +32,25 @@ export default function Login() {
     setLoading(true);
 
     try {
-      await login(email, password);
+      const result = await login(email, password);
+
+      if (result?.mfaRequired) {
+        setChallenge({
+          mfaToken: result.mfaToken,
+          expiresAt: result.expiresAt || null,
+        });
+        setCode('');
+        setPassword('');
+        return;
+      }
+
+      if (result?.mfaEnrollmentRequired) {
+        await router.push(
+          `/mfa-setup?next=${encodeURIComponent(nextPath)}`
+        );
+        return;
+      }
+
       router.push(nextPath);
     } catch (error) {
       if (error.name === 'TypeError' || error.status === 0) {
@@ -40,6 +61,47 @@ export default function Login() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleVerify = async (e) => {
+    e.preventDefault();
+
+    if (!challenge || loading) return;
+
+    if (!code.trim()) {
+      setError('Enter the code from your authenticator app or a recovery code.');
+      return;
+    }
+
+    setError('');
+    setLoading(true);
+
+    try {
+      await verifyMfa(challenge.mfaToken, code.trim());
+      await router.push(nextPath);
+    } catch (verifyError) {
+      if (verifyError?.name === 'TypeError' || verifyError?.status === 0) {
+        setError('Server is unavailable. Please try again later.');
+      } else {
+        setError(verifyError.message || 'Verification failed. Please try again.');
+      }
+
+      if (
+        verifyError?.errorCode === 'MFA_CHALLENGE_INVALID' ||
+        verifyError?.errorCode === 'MFA_CHALLENGE_EXHAUSTED'
+      ) {
+        setChallenge(null);
+        setCode('');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const startOver = () => {
+    setChallenge(null);
+    setCode('');
+    setError('');
   };
 
   return (
@@ -55,14 +117,18 @@ export default function Login() {
       </Head>
 
       <AuthShell
-        title="Welcome back"
+        title={challenge ? 'Two-factor verification' : 'Welcome back'}
         subtitle={
-          <>
-            New here?{' '}
-            <Link href="/signup" className="font-medium text-ink underline underline-offset-4">
-              Create an account
-            </Link>
-          </>
+          challenge ? (
+            'Enter the 6-digit code from your authenticator app or a recovery code.'
+          ) : (
+            <>
+              New here?{' '}
+              <Link href="/signup" className="font-medium text-ink underline underline-offset-4">
+                Create an account
+              </Link>
+            </>
+          )
         }
       >
         {passwordChanged && !error && (
@@ -90,50 +156,104 @@ export default function Login() {
           </p>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div>
-            <label htmlFor="email" className="label">
-              Email address
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="field"
-              required
-            />
-          </div>
+        <form
+          onSubmit={challenge ? handleVerify : handleSubmit}
+          className="space-y-5"
+        >
+          {challenge ? (
+            <>
+              <div>
+                <label htmlFor="mfa-code" className="label">
+                  Authentication code
+                </label>
+                <input
+                  type="text"
+                  id="mfa-code"
+                  name="code"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  value={code}
+                  onChange={(e) => setCode(e.target.value)}
+                  className="field"
+                  required
+                  autoFocus
+                />
+                <p className="mt-2 text-xs leading-5 text-ink-muted">
+                  6-digit authenticator code or a recovery code.
+                </p>
+              </div>
 
-          <div>
-            <div className="flex items-center justify-between">
-              <label htmlFor="password" className="label">
-                Password
-              </label>
-              <Link
-                href="/forgot-password"
-                className="mb-2 text-xs font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline"
-              >
-                Forgot password?
-              </Link>
-            </div>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="field"
-              required
-            />
-          </div>
+              {challenge.expiresAt ? (
+                <p className="text-xs leading-5 text-ink-muted">
+                  This verification session expires at{' '}
+                  {mfaChallengeExpiry(challenge.expiresAt)}. If it expires,
+                  sign in again to get a new challenge.
+                </p>
+              ) : null}
+            </>
+          ) : (
+            <>
+              <div>
+                <label htmlFor="email" className="label">
+                  Email address
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="field"
+                  required
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between">
+                  <label htmlFor="password" className="label">
+                    Password
+                  </label>
+                  <Link
+                    href="/forgot-password"
+                    className="mb-2 text-xs font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+                  >
+                    Forgot password?
+                  </Link>
+                </div>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="field"
+                  required
+                />
+              </div>
+            </>
+          )}
 
           <button type="submit" className="btn-dark w-full" disabled={loading} aria-busy={loading}>
-            {loading ? 'Signing in…' : 'Sign in'}
+            {loading
+              ? challenge
+                ? 'Verifying…'
+                : 'Signing in…'
+              : challenge
+                ? 'Verify code'
+                : 'Sign in'}
           </button>
+
+          {challenge ? (
+            <button
+              type="button"
+              onClick={startOver}
+              className="w-full text-center text-xs font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+            >
+              Use a different account
+            </button>
+          ) : null}
         </form>
 
         <p className="mt-6 text-center text-xs leading-5 text-ink-muted">

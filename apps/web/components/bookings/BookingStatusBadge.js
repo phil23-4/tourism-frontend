@@ -16,6 +16,7 @@ const PAYMENT_TONES = {
   requires_payment: 'bg-[#fdf3e7] text-[#8a4b12]',
   requires_action: 'bg-[#fdf3e7] text-[#8a4b12]',
   processing: 'bg-[#fdf3e7] text-[#8a4b12]',
+  deposit_paid: 'bg-[#fdf3e7] text-[#8a4b12]',
   paid: 'bg-accent-soft text-accent-dark',
   failed: 'bg-[#fdf0ed] text-[#8f2d1e]',
   refunded: 'bg-[#f3f1eb] text-ink',

@@ -19,6 +19,7 @@ import {
   formatFinanceDateTime,
   getPaymentReference,
   paymentMethodLabel,
+  paymentPurposeLabel,
   paymentProviderLabel,
   refundableMinor,
 } from '../../../lib/finance';
@@ -213,6 +214,10 @@ export default function PaymentDetailPage({ admin, paymentId }) {
   const booking = payment.booking;
   const traveller = payment.user;
   const remaining = refundableMinor(payment);
+  const scheduleId =
+    payment.schedule && typeof payment.schedule === 'object'
+      ? payment.schedule.id || payment.schedule._id
+      : payment.schedule;
 
   const handlePaymentUpdated = (updated) => {
     setPayment((current) => ({
@@ -314,6 +319,16 @@ export default function PaymentDetailPage({ admin, paymentId }) {
               </DetailItem>
               <DetailItem label="Capture method">
                 {payment.captureMethod || '—'}
+              </DetailItem>
+              <DetailItem label="Purpose">
+                {paymentPurposeLabel(payment.purpose)}
+              </DetailItem>
+              <DetailItem label="Deposit schedule">
+                {scheduleId ? (
+                  <span className="break-all">{scheduleId}</span>
+                ) : (
+                  '—'
+                )}
               </DetailItem>
             </dl>
           </section>

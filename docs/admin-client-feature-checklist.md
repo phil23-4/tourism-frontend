@@ -39,39 +39,48 @@ do not understand the expanded schemas yet.
 
 ## P0 compatibility drift to fix first
 
-- [ ] **Admin and client login/MFA:** both login BFFs currently expect a token
+- [x] **Admin and client login/MFA:** both login BFFs currently expect a token
   response. `POST /v1/auth/login` can now return `202` with
   `{ mfaRequired, mfaToken, expiresAt }`, and can return tokens with
   `mfaEnrollmentRequired: true`. Add challenge verification and enrollment-gate
-  handling on both panels.
-- [ ] **Admin custom roles:** the admin app currently treats only
-  `role === 'admin'` as admin-capable. Decide whether custom roles may enter the
-  admin panel; if yes, replace the hardcoded role check with permission-aware
-  access and refresh the page guard/session helpers.
-- [ ] **People role pickers and labels:** replace the fixed
+  handling on both panels. Both login BFFs now proxy the challenge without
+  issuing session cookies, verify via `POST /v1/auth/mfa/verify`, and carry the
+  enrollment flag into guarded MFA setup pages.
+- [x] **Admin custom roles:** the admin app currently treats only
+  `role === 'admin'` as admin-capable. **Decision:** custom roles may not enter
+  the admin panel yet. `/v1/users/me` still requires the legacy `manageUser`
+  right, which custom roles cannot be granted, and the API does not expose the
+  caller's effective permissions. Keep the built-in `admin` gate until those
+  API follow-ups land, then revisit the single `toAdminUser` check.
+- [x] **People role pickers and labels:** replace the fixed
   `user/guide/leadGuide/admin` list with roles from `GET /v1/admin/roles`;
   custom roles must be assignable and visible in People and overview signage.
-- [ ] **Booking payment status:** add `deposit_paid` to admin and client booking
+  The admin BFF exposes the live role catalogue to the people list/detail/new
+  screens and the overview role breakdown.
+- [x] **Booking payment status:** add `deposit_paid` to admin and client booking
   status helpers, filters, badges and labels.
-- [ ] **Admin and client notification preferences:** add the `marketing`
+- [x] **Admin and client notification preferences:** add the `marketing`
   preference (`default false`). Announcement delivery depends on the user
-  opting in.
-- [ ] **Admin booking/payment/ledger fields:** display the new booking price
+  opting in. Both preferences screens include the opt-in copy.
+- [x] **Admin booking/payment/ledger fields:** display the new booking price
   breakdown and deposit state, payment `purpose`/`schedule`, and the new ledger
   types (`promo_discount`, `gift_card_issue`, `gift_card_redeem`,
-  `gift_card_void`).
-- [ ] **Audit taxonomy:** expand the admin audit action/resource-type constants
+  `gift_card_void`). Ledger totals still exclude promotion/gift-card movement
+  until the API summary is extended.
+- [x] **Audit taxonomy:** expand the admin audit action/resource-type constants
   and links. The API filter must be updated before new resource types can be
-  filtered; see the API follow-ups below.
+  filtered; see the API follow-ups below. Labels, action suggestions and
+  resource links understand the expanded taxonomy, while the filter control
+  stays on the API-supported list until that validation fix ships.
 
 ## Admin panel checklist
 
 ### 1. Security, MFA, roles and permissions
 
-- [ ] **P0 — MFA login:** handle `202 mfaRequired` from login, add a second-step
+- [x] **P0 — MFA login:** handle `202 mfaRequired` from login, add a second-step
   verification route/UI using `POST /v1/auth/mfa/verify`, and explain expired
   challenges and rate limits.
-- [ ] **P0 — enrollment-required gate:** when login returns
+- [x] **P0 — enrollment-required gate:** when login returns
   `mfaEnrollmentRequired`, route to MFA setup and keep other admin pages
   inaccessible until enrollment completes. Map `MFA_ENROLLMENT_REQUIRED` and
   `ADMIN_IP_DENIED` API errors clearly.
@@ -202,10 +211,10 @@ do not understand the expanded schemas yet.
 
 ### 1. Authentication and account security
 
-- [ ] **P0 — MFA login:** handle `202 mfaRequired` from `/v1/auth/login`, add
+- [x] **P0 — MFA login:** handle `202 mfaRequired` from `/v1/auth/login`, add
   second-factor verification, recovery-code entry and expired/rate-limited
   challenge states.
-- [ ] **P0 — enrollment-required gate:** handle `mfaEnrollmentRequired` and
+- [x] **P0 — enrollment-required gate:** handle `mfaEnrollmentRequired` and
   require MFA setup before normal account pages; surface `MFA_ENROLLMENT_REQUIRED`
   clearly.
 - [ ] **P1 — MFA settings:** account Security page with MFA status, TOTP
@@ -213,13 +222,13 @@ do not understand the expanded schemas yet.
 - [ ] **P1 — session policy/error handling:** handle idle/session-expired
   responses by returning to sign-in with a clear message; review current
   session/list/revoke UI against `/v1/auth/sessions`.
-- [ ] **P1 — login BFF propagation:** preserve MFA challenge and enrollment
+- [x] **P1 — login BFF propagation:** preserve MFA challenge and enrollment
   flags through the client session BFF; do not drop them when normalizing
   `user`.
 
 ### 2. Notification preferences and announcements
 
-- [ ] **P0 — marketing preference:** add `marketing` to
+- [x] **P0 — marketing preference:** add `marketing` to
   `/account/notifications` and the BFF, defaulting to off, with copy explaining
   controlled announcements. Update fallback defaults.
 - [ ] **P2 — announcement inbox:** not currently possible because there is no

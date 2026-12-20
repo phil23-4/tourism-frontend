@@ -6,6 +6,7 @@ import {
   createAdminUser,
   deleteAdminUser,
   getAdminUser,
+  listAdminRoles,
   listAdminGuideOptions,
   listAdminUserSessions,
   listAdminUsers,
@@ -20,6 +21,14 @@ const USER_ID = 'a'.repeat(24);
 const SESSION_ID = 'b'.repeat(24);
 const GUIDE_ID = 'c'.repeat(24);
 const LEAD_GUIDE_ID = 'd'.repeat(24);
+
+const ROLES = [
+  { key: 'user', name: 'Traveller', description: 'Traveller account', isSystem: true },
+  { key: 'guide', name: 'Guide', description: 'Tour guide', isSystem: true },
+  { key: 'leadGuide', name: 'Lead guide', description: 'Guide lead', isSystem: true },
+  { key: 'admin', name: 'Administrator', description: 'Admin', isSystem: true },
+  { key: 'support', name: 'Support agent', description: 'Support access', isSystem: false },
+];
 
 const USER = {
   id: USER_ID,
@@ -44,6 +53,25 @@ function createSession(handler) {
 function json(data) {
   return { ok: true, data };
 }
+
+test('listAdminRoles reads the live role catalogue including custom roles', async () => {
+  const session = createSession((path) => {
+    assert.equal(path, '/v1/admin/roles');
+    return json({ roles: ROLES });
+  });
+
+  const roles = await listAdminRoles(session);
+  assert.equal(roles.length, ROLES.length);
+  const support = roles.find((role) => role.key === 'support');
+  assert.equal(support.name, 'Support agent');
+  assert.equal(support.isSystem, false);
+
+  const malformed = createSession(() => json({ roles: null }));
+  await assert.rejects(
+    () => listAdminRoles(malformed),
+    (error) => error instanceof AdminBffError && error.status === 502
+  );
+});
 
 test('listAdminUsers forwards filters and returns pagination metadata', async () => {
   const session = createSession((path) => {
@@ -89,7 +117,7 @@ test('listAdminUsers rejects invalid queries and unexpected responses', async ()
     return json({});
   });
   await assert.rejects(
-    () => listAdminUsers(invalid, { role: 'operator' }),
+    () => listAdminUsers(invalid, { role: 'Bad Role' }),
     (error) => error instanceof AdminBffError && error.status === 400
   );
   assert.equal(called, false);
@@ -189,6 +217,7 @@ test('getAdminUser validates ids and returns the populated user', async () => {
 
 test('createAdminUser validates input and forwards the new account', async () => {
   const session = createSession((path, options) => {
+    if (path === '/v1/admin/roles') return json({ roles: ROLES });
     assert.equal(path, '/v1/users');
     assert.equal(options.method, 'POST');
     assert.deepEqual(options.body, {
@@ -215,12 +244,28 @@ test('createAdminUser validates input and forwards the new account', async () =>
   });
   assert.equal(user.id, GUIDE_ID);
 
-  const invalid = createSession(() => json({}));
+  const invalid = createSession((path) =>
+    path === '/v1/admin/roles' ? json({ roles: ROLES }) : json({})
+  );
   await assert.rejects(
     () => createAdminUser(invalid, { username: 'ab' }),
     (error) => error instanceof AdminBffError && error.status === 400
   );
-  assert.equal(invalid.calls.length, 0);
+  assert.equal(invalid.calls.length, 1);
+
+  const custom = createSession((path, options) => {
+    if (path === '/v1/admin/roles') return json({ roles: ROLES });
+    assert.equal(path, '/v1/users');
+    assert.equal(options.body.role, 'support');
+    return json({ user: { ...USER, role: 'support' } });
+  });
+  const support = await createAdminUser(custom, {
+    username: 'support-one',
+    email: 'support@example.com',
+    password: 'password1',
+    role: 'support',
+  });
+  assert.equal(support.role, 'support');
 });
 
 test('updateAdminUser handles the API raw-user response', async () => {
@@ -256,6 +301,7 @@ test('updateAdminUser handles the API raw-user response', async () => {
 
 test('updateAdminUserRole validates the role and forwards it', async () => {
   const session = createSession((path, options) => {
+    if (path === '/v1/admin/roles') return json({ roles: ROLES });
     assert.equal(path, `/v1/users/${USER_ID}/role`);
     assert.equal(options.method, 'PATCH');
     assert.deepEqual(options.body, { role: 'leadGuide' });
@@ -267,12 +313,25 @@ test('updateAdminUserRole validates the role and forwards it', async () => {
   });
   assert.equal(updated.role, 'leadGuide');
 
-  const invalid = createSession(() => json({}));
+  const invalid = createSession((path) =>
+    path === '/v1/admin/roles' ? json({ roles: ROLES }) : json({})
+  );
   await assert.rejects(
     () => updateAdminUserRole(invalid, USER_ID, { role: 'owner' }),
     (error) => error instanceof AdminBffError && error.status === 400
   );
-  assert.equal(invalid.calls.length, 0);
+  assert.equal(invalid.calls.length, 1);
+
+  const custom = createSession((path, options) => {
+    if (path === '/v1/admin/roles') return json({ roles: ROLES });
+    assert.equal(path, `/v1/users/${USER_ID}/role`);
+    assert.deepEqual(options.body, { role: 'support' });
+    return json({ user: { ...USER, role: 'support' } });
+  });
+  const support = await updateAdminUserRole(custom, USER_ID, {
+    role: 'support',
+  });
+  assert.equal(support.role, 'support');
 });
 
 test('requestAdminUserPasswordReset posts and returns the message', async () => {

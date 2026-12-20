@@ -8,6 +8,7 @@ export const NOTIFICATION_KEYS = Object.freeze([
   'reviewRequests',
   'sms',
   'whatsapp',
+  'marketing',
 ]);
 
 export function validateNotificationPreferences(input = {}) {
