@@ -27,6 +27,8 @@ const STATIC_ROUTES = [
   '/about',
   '/contact',
   '/support',
+  '/gift-cards',
+  '/gift-cards/balance',
   '/login',
   '/signup',
   '/forgot-password',

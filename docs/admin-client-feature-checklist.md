@@ -57,6 +57,14 @@ notes), and finance report links. Remaining Wave 2 work: client gift cards
 (bundle 11) and the bundle 3 communications remainder (notification outbox,
 templates, announcements and notification-count links).
 
+**Wave 2F status (2026-12-21):** implemented bundle 11 (client gift cards):
+public product catalogue, purchase flow with idempotency, receipt-token order
+status polling and fulfilment display, balance lookup, provider redirect/return
+handling, and gift-card redemption on an existing traveller booking. Stripe card
+confirmation remains unavailable in this repo (no Stripe.js/publishable key);
+Paynow redirect + polling are supported. The bundle 3 communications remainder
+is the only Wave 2 work left.
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective
@@ -359,22 +367,22 @@ templates, announcements and notification-count links).
 
 ### 5. Gift cards
 
-- [ ] **P1 — catalogue:** call `GET /v1/gift-cards/products` and show only
+- [x] **P1 — catalogue:** call `GET /v1/gift-cards/products` and show only
   server-authoritative fixed amounts, currencies and available providers.
-- [ ] **P1 — purchase flow:** create an order with `productId`, provider and
+- [x] **P1 — purchase flow:** create an order with `productId`, provider and
   optional payment method/phone plus purchaser/recipient details. Do not send
   amounts or currency; support `Idempotency-Key` and retries.
-- [ ] **P1 — order status:** store the one-time `receiptToken` and poll
+- [x] **P1 — order status:** store the one-time `receiptToken` and poll
   `GET /v1/gift-cards/orders/:orderId` with
   `X-Gift-Card-Receipt-Token`; handle `pending_payment`, `paid`, `fulfilled`,
   `failed`, `cancelled`, `expired` and reversed states. Show the card code and
   balance after fulfilment.
-- [ ] **P1 — balance lookup:** call `POST /v1/gift-cards/balance` with code plus
+- [x] **P1 — balance lookup:** call `POST /v1/gift-cards/balance` with code plus
   purchaser or recipient email; treat all missing/mismatched pairs as the same
   not-found response and show the returned balance/expiry.
-- [ ] **P1 — purchase checkout:** handle provider checkout redirect and return
+- [x] **P1 — purchase checkout:** handle provider checkout redirect and return
   states; a provider-start failure should be shown as a safe error.
-- [ ] **P1 — booking redemption:** redemption on an existing booking
+- [x] **P1 — booking redemption:** redemption on an existing booking
   (`POST /v1/bookings/:bookingId/gift-cards`) is still not in the client UI.
 
 ### 6. Booking and payment financial features

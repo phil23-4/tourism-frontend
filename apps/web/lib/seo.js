@@ -35,6 +35,7 @@ export const STATIC_SITEMAP_PATHS = [
   { path: '/about', changefreq: 'monthly', priority: '0.6' },
   { path: '/contact', changefreq: 'yearly', priority: '0.5' },
   { path: '/support', changefreq: 'monthly', priority: '0.5' },
+  { path: '/gift-cards', changefreq: 'monthly', priority: '0.6' },
   { path: '/getting-here', changefreq: 'monthly', priority: '0.6' },
   { path: '/plan', changefreq: 'monthly', priority: '0.7' },
   { path: '/visa-information', changefreq: 'monthly', priority: '0.6' },

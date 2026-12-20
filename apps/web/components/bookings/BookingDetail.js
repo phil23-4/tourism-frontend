@@ -5,6 +5,7 @@ import BookingStatusBadge, {
   BookingPaymentBadge,
 } from './BookingStatusBadge';
 import CancelBookingButton from './CancelBookingButton';
+import GiftCardRedemption from './GiftCardRedemption';
 import HoldCountdown from './HoldCountdown';
 import { clientRequest } from '../../lib/client-request';
 import {
@@ -137,9 +138,43 @@ export default function BookingDetail({ bookingId }) {
     ? formatBookingDateTime(booking.holdExpiresAt)
     : '';
 
+  const giftCardCredit = Number(booking.giftCardCreditMinor);
+  const amountDue = Number(booking.amountDueMinor);
+  const hasGiftCardCredit =
+    Number.isFinite(giftCardCredit) && giftCardCredit > 0;
+  const hasAmountDue =
+    booking.amountDueMinor !== null &&
+    booking.amountDueMinor !== undefined &&
+    Number.isFinite(amountDue) &&
+    (hasGiftCardCredit || amountDue !== Number(booking.totalPriceMinor));
+
   const handleCanceled = (updated) => {
     setBooking(updated);
     setNotice('Your booking has been cancelled.');
+  };
+
+  const handleGiftCardRedeemed = (payload) => {
+    const updated = payload?.booking;
+    const applied = payload?.transaction?.amountMinor;
+    const remaining = payload?.giftCard?.balanceMinor;
+    const updatedCurrency = updated?.currency || currency;
+    let message = 'Your gift card was applied to this booking.';
+
+    if (applied != null) {
+      message = `${formatMinorAmount(applied, updatedCurrency)} was applied to this booking with a gift card.`;
+    }
+    if (remaining != null) {
+      message += ` The gift card has ${formatMinorAmount(remaining, updatedCurrency)} left.`;
+    }
+    if (updated && Number(updated.amountDueMinor) === 0) {
+      message += ' Your booking is now paid in full.';
+    }
+
+    if (updated) setBooking(updated);
+    setNotice(message);
+    // Refetch the booking so the populated tour and booking data stay intact,
+    // not just the pricing fields returned by the redemption.
+    setReloadKey((key) => key + 1);
   };
 
   return (
@@ -223,6 +258,22 @@ export default function BookingDetail({ bookingId }) {
               {total || 'Price not configured'}
             </dd>
           </div>
+          {hasGiftCardCredit ? (
+            <div>
+              <dt className="text-ink-muted">Gift card credit</dt>
+              <dd className="mt-1 font-medium text-ink">
+                −{formatMinorAmount(giftCardCredit, currency)}
+              </dd>
+            </div>
+          ) : null}
+          {hasAmountDue ? (
+            <div>
+              <dt className="text-ink-muted">Amount due</dt>
+              <dd className="mt-1 font-medium text-ink">
+                {formatMinorAmount(amountDue, currency)}
+              </dd>
+            </div>
+          ) : null}
           {holdUntil && booking.status === 'pending' ? (
             <div>
               <dt className="text-ink-muted">Hold expires</dt>
@@ -285,6 +336,12 @@ export default function BookingDetail({ bookingId }) {
           </div>
         ) : null}
       </article>
+
+      <GiftCardRedemption
+        booking={booking}
+        bookingId={bookingId}
+        onRedeemed={handleGiftCardRedeemed}
+      />
 
       <section className="mt-5 rounded-3xl border border-[#ebe8e1] bg-white p-6 sm:p-8">
         <p className="eyebrow">Next steps</p>
