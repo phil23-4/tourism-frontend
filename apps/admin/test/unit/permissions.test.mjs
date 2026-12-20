@@ -141,3 +141,23 @@ test('support and reporting pages follow their granular permissions', () => {
   assert.equal(canAccessPath(nobody, '/support'), false);
   assert.equal(canAccessPath(nobody, '/reports'), false);
 });
+
+test('finance promo, gift-card and deposit-schedule pages use the matching credentials', () => {
+  const promoter = { permissions: ['promotions.manage'], rights: [] };
+  const giftcarder = { permissions: ['giftcards.manage'], rights: [] };
+  const payer = { permissions: [], rights: ['managePayments'] };
+
+  assert.equal(canAccessPath(promoter, '/finance/promo-codes'), true);
+  assert.equal(canAccessPath(promoter, '/finance/gift-cards'), false);
+  assert.equal(canAccessPath(giftcarder, '/finance/gift-cards/abc'), true);
+  assert.equal(canAccessPath(giftcarder, '/finance/gift-card-exceptions'), true);
+  assert.equal(canAccessPath(giftcarder, '/finance/promo-codes'), false);
+  assert.equal(canAccessPath(payer, '/finance/deposit-schedules/abc'), true);
+  assert.equal(canAccessPath(payer, '/finance/promo-codes'), false);
+
+  const empty = { permissions: [], rights: [] };
+  assert.equal(canAccessPath(empty, '/finance/promo-codes'), false);
+  assert.equal(canAccessPath(empty, '/finance/gift-cards'), false);
+  assert.equal(canAccessPath(empty, '/finance/gift-card-exceptions'), false);
+  assert.equal(canAccessPath(empty, '/finance/deposit-schedules'), false);
+});

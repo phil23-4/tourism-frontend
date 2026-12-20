@@ -36,6 +36,13 @@ and revoke, and idle/expired session sign-in notices). Remaining Wave 2 tracks:
 admin finance (bundle 4) and client gift cards (bundle 11), plus the bundle 3
 communications remainder.
 
+**Wave 2C status (2026-12-21):** implemented the first admin-finance slice of
+bundle 4: promo codes, admin gift cards, public gift-card order exceptions and
+deposit schedules. Remaining finance work is tracked for separate PRs:
+invoices/credit notes, reconciliation, accounting exports and finance links.
+Client gift cards (bundle 11) and the bundle 3 communications remainder are
+still outstanding.
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective
@@ -228,15 +235,15 @@ communications remainder.
 
 ### 6. Finance and ledger
 
-- [ ] **P1 — promo codes:** list/create/edit/deactivate with percentage/fixed
+- [x] **P1 — promo codes:** list/create/edit/deactivate with percentage/fixed
   discounts, currency, validity, minimum spend, usage/per-user limits,
   first-booking flag and tour scope.
-- [ ] **P1 — gift cards:** list/issue/detail/update/void, transaction history,
+- [x] **P1 — gift cards:** list/issue/detail/update/void, transaction history,
   source-order context where available and remaining balance.
-- [ ] **P1 — public gift-card order exceptions:** list open/resolved shortfalls
+- [x] **P1 — public gift-card order exceptions:** list open/resolved shortfalls
   from refunds/chargebacks and record a resolution. Note: no general admin
   list/detail of public gift-card orders is exposed yet.
-- [ ] **P1 — deposit schedules:** list/create/detail and booking progress with
+- [x] **P1 — deposit schedules:** list/create/detail and booking progress with
   deposit, balance, paid and remaining amounts.
 - [ ] **P1 — reconciliation:** JSON import, CSV import (multipart `file`,
   provider, period start/end, optional source), reports, runs, exceptions and
