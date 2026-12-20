@@ -75,6 +75,42 @@ test('apiRequest maps API errors onto ApiError', async (t) => {
   );
 });
 
+test('apiRequest keeps structured API error details on ApiError', async (t) => {
+  const details = {
+    errors: [
+      {
+        row: 2,
+        column: 'amountMinor',
+        code: 'INVALID_AMOUNT',
+        message: 'amountMinor must be a positive integer',
+      },
+    ],
+    truncated: true,
+  };
+
+  t.mock.method(globalThis, 'fetch', async () =>
+    jsonResponse(
+      {
+        message: 'Reconciliation CSV is invalid',
+        errorCode: 'RECONCILIATION_CSV_INVALID',
+        details,
+      },
+      400
+    )
+  );
+
+  await assert.rejects(
+    () => apiRequest('/v1/admin/reconciliation/imports/csv', { method: 'POST', body: {} }),
+    (error) => {
+      assert.ok(error instanceof ApiError);
+      assert.equal(error.status, 400);
+      assert.equal(error.errorCode, 'RECONCILIATION_CSV_INVALID');
+      assert.deepEqual(error.details, details);
+      return true;
+    }
+  );
+});
+
 test('apiRequest falls back to a status message for non-JSON errors', async (t) => {
   t.mock.method(globalThis, 'fetch', async () => new Response('nope', { status: 400 }));
 

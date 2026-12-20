@@ -42,13 +42,20 @@ deposit schedules. Remaining finance work is tracked for separate PRs:
 invoices/credit notes, reconciliation, accounting exports and finance links.
 Client gift cards (bundle 11) and the bundle 3 communications remainder are
 still outstanding.
-still outstanding.
 
 **Wave 2D status (2026-12-21):** implemented admin invoices and credit notes
 (list/filter, issue from a booking, detail inspection, void and credit-note
 issuance) as the next separate admin-finance PR. Still outstanding: admin
 reconciliation, accounting exports and finance links, client gift cards and
 the bundle 3 communications remainder.
+
+**Wave 2E status (2026-12-21):** implemented the rest of admin finance:
+reconciliation (JSON + CSV imports, reports, runs, exceptions and resolution,
+with structured CSV row errors and idempotency conflict handling), accounting
+exports (catalogue, create/list/detail/download for ledger, invoices and credit
+notes), and finance report links. Remaining Wave 2 work: client gift cards
+(bundle 11) and the bundle 3 communications remainder (notification outbox,
+templates, announcements and notification-count links).
 
 ## What changed in the API since the original checklist
 
@@ -252,17 +259,17 @@ the bundle 3 communications remainder.
   list/detail of public gift-card orders is exposed yet.
 - [x] **P1 — deposit schedules:** list/create/detail and booking progress with
   deposit, balance, paid and remaining amounts.
-- [ ] **P1 — reconciliation:** JSON import, CSV import (multipart `file`,
+- [x] **P1 — reconciliation:** JSON import, CSV import (multipart `file`,
   provider, period start/end, optional source), reports, runs, exceptions and
   resolution. Show CSV row errors and duplicate/idempotency conflicts.
 - [x] **P1 — invoices and credit notes:** list/filter, issue from booking,
   inspect, void and issue credit notes. No admin share-link management or PDF
   endpoint is available.
-- [ ] **P1 — accounting exports:** exporter catalogue, create/list/detail/
+- [x] **P1 — accounting exports:** exporter catalogue, create/list/detail/
   download for ledger, invoices and credit notes with CSV/JSONL and filters.
 - [ ] **P1 — ledger additions:** add the p13/p14 types and build the new ledger
   summary report rather than relying on the legacy ledger totals.
-- [ ] **P2 — finance reports:** link accounting exports and ledger summary from
+- [x] **P2 — finance reports:** link accounting exports and ledger summary from
   the reporting area.
 
 ### 7. Media library

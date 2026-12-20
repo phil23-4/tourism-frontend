@@ -131,6 +131,14 @@ export const ADMIN_ROUTE_PERMISSIONS = Object.freeze([
     anyOf: ['invoices.read'],
   },
   {
+    prefix: '/finance/reconciliation',
+    anyOf: ['reconciliation.read'],
+  },
+  {
+    prefix: '/finance/accounting-exports',
+    anyOf: ['accounting.read'],
+  },
+  {
     prefix: '/recovery/restore-requests',
     anyOf: ['manageUsers'],
   },

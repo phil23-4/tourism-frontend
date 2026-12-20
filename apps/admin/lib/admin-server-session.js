@@ -5,7 +5,7 @@
 // swapped once per request. The API remains the authority on the admin role:
 // callers must still check the returned user.
 
-import { apiRequest } from '@visit-zimbabwe/shared/api';
+import { ApiError, apiRequest, apiUrl } from '@visit-zimbabwe/shared/api';
 import {
   clearAdminSessionCookies,
   readAdminSession,
@@ -105,5 +105,89 @@ export function createAdminServerSession(req, res) {
     }
   }
 
-  return { request, user: initial.user };
+  // Raw counterpart to request() for binary responses (for example a CSV
+  // export download). It uses the same access token and the same single
+  // refresh retry, but never parses a successful body: the caller receives the
+  // fetch Response and decides how to stream it. Only a 401 is inspected (via a
+  // cloned JSON body) to distinguish an expired token from an MFA error.
+  async function rawFetch(path, options, token) {
+    const { headers = {}, ...rest } = options;
+
+    try {
+      return await fetch(apiUrl(path), {
+        ...rest,
+        headers: {
+          ...headers,
+          Authorization: `Bearer ${token}`,
+        },
+      });
+    } catch (error) {
+      throw new ApiError(
+        `Network error calling ${apiUrl(path)}: ${error.message}`,
+        0,
+        'NETWORK_ERROR'
+      );
+    }
+  }
+
+  async function errorCodeFromResponse(response) {
+    const contentType = response.headers?.get?.('content-type') || '';
+
+    if (!contentType.includes('application/json')) return undefined;
+
+    try {
+      const payload = await response.clone().json();
+      return typeof payload?.errorCode === 'string'
+        ? payload.errorCode
+        : undefined;
+    } catch (error) {
+      return undefined;
+    }
+  }
+
+  async function discardResponse(response) {
+    try {
+      if (response?.body && typeof response.body.cancel === 'function') {
+        await response.body.cancel();
+      }
+    } catch (error) {
+      // The failed response body is irrelevant once it is being retried.
+    }
+  }
+
+  async function requestRaw(path, options = {}) {
+    if (!accessToken && !(await refreshTokens())) {
+      return { ok: false, unauthorized: true };
+    }
+
+    let response = await rawFetch(path, options, accessToken);
+
+    if (response.status !== 401) return { ok: true, response };
+
+    const errorCode = await errorCodeFromResponse(response);
+
+    if (MFA_AUTH_ERROR_CODES.has(errorCode)) return { ok: true, response };
+
+    await discardResponse(response);
+
+    if (!(await refreshTokens())) {
+      return { ok: false, unauthorized: true };
+    }
+
+    response = await rawFetch(path, options, accessToken);
+
+    if (response.status !== 401) return { ok: true, response };
+
+    const retryErrorCode = await errorCodeFromResponse(response);
+
+    if (MFA_AUTH_ERROR_CODES.has(retryErrorCode)) {
+      return { ok: true, response };
+    }
+
+    await discardResponse(response);
+    clear();
+    return { ok: false, unauthorized: true };
+  }
+
+  return { request, requestRaw, user: initial.user };
 }

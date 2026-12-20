@@ -5,7 +5,9 @@ import { useRouter } from 'next/router';
 import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
 import {
   ArrowTopRightOnSquareIcon,
+  ArrowDownTrayIcon,
   ArrowPathIcon,
+  ArrowsRightLeftIcon,
   ChartBarIcon,
   BanknotesIcon,
   Bars3Icon,
@@ -166,6 +168,18 @@ const NAV_SECTIONS = [
         label: 'Invoices',
         icon: DocumentTextIcon,
         anyOf: ['invoices.read'],
+      },
+      {
+        href: '/finance/reconciliation',
+        label: 'Reconciliation',
+        icon: ArrowsRightLeftIcon,
+        anyOf: ['reconciliation.read'],
+      },
+      {
+        href: '/finance/accounting-exports',
+        label: 'Accounting exports',
+        icon: ArrowDownTrayIcon,
+        anyOf: ['accounting.read'],
       },
     ],
   },
