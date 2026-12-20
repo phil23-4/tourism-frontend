@@ -2,336 +2,415 @@
 
 Checked against:
 
-- **API:** `phil23-4/api-tourism` `origin/master` at `744c887`
-  (admin foundation, security/roles, operational reads/analytics, admin write
-  workflows, and financial operations).
-- **Frontend:** `phil23-4/tourism-frontend` `origin/main` at `63ebb0b`
-  (through the overview/settings and audit-timeline/global-search PRs).
+- **API:** `phil23-4/api-tourism` `origin/master` at `3025df4`
+  (p3–p14: admin operations, security/roles, reporting, data movement,
+  traveller self-service, public gift cards and gift-card reversals).
+- **Frontend:** `phil23-4/tourism-frontend` `origin/main` at `fe3e276`
+  (includes the P0 compatibility fixes and the admin security/MFA/roles work).
 
-Priorities: **P0** = compatibility or security risk in existing flows,
-**P1** = new operational capability, **P2** = enhancement.
+**Checklist key:** `[x]` = landed in the current frontend `main`;
+`[ ]` = still to build. **P0** = compatibility/security risk;
+**P1** = new capability; **P2** = enhancement.
 
-The API is now ahead of both panels. Much of this checklist is about wiring
-new API surfaces, but the P0 items also fix existing admin/client screens that
-do not understand the expanded schemas yet.
+The API has moved on again since the original checklist. The prior P0 drift is
+largely fixed in the frontend (MFA, roles, marketing preference, booking
+`deposit_paid`, the initial ledger types and audit taxonomy). The remaining
+work is mostly the new admin surfaces and the client financial flows.
+
+**Wave 1 status (2026-12-20):** implemented bundles 0 (permission-aware admin
+UI, audit/ledger taxonomy, stale copy), 5 (admin media library), 8 (client
+announcement inbox), 9 (client support centre) and 10 (traveller invoices,
+share links and the public invoice view). The inline content-form asset picker
+is tracked separately below.
+
+## What changed in the API since the original checklist
+
+- **Access contract:** `GET /v1/users/me/permissions` returns effective
+  granular permissions and legacy rights; a new `operational-data` permission
+  group covers bookings/payments/payouts/people/reviews reads. Audit
+  `resourceType` filtering now accepts the full audit taxonomy.
+- **Admin discovery:** `GET /v1/admin/overview` adds permission-filtered
+  counters for approvals, support, webhooks, exports and jobs;
+  `GET /v1/admin/bulk-operations/actions` exposes the bulk action catalogue
+  with selection/options schemas; support tickets gain assignment, priority
+  and status writes.
+- **Reporting:** the report registry exposes seven reports, including
+  `ledger.summary`; ranges can be relative or absolute, with timezone,
+  granularity, currency and limits. Saved views include defaults and stale-view
+  protection.
+- **Data movement:** five new `operations.*` exports (bookings, payments,
+  payouts, people, reviews), exporter discovery and permission filtering, plus
+  multipart CSV reconciliation imports.
+- **Traveller self-service:** public support intake and threads, an announcement
+  inbox, traveller invoice list/detail and share links, and a public invoice
+  view.
+- **Gift cards:** public product catalogue, purchase orders and balance lookup;
+  refund/chargeback handling with admin exception resolution.
 
 ## API additions at a glance
 
 | Area | API status | Notes |
 | --- | --- | --- |
-| Roles and granular permissions | Ready | Built-in and custom roles, permission catalogue, role assignment. |
-| Admin MFA and security policy | Ready, except SSO | MFA login challenges/enrollment, security policy, IP allowlist, session policy, audit retention. |
-| Notification outbox and retries | Ready | Read/filter outbox, inspect payload/errors, retry failed deliveries. |
+| Roles, granular permissions and effective permissions | Ready | Roles CRUD, permission catalogue, `/v1/users/me/permissions`. |
+| Admin MFA and security policy | Ready, except SSO | MFA challenges/enrollment, policy, IP allowlist, sessions, audit retention. |
+| Admin overview and bulk action catalogue | Ready | Permission-filtered facets and registered actions with schemas. |
+| Notification outbox and retries | Ready | Read/filter, detail, retry failed deliveries. |
 | Notification templates | Ready | Draft/version/publish/archive/preview/resend. |
-| Announcements | Ready for admin; client inbox missing | Audience opt-in, preview, send, cancel. Marketing preference added to notification preferences. |
-| Support tickets | Partial | Admin read/reply exists. Public intake, assignment, and manual status writes are still missing. |
-| Approvals and bulk operations | Partial | Generic approval/bulk framework; only deletion-batch restore/purge actions are registered. |
-| Exports | Partial | Audit and accounting exporters; no general bookings/payments/users/reviews exporters. |
-| Job health | Ready | Heartbeats, locks, scheduled-job statuses. |
-| Webhooks | Ready | Read/filter, detail, replay failed events. |
+| Announcements | Ready for admin and client | Admin send/preview/cancel; recipient inbox list and mark-read. |
+| Support tickets | Ready for admin and client | Public intake, guest token thread, signed-in thread, assignment/priority/status. |
+| Approvals and bulk operations | Partial | Generic framework; only deletion-batch restore/purge actions registered. |
+| Exports | Ready | Audit, accounting and five `operations.*` exporters; exporter discovery. |
+| Job health | Ready | Heartbeats, locks and scheduled-job statuses. |
+| Webhooks | Ready | Read/filter/detail, replay failed events. |
 | Deletion batches | Ready | Batch list/detail, restore/purge through approvals. |
 | Media library | Ready | Upload, attach/detach, references, orphan cleanup. |
-| Promotions, gift cards, deposits | Ready for admin; client checkout/redemption UI missing | Promo codes, gift cards, deposit schedules, new booking fields. |
-| Reconciliation | Ready | Import settlement reports, run matches, inspect/resolve exceptions. |
-| Invoices and accounting | Ready for admin; client access/PDF missing | Invoices, credit notes, accounting exports. |
-| Analytics | Ready | Revenue, top tours, top destinations, conversion, cancellations/refunds, guide earnings. |
-| Audit taxonomy | Expanded API, filter validation stale | New audit actions/resource types exist, but `GET /v1/audit-events` validation still only accepts the old resource types. |
+| Promotions, gift cards, deposits | Ready for admin; client checkout/redemption UI missing | Promo codes, gift cards, deposit schedules, public gift-card orders and balance. |
+| Reconciliation | Ready | JSON or CSV settlement import, match runs, exceptions and resolution. |
+| Invoices and accounting | Ready for admin and travellers | Admin invoices/credit notes; owner invoice list/detail, share links, public token view; no PDF. |
+| Analytics and reporting | Ready | Six legacy analytics endpoints plus report registry, saved views and ledger summary. |
+| Audit taxonomy | Ready | Audit actions/resource types expanded; API now accepts all resource types in filters. |
+| Gift-card reversals | Ready | Refund/chargeback reversal handling plus admin exception queue. |
 
-## P0 compatibility drift to fix first
+## P0 compatibility drift status
 
-- [x] **Admin and client login/MFA:** both login BFFs currently expect a token
-  response. `POST /v1/auth/login` can now return `202` with
-  `{ mfaRequired, mfaToken, expiresAt }`, and can return tokens with
-  `mfaEnrollmentRequired: true`. Add challenge verification and enrollment-gate
-  handling on both panels. Both login BFFs now proxy the challenge without
-  issuing session cookies, verify via `POST /v1/auth/mfa/verify`, and carry the
-  enrollment flag into guarded MFA setup pages.
-- [x] **Admin custom roles:** the admin app currently treats only
-  `role === 'admin'` as admin-capable. **Decision:** custom roles may not enter
-  the admin panel yet. `/v1/users/me` still requires the legacy `manageUser`
-  right, which custom roles cannot be granted, and the API does not expose the
-  caller's effective permissions. Keep the built-in `admin` gate until those
-  API follow-ups land, then revisit the single `toAdminUser` check.
-- [x] **People role pickers and labels:** replace the fixed
-  `user/guide/leadGuide/admin` list with roles from `GET /v1/admin/roles`;
-  custom roles must be assignable and visible in People and overview signage.
-  The admin BFF exposes the live role catalogue to the people list/detail/new
-  screens and the overview role breakdown.
-- [x] **Booking payment status:** add `deposit_paid` to admin and client booking
-  status helpers, filters, badges and labels.
-- [x] **Admin and client notification preferences:** add the `marketing`
-  preference (`default false`). Announcement delivery depends on the user
-  opting in. Both preferences screens include the opt-in copy.
-- [x] **Admin booking/payment/ledger fields:** display the new booking price
-  breakdown and deposit state, payment `purpose`/`schedule`, and the new ledger
-  types (`promo_discount`, `gift_card_issue`, `gift_card_redeem`,
-  `gift_card_void`). Ledger totals still exclude promotion/gift-card movement
-  until the API summary is extended.
-- [x] **Audit taxonomy:** expand the admin audit action/resource-type constants
-  and links. The API filter must be updated before new resource types can be
-  filtered; see the API follow-ups below. Labels, action suggestions and
-  resource links understand the expanded taxonomy, while the filter control
-  stays on the API-supported list until that validation fix ships.
+- [x] **MFA login and enrollment gate:** both admin and client login BFFs proxy
+  the `202 mfaRequired` challenge, verify via `/v1/auth/mfa/verify`, and handle
+  `mfaEnrollmentRequired`.
+- [x] **Admin custom roles decision:** the admin app still admits only the
+  built-in `admin` role. See the API follow-up below: `/v1/users/me` still
+  requires legacy `manageUser`.
+- [x] **People role pickers and labels** use the live role catalogue.
+- [x] **Booking payment status** includes `deposit_paid`.
+- [x] **Marketing notification preference** is present in admin and client forms.
+- [x] **Booking/payment/ledger schema:** admin booking detail shows the new
+  price breakdown, payment detail shows purpose/schedule, and the initial four
+  ledger types are present.
+- [x] **Audit taxonomy through p7:** the initial p3–p7 actions, resource types,
+  labels and links are present. The newer p8–p14 additions are still needed;
+  see below.
+- [x] **Audit filter list:** replace the still-narrow
+  `AUDIT_FILTER_RESOURCE_TYPES` list now that the API accepts the full taxonomy.
+- [x] **New gift-card ledger types:** add `gift_card_purchase` and
+  `gift_card_reversal` to the admin finance type labels/filters.
+- [x] **Audit p8–p14 taxonomy:** add the new resource types (`saved_report_view`,
+  `gift_card_order`, `gift_card_order_reversal`, `gift_card_order_exception`,
+  `invoice_share_link`) and new actions including `report_view.*`,
+  `support.ticket_priority_changed`, `gift_card.order_*`,
+  `gift_card.reversal_recorded`, `gift_card.exception_*`, and
+  `invoice.share_created` / `invoice.share_revoked`.
+- [x] **Outdated settings copy:** the admin settings “Audit and reporting” text
+  still says reporting periods and saved defaults are not exposed. They are now
+  exposed. Update the copy and link to Reports. (Copy updated; the Reports link
+  follows with the reporting pages in bundle 1.)
 
 ## Admin panel checklist
 
-### 1. Security, MFA, roles and permissions
+### 1. Access, security and permissions
 
-- [x] **P0 — MFA login:** handle `202 mfaRequired` from login, add a second-step
-  verification route/UI using `POST /v1/auth/mfa/verify`, and explain expired
-  challenges and rate limits.
-- [x] **P0 — enrollment-required gate:** when login returns
-  `mfaEnrollmentRequired`, route to MFA setup and keep other admin pages
-  inaccessible until enrollment completes. Map `MFA_ENROLLMENT_REQUIRED` and
-  `ADMIN_IP_DENIED` API errors clearly.
-- [x] **P1 — MFA settings:** Settings → Security should expose MFA status,
-  TOTP setup (`secret`/`otpauth` URI), confirm, recovery codes, disable and
-  regenerate recovery codes. The Security tab now loads live status and adds
-  setup/confirm, disable and recovery-code regeneration BFF routes.
-- [x] **P1 — security policy:** Settings screen for MFA-required roles/challenge
-  settings, admin IP allowlist (including static environment CIDRs as
-  read-only), session policy, and audit retention. Confirm high-risk changes;
-  show the policy version. The Security tab shows the version and requires
-  confirmation before saving only changed sections.
-- [x] **P1 — roles and permissions:** built-in/custom role list with user counts,
-  grouped permission catalogue, create/edit/delete custom roles, and role
-  assignment. Built-in roles are read-only. Surface the “cannot grant
-  permissions you do not hold” rule and warn that role changes revoke the
-  target’s sessions. The new `/roles` screen manages roles and links into
-  People for assignment; People accepts a `role` filter from those links.
-- [ ] **P1 — permission-aware UI:** gate navigation, pages, and action buttons
-  by effective permission once custom roles are supported. This depends on the
-  API exposing effective permissions to the signed-in user; see API follow-ups.
-  This remains blocked on that API endpoint.
+- [x] **P0 — MFA login:** challenge verification and expired/rate-limited states.
+- [x] **P0 — enrollment-required gate:** guard MFA setup before other pages.
+- [x] **P1 — MFA settings:** status, TOTP setup, confirm, recovery codes,
+  disable and regenerate.
+- [x] **P1 — security policy:** MFA-required roles, challenge settings, IP
+  allowlist, session policy and audit retention.
+- [x] **P1 — roles and permissions:** role list/create/edit/delete, grouped
+  permission catalogue and role assignment. Built-in roles are read-only.
+- [x] **P1 — People role pickers and labels** are driven by `/v1/admin/roles`.
+- [x] **P1 — permission-aware UI:** use `/v1/users/me/permissions` (no-store)
+  for navigation, page access and action buttons; refresh after role changes.
+  The roles page note that says the API does not expose effective permissions
+  is now stale.
+- [ ] **P1 — custom-role admin access:** `/v1/users/me` still requires legacy
+  `manageUser`, which custom roles cannot hold. Keep the built-in admin gate
+  until that API endpoint accepts any authenticated caller or exposes an
+  equivalent self-profile route.
+- [ ] **P2 — SSO UI:** no API exists yet (see API follow-ups).
 
-### 2. Existing admin finance/booking/audit updates
+### 2. Existing schema alignment
 
-- [ ] **P1 — booking detail:** show subtotal, promotion discount, gift-card
-  credit, amount due, paid amount, fully-paid date, promo redemption and
-  deposit schedule. Add `deposit_paid` to booking list filters and badges.
-- [ ] **P1 — payment detail/list:** show `purpose` (`full`/`deposit`/`balance`),
-  linked deposit schedule and booking amount-due context.
-- [ ] **P1 — ledger:** add the four new ledger types and accounts to filters,
-  labels and detail display. Totals must wait for the API summary extension
-  noted below.
-- [ ] **P1 — audit log:** add new audit actions/resource types, resource links
-  and action suggestions. Record detail timelines should support the new
-  resources after the API filter fix.
-- [ ] **P2 — settings copy:** remove the “reporting defaults are not exposed”
-  statement once the analytics date-range UI is wired; saved reporting
-  defaults are still not supported by the API.
+- [x] **P1 — booking detail:** subtotal, promotion discount, gift-card credit,
+  amount due and paid amount are displayed; `deposit_paid` is in labels/filters.
+- [x] **P1 — payment detail/list:** `purpose` and deposit schedule are shown.
+- [x] **P1 — ledger base additions:** the initial four promo/gift-card ledger
+  types and accounts are present.
+- [x] **P1 — audit taxonomy (through p7):** labels, links and action suggestions
+  cover the initial p3–p7 taxonomy.
+- [x] **P1 — audit taxonomy (p8–p14):** add the missing resource types and
+  actions for report views, support priority, public gift-card orders,
+  reversals/exceptions and invoice share links.
+- [x] **P1 — ledger additions from p13/p14:** add `gift_card_purchase` and
+  `gift_card_reversal` labels and filters to the finance ledger UI.
+- [x] **P1 — audit filtering:** widen resource-type filters now that the API
+  validates the expanded set; update tests and the stale comment in
+  `recovery.js`.
+- [x] **P2 — retired copy:** update the settings reporting note and any role
+  copy referring to missing effective-permission support.
 
-### 3. Operations, approvals, exports and observability
+### 3. Admin overview, reporting and saved views
+
+- [ ] **P1 — operational overview:** call `GET /v1/admin/overview` and render
+  only the returned facets (approvals, support, webhooks, exports, jobs).
+  Handle a permission-less caller's `403 PERMISSION_DENIED` rather than zero
+  counters. Keep `GET /v1/admin/summary` for the legacy totals; the new endpoint
+  is the permission-filtered operational view.
+- [ ] **P1 — report catalogue and runner:** list `GET /v1/admin/reports`, run any
+  report from its definition, and expose the six analytics reports plus
+  `ledger.summary`.
+- [ ] **P1 — report controls:** relative ranges (`7d`, `30d`, `90d`, `180d`,
+  `365d`) or absolute `from`/`to`, timezone (default `Africa/Harare`),
+  currency, limits, granularity, and display the server-resolved parameters.
+- [ ] **P1 — ledger summary:** show cash movements, promotion discounts, and
+  gift-card purchases/issues/redemptions/voids/reversals/liability movement.
+  Use this report instead of the legacy ledger totals for the new types.
+- [ ] **P1 — saved views:** list, create, run, update and delete; default view
+  and rename; show the `stale` flag and handle `409 REPORT_VIEW_STALE`.
+- [ ] **P1 — analytics dashboard integration:** let the overview's reporting
+  period drive the existing KPI cards/charts; keep server defaults visible.
+- [ ] **P2 — report links:** link from overview cards to reports, ledger summary
+  and saved views.
+
+### 4. Operations, approvals, exports and observability
 
 - [ ] **P1 — approvals queue:** list/filter/detail, approve/reject with reason,
-  four-eyes messaging, pending-action context and audit trail.
-- [ ] **P1 — bulk operations:** list/filter/detail, cancel, retry failed items,
-  preview/status states. The API currently registers only
-  `deletion_batches.restore` and `deletion_batches.purge`; do not expose
-  arbitrary action creation until an action catalogue exists.
-- [ ] **P1 — deletion batches:** list/detail showing root resource, cascaded
-  resource counts/states, audit events and restore requests; request batch
-  restore/purge through the approval flow. Cross-link to the existing deleted
-  records and restore request screens.
-- [ ] **P1 — exports:** export jobs list/detail/download, auditor export action
-  and status refresh. Accounting exports belong under Finance. General
-  operational exports (bookings/users/reviews/payments) are not available yet.
+  four-eyes messaging and audit trail.
+- [ ] **P1 — bulk operations:** list/filter/detail, preview/dry-run, cancel and
+  retry failed items, status states.
+- [ ] **P1 — bulk action catalogue:** fetch
+  `GET /v1/admin/bulk-operations/actions`, drive the create form from
+  `selectionSchema`/`optionsSchema`, and respect `requiresApproval`,
+  `supportsDryRun` and `maxItems`. Only deletion-batch restore/purge actions
+  are registered so far.
+- [ ] **P1 — deletion batches:** list/detail with root resource, cascaded
+  resource counts/states, audit events and restore requests; request
+  restore/purge through approval.
+- [ ] **P1 — exports:** export jobs list/detail/download, permission-filtered
+  exporter choices (`GET /v1/admin/exports/exporters`), and filters for
+  bookings, payments, payouts, people and reviews. Keep the accounting/audit
+  export paths and row-limit errors.
 - [ ] **P1 — job health:** health summary and per-job status (`healthy`,
   `degraded`, `stale`, `running`, `never_run`), last success/error, next
-  expected run and active lock details.
+  expected run and locks.
 - [ ] **P1 — webhooks:** list/filter/detail with attempts/error/payload state,
-  and replay for failed events with a confirmation and audit trail.
-- [ ] **P1 — overview additions:** surface pending approvals, failed/pending
-  notifications, failed webhooks, failed exports, open support tickets and
-  stale jobs using the new list endpoints. The current summary endpoint has
-  not been expanded for these counters.
+  and replay failed events with confirmation and audit trail.
 
-### 4. Communications and support
+### 5. Communications and support
 
 - [ ] **P1 — notification outbox:** list/filter by status/type/channel/template/
-  recipient/booking/user/date, status summary counts, detail with payload and
-  error state, and retry only failed deliveries.
+  recipient/booking/user/date, status counts, detail with payload and error,
+  retry only failed deliveries.
 - [ ] **P1 — notification templates:** list/filter, versioned detail, create
-  draft, edit, publish, archive, preview with sample payload, and one-off
-  resend to a supplied recipient. Show immutable published/archived versions.
-- [ ] **P1 — announcements:** list/create/edit/preview/send/cancel with role
-  and user-id audience selection, recipient estimate, sample recipients and
-  mandatory marketing opt-in notice. Sending must pass `confirm=true`; support
-  scheduled sends.
-- [ ] **P1 — support inbox:** ticket list/filter/detail with message thread and
-  reply action. Show assignment/status fields read-only; public intake and
-  assignment/manual status endpoints are still missing (see API follow-ups).
+  draft, edit, publish, archive, preview with sample payload and one-off
+  resend. Show immutable published/archived versions.
+- [ ] **P1 — announcements:** list/create/edit/preview/send/cancel, audience
+  roles/user IDs, recipient estimate, sample recipients and mandatory marketing
+  opt-in notice. Sending requires `confirm=true`; support scheduled sends.
+- [ ] **P1 — support inbox:** ticket list/filter/detail with message thread,
+  reply action, and the new category filter.
+- [ ] **P1 — support management:** assign/unassign, change priority and
+  transition status on `PATCH /v1/admin/support-tickets/:ticketId` using
+  `expectedStatus` for optimistic conflict handling. Enforce the allowed
+  transitions and surface `409 SUPPORT_TICKET_STALE`; assignees must be active
+  with `support.read`.
+- [ ] **P2 — customer communications visibility:** link support and notification
+  counts from the new permission-filtered overview.
 
-### 5. Finance workflows
+### 6. Finance and ledger
 
-- [ ] **P1 — promo codes:** list/create/edit/deactivate, percentage/fixed
-  discounts, currency, validity window, minimum spend, usage/per-user limits,
-  first-booking flag and optional tour scope.
-- [ ] **P1 — gift cards:** list/issue/detail/update expiry or recipient/void,
-  transaction history and remaining balance. Codes are bearer instruments.
-- [ ] **P1 — deposit schedules:** list/create/detail and booking progress;
-  show deposit, balance, paid and remaining amounts.
-- [ ] **P1 — reconciliation:** settlement report import, report list/detail,
-  run list/detail with counts and differences, exception list/detail and
-  resolution.
+- [ ] **P1 — promo codes:** list/create/edit/deactivate with percentage/fixed
+  discounts, currency, validity, minimum spend, usage/per-user limits,
+  first-booking flag and tour scope.
+- [ ] **P1 — gift cards:** list/issue/detail/update/void, transaction history,
+  source-order context where available and remaining balance.
+- [ ] **P1 — public gift-card order exceptions:** list open/resolved shortfalls
+  from refunds/chargebacks and record a resolution. Note: no general admin
+  list/detail of public gift-card orders is exposed yet.
+- [ ] **P1 — deposit schedules:** list/create/detail and booking progress with
+  deposit, balance, paid and remaining amounts.
+- [ ] **P1 — reconciliation:** JSON import, CSV import (multipart `file`,
+  provider, period start/end, optional source), reports, runs, exceptions and
+  resolution. Show CSV row errors and duplicate/idempotency conflicts.
 - [ ] **P1 — invoices and credit notes:** list/filter, issue from booking,
-  inspect, void and issue credit notes. There is no invoice PDF endpoint yet.
+  inspect, void and issue credit notes. No admin share-link management or PDF
+  endpoint is available.
 - [ ] **P1 — accounting exports:** exporter catalogue, create/list/detail/
-  download with CSV/JSONL and ledger/invoice/credit-note filters.
-- [ ] **P2 — finance reporting:** include promotion and gift-card movements in
-  accounting exports (available) and wait for ledger summary/analytics support
-  before showing them in dashboard revenue totals.
-
-### 6. Analytics
-
-- [ ] **P1 — analytics screens:** revenue over time, top tours, top
-  destinations, booking conversion, cancellations/refunds and guide earnings
-  with date range, optional currency and granularity; highlight default
-  30-day ranges and exclusive end dates.
-- [ ] **P1 — overview integration:** add a reporting-period selector and
-  charts/KPIs using the analytics endpoints rather than only all-time summary
-  counters.
+  download for ledger, invoices and credit notes with CSV/JSONL and filters.
+- [ ] **P1 — ledger additions:** add the p13/p14 types and build the new ledger
+  summary report rather than relying on the legacy ledger totals.
+- [ ] **P2 — finance reports:** link accounting exports and ledger summary from
+  the reporting area.
 
 ### 7. Media library
 
-- [ ] **P1 — media browser:** search/folder/tag/status filters, upload,
-  alt-text/tags edit, stable asset detail, reference list, delete, and
-  dry-run/actual orphan cleanup.
-- [ ] **P1 — attach/detach flows:** attach to tour/attraction images, destination
-  cover and profile photo, detach references, show orphan status, and let
-  content forms reuse library assets.
+- [x] **P1 — media browser:** search/folder/tag/status filters, upload,
+  alt-text/tags edit, asset detail, reference list, delete, and dry-run/actual
+  orphan cleanup.
+- [x] **P1 — attach/detach flows:** attach tour/attraction images, destination
+  cover and profile photo; detach references; show orphan status (all via the
+  Media library page).
+- [ ] **P2 — content-form asset picker:** let the tour/attraction content forms
+  reuse library assets inline. The API strips image JSON fields during content
+  validation, so this needs an attach after save or an API change.
 
 ### 8. Search and audit enhancements
 
 - [ ] **P2 — global search:** add new administrative entities (support tickets,
-  notification outbox, templates, announcements, promo codes, gift cards,
-  reconciliation runs/exceptions, invoices, roles, export jobs, webhooks and
-  jobs) to the command palette where list endpoints support them.
-- [ ] **P2 — audit coverage:** add audit filters for actor/date if the API
-  supports them, and new resource links once the audit filter validation
-  accepts the expanded taxonomy.
+  notification outbox/templates, announcements, promo codes, gift cards,
+  reconciliation runs/exceptions, invoices, roles, export jobs, webhooks,
+  reports/saved views and jobs) where list endpoints support them.
+- [ ] **P2 — audit filters:** add actor/date filters if the API adds them;
+  widen resource-type filtering now that the API supports the full taxonomy.
 
 ## Client panel checklist
 
-### 1. Authentication and account security
+### 1. Authentication, security and preferences
 
-- [x] **P0 — MFA login:** handle `202 mfaRequired` from `/v1/auth/login`, add
-  second-factor verification, recovery-code entry and expired/rate-limited
-  challenge states.
-- [x] **P0 — enrollment-required gate:** handle `mfaEnrollmentRequired` and
-  require MFA setup before normal account pages; surface `MFA_ENROLLMENT_REQUIRED`
-  clearly.
-- [ ] **P1 — MFA settings:** account Security page with MFA status, TOTP
-  setup, confirm, recovery codes, disable and regenerate recovery codes.
+- [x] **P0 — MFA login:** second-factor verification, recovery code and
+  expired/rate-limited challenge states.
+- [x] **P0 — enrollment-required gate:** force MFA setup before normal account
+  pages.
+- [x] **P1 — login BFF propagation:** preserve MFA challenge/enrollment flags
+  through the client session BFF.
+- [x] **P0 — marketing preference:** added to `/account/notifications` and the
+  client BFF, defaulting to off.
+- [ ] **P1 — MFA settings:** account Security page with status, TOTP setup,
+  confirm, recovery codes, disable and regenerate recovery codes.
 - [ ] **P1 — session policy/error handling:** handle idle/session-expired
-  responses by returning to sign-in with a clear message; review current
-  session/list/revoke UI against `/v1/auth/sessions`.
-- [x] **P1 — login BFF propagation:** preserve MFA challenge and enrollment
-  flags through the client session BFF; do not drop them when normalizing
-  `user`.
+  responses by returning to sign-in with clear copy; review session list/revoke
+  UI against `/v1/auth/sessions`.
 
-### 2. Notification preferences and announcements
+### 2. Announcement inbox
 
-- [x] **P0 — marketing preference:** add `marketing` to
-  `/account/notifications` and the BFF, defaulting to off, with copy explaining
-  controlled announcements. Update fallback defaults.
-- [ ] **P2 — announcement inbox:** not currently possible because there is no
-  public announcement list endpoint; email delivery is the only implemented
-  channel.
+- [x] **P1 — inbox:** add an account inbox calling
+  `GET /v1/users/me/announcements` with cursor pagination and `unreadCount`.
+- [x] **P1 — mark read:** call
+  `POST /v1/users/me/announcements/:announcementId/read` and optimistically
+  update the unread count; only sent-to-recipient deliveries appear (no
+  backfill for announcements sent before the feature existed).
+- [x] **P2 — navigation:** add an Inbox/Announcements entry to the account nav
+  with unread badge.
 
-### 3. Booking and payment financial features
+### 3. Support centre
 
-- [ ] **P1 — booking creation fields:** add promo code, gift card code,
-  deposit percentage and balance-due date inputs; forward them through the
-  booking BFF with validation and clear API error mapping.
-- [ ] **P1 — price breakdown:** show subtotal, promotion discount, gift-card
-  credit, amount due, total and deposit/balance amounts; update booking
-  helpers for `deposit_paid`.
-- [ ] **P1 — booking detail state:** display `paidAmountMinor`,
-  `fullyPaidAt`, payment status, deposit schedule and pending balance; update
-  the “no payment collected online” copy when checkout is enabled.
-- [ ] **P1 — payment schedule:** add BFF routes and UI for
-  `GET/POST /bookings/:bookingId/payment-schedule` (owner/admin) and show
-  deposit/balance installments.
-- [ ] **P1 — gift-card redemption:** add `POST /bookings/:bookingId/gift-cards`
-  BFF/UI for an existing booking and show the resulting credit/amount due.
+- [x] **P1 — public intake:** add a support form calling
+  `POST /v1/support/tickets` with subject, message, optional category
+  (`booking`, `payment`, `account`, `tour`, `other`) and requester name/email/
+  phone. Signed-in users are linked to the ticket and use their account email;
+  anonymous users must supply email.
+- [x] **P1 — guest receipt token:** capture the one-time `accessToken` returned
+  to guests, retain it for the 30-day validity window, and send it as
+  `X-Support-Access-Token` on subsequent thread requests. Handle the token link
+  in the email fragment without losing it.
+- [x] **P1 — requester thread:** read a ticket and add follow-up messages using
+  owner Bearer auth or the guest token. Show customer-visible messages and
+  ticket status; follow-ups reopen `new`/`pending`/`resolved` and closed
+  tickets return `409 SUPPORT_TICKET_CLOSED`.
+- [x] **P1 — intake UX:** surface rate-limit and validation feedback; never send
+  status, priority, assignee, internal tags or user ID from the client.
+- [ ] **P2 — ticket history:** a signed-in “my tickets” list endpoint does not
+  exist yet; only per-ticket access is available.
+
+### 4. Traveller invoices and share links
+
+- [x] **P1 — invoice list/detail:** call `GET /v1/users/me/invoices` and
+  `GET /v1/users/me/invoices/:invoiceId`; show saved snapshot, line items,
+  amounts, dates and issued credit notes. Add “My invoices” to account nav.
+- [x] **P1 — share links:** create, list and revoke links; creating accepts
+  `expiresInDays` (1–90, default 30) and returns the token once. Show expiry,
+  active/revoked state and never rely on list responses for the token.
+- [x] **P1 — public invoice view:** add an unauthenticated route for
+  `GET /v1/public/invoices/:token`, handle `404 INVOICE_SHARE_NOT_FOUND`, use
+  no-store/no-referrer behaviour and present the redacted invoice with void
+  status.
+- [x] **P2 — PDF / print:** there is no invoice PDF endpoint; a browser print
+  layout is the only frontend-side option unless the API adds one.
+
+### 5. Gift cards
+
+- [ ] **P1 — catalogue:** call `GET /v1/gift-cards/products` and show only
+  server-authoritative fixed amounts, currencies and available providers.
+- [ ] **P1 — purchase flow:** create an order with `productId`, provider and
+  optional payment method/phone plus purchaser/recipient details. Do not send
+  amounts or currency; support `Idempotency-Key` and retries.
+- [ ] **P1 — order status:** store the one-time `receiptToken` and poll
+  `GET /v1/gift-cards/orders/:orderId` with
+  `X-Gift-Card-Receipt-Token`; handle `pending_payment`, `paid`, `fulfilled`,
+  `failed`, `cancelled`, `expired` and reversed states. Show the card code and
+  balance after fulfilment.
+- [ ] **P1 — balance lookup:** call `POST /v1/gift-cards/balance` with code plus
+  purchaser or recipient email; treat all missing/mismatched pairs as the same
+  not-found response and show the returned balance/expiry.
+- [ ] **P1 — purchase checkout:** handle provider checkout redirect and return
+  states; a provider-start failure should be shown as a safe error.
+- [ ] **P1 — booking redemption:** redemption on an existing booking
+  (`POST /v1/bookings/:bookingId/gift-cards`) is still not in the client UI.
+
+### 6. Booking and payment financial features
+
+- [ ] **P1 — booking creation fields:** promo code, gift card code, deposit
+  percentage and balance-due date, validated and forwarded through the booking
+  BFF.
+- [ ] **P1 — price breakdown:** subtotal, promotion discount, gift-card credit,
+  amount due, total, deposit/balance amounts and `deposit_paid` status.
+- [ ] **P1 — booking detail state:** `paidAmountMinor`, `fullyPaidAt`, payment
+  status, deposit schedule and pending balance; update the “no payment collected
+  online” copy when checkout is enabled.
+- [ ] **P1 — payment schedule:** BFF routes and UI for
+  `GET/POST /bookings/:bookingId/payment-schedule` and deposit/balance
+  installments.
+- [ ] **P1 — gift-card redemption:** BFF/UI for
+  `POST /bookings/:bookingId/gift-cards` and the resulting credit/amount due.
 - [ ] **P1 — online checkout:** the API supports full, deposit and balance
-  payments; the client still has no provider checkout UI. This should be
-  planned alongside deposit schedules and gift-card redemption.
+  payments; the client still has no provider checkout UI. Plan alongside
+  deposit schedules and gift-card redemption.
 - [ ] **P2 — gateway error states:** map promo, gift-card, schedule and payment
-  errors into traveller-friendly copy (expired/invalid code, insufficient
-  value, sold out, schedule already started, etc.).
+  errors to traveller-friendly copy.
 
-### 4. Client-facing features blocked on more API work
+## API follow-ups and gaps still open
 
-- [ ] **P0/P1 — support intake and history:** public support ticket creation,
-  ticket list/detail for the traveller, assignment and manual status writes
-  are not implemented by the API. Owners only have contact/booking-inquiry
-  email forms today.
-- [ ] **P1 — invoices and credit notes:** all invoice/credit-note endpoints are
-  admin-only. There is no traveller-facing invoice list, detail, download or
-  PDF endpoint.
-- [ ] **P1 — gift-card purchase/balance:** admin issuance and booking
-  redemption exist; no public gift-card purchase, purchase history or balance
-  lookup endpoint exists.
-- [ ] **P2 — custom role naming:** if custom roles should appear on the client,
-  the API needs a public-safe role label endpoint or the role name included in
-  the user payload.
+These are not UI tasks. Many follow-ups from the original checklist are now
+resolved (effective permissions endpoint, full audit filter, public support,
+invoices/share links, gift-card purchase/balance, announcement inbox, bulk
+action catalogue, operational exporters, reporting saved views, CSV
+reconciliation, ledger summary). The remaining ones are:
 
-## API follow-ups and gaps discovered
-
-These are not admin/client UI tasks; they need API/schema work before the
-corresponding checklist items can be completed fully.
-
-- [ ] **Audit filter validation:** `GET /v1/audit-events` still validates only
-  the legacy 13 resource types, while the audit model now supports the expanded
-  taxonomy. New admin record types cannot be filtered until this is updated.
-  Consider actor/date filters as well.
-- [ ] **Effective permissions on the signed-in user:** login and
-  `GET /v1/users/me` do not return the caller's effective permission list.
-  Add this (or a self-permissions endpoint) so admin/client UIs can enforce
-  permission-aware navigation without requiring `roles.read`.
-- [ ] **Public support intake and ticket workflow:** add public ticket
-  creation/view and admin assignment/status transition endpoints; existing
-  `support.manage` permission is not used by routes.
-- [ ] **Public invoices:** add owner/admin read and download (including a PDF
-  strategy if required) for invoices and credit notes.
-- [ ] **Public gift-card operations:** add purchase/issue request and balance
-  lookup endpoints if clients should buy or check gift cards.
-- [ ] **Announcement inbox:** add a public announcement/notification feed if
-  announcements should appear in-app rather than email-only.
-- [ ] **SSO:** audit action names exist, but no SSO identity or provider
-  endpoints are present.
-- [ ] **Bulk action catalogue:** expose registered bulk actions and register
-  additional actions (for example review moderation) before building a
-  general bulk-action UI.
-- [ ] **Operational exporters:** only `audit.events` and the three
-  `accounting.*` exporters are registered. Add bookings, payments, payouts,
-  people and reviews exporters if CSV export is required across the admin.
-- [ ] **Ledger summary and analytics:** the new promotion/gift-card ledger
-  types are recorded and exported, but ledger totals and existing analytics
-  revenue formulas do not yet include them.
-- [ ] **Admin overview counters:** `/v1/admin/summary` does not yet include
-  approvals, support, webhook, export or job-health counters.
-- [ ] **Reporting defaults/periods:** analytics accepts date ranges, but saved
-  reporting defaults or shareable saved views are not in the API.
-- [ ] **Reconciliation import format:** imports currently take JSON rows; add a
-  CSV import path only if operators need to upload provider files directly.
+- [ ] **Admin custom-role panel support:** `/v1/users/me` still requires the
+  legacy `manageUser` right, which custom roles cannot be granted. Allow any
+  authenticated caller to resolve their own profile or add an equivalent
+  self-profile route if custom roles should use the panel.
+- [ ] **SSO:** audit action names exist, but no SSO identity/provider endpoints.
+- [ ] **Signed-in support ticket list:** only per-ticket access by ID or guest
+  token exists; add a “my tickets” list if account support history is required.
+- [ ] **Invoice PDFs:** travellers can view and share invoices, but no PDF
+  generation/download endpoint exists.
+- [ ] **Admin gift-card order visibility:** only refund/chargeback exception
+  list/resolve routes exist; add admin order list/detail for public purchases.
+- [ ] **Admin invoice share-link oversight:** travellers can create/revoke share
+  links; admins have no share-link list/revoke surface.
+- [ ] **Bulk actions:** the catalogue exists, but only deletion-batch
+  restore/purge actions are registered. Add review/booking/etc. actions as
+  needed.
+- [ ] **Audit filters:** actor and date filters are still absent (resource-type
+  filtering is now fixed).
+- [ ] **Legacy ledger totals:** the legacy `/v1/payments/ledger` totals and
+  legacy analytics revenue definition still exclude the new promo/gift-card
+  types; use `ledger.summary`/the reporting registry for the complete movement
+  picture.
+- [ ] **Chargeback restoration:** won chargeback restorations are not automated;
+  the API documents a manual adjustment plus exception resolution workflow.
 
 ## Suggested implementation order
 
-1. **P0 compatibility:** MFA challenge/enrollment handling on both login flows;
-   admin custom-role/session decision; booking `deposit_paid`; marketing
-   preference; audit/ledger/booking schema updates.
-2. **Admin access-control surface:** MFA settings, security policy, roles and
-   permissions, permission-aware navigation.
-3. **Admin operational surface:** approvals/bulk/deletion batches, notification
-   outbox/templates/announcements, support read/reply, jobs, webhooks, exports,
+1. **Client additions already unblocked by the API:** announcement inbox,
+   support centre, traveller invoices/share links, gift-card purchase/balance.
+2. **Admin access and reporting:** use `/v1/users/me/permissions` for gating,
+   wire `/v1/admin/overview`, report runner, ledger summary and saved views.
+3. **Admin finance and data movement:** gift-card order exceptions and new
+   ledger types, CSV reconciliation, operational export kinds/filters.
+4. **Admin operational surface:** approvals/bulk action catalogue, notification
+   outbox/templates/announcements, support management, jobs, webhooks, exports,
    media library.
-4. **Admin finance/reporting:** promotions, gift cards, deposit schedules,
-   reconciliation, invoices, accounting exports and analytics screens.
-5. **Client financial and security surface:** MFA settings, booking promo/gift/
-   deposit fields, payment schedules, gift-card redemption and checkout.
-6. **API follow-ups:** audit filter validation, effective permissions, public
-   support intake, client invoices, gift-card operations, announcement inbox,
-   SSO and additional exporters/actions.
+5. **Client booking financial flows:** promo/gift-card/deposit fields, price
+   breakdown, payment schedule, gift-card redemption and checkout.
+6. **API follow-ups:** custom-role admin access, SSO, support ticket list,
+   invoice PDFs, admin gift-card order list, additional bulk actions and
+   remaining audit filters.

@@ -34,6 +34,7 @@ export const STATIC_SITEMAP_PATHS = [
   { path: '/tours', changefreq: 'daily', priority: '0.9' },
   { path: '/about', changefreq: 'monthly', priority: '0.6' },
   { path: '/contact', changefreq: 'yearly', priority: '0.5' },
+  { path: '/support', changefreq: 'monthly', priority: '0.5' },
   { path: '/getting-here', changefreq: 'monthly', priority: '0.6' },
   { path: '/plan', changefreq: 'monthly', priority: '0.7' },
   { path: '/visa-information', changefreq: 'monthly', priority: '0.6' },
@@ -124,6 +125,7 @@ export const ROBOTS_DISALLOW = [
   '/verify-email',
   '/restore-account',
   '/account/',
+  '/support/tickets/',
   '/profile',
   '/saved',
 ];

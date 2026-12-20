@@ -376,7 +376,7 @@ export default function AuditLogPage({ admin }) {
               label="Resource type"
               optional
               error={fieldErrors.resourceType}
-              hint="Newer resource types are shown in events; the API filter accepts the original types until its validator is updated."
+              hint="Filter by any resource type in the full audit taxonomy."
             >
               {({ id, describedBy, invalid }) => (
                 <select

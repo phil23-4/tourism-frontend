@@ -116,6 +116,8 @@ export const LEDGER_TYPES = Object.freeze([
   'adjustment',
   'promo_discount',
   'gift_card_issue',
+  'gift_card_purchase',
+  'gift_card_reversal',
   'gift_card_redeem',
   'gift_card_void',
 ]);
@@ -127,6 +129,8 @@ export const LEDGER_TYPE_LABELS = Object.freeze({
   adjustment: 'Adjustment',
   promo_discount: 'Promotion discount',
   gift_card_issue: 'Gift card issued',
+  gift_card_purchase: 'Gift card purchase',
+  gift_card_reversal: 'Gift card reversal',
   gift_card_redeem: 'Gift card redeemed',
   gift_card_void: 'Gift card voided',
 });

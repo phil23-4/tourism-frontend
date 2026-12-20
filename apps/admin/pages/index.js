@@ -317,6 +317,13 @@ export default function OverviewPage({ admin }) {
         </Button>
       }
     >
+      {router.query.access === 'denied' ? (
+        <InlineMessage tone="warning" className="mb-4">
+          Your role does not have access to that page. Navigation and actions
+          now follow your effective permissions.
+        </InlineMessage>
+      ) : null}
+
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           href="/people"

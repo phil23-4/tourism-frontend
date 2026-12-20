@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
+import { useAdminCan } from '../AdminPermissionContext';
 import { Button, ConfirmDialog } from '../ui';
 import { adminRequest } from '../../lib/admin-client';
 import {
@@ -54,12 +55,13 @@ export default function PaymentActions({
   const [pendingAction, setPendingAction] = useState(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const canManage = useAdminCan(['managePayments']);
 
   const actions = [];
 
-  if (canCapturePayment(payment)) actions.push('capture');
-  if (canSyncPayment(payment)) actions.push('sync');
-  if (canCancelPayment(payment)) actions.push('cancel');
+  if (canManage && canCapturePayment(payment)) actions.push('capture');
+  if (canManage && canSyncPayment(payment)) actions.push('sync');
+  if (canManage && canCancelPayment(payment)) actions.push('cancel');
 
   const copy = pendingAction ? ACTION_COPY[pendingAction] : null;
 
@@ -113,9 +115,13 @@ export default function PaymentActions({
 
   return (
     <>
-      {actions.length === 0 ? (
-        emptyText ? (
-          <p className="text-sm leading-[22px] text-ink-muted">{emptyText}</p>
+      {actions.length === 0 || !canManage ? (
+        emptyText || !canManage ? (
+          <p className="text-sm leading-[22px] text-ink-muted">
+            {canManage
+              ? emptyText
+              : 'Your role can view payments but cannot change them.'}
+          </p>
         ) : null
       ) : (
         <div className="flex flex-col gap-2">

@@ -17,6 +17,7 @@ import {
 } from '../../components/ui';
 import { adminRequest } from '../../lib/admin-client';
 import { requireAdminPage } from '../../lib/admin-page';
+import { hasPermission } from '../../lib/permissions';
 import {
   DEFAULT_ROLES,
   USER_PAGE_SIZE,
@@ -231,9 +232,11 @@ export default function PeoplePage({ admin }) {
       description="Manage traveller, guide, lead guide and administrator accounts."
       actions={
         <div className="flex flex-wrap items-center gap-2">
-          <Button size="sm" onClick={() => router.push('/people/new')}>
-            Add person
-          </Button>
+          {hasPermission(admin, 'manageUsers') ? (
+            <Button size="sm" onClick={() => router.push('/people/new')}>
+              Add person
+            </Button>
+          ) : null}
           <Button
             variant="secondary"
             size="sm"

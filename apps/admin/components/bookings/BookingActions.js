@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
+import { useAdminCan } from '../AdminPermissionContext';
 import { Button, ConfirmDialog, FormField } from '../ui';
 import { adminRequest } from '../../lib/admin-client';
 import {
@@ -62,8 +63,9 @@ export default function BookingActions({
   const [reason, setReason] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const canManage = useAdminCan(['manageBookings']);
 
-  const actions = availableBookingActions(booking);
+  const actions = canManage ? availableBookingActions(booking) : [];
   const copy = pendingAction ? ACTION_COPY[pendingAction] : null;
 
   const openAction = (action) => {
@@ -135,8 +137,12 @@ export default function BookingActions({
   return (
     <>
       {actions.length === 0 ? (
-        emptyText ? (
-          <p className="text-sm leading-[22px] text-ink-muted">{emptyText}</p>
+        emptyText || !canManage ? (
+          <p className="text-sm leading-[22px] text-ink-muted">
+            {canManage
+              ? emptyText
+              : 'Your role can view bookings but cannot change them.'}
+          </p>
         ) : null
       ) : (
         <div

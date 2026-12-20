@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Link from 'next/link';
 import PageTemplate from '../components/common/PageTemplate/PageTemplate';
 import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
 
@@ -109,6 +110,22 @@ export default function Contact() {
                 Include your dates, group size and the places you have in mind.
                 We will put you in touch with a local operator.
               </p>
+            </div>
+
+            <div className="mt-4 rounded-2xl bg-white p-5">
+              <p className="text-sm font-medium text-ink">
+                Already booked or need account help?
+              </p>
+              <p className="mt-1 text-sm leading-6 text-ink-muted">
+                Send a private request to our support team and follow it by
+                email link or your account.
+              </p>
+              <Link
+                href="/support"
+                className="mt-3 inline-flex text-sm font-medium text-ink underline underline-offset-4 hover:text-ink"
+              >
+                Visit the support centre
+              </Link>
             </div>
           </aside>
 

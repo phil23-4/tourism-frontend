@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
+import { useAdminCan } from '../AdminPermissionContext';
 import { Button, InlineMessage } from '../ui';
 import { adminRequest } from '../../lib/admin-client';
 
@@ -12,6 +13,7 @@ export default function PayoutAccountActions({
   const router = useRouter();
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
+  const canManage = useAdminCan(['managePayments']);
   const canOnboard = ['pending', 'onboarding', 'restricted'].includes(
     account?.status
   );
@@ -89,6 +91,14 @@ export default function PayoutAccountActions({
       );
     }
   };
+
+  if (!canManage) {
+    return (
+      <p className="text-sm leading-[22px] text-ink-muted">
+        Your role can view payout accounts but cannot change them.
+      </p>
+    );
+  }
 
   return (
     <div>

@@ -18,6 +18,7 @@ import {
   CreditCardIcon,
   HomeIcon,
   MapPinIcon,
+  PhotoIcon,
   PowerIcon,
   ShieldCheckIcon,
   TicketIcon,
@@ -28,18 +29,39 @@ import {
 import Brand from '@visit-zimbabwe/ui/Brand';
 import { adminLogout } from '../lib/admin-auth';
 import GlobalSearch from './search/GlobalSearch';
+import { canAny } from '../lib/permissions';
+import { AdminPermissionProvider } from './AdminPermissionContext';
 import Badge from './ui/Badge';
 
 const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL || 'https://visit-zimbabwe.com';
 
+// `anyOf` lists mirror the credentials the API's per-page endpoints accept.
+// An empty list means any signed-in administrator may open the page. The
+// lists come from /v1/users/me/permissions and are never hard-coded rights of
+// the app itself.
 const NAV_SECTIONS = [
   {
     label: 'Operations',
     items: [
-      { href: '/', label: 'Overview', icon: HomeIcon },
-      { href: '/bookings', label: 'Bookings', icon: CalendarDaysIcon },
-      { href: '/reviews', label: 'Reviews', icon: ChatBubbleLeftRightIcon },
-      { href: '/people', label: 'People', icon: UserGroupIcon },
+      { href: '/', label: 'Overview', icon: HomeIcon, anyOf: [] },
+      {
+        href: '/bookings',
+        label: 'Bookings',
+        icon: CalendarDaysIcon,
+        anyOf: ['manageBookings', 'bookings.read'],
+      },
+      {
+        href: '/reviews',
+        label: 'Reviews',
+        icon: ChatBubbleLeftRightIcon,
+        anyOf: ['manageReviews', 'reviews.read'],
+      },
+      {
+        href: '/people',
+        label: 'People',
+        icon: UserGroupIcon,
+        anyOf: ['manageUsers', 'getUsers', 'manageUser', 'people.read'],
+      },
     ],
   },
   {
@@ -49,26 +71,55 @@ const NAV_SECTIONS = [
         href: '/content/destinations',
         label: 'Destinations',
         icon: MapPinIcon,
+        anyOf: ['manageDestinations'],
       },
       {
         href: '/content/attractions',
         label: 'Attractions',
         icon: BuildingStorefrontIcon,
+        anyOf: ['manageAttractions'],
       },
-      { href: '/content/tours', label: 'Tours', icon: TicketIcon },
+      {
+        href: '/content/tours',
+        label: 'Tours',
+        icon: TicketIcon,
+        anyOf: ['manageTours'],
+      },
+      {
+        href: '/media',
+        label: 'Media library',
+        icon: PhotoIcon,
+        anyOf: ['media.read'],
+      },
     ],
   },
   {
     label: 'Finance',
     items: [
-      { href: '/finance/payments', label: 'Payments', icon: CreditCardIcon },
-      { href: '/finance/payouts', label: 'Payouts', icon: BanknotesIcon },
+      {
+        href: '/finance/payments',
+        label: 'Payments',
+        icon: CreditCardIcon,
+        anyOf: ['managePayments', 'payments.read'],
+      },
+      {
+        href: '/finance/payouts',
+        label: 'Payouts',
+        icon: BanknotesIcon,
+        anyOf: ['managePayments', 'payouts.read'],
+      },
       {
         href: '/finance/payout-accounts',
         label: 'Payout accounts',
         icon: BuildingLibraryIcon,
+        anyOf: ['managePayments', 'payouts.read'],
       },
-      { href: '/finance/ledger', label: 'Ledger', icon: BookOpenIcon },
+      {
+        href: '/finance/ledger',
+        label: 'Ledger',
+        icon: BookOpenIcon,
+        anyOf: ['managePayments'],
+      },
     ],
   },
   {
@@ -78,24 +129,32 @@ const NAV_SECTIONS = [
         href: '/recovery/restore-requests',
         label: 'Restore requests',
         icon: ArrowPathIcon,
+        anyOf: ['manageUsers'],
       },
       {
         href: '/recovery/deleted',
         label: 'Deleted records',
         icon: TrashIcon,
+        anyOf: ['manageUsers'],
       },
       {
         href: '/recovery/audit',
         label: 'Audit log',
         icon: ClipboardDocumentListIcon,
+        anyOf: ['manageUsers', 'audit.read'],
       },
     ],
   },
   {
     label: 'Workspace',
     items: [
-      { href: '/settings', label: 'Settings', icon: Cog6ToothIcon },
-      { href: '/roles', label: 'Roles & permissions', icon: ShieldCheckIcon },
+      { href: '/settings', label: 'Settings', icon: Cog6ToothIcon, anyOf: [] },
+      {
+        href: '/roles',
+        label: 'Roles & permissions',
+        icon: ShieldCheckIcon,
+        anyOf: ['roles.read'],
+      },
     ],
   },
 ];
@@ -114,6 +173,10 @@ function SidebarContent({ admin, onNavigate }) {
   };
 
   const initial = (admin?.username || admin?.email || 'A').slice(0, 1).toUpperCase();
+  const visibleSections = NAV_SECTIONS.map((section) => ({
+    ...section,
+    items: section.items.filter((item) => canAny(admin, item.anyOf)),
+  })).filter((section) => section.items.length > 0);
 
   return (
     <div className="flex h-full flex-col bg-paper">
@@ -125,7 +188,7 @@ function SidebarContent({ admin, onNavigate }) {
       </div>
 
       <nav className="flex-1 overflow-y-auto px-4 py-5" aria-label="Admin navigation">
-        {NAV_SECTIONS.map((section) => (
+        {visibleSections.map((section) => (
           <div key={section.label} className="mb-6">
             <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
               {section.label}
@@ -271,7 +334,11 @@ export default function AdminShell({ admin, title, description, actions, childre
                 {actions}
               </div>
 
-              <div className="mt-6">{children}</div>
+              <div className="mt-6">
+                <AdminPermissionProvider admin={admin}>
+                  {children}
+                </AdminPermissionProvider>
+              </div>
             </div>
           </main>
         </div>
