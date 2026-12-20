@@ -53,16 +53,6 @@ function OverviewSkeleton() {
           </div>
         ))}
       </div>
-      {hasPermission(admin, 'analytics.read') ? (
-        <div className="mt-6">
-          <PeriodPerformance reloadKey={reloadKey} />
-        </div>
-      ) : null}
-
-      <div className="mt-6">
-        <OperationalOverview reloadKey={reloadKey} />
-      </div>
-
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-6">
           {[0, 1].map((index) => (
@@ -376,6 +366,16 @@ export default function OverviewPage({ admin }) {
               : 'No payouts or accounts yet'
           }
         />
+      </div>
+
+      {hasPermission(admin, 'analytics.read') ? (
+        <div className="mt-6">
+          <PeriodPerformance reloadKey={reloadKey} />
+        </div>
+      ) : null}
+
+      <div className="mt-6">
+        <OperationalOverview reloadKey={reloadKey} />
       </div>
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
