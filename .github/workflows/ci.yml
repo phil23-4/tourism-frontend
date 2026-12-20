@@ -16,7 +16,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'https://api-tourism.onrender.com' }}
-      NEXT_PUBLIC_SITE_URL: https://zim-tourism.vercel.app/
+      NEXT_PUBLIC_SITE_URL: https://zim-tourism.vercel.app
 
     steps:
       - name: Checkout
