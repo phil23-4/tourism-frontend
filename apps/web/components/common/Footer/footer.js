@@ -28,6 +28,7 @@ const columns = [
       { name: 'About us', href: '/about' },
       { name: 'Why invest', href: '/why-invest' },
       { name: 'Special economic zones', href: '/special-economic-zones' },
+      { name: 'Gift cards', href: '/gift-cards' },
       { name: 'Contact us', href: '/contact' },
       { name: 'Support centre', href: '/support' },
     ],

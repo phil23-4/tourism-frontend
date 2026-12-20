@@ -5,6 +5,7 @@ import { apiRequest } from '@visit-zimbabwe/shared/api';
 import { captureException } from './monitoring.js';
 import { getId, isObjectId } from './ids.js';
 import { validateBookingListQuery } from './bookings.js';
+import { isBookingGiftCardRedemptionResponse } from './gift-card-redemption.js';
 
 function bookingError(status, message, errorCode) {
   const error = new Error(message);
@@ -18,7 +19,9 @@ export async function resolveBookingActor(session) {
 
   const result = await session.request('/v1/users/me');
 
-  if (!result.ok) throw bookingError(401, 'Please sign in again.');
+  if (!result.ok) {
+    throw bookingError(401, 'Please sign in again.', result.errorCode);
+  }
 
   const user = result.data?.user;
   if (!user?.id) {
@@ -91,7 +94,9 @@ export async function getBooking(session, bookingId, actor) {
 
   const result = await session.request(`/v1/bookings/${bookingId}`);
 
-  if (!result.ok) throw bookingError(401, 'Please sign in again.');
+  if (!result.ok) {
+    throw bookingError(401, 'Please sign in again.', result.errorCode);
+  }
   if (!result.data?.booking) {
     throw bookingError(404, 'Booking not found');
   }
@@ -140,6 +145,41 @@ export async function cancelBooking(session, bookingId, reason, actor) {
   return result.data.booking;
 }
 
+export async function redeemBookingGiftCard(
+  session,
+  bookingId,
+  { code, idempotencyKey } = {},
+  actor
+) {
+  if (!isObjectId(bookingId)) {
+    throw bookingError(400, 'Invalid booking id');
+  }
+
+  // Confirm the signed-in account owns the booking before the write call. The
+  // API repeats this check; doing it here keeps the BFF's ownership guarantee.
+  await getBooking(session, bookingId, actor);
+
+  const result = await session.request(`/v1/bookings/${bookingId}/gift-cards`, {
+    method: 'POST',
+    body: { code },
+    headers: { 'Idempotency-Key': idempotencyKey || randomUUID() },
+  });
+
+  if (!result.ok) {
+    throw bookingError(401, 'Please sign in again.', result.errorCode);
+  }
+
+  if (!isBookingGiftCardRedemptionResponse(result.data, bookingId)) {
+    throw bookingError(502, 'The API returned an unexpected gift card response');
+  }
+
+  return {
+    booking: result.data.booking,
+    giftCard: result.data.giftCard,
+    transaction: result.data.transaction,
+  };
+}
+
 export async function getBookingAvailability(tourId) {
   if (!isObjectId(tourId)) {
     throw bookingError(400, 'Invalid tour id');
@@ -173,7 +213,11 @@ export function sendBookingError(
   }
 
   if (status === 401) {
-    return res.status(401).json({ ok: false, message: 'Please sign in again.' });
+    return res.status(401).json({
+      ok: false,
+      message: 'Please sign in again.',
+      ...(errorCode ? { errorCode } : {}),
+    });
   }
 
   if (status === 403) {
