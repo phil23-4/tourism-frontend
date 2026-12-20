@@ -7,10 +7,10 @@ import { adminRequest } from '../lib/admin-client';
 import { adminLogout } from '../lib/admin-auth';
 import {
   appendAdminSessionCookies,
-  createAdminServerSession,
   readAdminSession,
   toAdminUser,
 } from '../lib/admin-session';
+import { createAdminServerSession } from '../lib/admin-server-session';
 import { mfaChallengeExpiry } from '../lib/mfa';
 
 export async function getServerSideProps(context) {
