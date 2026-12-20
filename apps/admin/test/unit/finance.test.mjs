@@ -212,6 +212,8 @@ test('finance presentation and action helpers work', () => {
   assert.equal(ledgerTypeLabel('gift_card_issue'), 'Gift card issued');
   assert.equal(ledgerTypeLabel('gift_card_redeem'), 'Gift card redeemed');
   assert.equal(ledgerTypeLabel('gift_card_void'), 'Gift card voided');
+  assert.equal(ledgerTypeLabel('gift_card_purchase'), 'Gift card purchase');
+  assert.equal(ledgerTypeLabel('gift_card_reversal'), 'Gift card reversal');
   assert.equal(ledgerAccountLabel('gift_card_liability'), 'Gift card liability');
   assert.equal(paymentPurposeLabel('deposit'), 'Deposit');
   assert.equal(paymentPurposeLabel('balance'), 'Remaining balance');
@@ -250,4 +252,14 @@ test('finance presentation and action helpers work', () => {
 
   assert.equal(refundableMinor({ amountMinor: 500, refundedAmountMinor: 600 }), 0);
   assert.equal(canRefundPayment({ status: 'succeeded', amountMinor: 500, receivedAmountMinor: 500, refundedAmountMinor: 500 }), false);
+});
+
+test('ledger filters accept the new gift-card purchase and reversal types', () => {
+  const purchase = validateLedgerListQuery({ type: 'gift_card_purchase' });
+  assert.equal(purchase.valid, true);
+  assert.equal(purchase.value.type, 'gift_card_purchase');
+
+  const reversal = validateLedgerListQuery({ type: 'gift_card_reversal' });
+  assert.equal(reversal.valid, true);
+  assert.equal(reversal.value.type, 'gift_card_reversal');
 });

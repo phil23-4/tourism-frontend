@@ -14,6 +14,7 @@ import {
 } from '../components/ui';
 import { adminRequest } from '../lib/admin-client';
 import { requireAdminPage } from '../lib/admin-page';
+import { can } from '../lib/permissions';
 import {
   normalizePermissionCatalogue,
   permissionLabel,
@@ -30,6 +31,7 @@ function RoleCard({
   catalogue,
   onEdit,
   onDelete,
+  canManage,
 }) {
   const [showPermissions, setShowPermissions] = useState(false);
 
@@ -79,7 +81,11 @@ function RoleCard({
         >
           {showPermissions ? 'Hide permissions' : 'Show permissions'}
         </button>
-        {!role.isSystem ? (
+        {role.isSystem ? (
+          <span className="text-[13px] text-ink-muted">
+            Built-in roles are read-only.
+          </span>
+        ) : canManage ? (
           <>
             <button
               type="button"
@@ -98,7 +104,7 @@ function RoleCard({
           </>
         ) : (
           <span className="text-[13px] text-ink-muted">
-            Built-in roles are read-only.
+            Your role can view the catalogue but not change roles.
           </span>
         )}
       </div>
@@ -129,6 +135,7 @@ function RoleCard({
 
 export default function RolesPage({ admin }) {
   const router = useRouter();
+  const canManage = can(admin, 'roles.manage');
   const [roles, setRoles] = useState([]);
   const [catalogue, setCatalogue] = useState({ groups: [], permissions: [] });
   const [status, setStatus] = useState('loading');
@@ -209,6 +216,9 @@ export default function RolesPage({ admin }) {
         : `Role “${roleLabel(role?.key, [role])}” updated.`
     );
     setReloadKey((key) => key + 1);
+    // Role edits can change the caller's own effective permissions, so re-run
+    // the server-side guard and pick up a fresh /v1/users/me/permissions read.
+    router.replace(router.asPath, undefined, { scroll: false });
   };
 
   const openDelete = (role) => {
@@ -257,13 +267,15 @@ export default function RolesPage({ admin }) {
       title="Roles and permissions"
       description="Manage custom roles and inspect the grouped permission catalogue."
       actions={
-        <Button
-          size="sm"
-          onClick={openCreate}
-          disabled={status !== 'ready' || Boolean(editor)}
-        >
-          New custom role
-        </Button>
+        canManage ? (
+          <Button
+            size="sm"
+            onClick={openCreate}
+            disabled={status !== 'ready' || Boolean(editor)}
+          >
+            New custom role
+          </Button>
+        ) : null
       }
     >
       {notice ? (
@@ -273,7 +285,7 @@ export default function RolesPage({ admin }) {
       ) : null}
 
       <div className="space-y-6">
-        {editor ? (
+        {editor && canManage ? (
           <RoleForm
             key={editor.mode === 'edit' ? `edit-${editor.role?.key}` : 'create'}
             mode={editor.mode}
@@ -293,9 +305,10 @@ export default function RolesPage({ admin }) {
             requires them to sign in again.
           </p>
           <InlineMessage tone="info" className="mt-4">
-            Custom roles are not admitted to the admin panel yet: admin access
-            still requires the built-in administrator role until the API
-            exposes effective permissions.
+            Effective permissions from /v1/users/me/permissions now drive the
+            admin navigation, page access and action buttons. Custom roles
+            still cannot sign in to the panel: /v1/users/me requires the
+            legacy manageUser right, which custom roles cannot be granted.
           </InlineMessage>
           <Link
             href="/people"
@@ -340,6 +353,7 @@ export default function RolesPage({ admin }) {
                   catalogue={catalogue}
                   onEdit={openEdit}
                   onDelete={openDelete}
+                  canManage={canManage}
                 />
               ))}
             </ul>

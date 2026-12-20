@@ -1,0 +1,128 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  canAccessPath,
+  canAny,
+  hasPermission,
+  normalizeAdminPath,
+  normalizeEffectivePermissions,
+  requiredPermissionsForPath,
+} from '../../lib/permissions.js';
+
+const ADMIN = {
+  permissions: ['roles.read', 'media.read', 'audit.read'],
+  rights: ['manageUsers', 'manageTours'],
+};
+
+test('normalizeEffectivePermissions deduplicates and sorts both credential lists', () => {
+  const result = normalizeEffectivePermissions({
+    subjectId: 42,
+    role: 'admin',
+    permissions: ['roles.read', 'roles.read', '', null, 'media.read'],
+    rights: ['manageTours', 'manageUsers'],
+  });
+
+  assert.deepEqual(result, {
+    subjectId: '42',
+    role: 'admin',
+    permissions: ['media.read', 'roles.read'],
+    rights: ['manageTours', 'manageUsers'],
+  });
+
+  assert.deepEqual(normalizeEffectivePermissions(null), {
+    subjectId: null,
+    role: null,
+    permissions: [],
+    rights: [],
+  });
+});
+
+test('hasPermission accepts either a granular permission or a legacy right', () => {
+  assert.equal(hasPermission(ADMIN, 'roles.read'), true);
+  assert.equal(hasPermission(ADMIN, 'manageUsers'), true);
+  assert.equal(hasPermission(ADMIN, 'roles.manage'), false);
+  assert.equal(hasPermission(ADMIN, ''), true);
+  assert.equal(canAny(ADMIN, ['roles.manage', 'media.read']), true);
+  assert.equal(canAny(ADMIN, ['roles.manage', 'security.read']), false);
+  assert.equal(canAny(ADMIN, []), true);
+});
+
+test('an admin without resolved permission lists is not hidden by accident', () => {
+  assert.equal(hasPermission({ id: '1' }, 'roles.manage'), true);
+  assert.equal(hasPermission({ permissions: [], rights: [] }, 'roles.manage'), false);
+});
+
+test('normalizeAdminPath strips queries, hashes and trailing slashes', () => {
+  assert.equal(normalizeAdminPath('/bookings/abc?tab=1'), '/bookings/abc');
+  assert.equal(normalizeAdminPath('/media/#top'), '/media');
+  assert.equal(normalizeAdminPath(''), '/');
+  assert.equal(normalizeAdminPath('/'), '/');
+});
+
+test('requiredPermissionsForPath uses the longest matching prefix', () => {
+  assert.deepEqual(requiredPermissionsForPath('/'), []);
+  assert.deepEqual(requiredPermissionsForPath('/bookings/123'), [
+    'manageBookings',
+    'bookings.read',
+  ]);
+  assert.deepEqual(requiredPermissionsForPath('/settings/security'), []);
+  assert.deepEqual(requiredPermissionsForPath('/media/abc'), ['media.read']);
+  assert.deepEqual(requiredPermissionsForPath('/roles'), ['roles.read']);
+  assert.deepEqual(requiredPermissionsForPath('/unknown/page'), []);
+});
+
+test('canAccessPath gates navigation targets from effective credentials', () => {
+  assert.equal(canAccessPath(ADMIN, '/'), true);
+  assert.equal(canAccessPath(ADMIN, '/settings'), true);
+  assert.equal(canAccessPath(ADMIN, '/media'), true);
+  assert.equal(canAccessPath(ADMIN, '/recovery/audit'), true);
+  assert.equal(canAccessPath(ADMIN, '/roles'), true);
+
+  // manageUsers covers the People and recovery pages; manageTours covers the
+  // tours page only.
+  assert.equal(canAccessPath(ADMIN, '/people/123'), true);
+  assert.equal(canAccessPath(ADMIN, '/content/tours/new'), true);
+  assert.equal(canAccessPath(ADMIN, '/content/attractions'), false);
+  assert.equal(canAccessPath(ADMIN, '/finance/payments'), false);
+  assert.equal(canAccessPath(ADMIN, '/bookings'), false);
+});
+
+test('a caller with no credentials can still reach the overview and settings', () => {
+  const empty = { permissions: [], rights: [] };
+
+  assert.equal(canAccessPath(empty, '/'), true);
+  assert.equal(canAccessPath(empty, '/settings'), true);
+  assert.equal(canAccessPath(empty, '/media'), false);
+  assert.equal(canAccessPath(empty, '/bookings'), false);
+});
+
+test('granular operational permissions unlock their page', () => {
+  const reader = {
+    permissions: ['bookings.read', 'payments.read', 'payouts.read', 'people.read', 'reviews.read'],
+    rights: [],
+  };
+
+  assert.equal(canAccessPath(reader, '/bookings'), true);
+  assert.equal(canAccessPath(reader, '/finance/payments/abc'), true);
+  assert.equal(canAccessPath(reader, '/finance/payouts'), true);
+  assert.equal(canAccessPath(reader, '/people'), true);
+  assert.equal(canAccessPath(reader, '/reviews'), true);
+  assert.equal(canAccessPath(reader, '/finance/ledger'), false);
+});
+
+test('creation routes need the matching manage credential, not read-only access', () => {
+  const reader = {
+    permissions: ['bookings.read', 'payouts.read', 'people.read'],
+    rights: [],
+  };
+
+  assert.equal(canAccessPath(reader, '/people'), true);
+  assert.equal(canAccessPath(reader, '/people/new'), false);
+  assert.equal(canAccessPath(reader, '/finance/payouts'), true);
+  assert.equal(canAccessPath(reader, '/finance/payouts/new'), false);
+
+  const manager = { permissions: [], rights: ['managePayments', 'manageUsers'] };
+  assert.equal(canAccessPath(manager, '/people/new'), true);
+  assert.equal(canAccessPath(manager, '/finance/payouts/new'), true);
+});

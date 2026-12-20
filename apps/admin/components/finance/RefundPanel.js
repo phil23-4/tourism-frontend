@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
+import { useAdminCan } from '../AdminPermissionContext';
 import { formatMinorAmount } from '@visit-zimbabwe/shared/money';
 import {
   Button,
@@ -48,6 +49,7 @@ export default function RefundPanel({ payment, refunds, onChanged }) {
   const [pendingComplete, setPendingComplete] = useState(null);
   const [completing, setCompleting] = useState(false);
   const [completeError, setCompleteError] = useState('');
+  const canManage = useAdminCan(['managePayments']);
   const currency = payment?.currency || 'USD';
   const maxRefundable = refundableMinor(payment);
   const canRefund = canRefundPayment(payment);
@@ -192,6 +194,23 @@ export default function RefundPanel({ payment, refunds, onChanged }) {
       );
     }
   };
+
+  if (!canManage) {
+    return (
+      <div className="space-y-6">
+        <p className="text-sm leading-[22px] text-ink-muted">
+          Your role can view refunds and their status but cannot create or
+          complete them.
+        </p>
+        {refunds.length === 0 ? null : (
+          <p className="text-[13px] leading-[18px] text-ink-muted">
+            {refunds.length} refund{refunds.length === 1 ? '' : 's'} on this
+            payment.
+          </p>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

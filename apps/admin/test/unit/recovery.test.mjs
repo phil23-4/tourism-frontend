@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 
 import {
   AUDIT_ACTIONS,
+  AUDIT_FILTER_RESOURCE_TYPES,
   AUDIT_PAGE_SIZE,
+  AUDIT_RESOURCE_TYPES,
   DELETED_PAGE_SIZE,
   auditResourceHref,
   deletedResourceSubtitle,
@@ -126,7 +128,7 @@ test('audit query validator checks filters, ids and pagination', () => {
   assert.equal(filtered.value.page, 2);
   assert.equal(filtered.value.limit, 50);
 
-  assert.ok(validateAuditListQuery({ resourceType: 'invoice' }).errors.resourceType);
+  assert.ok(validateAuditListQuery({ resourceType: 'not_a_type' }).errors.resourceType);
   assert.ok(validateAuditListQuery({ resourceId: 'nope' }).errors.resourceId);
   assert.ok(
     validateAuditListQuery({ action: 'x'.repeat(101) }).errors.action
@@ -267,4 +269,53 @@ test('recovery resource links point to the right admin screens', () => {
   assert.ok(AUDIT_ACTIONS.includes('deposit_schedule.completed'));
   assert.ok(AUDIT_ACTIONS.includes('security.mfa_enabled'));
   assert.ok(formatRecoveryDateTime('2026-12-17T12:00:00.000Z'));
+});
+
+test('audit taxonomy includes the p8-p14 resource types and actions', () => {
+  for (const type of [
+    'saved_report_view',
+    'gift_card_order',
+    'gift_card_order_reversal',
+    'gift_card_order_exception',
+    'invoice_share_link',
+  ]) {
+    assert.ok(AUDIT_RESOURCE_TYPES.includes(type), `${type} resource type`);
+    assert.ok(AUDIT_FILTER_RESOURCE_TYPES.includes(type), `${type} filter`);
+    assert.notEqual(resourceTypeLabel(type), type);
+  }
+
+  for (const action of [
+    'report_view.created',
+    'report_view.updated',
+    'report_view.deleted',
+    'support.ticket_priority_changed',
+    'gift_card.order_created',
+    'gift_card.order_failed',
+    'gift_card.order_fulfilled',
+    'gift_card.reversal_recorded',
+    'gift_card.exception_recorded',
+    'gift_card.exception_resolved',
+    'invoice.share_created',
+    'invoice.share_revoked',
+  ]) {
+    assert.ok(AUDIT_ACTIONS.includes(action), action);
+  }
+});
+
+test('the audit filter list mirrors the full resource taxonomy', () => {
+  assert.deepEqual(
+    [...AUDIT_FILTER_RESOURCE_TYPES].sort(),
+    [...AUDIT_RESOURCE_TYPES].sort()
+  );
+
+  const result = validateAuditListQuery({ resourceType: 'invoice_share_link' });
+  assert.equal(result.valid, true);
+  assert.equal(result.value.resourceType, 'invoice_share_link');
+});
+
+test('media assets link to the media library page', () => {
+  assert.equal(
+    auditResourceHref({ resourceType: 'media_asset', resourceId: RECORD_ID }),
+    '/media'
+  );
 });

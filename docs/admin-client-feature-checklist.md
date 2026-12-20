@@ -17,6 +17,12 @@ largely fixed in the frontend (MFA, roles, marketing preference, booking
 `deposit_paid`, the initial ledger types and audit taxonomy). The remaining
 work is mostly the new admin surfaces and the client financial flows.
 
+**Wave 1 status (2026-12-20):** implemented bundles 0 (permission-aware admin
+UI, audit/ledger taxonomy, stale copy), 5 (admin media library), 8 (client
+announcement inbox), 9 (client support centre) and 10 (traveller invoices,
+share links and the public invoice view). The inline content-form asset picker
+is tracked separately below.
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective
@@ -82,19 +88,20 @@ work is mostly the new admin surfaces and the client financial flows.
 - [x] **Audit taxonomy through p7:** the initial p3–p7 actions, resource types,
   labels and links are present. The newer p8–p14 additions are still needed;
   see below.
-- [ ] **Audit filter list:** replace the still-narrow
+- [x] **Audit filter list:** replace the still-narrow
   `AUDIT_FILTER_RESOURCE_TYPES` list now that the API accepts the full taxonomy.
-- [ ] **New gift-card ledger types:** add `gift_card_purchase` and
+- [x] **New gift-card ledger types:** add `gift_card_purchase` and
   `gift_card_reversal` to the admin finance type labels/filters.
-- [ ] **Audit p8–p14 taxonomy:** add the new resource types (`saved_report_view`,
+- [x] **Audit p8–p14 taxonomy:** add the new resource types (`saved_report_view`,
   `gift_card_order`, `gift_card_order_reversal`, `gift_card_order_exception`,
   `invoice_share_link`) and new actions including `report_view.*`,
   `support.ticket_priority_changed`, `gift_card.order_*`,
   `gift_card.reversal_recorded`, `gift_card.exception_*`, and
   `invoice.share_created` / `invoice.share_revoked`.
-- [ ] **Outdated settings copy:** the admin settings “Audit and reporting” text
+- [x] **Outdated settings copy:** the admin settings “Audit and reporting” text
   still says reporting periods and saved defaults are not exposed. They are now
-  exposed. Update the copy and link to Reports.
+  exposed. Update the copy and link to Reports. (Copy updated; the Reports link
+  follows with the reporting pages in bundle 1.)
 
 ## Admin panel checklist
 
@@ -109,7 +116,7 @@ work is mostly the new admin surfaces and the client financial flows.
 - [x] **P1 — roles and permissions:** role list/create/edit/delete, grouped
   permission catalogue and role assignment. Built-in roles are read-only.
 - [x] **P1 — People role pickers and labels** are driven by `/v1/admin/roles`.
-- [ ] **P1 — permission-aware UI:** use `/v1/users/me/permissions` (no-store)
+- [x] **P1 — permission-aware UI:** use `/v1/users/me/permissions` (no-store)
   for navigation, page access and action buttons; refresh after role changes.
   The roles page note that says the API does not expose effective permissions
   is now stale.
@@ -128,15 +135,15 @@ work is mostly the new admin surfaces and the client financial flows.
   types and accounts are present.
 - [x] **P1 — audit taxonomy (through p7):** labels, links and action suggestions
   cover the initial p3–p7 taxonomy.
-- [ ] **P1 — audit taxonomy (p8–p14):** add the missing resource types and
+- [x] **P1 — audit taxonomy (p8–p14):** add the missing resource types and
   actions for report views, support priority, public gift-card orders,
   reversals/exceptions and invoice share links.
-- [ ] **P1 — ledger additions from p13/p14:** add `gift_card_purchase` and
+- [x] **P1 — ledger additions from p13/p14:** add `gift_card_purchase` and
   `gift_card_reversal` labels and filters to the finance ledger UI.
-- [ ] **P1 — audit filtering:** widen resource-type filters now that the API
+- [x] **P1 — audit filtering:** widen resource-type filters now that the API
   validates the expanded set; update tests and the stale comment in
   `recovery.js`.
-- [ ] **P2 — retired copy:** update the settings reporting note and any role
+- [x] **P2 — retired copy:** update the settings reporting note and any role
   copy referring to missing effective-permission support.
 
 ### 3. Admin overview, reporting and saved views
@@ -234,12 +241,15 @@ work is mostly the new admin surfaces and the client financial flows.
 
 ### 7. Media library
 
-- [ ] **P1 — media browser:** search/folder/tag/status filters, upload,
+- [x] **P1 — media browser:** search/folder/tag/status filters, upload,
   alt-text/tags edit, asset detail, reference list, delete, and dry-run/actual
   orphan cleanup.
-- [ ] **P1 — attach/detach flows:** attach tour/attraction images, destination
-  cover and profile photo; detach references; show orphan status; let content
-  forms reuse library assets.
+- [x] **P1 — attach/detach flows:** attach tour/attraction images, destination
+  cover and profile photo; detach references; show orphan status (all via the
+  Media library page).
+- [ ] **P2 — content-form asset picker:** let the tour/attraction content forms
+  reuse library assets inline. The API strips image JSON fields during content
+  validation, so this needs an attach after save or an API change.
 
 ### 8. Search and audit enhancements
 
@@ -270,48 +280,48 @@ work is mostly the new admin surfaces and the client financial flows.
 
 ### 2. Announcement inbox
 
-- [ ] **P1 — inbox:** add an account inbox calling
+- [x] **P1 — inbox:** add an account inbox calling
   `GET /v1/users/me/announcements` with cursor pagination and `unreadCount`.
-- [ ] **P1 — mark read:** call
+- [x] **P1 — mark read:** call
   `POST /v1/users/me/announcements/:announcementId/read` and optimistically
   update the unread count; only sent-to-recipient deliveries appear (no
   backfill for announcements sent before the feature existed).
-- [ ] **P2 — navigation:** add an Inbox/Announcements entry to the account nav
+- [x] **P2 — navigation:** add an Inbox/Announcements entry to the account nav
   with unread badge.
 
 ### 3. Support centre
 
-- [ ] **P1 — public intake:** add a support form calling
+- [x] **P1 — public intake:** add a support form calling
   `POST /v1/support/tickets` with subject, message, optional category
   (`booking`, `payment`, `account`, `tour`, `other`) and requester name/email/
   phone. Signed-in users are linked to the ticket and use their account email;
   anonymous users must supply email.
-- [ ] **P1 — guest receipt token:** capture the one-time `accessToken` returned
+- [x] **P1 — guest receipt token:** capture the one-time `accessToken` returned
   to guests, retain it for the 30-day validity window, and send it as
   `X-Support-Access-Token` on subsequent thread requests. Handle the token link
   in the email fragment without losing it.
-- [ ] **P1 — requester thread:** read a ticket and add follow-up messages using
+- [x] **P1 — requester thread:** read a ticket and add follow-up messages using
   owner Bearer auth or the guest token. Show customer-visible messages and
   ticket status; follow-ups reopen `new`/`pending`/`resolved` and closed
   tickets return `409 SUPPORT_TICKET_CLOSED`.
-- [ ] **P1 — intake UX:** surface rate-limit and validation feedback; never send
+- [x] **P1 — intake UX:** surface rate-limit and validation feedback; never send
   status, priority, assignee, internal tags or user ID from the client.
 - [ ] **P2 — ticket history:** a signed-in “my tickets” list endpoint does not
   exist yet; only per-ticket access is available.
 
 ### 4. Traveller invoices and share links
 
-- [ ] **P1 — invoice list/detail:** call `GET /v1/users/me/invoices` and
+- [x] **P1 — invoice list/detail:** call `GET /v1/users/me/invoices` and
   `GET /v1/users/me/invoices/:invoiceId`; show saved snapshot, line items,
   amounts, dates and issued credit notes. Add “My invoices” to account nav.
-- [ ] **P1 — share links:** create, list and revoke links; creating accepts
+- [x] **P1 — share links:** create, list and revoke links; creating accepts
   `expiresInDays` (1–90, default 30) and returns the token once. Show expiry,
   active/revoked state and never rely on list responses for the token.
-- [ ] **P1 — public invoice view:** add an unauthenticated route for
+- [x] **P1 — public invoice view:** add an unauthenticated route for
   `GET /v1/public/invoices/:token`, handle `404 INVOICE_SHARE_NOT_FOUND`, use
   no-store/no-referrer behaviour and present the redacted invoice with void
   status.
-- [ ] **P2 — PDF / print:** there is no invoice PDF endpoint; a browser print
+- [x] **P2 — PDF / print:** there is no invoice PDF endpoint; a browser print
   layout is the only frontend-side option unless the API adds one.
 
 ### 5. Gift cards

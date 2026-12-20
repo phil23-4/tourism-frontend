@@ -108,6 +108,33 @@ const nextConfig = {
         source: '/:path*',
         headers: securityHeaders,
       },
+      {
+        // Ticket pages hold private support content and are reached through
+        // an emailed token fragment. Never cache or pass the URL as a referrer.
+        source: '/support/tickets/:ticketId',
+        headers: [
+          { key: 'Cache-Control', value: 'no-store' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
+      },
+      {
+        // The invoice share token is a bearer secret. Keep shared-invoice
+        // pages and their public BFF out of caches and stop the token
+        // travelling as a Referer.
+        source: '/invoice/:token*',
+        headers: [
+          { key: 'Cache-Control', value: 'no-store' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+        ],
+      },
+      {
+        source: '/api/public/invoices/:token*',
+        headers: [
+          { key: 'Cache-Control', value: 'no-store' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+        ],
+      },
     ];
   },
 };

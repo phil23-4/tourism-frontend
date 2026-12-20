@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
+import { useAdminCan } from '../AdminPermissionContext';
 import { Button, ConfirmDialog } from '../ui';
 import { adminRequest } from '../../lib/admin-client';
 import { formatUserDateTime } from '../../lib/users';
@@ -27,6 +28,7 @@ export default function UserSessions({ userId, sessions, onChanged }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const copy = pending ? ACTION_COPY[pending.type] : null;
+  const canManage = useAdminCan(['manageUsers']);
 
   const open = (next) => {
     setPending(next);
@@ -96,7 +98,7 @@ export default function UserSessions({ userId, sessions, onChanged }) {
           <span className="tabular-nums">{sessions.length}</span> active{' '}
           {sessions.length === 1 ? 'session' : 'sessions'}
         </p>
-        {sessions.length > 0 ? (
+        {canManage && sessions.length > 0 ? (
           <Button
             variant="danger-subtle"
             size="sm"
@@ -149,13 +151,15 @@ export default function UserSessions({ userId, sessions, onChanged }) {
                   </div>
                 </dl>
               </div>
-              <Button
-                variant="danger-subtle"
-                size="sm"
-                onClick={() => open({ type: 'one', session })}
-              >
-                Revoke
-              </Button>
+              {canManage ? (
+                <Button
+                  variant="danger-subtle"
+                  size="sm"
+                  onClick={() => open({ type: 'one', session })}
+                >
+                  Revoke
+                </Button>
+              ) : null}
             </li>
           ))}
         </ul>

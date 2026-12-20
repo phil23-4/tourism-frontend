@@ -19,6 +19,7 @@ import {
 import { adminLogout } from '../lib/admin-auth';
 import { adminRequest } from '../lib/admin-client';
 import { requireAdminPage } from '../lib/admin-page';
+import { can } from '../lib/permissions';
 import {
   roleDescription,
   userDisplayName,
@@ -59,6 +60,8 @@ function AccountSkeleton() {
 
 export default function SettingsPage({ admin }) {
   const router = useRouter();
+  const canReadSecurity = can(admin, 'security.read');
+  const canManageSecurity = can(admin, 'security.manage');
   const [currentAdmin, setCurrentAdmin] = useState(admin);
   const [activeTab, setActiveTab] = useState('account');
   const [account, setAccount] = useState(null);
@@ -406,7 +409,17 @@ export default function SettingsPage({ admin }) {
               </div>
             </section>
 
-            <SecurityPolicyForm />
+            {canReadSecurity ? (
+              <SecurityPolicyForm canManage={canManageSecurity} />
+            ) : (
+              <section className="admin-panel p-5 sm:p-6">
+                <h2 className="text-lg font-semibold">Security policy</h2>
+                <InlineMessage tone="info" className="mt-4">
+                  Your role can manage your own sign-in security here, but it
+                  cannot view the workspace-wide security policy.
+                </InlineMessage>
+              </section>
+            )}
           </>
         ) : null}
 
@@ -438,9 +451,9 @@ export default function SettingsPage({ admin }) {
             <section className="admin-panel p-5 sm:p-6">
               <h2 className="text-lg font-semibold">Audit and reporting</h2>
               <p className="mt-1 text-[13px] leading-[18px] text-ink-muted">
-                Overview counters are live API totals. A configurable reporting
-                period and saved report defaults are not exposed by the admin
-                API yet.
+                Overview counters are live API totals. Reporting now exposes
+                configurable periods, report definitions and saved report
+                defaults through the reporting API.
               </p>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                 <Link

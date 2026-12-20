@@ -27,6 +27,7 @@ const ROUTES = [
   { path: '/content/destinations', statuses: [200], contains: ['Sign in'] },
   { path: '/content/attractions', statuses: [200], contains: ['Sign in'] },
   { path: '/content/tours', statuses: [200], contains: ['Sign in'] },
+  { path: '/media', statuses: [200], contains: ['Sign in'] },
   { path: '/finance/payments', statuses: [200], contains: ['Sign in'] },
   { path: '/finance/payouts', statuses: [200], contains: ['Sign in'] },
   { path: '/finance/payouts/new', statuses: [200], contains: ['Sign in'] },
@@ -67,6 +68,9 @@ const ROUTES = [
   { path: '/api/admin/notifications', statuses: [401], contains: ['Please sign in again.'] },
   { path: '/api/admin/notification-preferences', statuses: [401], contains: ['Please sign in again.'] },
   { path: '/api/admin/search', statuses: [401], contains: ['Please sign in again.'] },
+  { path: '/api/admin/media', statuses: [401], contains: ['Please sign in again.'] },
+  { path: '/api/admin/media/000000000000000000000001', statuses: [401], contains: ['Please sign in again.'] },
+  { path: '/api/admin/media/cleanup', statuses: [405] },
   { path: '/robots.txt', statuses: [200], contains: ['Disallow: /'] },
   { path: '/does-not-exist', statuses: [404] },
 ];

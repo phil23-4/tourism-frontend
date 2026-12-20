@@ -37,6 +37,7 @@ export const AUDIT_RESOURCE_TYPES = Object.freeze([
   'bulk_operation',
   'approval_request',
   'export_job',
+  'saved_report_view',
   'notification',
   'notification_template',
   'support_ticket',
@@ -51,30 +52,20 @@ export const AUDIT_RESOURCE_TYPES = Object.freeze([
   'announcement',
   'promo_code',
   'gift_card',
+  'gift_card_order',
+  'gift_card_order_reversal',
+  'gift_card_order_exception',
   'invoice',
+  'invoice_share_link',
   'credit_note',
   'deposit_schedule',
   'job_lock',
 ]);
 
-// GET /v1/audit-events still validates only the original resource types even
-// though the audit taxonomy above is broader. Keep the filter list narrow
-// until the API validator catches up; labels, links and action suggestions
-// still understand every new type.
+// The API now validates the full audit taxonomy, so the filter list mirrors
+// every resource type the audit events endpoint can emit.
 export const AUDIT_FILTER_RESOURCE_TYPES = Object.freeze([
-  'user',
-  'profile',
-  'attraction',
-  'tour',
-  'destination',
-  'review',
-  'review_report',
-  'booking',
-  'payment',
-  'refund',
-  'payout',
-  'payout_account',
-  'session',
+  ...AUDIT_RESOURCE_TYPES,
 ]);
 
 export const RESOURCE_TYPE_LABELS = Object.freeze({
@@ -95,6 +86,7 @@ export const RESOURCE_TYPE_LABELS = Object.freeze({
   bulk_operation: 'Bulk operation',
   approval_request: 'Approval request',
   export_job: 'Export job',
+  saved_report_view: 'Saved report view',
   notification: 'Notification',
   notification_template: 'Notification template',
   support_ticket: 'Support ticket',
@@ -109,7 +101,11 @@ export const RESOURCE_TYPE_LABELS = Object.freeze({
   announcement: 'Announcement',
   promo_code: 'Promo code',
   gift_card: 'Gift card',
+  gift_card_order: 'Gift card order',
+  gift_card_order_reversal: 'Gift card order reversal',
+  gift_card_order_exception: 'Gift card order exception',
   invoice: 'Invoice',
+  invoice_share_link: 'Invoice share link',
   credit_note: 'Credit note',
   deposit_schedule: 'Deposit schedule',
   job_lock: 'Job lock',
@@ -212,6 +208,9 @@ export const AUDIT_ACTIONS = Object.freeze([
   'export.failed',
   'export.downloaded',
   'export.expired',
+  'report_view.created',
+  'report_view.updated',
+  'report_view.deleted',
   'job.lock_released',
   'notification.retried',
   'notification_template.created',
@@ -222,6 +221,7 @@ export const AUDIT_ACTIONS = Object.freeze([
   'support.ticket_created',
   'support.ticket_assigned',
   'support.ticket_status_changed',
+  'support.ticket_priority_changed',
   'support.reply_sent',
   'webhook.replayed',
   'webhook.replay_failed',
@@ -261,8 +261,16 @@ export const AUDIT_ACTIONS = Object.freeze([
   'gift_card.issued',
   'gift_card.updated',
   'gift_card.voided',
+  'gift_card.order_created',
+  'gift_card.order_failed',
+  'gift_card.order_fulfilled',
+  'gift_card.reversal_recorded',
+  'gift_card.exception_recorded',
+  'gift_card.exception_resolved',
   'invoice.issued',
   'invoice.voided',
+  'invoice.share_created',
+  'invoice.share_revoked',
   'credit_note.issued',
   'deposit_schedule.created',
   'deposit_schedule.deposit_paid',
@@ -596,6 +604,7 @@ export function auditResourceHref(event) {
     payment: `/finance/payments/${id}`,
     payout: `/finance/payouts/${id}`,
     payout_account: `/finance/payout-accounts/${id}`,
+    media_asset: '/media',
   };
 
   return mapping[type] || null;

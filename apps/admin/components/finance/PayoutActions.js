@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
+import { useAdminCan } from '../AdminPermissionContext';
 import { Button, ConfirmDialog, FormField } from '../ui';
 import { adminRequest } from '../../lib/admin-client';
 import { canSettlePayout } from '../../lib/finance';
@@ -43,7 +44,8 @@ export default function PayoutActions({
   const [reason, setReason] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-  const canSettle = canSettlePayout(payout);
+  const canManage = useAdminCan(['managePayments']);
+  const canSettle = canManage && canSettlePayout(payout);
   const copy = pendingAction ? ACTION_COPY[pendingAction] : null;
 
   const openAction = (action) => {
@@ -103,8 +105,12 @@ export default function PayoutActions({
   return (
     <>
       {!canSettle ? (
-        emptyText ? (
-          <p className="text-sm leading-[22px] text-ink-muted">{emptyText}</p>
+        emptyText || !canManage ? (
+          <p className="text-sm leading-[22px] text-ink-muted">
+            {canManage
+              ? emptyText
+              : 'Your role can view payouts but cannot change them.'}
+          </p>
         ) : null
       ) : (
         <div

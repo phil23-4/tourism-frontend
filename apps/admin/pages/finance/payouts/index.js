@@ -17,6 +17,7 @@ import {
 } from '../../../components/ui';
 import { adminRequest } from '../../../lib/admin-client';
 import { requireAdminPage } from '../../../lib/admin-page';
+import { hasPermission } from '../../../lib/permissions';
 import {
   FINANCE_CURRENCIES,
   FINANCE_PAGE_SIZE,
@@ -258,9 +259,14 @@ export default function PayoutsPage({ admin }) {
       description="Pay guides and operators from the platform ledger."
       actions={
         <div className="flex flex-wrap items-center gap-2">
-          <Button size="sm" onClick={() => router.push('/finance/payouts/new')}>
-            New payout
-          </Button>
+          {hasPermission(admin, 'managePayments') ? (
+            <Button
+              size="sm"
+              onClick={() => router.push('/finance/payouts/new')}
+            >
+              New payout
+            </Button>
+          ) : null}
           <Button
             variant="secondary"
             size="sm"

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
+import { useAdminCan } from '../AdminPermissionContext';
 import { Button, ConfirmDialog, FormField } from '../ui';
 import { adminRequest } from '../../lib/admin-client';
 import {
@@ -24,6 +25,8 @@ export default function UserActions({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const selfNoteId = `user-self-note-${user.id}`;
+  const canManageUsers = useAdminCan(['manageUsers']);
+  const canManageRoles = useAdminCan(['roles.manage']);
 
   const copy = {
     role: {
@@ -138,37 +141,52 @@ export default function UserActions({
 
   return (
     <>
-      <div className="flex flex-col gap-2">
-        <Button
-          variant="secondary"
-          size="md"
-          className="w-full"
-          disabled={isSelf}
-          aria-describedby={isSelf ? selfNoteId : undefined}
-          onClick={() => openAction('role')}
-        >
-          Change role
-        </Button>
-        <Button
-          variant="secondary"
-          size="md"
-          className="w-full"
-          onClick={() => openAction('reset')}
-        >
-          Send password reset
-        </Button>
-        <div className="my-1 border-t border-line-soft" aria-hidden="true" />
-        <Button
-          variant="danger-subtle"
-          size="md"
-          className="w-full"
-          disabled={isSelf}
-          aria-describedby={isSelf ? selfNoteId : undefined}
-          onClick={() => openAction('delete')}
-        >
-          Delete person
-        </Button>
-      </div>
+      {!canManageUsers && !canManageRoles ? (
+        <p className="text-sm leading-[22px] text-ink-muted">
+          Your role can view this person but cannot change their account.
+        </p>
+      ) : (
+        <div className="flex flex-col gap-2">
+          {canManageRoles ? (
+            <Button
+              variant="secondary"
+              size="md"
+              className="w-full"
+              disabled={isSelf}
+              aria-describedby={isSelf ? selfNoteId : undefined}
+              onClick={() => openAction('role')}
+            >
+              Change role
+            </Button>
+          ) : null}
+          {canManageUsers ? (
+            <>
+              <Button
+                variant="secondary"
+                size="md"
+                className="w-full"
+                onClick={() => openAction('reset')}
+              >
+                Send password reset
+              </Button>
+              <div
+                className="my-1 border-t border-line-soft"
+                aria-hidden="true"
+              />
+              <Button
+                variant="danger-subtle"
+                size="md"
+                className="w-full"
+                disabled={isSelf}
+                aria-describedby={isSelf ? selfNoteId : undefined}
+                onClick={() => openAction('delete')}
+              >
+                Delete person
+              </Button>
+            </>
+          ) : null}
+        </div>
+      )}
 
       {isSelf ? (
         <p

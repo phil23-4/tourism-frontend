@@ -26,6 +26,7 @@ const STATIC_ROUTES = [
   '/tours',
   '/about',
   '/contact',
+  '/support',
   '/login',
   '/signup',
   '/forgot-password',

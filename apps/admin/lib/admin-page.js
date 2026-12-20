@@ -1,5 +1,9 @@
 import { createAdminServerSession } from './admin-server-session.js';
 import { readAdminSession, toAdminUser } from './admin-session.js';
+import {
+  canAccessPath,
+  normalizeEffectivePermissions,
+} from './permissions.js';
 
 // Server-side page guard for the admin UI. It keeps unauthenticated visitors
 // out of the shell and re-checks the admin role against the API, because the
@@ -36,7 +40,64 @@ export async function requireAdminPage(context) {
     return { redirect: { destination: '/signin', permanent: false } };
   }
 
-  return { props: { admin: user } };
+  // Resolve the effective permissions for this request. The endpoint is
+  // `no-store`, so a role change takes effect on the next navigation instead
+  // of lingering in a cached response.
+  let permissionsResult;
+
+  try {
+    permissionsResult = await session.request('/v1/users/me/permissions');
+  } catch (error) {
+    if (error?.errorCode === 'MFA_ENROLLMENT_REQUIRED') {
+      return { redirect: { destination: '/mfa-setup', permanent: false } };
+    }
+
+    if (error?.errorCode === 'ADMIN_IP_DENIED') {
+      return {
+        redirect: { destination: '/signin?notice=ip-denied', permanent: false },
+      };
+    }
+
+    if (error?.status === 401) {
+      return { redirect: { destination: '/signin', permanent: false } };
+    }
+
+    // An older API deployment without the permissions endpoint keeps working
+    // as before: the admin object has no resolved lists, so checks do not
+    // hide anything and the API still enforces every call.
+    if (error?.status === 404) {
+      permissionsResult = null;
+    } else {
+      throw error;
+    }
+  }
+
+  let admin = user;
+
+  if (permissionsResult) {
+    if (!permissionsResult.ok) {
+      return { redirect: { destination: '/signin', permanent: false } };
+    }
+
+    const effective = normalizeEffectivePermissions(permissionsResult.data);
+    admin = {
+      ...user,
+      permissions: effective.permissions,
+      rights: effective.rights,
+    };
+  }
+
+  const pathname = context.resolvedUrl || context.req?.url || '/';
+
+  if (!canAccessPath(admin, pathname)) {
+    // The API remains the authority; this only keeps a page the caller cannot
+    // use out of the rendered shell. The overview explains the redirect.
+    return {
+      redirect: { destination: '/?access=denied', permanent: false },
+    };
+  }
+
+  return { props: { admin } };
 }
 
 // Used by the sign-in page to avoid showing the form to a signed-in admin.

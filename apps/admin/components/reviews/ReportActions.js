@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
+import { useAdminCan } from '../AdminPermissionContext';
 import { Button, ConfirmDialog, FormField } from '../ui';
 import { adminRequest } from '../../lib/admin-client';
 import {
@@ -33,8 +34,9 @@ export default function ReportActions({
   const [resolution, setResolution] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const canManage = useAdminCan(['manageReviews']);
 
-  if (!report?.id || report.status !== 'pending') return null;
+  if (!canManage || !report?.id || report.status !== 'pending') return null;
 
   const review = getReportReview(report);
 

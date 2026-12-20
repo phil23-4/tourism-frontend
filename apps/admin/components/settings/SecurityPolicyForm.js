@@ -79,7 +79,7 @@ function RoleChecks({ idPrefix, legend, hint, roles, selected, onToggle, error }
   );
 }
 
-export default function SecurityPolicyForm() {
+export default function SecurityPolicyForm({ canManage = true } = {}) {
   const router = useRouter();
   const [status, setStatus] = useState('loading');
   const [policy, setPolicy] = useState(null);
@@ -108,8 +108,13 @@ export default function SecurityPolicyForm() {
           adminRequest('/api/admin/security/policy', {
             signal: controller.signal,
           }),
+          // Viewing the policy does not necessarily grant roles.read. A
+          // denied role catalogue should not hide the policy itself.
           adminRequest('/api/admin/roles', {
             signal: controller.signal,
+          }).catch((error) => {
+            if (error?.status === 401) throw error;
+            return { roles: [] };
           }),
         ]);
 
@@ -203,7 +208,7 @@ export default function SecurityPolicyForm() {
   const submit = (event) => {
     event.preventDefault();
 
-    if (saving || !policy || !draft) return;
+    if (!canManage || saving || !policy || !draft) return;
 
     const validation = validateSecurityPolicyForm(draft, {
       roles,
@@ -235,7 +240,7 @@ export default function SecurityPolicyForm() {
   };
 
   const confirmSave = async () => {
-    if (saving || !pendingChanges) return;
+    if (!canManage || saving || !pendingChanges) return;
 
     setSaving(true);
     setConfirmError('');
@@ -626,14 +631,20 @@ export default function SecurityPolicyForm() {
           </FormField>
         </div>
 
-        <div className="flex flex-wrap gap-3">
-          <Button type="submit" loading={saving}>
-            Review and save changes
-          </Button>
-          <Button type="button" variant="soft" onClick={resetDraft}>
-            Reset changes
-          </Button>
-        </div>
+        {canManage ? (
+          <div className="flex flex-wrap gap-3">
+            <Button type="submit" loading={saving}>
+              Review and save changes
+            </Button>
+            <Button type="button" variant="soft" onClick={resetDraft}>
+              Reset changes
+            </Button>
+          </div>
+        ) : (
+          <InlineMessage tone="info">
+            Read-only: your role cannot change the workspace security policy.
+          </InlineMessage>
+        )}
       </form>
 
       <ConfirmDialog
