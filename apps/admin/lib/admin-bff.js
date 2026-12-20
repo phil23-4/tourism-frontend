@@ -16,13 +16,14 @@ import { mfaErrorMessage } from './mfa.js';
 import { isSameOriginRequest } from './request.js';
 
 export class AdminBffError extends Error {
-  constructor(message, status = 500, errorCode, errors) {
+  constructor(message, status = 500, errorCode, errors, details) {
     super(message);
     this.name = 'AdminBffError';
     this.status = status;
 
     if (errorCode) this.errorCode = errorCode;
     if (errors) this.errors = errors;
+    if (details !== undefined) this.details = details;
   }
 }
 
@@ -65,10 +66,18 @@ export function sendAdminError(
       : undefined;
   const errors =
     error?.errors && typeof error.errors === 'object' ? error.errors : undefined;
+  // Structured upstream error data (for example reconciliation CSV row
+  // errors) is passed through unchanged for handled 4xx responses. It is
+  // never included in the generic 502 response below.
+  const upstreamDetails =
+    error?.details && typeof error.details === 'object'
+      ? error.details
+      : undefined;
 
   const details = {
     ...(errorCode ? { errorCode } : {}),
     ...(errors ? { errors } : {}),
+    ...(upstreamDetails ? { details: upstreamDetails } : {}),
   };
 
   if (status === 400) {

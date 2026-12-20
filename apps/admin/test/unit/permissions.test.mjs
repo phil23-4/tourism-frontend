@@ -172,3 +172,21 @@ test('invoice pages follow invoices.read and mutations require invoices.manage',
   assert.equal(hasPermission(manager, 'invoices.read'), false);
   assert.equal(canAccessPath({ permissions: [], rights: [] }, '/finance/invoices'), false);
 });
+
+test('reconciliation and accounting export pages follow their read credentials', () => {
+  const rec = { permissions: ['reconciliation.read'], rights: [] };
+  const accounting = { permissions: ['accounting.read'], rights: [] };
+
+  assert.equal(canAccessPath(rec, '/finance/reconciliation'), true);
+  assert.equal(canAccessPath(rec, '/finance/accounting-exports'), false);
+  assert.equal(canAccessPath(accounting, '/finance/accounting-exports'), true);
+  assert.equal(canAccessPath(accounting, '/finance/reconciliation'), false);
+  assert.equal(
+    canAccessPath({ permissions: [], rights: [] }, '/finance/reconciliation'),
+    false
+  );
+  assert.equal(
+    canAccessPath({ permissions: [], rights: [] }, '/finance/accounting-exports'),
+    false
+  );
+});

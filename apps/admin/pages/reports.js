@@ -16,6 +16,7 @@ import {
 } from '../components/ui';
 import { adminRequest } from '../lib/admin-client';
 import { requireAdminPage } from '../lib/admin-page';
+import { hasPermission } from '../lib/permissions';
 import {
   buildReportQueryString,
   defaultReportControls,
@@ -307,11 +308,25 @@ export default function ReportsPage({ admin }) {
                 Overview
               </Link>
               <Link
+                href="/reports?report=ledger.summary"
+                className="text-ink underline underline-offset-4"
+              >
+                Ledger summary
+              </Link>
+              <Link
                 href="/finance/ledger"
                 className="text-ink underline underline-offset-4"
               >
                 Finance ledger
               </Link>
+              {hasPermission(admin, 'accounting.read') ? (
+                <Link
+                  href="/finance/accounting-exports"
+                  className="text-ink underline underline-offset-4"
+                >
+                  Accounting exports
+                </Link>
+              ) : null}
               <a
                 href="#saved-views"
                 className="text-ink underline underline-offset-4"

@@ -6,13 +6,14 @@
 // the caller because only the page knows the current navigation context.
 
 export class AdminClientError extends Error {
-  constructor(message, { status = 0, errorCode, errors } = {}) {
+  constructor(message, { status = 0, errorCode, errors, details } = {}) {
     super(message);
     this.name = 'AdminClientError';
     this.status = status;
 
     if (errorCode) this.errorCode = errorCode;
     if (errors) this.errors = errors;
+    if (details !== undefined) this.details = details;
   }
 }
 
@@ -69,6 +70,7 @@ export async function adminRequest(
         status: response.status,
         errorCode: payload?.errorCode,
         errors: payload?.errors,
+        details: payload?.details,
       }
     );
   }

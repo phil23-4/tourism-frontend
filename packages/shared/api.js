@@ -103,11 +103,12 @@ export async function fetchJson(path, options) {
 }
 
 export class ApiError extends Error {
-  constructor(message, status, errorCode) {
+  constructor(message, status, errorCode, details) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.errorCode = errorCode;
+    if (details !== undefined) this.details = details;
   }
 }
 
@@ -156,7 +157,8 @@ export async function apiRequest(
     throw new ApiError(
       payload?.message || `Request failed with status ${response.status}`,
       response.status,
-      payload?.errorCode
+      payload?.errorCode,
+      payload?.details
     );
   }
 
