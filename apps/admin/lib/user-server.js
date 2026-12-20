@@ -2,7 +2,12 @@
 
 import { AdminBffError, callAdminApi } from './admin-bff.js';
 import {
+  normalizePermissionCatalogue,
+  validateRoleForm,
+} from './roles.js';
+import {
   isObjectId,
+  isRoleKey,
   normalizeRoles,
   userDisplayName,
   userPhotoUrl,
@@ -47,6 +52,94 @@ export async function listAdminRoles(session) {
   }
 
   return normalizeRoles(data.roles);
+}
+
+export async function listAdminPermissionCatalogue(session) {
+  const data = await callAdminApi(session, '/v1/admin/roles/permissions');
+
+  if (!Array.isArray(data?.groups)) {
+    throw new AdminBffError(
+      'The API returned an unexpected permission catalogue response.',
+      502
+    );
+  }
+
+  return normalizePermissionCatalogue(data);
+}
+
+function roleFromResponse(data) {
+  const role = data?.role;
+
+  if (!role || typeof role !== 'object' || !role.key) {
+    throw new AdminBffError(
+      'The API returned an unexpected role response.',
+      502
+    );
+  }
+
+  return normalizeRoles([role])[0] || role;
+}
+
+export async function getAdminRole(session, roleKey) {
+  if (!isRoleKey(roleKey)) {
+    throw new AdminBffError('Invalid role key', 400);
+  }
+
+  const data = await callAdminApi(
+    session,
+    `/v1/admin/roles/${encodeURIComponent(roleKey)}`
+  );
+  return roleFromResponse(data);
+}
+
+export async function createAdminRole(session, input = {}) {
+  const catalogue = await listAdminPermissionCatalogue(session);
+  const validation = validateRoleForm(input, {
+    mode: 'create',
+    permissions: catalogue,
+  });
+
+  if (!validation.valid) throw validationError(validation.errors);
+
+  const data = await callAdminApi(session, '/v1/admin/roles', {
+    method: 'POST',
+    body: validation.value,
+  });
+  return roleFromResponse(data);
+}
+
+export async function updateAdminRole(session, roleKey, input = {}) {
+  if (!isRoleKey(roleKey)) {
+    throw new AdminBffError('Invalid role key', 400);
+  }
+
+  const catalogue = await listAdminPermissionCatalogue(session);
+  const validation = validateRoleForm(input, {
+    mode: 'update',
+    permissions: catalogue,
+  });
+
+  if (!validation.valid) throw validationError(validation.errors);
+
+  const data = await callAdminApi(
+    session,
+    `/v1/admin/roles/${encodeURIComponent(roleKey)}`,
+    { method: 'PATCH', body: validation.value }
+  );
+  return roleFromResponse(data);
+}
+
+export async function deleteAdminRole(session, roleKey) {
+  if (!isRoleKey(roleKey)) {
+    throw new AdminBffError('Invalid role key', 400);
+  }
+
+  await callAdminApi(
+    session,
+    `/v1/admin/roles/${encodeURIComponent(roleKey)}`,
+    { method: 'DELETE' }
+  );
+  return { deleted: true };
 }
 
 export async function listAdminUsers(session, input = {}) {
