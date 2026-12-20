@@ -123,6 +123,14 @@ export const ADMIN_ROUTE_PERMISSIONS = Object.freeze([
     anyOf: ['manageUsers', 'audit.read'],
   },
   {
+    prefix: '/support',
+    anyOf: ['support.read'],
+  },
+  {
+    prefix: '/reports',
+    anyOf: ['analytics.read'],
+  },
+  {
     prefix: '/roles',
     anyOf: ['roles.read'],
   },

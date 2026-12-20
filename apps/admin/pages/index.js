@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import AdminShell from '../components/AdminShell';
+import OperationalOverview from '../components/overview/OperationalOverview';
+import PeriodPerformance from '../components/overview/PeriodPerformance';
 import {
   Button,
   ErrorState,
@@ -9,6 +11,7 @@ import {
   Skeleton,
 } from '../components/ui';
 import { adminRequest } from '../lib/admin-client';
+import { hasPermission } from '../lib/permissions';
 import { requireAdminPage } from '../lib/admin-page';
 import {
   OVERVIEW_ACTIVITY_LIMIT,
@@ -50,6 +53,16 @@ function OverviewSkeleton() {
           </div>
         ))}
       </div>
+      {hasPermission(admin, 'analytics.read') ? (
+        <div className="mt-6">
+          <PeriodPerformance reloadKey={reloadKey} />
+        </div>
+      ) : null}
+
+      <div className="mt-6">
+        <OperationalOverview reloadKey={reloadKey} />
+      </div>
+
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-6">
           {[0, 1].map((index) => (

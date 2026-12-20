@@ -131,3 +131,11 @@ export function payoutStatusRows(payouts) {
     };
   });
 }
+
+// Human-readable form of a status key used by the permission-filtered
+// operational overview facets (jobs, webhooks, exports, support).
+export function overviewStatusLabel(status) {
+  const text = String(status || '').replace(/_/g, ' ').trim();
+  if (!text) return '';
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}

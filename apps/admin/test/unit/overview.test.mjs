@@ -5,6 +5,7 @@ import {
   NOTIFICATIONS_PAGE_SIZE,
   bookingStatusRows,
   paymentStatusGroups,
+  overviewStatusLabel,
   payoutStatusRows,
   roleBreakdownText,
   validateNotificationsListQuery,
@@ -93,4 +94,12 @@ test('payment groups and payout rows map API counters', () => {
       ['failed', 0, 0],
     ]
   );
+});
+
+test('overview status labels turn API keys into readable text', () => {
+  assert.equal(overviewStatusLabel('never_run'), 'Never run');
+  assert.equal(overviewStatusLabel('healthy'), 'Healthy');
+  assert.equal(overviewStatusLabel('booking_inquiry'), 'Booking inquiry');
+  assert.equal(overviewStatusLabel(''), '');
+  assert.equal(overviewStatusLabel(null), '');
 });

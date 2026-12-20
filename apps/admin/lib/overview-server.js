@@ -70,3 +70,27 @@ export async function listAdminNotifications(session, input = {}) {
     totalResults: Math.max(0, Number(pageData.totalResults) || 0),
   };
 }
+
+export async function getAdminOperationalOverview(session) {
+  const data = await callAdminApi(session, '/v1/admin/overview');
+  const overview = data?.overview;
+
+  if (
+    !overview ||
+    typeof overview !== 'object' ||
+    !overview.counters ||
+    typeof overview.counters !== 'object' ||
+    Array.isArray(overview.counters)
+  ) {
+    throw new AdminBffError(
+      'The API returned an unexpected operational overview response.',
+      502
+    );
+  }
+
+  return {
+    generatedAt:
+      typeof overview.generatedAt === 'string' ? overview.generatedAt : null,
+    counters: normalizeIds(overview.counters),
+  };
+}

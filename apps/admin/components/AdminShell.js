@@ -6,6 +6,7 @@ import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
 import {
   ArrowTopRightOnSquareIcon,
   ArrowPathIcon,
+  ChartBarIcon,
   BanknotesIcon,
   Bars3Icon,
   BookOpenIcon,
@@ -17,6 +18,7 @@ import {
   ClipboardDocumentListIcon,
   CreditCardIcon,
   HomeIcon,
+  LifebuoyIcon,
   MapPinIcon,
   PhotoIcon,
   PowerIcon,
@@ -55,6 +57,18 @@ const NAV_SECTIONS = [
         label: 'Reviews',
         icon: ChatBubbleLeftRightIcon,
         anyOf: ['manageReviews', 'reviews.read'],
+      },
+      {
+        href: '/support',
+        label: 'Support',
+        icon: LifebuoyIcon,
+        anyOf: ['support.read'],
+      },
+      {
+        href: '/reports',
+        label: 'Reports',
+        icon: ChartBarIcon,
+        anyOf: ['analytics.read'],
       },
       {
         href: '/people',

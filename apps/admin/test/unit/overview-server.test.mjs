@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 import { AdminBffError } from '../../lib/admin-bff.js';
 import {
+  getAdminOperationalOverview,
   getAdminSummary,
   listAdminNotifications,
 } from '../../lib/overview-server.js';
@@ -121,4 +122,40 @@ test('listAdminNotifications validates queries before calling the API', async ()
     (error) => error instanceof AdminBffError && error.status === 400
   );
   assert.equal(session.calls.length, 0);
+});
+
+test('getAdminOperationalOverview returns only the returned facets and normalizes ids', async () => {
+  const session = createSession((path) => {
+    assert.equal(path, '/v1/admin/overview');
+    return json({
+      overview: {
+        generatedAt: '2026-12-21T00:00:00.000Z',
+        counters: {
+          support: {
+            unassigned: 2,
+            byStatus: { new: 1, open: 1, resolved: 3 },
+          },
+          jobs: { byStatus: { healthy: 4, never_run: 1 }, activeLocks: 0 },
+          approvals: { pending: 3, expiringSoon: 1 },
+        },
+      },
+    });
+  });
+
+  const overview = await getAdminOperationalOverview(session);
+  assert.equal(overview.generatedAt, '2026-12-21T00:00:00.000Z');
+  assert.equal(overview.counters.support.unassigned, 2);
+  assert.equal(overview.counters.support.byStatus.open, 1);
+  assert.equal(overview.counters.jobs.activeLocks, 0);
+  assert.equal('webhooks' in overview.counters, false);
+  assert.equal('exports' in overview.counters, false);
+});
+
+test('getAdminOperationalOverview rejects an unexpected API shape', async () => {
+  const session = createSession(() => json({ status: 'success' }));
+
+  await assert.rejects(
+    () => getAdminOperationalOverview(session),
+    (error) => error instanceof AdminBffError && error.status === 502
+  );
 });

@@ -126,3 +126,18 @@ test('creation routes need the matching manage credential, not read-only access'
   assert.equal(canAccessPath(manager, '/people/new'), true);
   assert.equal(canAccessPath(manager, '/finance/payouts/new'), true);
 });
+
+test('support and reporting pages follow their granular permissions', () => {
+  const supporter = { permissions: ['support.read'], rights: [] };
+  const analyst = { permissions: ['analytics.read'], rights: [] };
+
+  assert.equal(canAccessPath(supporter, '/support'), true);
+  assert.equal(canAccessPath(supporter, '/support/000000000000000000000001'), true);
+  assert.equal(canAccessPath(supporter, '/reports'), false);
+  assert.equal(canAccessPath(analyst, '/reports'), true);
+  assert.equal(canAccessPath(analyst, '/support'), false);
+
+  const nobody = { permissions: [], rights: [] };
+  assert.equal(canAccessPath(nobody, '/support'), false);
+  assert.equal(canAccessPath(nobody, '/reports'), false);
+});
