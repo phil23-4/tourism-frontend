@@ -16,7 +16,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'https://api-tourism.onrender.com' }}
-      NEXT_PUBLIC_SITE_URL: https://toursism-frontend.vercel.app
+      NEXT_PUBLIC_SITE_URL: https://zim-tourism.vercel.app
 
     steps:
       - name: Checkout
@@ -61,7 +61,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL || 'https://api-tourism.onrender.com' }}
-      NEXT_PUBLIC_WEB_URL: https://visit-zimbabwe.com
+      NEXT_PUBLIC_WEB_URL: https://admin-zim-tourism.vercel.app/
 
     steps:
       - name: Checkout
