@@ -5,6 +5,7 @@ import Head from 'next/head';
 import AuthShell from '../components/auth/AuthShell';
 import { login, verifyMfa } from '../lib/auth';
 import { mfaChallengeExpiry } from '../lib/mfa';
+import { sessionNoticeCopy } from '../lib/session-notice';
 
 function safeNextPath(value) {
   if (typeof value !== 'string') return '/';
@@ -25,6 +26,7 @@ export default function Login() {
   const nextPath = safeNextPath(router.query.next);
   const passwordChanged = router.query.password === 'changed';
   const deactivated = router.query.deactivated === '1';
+  const sessionNotice = sessionNoticeCopy(router.query.session);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -137,6 +139,15 @@ export default function Login() {
             className="mb-5 rounded-xl bg-accent-soft px-4 py-3 text-sm text-accent-dark"
           >
             Your password has been updated. Sign in with your new password.
+          </p>
+        )}
+
+        {sessionNotice && !error && (
+          <p
+            role="status"
+            className="mb-5 rounded-xl bg-[#fdf3e7] px-4 py-3 text-sm text-[#8a4b12]"
+          >
+            {sessionNotice}
           </p>
         )}
 

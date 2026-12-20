@@ -8,6 +8,10 @@ import CancelBookingButton from './CancelBookingButton';
 import HoldCountdown from './HoldCountdown';
 import { clientRequest } from '../../lib/client-request';
 import {
+  sessionNoticeFromError,
+  signInPath,
+} from '../../lib/session-notice';
+import {
   canCancelBooking,
   formatBookingDate,
   formatBookingDateTime,
@@ -70,7 +74,10 @@ export default function BookingDetail({ bookingId }) {
 
         if (requestError?.status === 401) {
           router.replace(
-            `/login?next=${encodeURIComponent(`/account/bookings/${bookingId}`)}`
+            signInPath(
+              `/account/bookings/${bookingId}`,
+              sessionNoticeFromError(requestError)
+            )
           );
           return;
         }

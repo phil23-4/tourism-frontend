@@ -5,6 +5,10 @@ import Pagination from '../Pagination';
 import ReviewCard from '../attractions/Reviews/ReviewCard';
 import ReviewForm from '../attractions/Reviews/ReviewForm';
 import { clientRequest } from '../../lib/client-request';
+import {
+  sessionNoticeFromError,
+  signInPath,
+} from '../../lib/session-notice';
 
 function getLoadErrorMessage(error) {
   if (error?.status === 403) {
@@ -54,7 +58,12 @@ export default function ReviewHistory() {
         if (!active) return;
 
         if (requestError?.status === 401) {
-          router.replace('/login?next=%2Faccount%2Freviews');
+          router.replace(
+            signInPath(
+              '/account/reviews',
+              sessionNoticeFromError(requestError)
+            )
+          );
           return;
         }
 

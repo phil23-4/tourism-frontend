@@ -30,6 +30,8 @@ export const MFA_ERROR_MESSAGES = Object.freeze({
   MFA_SETUP_REQUIRED: 'Start MFA setup before confirming a code.',
   MFA_SETUP_EXPIRED: 'MFA setup expired. Start the setup again.',
   MFA_SETUP_CONFLICT: 'MFA setup changed in another window. Start it again.',
+  MFA_REQUIRED_BY_POLICY:
+    'Two-factor authentication is required by security policy and cannot be disabled.',
   INVALID_PASSWORD: 'Incorrect password.',
   MFA_ENROLLMENT_REQUIRED:
     'Set up two-factor authentication to continue using your account.',

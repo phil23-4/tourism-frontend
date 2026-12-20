@@ -77,7 +77,7 @@ export default async function handler(req, res) {
         body: createForm(),
       });
 
-      if (!result.ok) return sendUnauthorized(res);
+      if (!result.ok) return sendUnauthorized(res, result.errorCode);
       profile = result.data?.data || null;
     } catch (error) {
       // A user who saved no profile fields yet has no profile record to patch.
@@ -88,7 +88,7 @@ export default async function handler(req, res) {
         body: createForm(),
       });
 
-      if (!created.ok) return sendUnauthorized(res);
+      if (!created.ok) return sendUnauthorized(res, created.errorCode);
       profile = created.data?.newProfile || null;
     }
 

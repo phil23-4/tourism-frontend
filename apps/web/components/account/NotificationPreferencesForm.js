@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'react';
 import { accountRequest } from '../../lib/account-client';
+import {
+  sessionNoticeFromError,
+  signInPath,
+} from '../../lib/session-notice';
 import FormMessage from './FormMessage';
 
 const OPTIONS = [
@@ -71,7 +75,12 @@ export default function NotificationPreferencesForm() {
         if (!active) return;
 
         if (requestError.status === 401) {
-          window.location.assign('/login?next=%2Faccount%2Fnotifications');
+          window.location.assign(
+            signInPath(
+              '/account/notifications',
+              sessionNoticeFromError(requestError)
+            )
+          );
           return;
         }
 

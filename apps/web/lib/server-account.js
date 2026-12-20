@@ -19,7 +19,14 @@ export function sendAccountError(
   }
 
   if (status === 401) {
-    return res.status(401).json({ ok: false, message: 'Please sign in again.' });
+    const errorCode =
+      typeof error?.errorCode === 'string' ? error.errorCode : undefined;
+
+    return res.status(401).json({
+      ok: false,
+      message: 'Please sign in again.',
+      ...(errorCode ? { errorCode } : {}),
+    });
   }
 
   if (status === 403) {

@@ -1,5 +1,6 @@
 import { checkAuthRateLimit } from '../../../../lib/auth-rate-limit.js';
 import { getClientIp, isSameOriginRequest } from '../../../../lib/request.js';
+import { sendUnauthorized } from '../../../../lib/server-bff.js';
 import { createServerSession } from '../../../../lib/server-session.js';
 import {
   appendSessionCookies,
@@ -59,7 +60,7 @@ export default async function handler(req, res) {
     });
 
     if (!result.ok) {
-      return res.status(401).json({ ok: false, message: 'Please sign in again.' });
+      return sendUnauthorized(res, result.errorCode);
     }
 
     const recoveryCodes = Array.isArray(result.data?.recoveryCodes)

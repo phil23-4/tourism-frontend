@@ -5,6 +5,10 @@ import InvoiceDocument from '../invoices/InvoiceDocument';
 import InvoiceShareLinks from '../invoices/InvoiceShareLinks';
 import PrintInvoiceButton from '../invoices/PrintInvoiceButton';
 import { clientRequest } from '../../lib/client-request';
+import {
+  sessionNoticeFromError,
+  signInPath,
+} from '../../lib/session-notice';
 
 export default function InvoiceDetail({ invoiceId }) {
   const router = useRouter();
@@ -40,9 +44,10 @@ export default function InvoiceDetail({ invoiceId }) {
 
         if (requestError?.status === 401) {
           router.replace(
-            `/login?next=${encodeURIComponent(
-              `/account/invoices/${invoiceId}`
-            )}`
+            signInPath(
+              `/account/invoices/${invoiceId}`,
+              sessionNoticeFromError(requestError)
+            )
           );
           return;
         }

@@ -30,6 +30,12 @@ of bundle 3 (ticket list/filter/detail, thread, reply, assignment, priority and
 status transitions). Remaining bundle 3 items: notification outbox, templates,
 announcements and comms-count links.
 
+**Wave 2B status (2026-12-21):** implemented bundle 7 (client Security page with
+MFA status/setup/confirm/recovery codes/disable/regenerate, active-session list
+and revoke, and idle/expired session sign-in notices). Remaining Wave 2 tracks:
+admin finance (bundle 4) and client gift cards (bundle 11), plus the bundle 3
+communications remainder.
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective
@@ -278,9 +284,9 @@ announcements and comms-count links.
   through the client session BFF.
 - [x] **P0 — marketing preference:** added to `/account/notifications` and the
   client BFF, defaulting to off.
-- [ ] **P1 — MFA settings:** account Security page with status, TOTP setup,
+- [x] **P1 — MFA settings:** account Security page with status, TOTP setup,
   confirm, recovery codes, disable and regenerate recovery codes.
-- [ ] **P1 — session policy/error handling:** handle idle/session-expired
+- [x] **P1 — session policy/error handling:** handle idle/session-expired
   responses by returning to sign-in with clear copy; review session list/revoke
   UI against `/v1/auth/sessions`.
 

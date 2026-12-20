@@ -1,12 +1,9 @@
 import { validatePasswordChange } from '../../../lib/account.js';
 import { isSameOriginRequest } from '../../../lib/request.js';
 import { sendAccountError } from '../../../lib/server-account.js';
+import { sendUnauthorized } from '../../../lib/server-bff.js';
 import { createServerSession } from '../../../lib/server-session.js';
 import { clearSessionCookies } from '../../../lib/session.js';
-
-function unauthorized(res) {
-  return res.status(401).json({ ok: false, message: 'Please sign in again.' });
-}
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -44,7 +41,7 @@ export default async function handler(req, res) {
       body: value,
     });
 
-    if (!result.ok) return unauthorized(res);
+    if (!result.ok) return sendUnauthorized(res, result.errorCode);
 
     // The API revokes every refresh token and binds access tokens to the old
     // password, so the user has to sign in again with the new one.

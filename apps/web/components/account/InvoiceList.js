@@ -12,9 +12,12 @@ import {
   invoiceStatusLabel,
 } from '../../lib/invoices';
 import { clientRequest } from '../../lib/client-request';
+import {
+  sessionNoticeFromError,
+  signInPath,
+} from '../../lib/session-notice';
 
 const PAGE_LIMITS = [10, 25, 50];
-const LOGIN_PATH = `/login?next=${encodeURIComponent('/account/invoices')}`;
 
 function invoiceTotalLabel(invoice, key) {
   return formatMinorAmount(invoice[key], invoice.currency) || '—';
@@ -72,7 +75,9 @@ export default function InvoiceList() {
         if (!active) return;
 
         if (requestError?.status === 401) {
-          router.replace(LOGIN_PATH);
+          router.replace(
+            signInPath('/account/invoices', sessionNoticeFromError(requestError))
+          );
           return;
         }
 

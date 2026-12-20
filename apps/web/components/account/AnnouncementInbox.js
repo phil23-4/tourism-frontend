@@ -8,8 +8,10 @@ import {
   setAnnouncementReadAt,
 } from '../../lib/announcements';
 import { clientRequest } from '../../lib/client-request';
-
-const LOGIN_PATH = `/login?next=${encodeURIComponent('/account/announcements')}`;
+import {
+  sessionNoticeFromError,
+  signInPath,
+} from '../../lib/session-notice';
 
 export default function AnnouncementInbox() {
   const router = useRouter();
@@ -51,7 +53,9 @@ export default function AnnouncementInbox() {
         if (!active) return;
 
         if (requestError?.status === 401) {
-          router.replace(LOGIN_PATH);
+          router.replace(
+            signInPath('/account/announcements', sessionNoticeFromError(requestError))
+          );
           return;
         }
 
@@ -97,7 +101,9 @@ export default function AnnouncementInbox() {
       }
     } catch (requestError) {
       if (requestError?.status === 401) {
-        router.replace(LOGIN_PATH);
+        router.replace(
+          signInPath('/account/announcements', sessionNoticeFromError(requestError))
+        );
         return;
       }
 
@@ -155,7 +161,9 @@ export default function AnnouncementInbox() {
       notifyAnnouncementUnread(previousUnread);
 
       if (requestError?.status === 401) {
-        router.replace(LOGIN_PATH);
+        router.replace(
+          signInPath('/account/announcements', sessionNoticeFromError(requestError))
+        );
         return;
       }
 

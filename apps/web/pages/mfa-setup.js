@@ -6,6 +6,11 @@ import { clientRequest } from '../lib/client-request';
 import { logout } from '../lib/auth';
 import { mfaChallengeExpiry } from '../lib/mfa';
 import {
+  isSessionExpiredError,
+  sessionNoticeFromError,
+  signInPath,
+} from '../lib/session-notice';
+import {
   appendSessionCookies,
   readSession,
   toPublicUser,
@@ -46,9 +51,10 @@ export async function getServerSideProps(context) {
     if (!result.ok) {
       return {
         redirect: {
-          destination: `/login?next=${encodeURIComponent(
-            context.resolvedUrl || '/mfa-setup'
-          )}`,
+          destination: signInPath(
+            context.resolvedUrl || '/mfa-setup',
+            sessionNoticeFromError({ status: 401, errorCode: result.errorCode })
+          ),
           permanent: false,
         },
       };
@@ -67,9 +73,10 @@ export async function getServerSideProps(context) {
     if (error?.status === 401) {
       return {
         redirect: {
-          destination: `/login?next=${encodeURIComponent(
-            context.resolvedUrl || '/mfa-setup'
-          )}`,
+          destination: signInPath(
+            context.resolvedUrl || '/mfa-setup',
+            sessionNoticeFromError(error)
+          ),
           permanent: false,
         },
       };
@@ -91,11 +98,10 @@ export default function MfaSetupPage({ nextPath }) {
   const [submitting, setSubmitting] = useState(false);
 
   const handleError = (requestError, fallback) => {
-    if (
-      requestError?.status === 401 &&
-      requestError?.errorCode !== 'INVALID_PASSWORD'
-    ) {
-      router.replace('/login');
+    if (isSessionExpiredError(requestError)) {
+      router.replace(
+        signInPath(router.asPath, sessionNoticeFromError(requestError))
+      );
       return;
     }
 
