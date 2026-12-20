@@ -111,6 +111,22 @@ export const ADMIN_ROUTE_PERMISSIONS = Object.freeze([
     anyOf: ['managePayments'],
   },
   {
+    prefix: '/finance/promo-codes',
+    anyOf: ['promotions.manage'],
+  },
+  {
+    prefix: '/finance/gift-cards',
+    anyOf: ['giftcards.manage'],
+  },
+  {
+    prefix: '/finance/gift-card-exceptions',
+    anyOf: ['giftcards.manage'],
+  },
+  {
+    prefix: '/finance/deposit-schedules',
+    anyOf: ['managePayments'],
+  },
+  {
     prefix: '/recovery/restore-requests',
     anyOf: ['manageUsers'],
   },
