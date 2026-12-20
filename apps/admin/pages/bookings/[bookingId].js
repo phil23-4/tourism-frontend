@@ -18,6 +18,7 @@ import {
 } from '../../components/ui';
 import { adminRequest } from '../../lib/admin-client';
 import { requireAdminPage } from '../../lib/admin-page';
+import { hasPermission } from '../../lib/permissions';
 import {
   bookingActionSuccessMessage,
   bookingTravellerEmail,
@@ -448,6 +449,18 @@ export default function BookingDetailPage({ admin, bookingId }) {
                 emptyText="No actions are available for this booking."
               />
             </div>
+            {hasPermission(admin, 'invoices.manage') ? (
+              <p className="mt-4 border-t border-line-soft pt-4">
+                <Link
+                  href={`/finance/invoices?booking=${encodeURIComponent(
+                    booking.id
+                  )}#issue-invoice`}
+                  className="text-sm font-medium text-ink underline underline-offset-4"
+                >
+                  Issue invoice
+                </Link>
+              </p>
+            ) : null}
           </section>
         </aside>
       </div>

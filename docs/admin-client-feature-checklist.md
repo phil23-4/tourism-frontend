@@ -42,6 +42,13 @@ deposit schedules. Remaining finance work is tracked for separate PRs:
 invoices/credit notes, reconciliation, accounting exports and finance links.
 Client gift cards (bundle 11) and the bundle 3 communications remainder are
 still outstanding.
+still outstanding.
+
+**Wave 2D status (2026-12-21):** implemented admin invoices and credit notes
+(list/filter, issue from a booking, detail inspection, void and credit-note
+issuance) as the next separate admin-finance PR. Still outstanding: admin
+reconciliation, accounting exports and finance links, client gift cards and
+the bundle 3 communications remainder.
 
 ## What changed in the API since the original checklist
 
@@ -248,7 +255,7 @@ still outstanding.
 - [ ] **P1 — reconciliation:** JSON import, CSV import (multipart `file`,
   provider, period start/end, optional source), reports, runs, exceptions and
   resolution. Show CSV row errors and duplicate/idempotency conflicts.
-- [ ] **P1 — invoices and credit notes:** list/filter, issue from booking,
+- [x] **P1 — invoices and credit notes:** list/filter, issue from booking,
   inspect, void and issue credit notes. No admin share-link management or PDF
   endpoint is available.
 - [ ] **P1 — accounting exports:** exporter catalogue, create/list/detail/
