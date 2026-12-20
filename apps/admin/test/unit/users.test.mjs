@@ -58,7 +58,8 @@ test('validateUserListQuery uses the first repeated value and rejects bad filter
   assert.equal(repeated.value.role, 'leadGuide');
   assert.equal(repeated.value.page, 3);
 
-  assert.ok(validateUserListQuery({ role: 'operator' }).errors.role);
+  assert.equal(validateUserListQuery({ role: 'support' }).valid, true);
+  assert.ok(validateUserListQuery({ role: 'Bad Role' }).errors.role);
   assert.ok(validateUserListQuery({ sortBy: 'password:asc' }).errors.sortBy);
   assert.ok(validateUserListQuery({ page: '0' }).errors.page);
   assert.ok(validateUserListQuery({ limit: '51' }).errors.limit);
@@ -88,7 +89,23 @@ test('validateUserCreate validates username, email, password and role', () => {
   assert.ok(validateUserCreate({ ...valid.value, password: 'short1' }).errors.password);
   assert.ok(validateUserCreate({ ...valid.value, password: 'onlyletters' }).errors.password);
   assert.ok(validateUserCreate({ ...valid.value, password: '12345678' }).errors.password);
-  assert.ok(validateUserCreate({ ...valid.value, role: 'operator' }).errors.role);
+  assert.ok(validateUserCreate({ ...valid.value, role: 'Bad Role' }).errors.role);
+
+  const custom = validateUserCreate(
+    { ...valid.value, role: 'support' },
+    [
+      { key: 'user', name: 'Traveller' },
+      { key: 'support', name: 'Support agent' },
+    ]
+  );
+  assert.equal(custom.valid, true);
+  assert.equal(custom.value.role, 'support');
+  assert.ok(
+    validateUserCreate(
+      { ...valid.value, role: 'operator' },
+      [{ key: 'support', name: 'Support agent' }]
+    ).errors.role
+  );
 });
 
 test('validateUserUpdate requires at least one identity field', () => {
@@ -113,7 +130,15 @@ test('validateUserUpdate requires at least one identity field', () => {
 
 test('role, deletion and reason validators enforce bounds', () => {
   assert.equal(validateUserRoleUpdate({ role: 'admin' }).valid, true);
-  assert.equal(validateUserRoleUpdate({ role: 'owner' }).valid, false);
+  assert.equal(validateUserRoleUpdate({ role: 'support' }).valid, true);
+  assert.equal(validateUserRoleUpdate({ role: 'Bad Role' }).valid, false);
+  assert.equal(
+    validateUserRoleUpdate(
+      { role: 'owner' },
+      [{ key: 'support', name: 'Support agent' }]
+    ).valid,
+    false
+  );
   assert.deepEqual(validateUserDeleteReason('  Duplicate  '), {
     valid: true,
     message: '',

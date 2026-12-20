@@ -25,6 +25,7 @@ import {
   formatFinanceDateTime,
   getPaymentReference,
   paymentMethodLabel,
+  paymentPurposeLabel,
   paymentProviderLabel,
 } from '../../../lib/finance';
 import {
@@ -207,6 +208,9 @@ export default function PaymentsPage({ admin }) {
           </p>
           <p className="mt-1 text-[13px] leading-[18px] text-ink-muted">
             {paymentMethodLabel(payment.method)}
+          </p>
+          <p className="mt-1 text-[13px] leading-[18px] text-ink-muted">
+            {paymentPurposeLabel(payment.purpose)}
           </p>
         </div>
       ),

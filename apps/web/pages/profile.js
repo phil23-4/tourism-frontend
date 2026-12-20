@@ -17,7 +17,7 @@ import WishlistSummary from '../components/account/WishlistSummary';
 import ProfileSection from '../components/account/ProfileSection';
 import { useAuth } from '../hooks/useAuth';
 import { accountRequest } from '../lib/account-client';
-import { readSession } from '../lib/session';
+import { isMfaEnrollmentRequired, readSession } from '../lib/session';
 
 const ROLE_LABELS = {
   user: 'Traveller',
@@ -51,6 +51,15 @@ export async function getServerSideProps({ req }) {
     return {
       redirect: {
         destination: '/login?next=%2Fprofile',
+        permanent: false,
+      },
+    };
+  }
+
+  if (isMfaEnrollmentRequired(user)) {
+    return {
+      redirect: {
+        destination: `/mfa-setup?next=${encodeURIComponent('/profile')}`,
         permanent: false,
       },
     };

@@ -28,6 +28,12 @@ const OPTIONS = [
     title: 'WhatsApp notifications',
     description: 'Opt in to WhatsApp messages. Requires a mobile number on your profile.',
   },
+  {
+    key: 'marketing',
+    title: 'Announcements and offers',
+    description:
+      'Controlled announcements and travel offers. Off by default; we only send these when you opt in.',
+  },
 ];
 
 const FALLBACK_PREFERENCES = {
@@ -36,6 +42,7 @@ const FALLBACK_PREFERENCES = {
   reviewRequests: true,
   sms: false,
   whatsapp: false,
+  marketing: false,
 };
 
 export default function NotificationPreferencesForm() {

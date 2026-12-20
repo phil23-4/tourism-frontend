@@ -41,6 +41,20 @@ export default async function handler(req, res) {
       body: { email, password },
     });
 
+    if (data?.mfaRequired) {
+      if (typeof data.mfaToken !== 'string' || !data.mfaToken) {
+        throw new Error('The API returned an unexpected MFA challenge');
+      }
+
+      // No session cookies are issued until the second factor is verified.
+      return res.status(202).json({
+        ok: true,
+        mfaRequired: true,
+        mfaToken: data.mfaToken,
+        expiresAt: data.expiresAt || null,
+      });
+    }
+
     const accessToken = data?.tokens?.access?.token;
     const refreshToken = data?.tokens?.refresh?.token;
 
@@ -48,11 +62,28 @@ export default async function handler(req, res) {
       throw new Error('The API returned an unexpected login response');
     }
 
-    const user = toPublicUser(data.user);
+    const mfaEnrollmentRequired = data?.mfaEnrollmentRequired === true;
+    const user = toPublicUser(
+      mfaEnrollmentRequired
+        ? { ...data.user, mfaEnrollmentRequired: true }
+        : data.user
+    );
     setSessionCookies(res, { accessToken, refreshToken, user });
 
-    return res.status(200).json({ ok: true, user });
+    return res.status(200).json({
+      ok: true,
+      user,
+      ...(mfaEnrollmentRequired ? { mfaEnrollmentRequired: true } : {}),
+    });
   } catch (error) {
+    if (error?.errorCode === 'ADMIN_IP_DENIED') {
+      return res.status(403).json({
+        ok: false,
+        message: 'Access is not allowed from this IP address.',
+        errorCode: 'ADMIN_IP_DENIED',
+      });
+    }
+
     if (error?.status === 401) {
       return res
         .status(401)

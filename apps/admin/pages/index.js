@@ -22,7 +22,11 @@ import {
   resourceTypeLabel,
   shortId,
 } from '../lib/recovery';
-import { userDisplayName } from '../lib/users';
+import {
+  DEFAULT_ROLES,
+  normalizeRoles,
+  userDisplayName,
+} from '../lib/users';
 
 export async function getServerSideProps(context) {
   return requireAdminPage(context);
@@ -106,6 +110,25 @@ export default function OverviewPage({ admin }) {
   const [notificationsStatus, setNotificationsStatus] = useState('loading');
   const [notificationsError, setNotificationsError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
+  const [roles, setRoles] = useState(DEFAULT_ROLES);
+
+  useEffect(() => {
+    let active = true;
+
+    adminRequest('/api/admin/roles')
+      .then((payload) => {
+        if (active && Array.isArray(payload?.roles)) {
+          setRoles(normalizeRoles(payload.roles));
+        }
+      })
+      .catch(() => {
+        // The overview summary still renders with built-in fallback labels.
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -242,7 +265,7 @@ export default function OverviewPage({ admin }) {
   const bookingRows = bookingStatusRows(bookings);
   const paymentGroups = paymentStatusGroups(payments);
   const payoutRows = payoutStatusRows(payouts);
-  const roles = roleBreakdownText(users);
+  const roleBreakdown = roleBreakdownText(users, roles);
   const confirmedBookings = number(bookings.byStatus?.confirmed);
   const pendingBookings = number(bookings.byStatus?.pending);
   const paidPayouts = number(payouts.byStatus?.paid);
@@ -299,7 +322,7 @@ export default function OverviewPage({ admin }) {
           href="/people"
           label="People"
           value={users.total}
-          supporting={roles || 'No accounts yet'}
+          supporting={roleBreakdown || 'No accounts yet'}
         />
         <KpiCard
           href="/bookings"

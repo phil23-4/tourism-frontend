@@ -2,8 +2,9 @@ import { useState } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import Brand from '@visit-zimbabwe/ui/Brand';
-import { adminLogin } from '../lib/admin-auth';
+import { adminLogin, adminVerifyMfa } from '../lib/admin-auth';
 import { redirectSignedInAdmin } from '../lib/admin-page';
+import { mfaChallengeExpiry } from '../lib/mfa';
 import { Button, FormField, InlineMessage } from '../components/ui';
 
 const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL || 'https://visit-zimbabwe.com';
@@ -16,12 +17,16 @@ export default function SignInPage() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [challenge, setChallenge] = useState(null);
+  const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const notice =
     router.query.notice === 'password-reset'
       ? 'Password reset email sent. All admin sessions were signed out; sign in again to continue.'
-      : '';
+      : router.query.notice === 'ip-denied'
+        ? 'Admin access is not allowed from this IP address.'
+        : '';
 
   const onSubmit = async (event) => {
     event.preventDefault();
@@ -29,12 +34,66 @@ export default function SignInPage() {
     setSubmitting(true);
 
     try {
-      await adminLogin(email, password);
+      const result = await adminLogin(email, password);
+
+      if (result?.mfaRequired) {
+        setChallenge({
+          mfaToken: result.mfaToken,
+          expiresAt: result.expiresAt || null,
+        });
+        setCode('');
+        setPassword('');
+        setSubmitting(false);
+        return;
+      }
+
+      if (result?.mfaEnrollmentRequired) {
+        await router.replace('/mfa-setup');
+        return;
+      }
+
       await router.replace('/');
     } catch (err) {
       setError(err?.message || 'Sign-in failed. Please try again.');
       setSubmitting(false);
     }
+  };
+
+  const onVerify = async (event) => {
+    event.preventDefault();
+
+    if (!challenge || submitting) return;
+
+    if (!code.trim()) {
+      setError('Enter the code from your authenticator app or a recovery code.');
+      return;
+    }
+
+    setError('');
+    setSubmitting(true);
+
+    try {
+      await adminVerifyMfa(challenge.mfaToken, code.trim());
+      await router.replace('/');
+    } catch (err) {
+      setError(err?.message || 'Verification failed. Please try again.');
+
+      if (
+        err?.errorCode === 'MFA_CHALLENGE_INVALID' ||
+        err?.errorCode === 'MFA_CHALLENGE_EXHAUSTED'
+      ) {
+        setChallenge(null);
+        setCode('');
+      }
+
+      setSubmitting(false);
+    }
+  };
+
+  const startOver = () => {
+    setChallenge(null);
+    setCode('');
+    setError('');
   };
 
   return (
@@ -52,9 +111,13 @@ export default function SignInPage() {
           </div>
 
           <div className="admin-panel mt-8 p-6 sm:p-8">
-            <h1 className="text-2xl">Sign in</h1>
+            <h1 className="text-2xl">
+              {challenge ? 'Two-factor verification' : 'Sign in'}
+            </h1>
             <p className="mt-2 text-sm leading-[22px] text-ink-soft">
-              Use your Visit Zimbabwe administrator account.
+              {challenge
+                ? 'Enter the 6-digit code from your authenticator app or a recovery code.'
+                : 'Use your Visit Zimbabwe administrator account.'}
             </p>
 
             {notice ? (
@@ -63,48 +126,106 @@ export default function SignInPage() {
               </InlineMessage>
             ) : null}
 
-            <form onSubmit={onSubmit} className="mt-6 space-y-5" noValidate>
+            <form
+              onSubmit={challenge ? onVerify : onSubmit}
+              className="mt-6 space-y-5"
+              noValidate
+            >
               {error && (
                 <InlineMessage tone="error">{error}</InlineMessage>
               )}
 
-              <FormField id="email" label="Email" required>
-                {({ id, describedBy, invalid, required }) => (
-                  <input
-                    id={id}
-                    name="email"
-                    type="email"
-                    autoComplete="username"
-                    required={required}
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                    className="admin-field"
-                    aria-invalid={invalid || undefined}
-                    aria-describedby={describedBy}
-                  />
-                )}
-              </FormField>
+              {challenge ? (
+                <>
+                  <FormField
+                    id="mfa-code"
+                    label="Authentication code"
+                    hint="6-digit authenticator code or a recovery code."
+                    required
+                  >
+                    {({ id, describedBy, invalid, required }) => (
+                      <input
+                        id={id}
+                        name="code"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                        required={required}
+                        value={code}
+                        onChange={(event) => setCode(event.target.value)}
+                        className="admin-field"
+                        aria-invalid={invalid || undefined}
+                        aria-describedby={describedBy}
+                        autoFocus
+                      />
+                    )}
+                  </FormField>
 
-              <FormField id="password" label="Password" required>
-                {({ id, describedBy, invalid, required }) => (
-                  <input
-                    id={id}
-                    name="password"
-                    type="password"
-                    autoComplete="current-password"
-                    required={required}
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    className="admin-field"
-                    aria-invalid={invalid || undefined}
-                    aria-describedby={describedBy}
-                  />
-                )}
-              </FormField>
+                  {challenge.expiresAt ? (
+                    <p className="text-xs leading-5 text-ink-muted">
+                      This verification session expires at{' '}
+                      {mfaChallengeExpiry(challenge.expiresAt)}. If it
+                      expires, sign in again to get a new challenge.
+                    </p>
+                  ) : null}
+                </>
+              ) : (
+                <>
+                  <FormField id="email" label="Email" required>
+                    {({ id, describedBy, invalid, required }) => (
+                      <input
+                        id={id}
+                        name="email"
+                        type="email"
+                        autoComplete="username"
+                        required={required}
+                        value={email}
+                        onChange={(event) => setEmail(event.target.value)}
+                        className="admin-field"
+                        aria-invalid={invalid || undefined}
+                        aria-describedby={describedBy}
+                      />
+                    )}
+                  </FormField>
+
+                  <FormField id="password" label="Password" required>
+                    {({ id, describedBy, invalid, required }) => (
+                      <input
+                        id={id}
+                        name="password"
+                        type="password"
+                        autoComplete="current-password"
+                        required={required}
+                        value={password}
+                        onChange={(event) => setPassword(event.target.value)}
+                        className="admin-field"
+                        aria-invalid={invalid || undefined}
+                        aria-describedby={describedBy}
+                      />
+                    )}
+                  </FormField>
+                </>
+              )}
 
               <Button type="submit" className="w-full" loading={submitting}>
-                {submitting ? 'Signing in…' : 'Sign in'}
+                {submitting
+                  ? challenge
+                    ? 'Verifying…'
+                    : 'Signing in…'
+                  : challenge
+                    ? 'Verify code'
+                    : 'Sign in'}
               </Button>
+
+              {challenge ? (
+                <button
+                  type="button"
+                  onClick={startOver}
+                  className="w-full text-center text-xs font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+                >
+                  Use a different account
+                </button>
+              ) : null}
             </form>
           </div>
 

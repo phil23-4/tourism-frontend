@@ -3,13 +3,14 @@ import { useRouter } from 'next/router';
 import { Button, ConfirmDialog, FormField } from '../ui';
 import { adminRequest } from '../../lib/admin-client';
 import {
-  USER_ROLES,
-  USER_ROLE_LABELS,
+  DEFAULT_ROLES,
   roleDescription,
+  roleLabel,
 } from '../../lib/users';
 
 export default function UserActions({
   user,
+  roles = DEFAULT_ROLES,
   isSelf = false,
   onUpdated,
   onSessionsChanged,
@@ -195,7 +196,7 @@ export default function UserActions({
           <FormField
             id={`user-role-${user.id}`}
             label="Role"
-            hint={roleDescription(role)}
+            hint={roleDescription(role, roles)}
           >
             {({ id, describedBy }) => (
               <select
@@ -205,9 +206,9 @@ export default function UserActions({
                 onChange={(event) => setRole(event.target.value)}
                 className="admin-field"
               >
-                {USER_ROLES.map((value) => (
-                  <option key={value} value={value}>
-                    {USER_ROLE_LABELS[value]}
+                {roles.map((entry) => (
+                  <option key={entry.key} value={entry.key}>
+                    {roleLabel(entry.key, roles)}
                   </option>
                 ))}
               </select>

@@ -158,6 +158,8 @@ test('restore request ownership and four-eyes helpers work', () => {
 
   assert.equal(restoreRequestStatusLabel('pending'), 'Pending');
   assert.equal(resourceTypeLabel('payout_account'), 'Payout account');
+  assert.equal(resourceTypeLabel('announcement'), 'Announcement');
+  assert.equal(resourceTypeLabel('deposit_schedule'), 'Deposit schedule');
   assert.equal(shortId(RECORD_ID, 6), RECORD_ID.slice(-6).toUpperCase());
 });
 
@@ -261,5 +263,8 @@ test('recovery resource links point to the right admin screens', () => {
   );
   assert.ok(AUDIT_ACTIONS.includes('restore.approved'));
   assert.ok(AUDIT_ACTIONS.includes('payout_account.onboarding_started'));
+  assert.ok(AUDIT_ACTIONS.includes('announcement.sent'));
+  assert.ok(AUDIT_ACTIONS.includes('deposit_schedule.completed'));
+  assert.ok(AUDIT_ACTIONS.includes('security.mfa_enabled'));
   assert.ok(formatRecoveryDateTime('2026-12-17T12:00:00.000Z'));
 });

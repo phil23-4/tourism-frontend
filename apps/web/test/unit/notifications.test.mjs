@@ -11,6 +11,10 @@ test('validateNotificationPreferences accepts known boolean preferences', () => 
 
   assert.equal(result.valid, true);
   assert.deepEqual(result.value, { reminders: false, sms: true });
+
+  const marketing = validateNotificationPreferences({ marketing: true });
+  assert.equal(marketing.valid, true);
+  assert.deepEqual(marketing.value, { marketing: true });
 });
 
 test('validateNotificationPreferences rejects unknown and non-boolean values', () => {

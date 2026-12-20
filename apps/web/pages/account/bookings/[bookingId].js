@@ -4,7 +4,7 @@ import Seo from '../../../components/common/Seo';
 import AccountNav from '../../../components/account/AccountNav';
 import BookingDetail from '../../../components/bookings/BookingDetail';
 import { isObjectId } from '../../../lib/ids';
-import { readSession } from '../../../lib/session';
+import { isMfaEnrollmentRequired, readSession } from '../../../lib/session';
 
 export async function getServerSideProps({ req, params }) {
   const bookingId = params?.bookingId;
@@ -19,6 +19,17 @@ export async function getServerSideProps({ req, params }) {
     return {
       redirect: {
         destination: `/login?next=${encodeURIComponent(
+          `/account/bookings/${bookingId}`
+        )}`,
+        permanent: false,
+      },
+    };
+  }
+
+  if (isMfaEnrollmentRequired(user)) {
+    return {
+      redirect: {
+        destination: `/mfa-setup?next=${encodeURIComponent(
           `/account/bookings/${bookingId}`
         )}`,
         permanent: false,

@@ -6,6 +6,7 @@ export const DEFAULT_NOTIFICATION_PREFERENCES = Object.freeze({
   reviewRequests: true,
   sms: false,
   whatsapp: false,
+  marketing: false,
 });
 
 export const NOTIFICATION_PREFERENCE_OPTIONS = Object.freeze([
@@ -36,6 +37,12 @@ export const NOTIFICATION_PREFERENCE_OPTIONS = Object.freeze([
     label: 'WhatsApp notifications',
     description:
       'Opt in to WhatsApp messages. Requires a mobile number on your profile.',
+  },
+  {
+    key: 'marketing',
+    label: 'Announcements and offers',
+    description:
+      'Controlled announcements and travel offers. Required for announcement emails and off unless you opt in.',
   },
 ]);
 

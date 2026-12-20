@@ -5,8 +5,14 @@
 // instead of trusting the browser-readable admin_user cookie, and it maps
 // upstream failures into responses that are safe to show to an operator.
 
-import { clearAdminSessionCookies, toAdminUser } from './admin-session.js';
+import {
+  clearAdminSessionCookies,
+  hasAdminSession,
+  readAdminSession,
+  toAdminUser,
+} from './admin-session.js';
 import { createAdminServerSession } from './admin-server-session.js';
+import { mfaErrorMessage } from './mfa.js';
 import { isSameOriginRequest } from './request.js';
 
 export class AdminBffError extends Error {
@@ -137,6 +143,22 @@ async function resolveAdminSession(req, res) {
   try {
     result = await session.request('/v1/users/me');
   } catch (error) {
+    if (error?.errorCode === 'MFA_ENROLLMENT_REQUIRED') {
+      throw new AdminBffError(
+        mfaErrorMessage('MFA_ENROLLMENT_REQUIRED'),
+        403,
+        'MFA_ENROLLMENT_REQUIRED'
+      );
+    }
+
+    if (error?.errorCode === 'ADMIN_IP_DENIED') {
+      throw new AdminBffError(
+        mfaErrorMessage('ADMIN_IP_DENIED'),
+        403,
+        'ADMIN_IP_DENIED'
+      );
+    }
+
     if (error?.status === 401) {
       throw new AdminBffError('Please sign in again.', 401);
     }
@@ -165,6 +187,36 @@ async function resolveAdminSession(req, res) {
   }
 
   return { session, admin };
+}
+
+// Session guard for the MFA enrollment endpoints. These routes must remain
+// callable while /v1/users/me is blocked with MFA_ENROLLMENT_REQUIRED, so they
+// verify that a token-backed session exists from the HttpOnly cookies and that
+// the signed-in role is the built-in administrator. The API still authenticates
+// the token and restricts every request to the token's own account.
+export async function requireAdminMfaSession(req, res, { methods } = {}) {
+  res.setHeader('Cache-Control', 'no-store');
+
+  if (methods && !allowMethods(req, res, methods)) return null;
+
+  if (
+    req.method !== 'GET' &&
+    req.method !== 'HEAD' &&
+    !requireSameOrigin(req, res)
+  ) {
+    return null;
+  }
+
+  const initial = readAdminSession(req);
+  const admin = toAdminUser(initial.user);
+
+  if (!admin || !hasAdminSession(initial)) {
+    clearAdminSessionCookies(res);
+    res.status(401).json({ ok: false, message: 'Please sign in again.' });
+    return null;
+  }
+
+  return { session: createAdminServerSession(req, res), admin };
 }
 
 // Guard for every /api/admin/* route. Returns `{ session, admin }`, or `null`

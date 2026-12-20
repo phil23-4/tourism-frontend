@@ -1,8 +1,8 @@
 import Badge from '../ui/Badge';
 import { roleLabel } from '../../lib/users';
 
-export default function UserRoleBadge({ role }) {
-  return <Badge tone="neutral">{roleLabel(role)}</Badge>;
+export default function UserRoleBadge({ role, roles }) {
+  return <Badge tone="neutral">{roleLabel(role, roles)}</Badge>;
 }
 
 export function EmailVerificationBadge({ verified }) {

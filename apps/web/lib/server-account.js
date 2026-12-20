@@ -1,6 +1,7 @@
 // Shared error mapping for the account BFF routes.
 
 import { captureException } from './monitoring.js';
+import { MFA_ERROR_MESSAGES } from './mfa.js';
 
 export function sendAccountError(
   res,
@@ -22,9 +23,25 @@ export function sendAccountError(
   }
 
   if (status === 403) {
+    const errorCode =
+      typeof error?.errorCode === 'string' ? error.errorCode : undefined;
+
+    if (
+      errorCode &&
+      (errorCode === 'MFA_ENROLLMENT_REQUIRED' ||
+        errorCode === 'ADMIN_IP_DENIED')
+    ) {
+      return res.status(403).json({
+        ok: false,
+        message: MFA_ERROR_MESSAGES[errorCode],
+        errorCode,
+      });
+    }
+
     return res.status(403).json({
       ok: false,
       message: 'You do not have permission to make that change.',
+      ...(errorCode ? { errorCode } : {}),
     });
   }
 

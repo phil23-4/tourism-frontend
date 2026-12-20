@@ -16,6 +16,7 @@ const BOOKING_TONES = {
 const PAYMENT_TONES = {
   unpaid: 'neutral',
   requires_payment: 'warning',
+  deposit_paid: 'warning',
   paid: 'positive',
   failed: 'danger',
   refunded: 'neutral',

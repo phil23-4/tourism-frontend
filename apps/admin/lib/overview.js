@@ -68,7 +68,7 @@ export function validateNotificationsListQuery(input = {}) {
   return { valid: Object.keys(errors).length === 0, errors, value };
 }
 
-export function roleBreakdownText(users) {
+export function roleBreakdownText(users, roles) {
   const byRole = users?.byRole || {};
 
   return Object.entries(byRole)
@@ -81,9 +81,9 @@ export function roleBreakdownText(users) {
       (entry) =>
         `${entry.total} ${
           entry.total === 1
-            ? roleLabel(entry.role).toLowerCase()
+            ? roleLabel(entry.role, roles).toLowerCase()
             : ROLE_PLURALS[entry.role] ||
-              roleLabel(entry.role).toLowerCase()
+              roleLabel(entry.role, roles).toLowerCase()
         }`
     )
     .join(' · ');

@@ -15,6 +15,7 @@ const STARTUP_TIMEOUT_MS = 60_000;
 
 const ROUTES = [
   { path: '/signin', statuses: [200], contains: ['Sign in', 'Visit Zimbabwe Admin'] },
+  { path: '/mfa-setup', statuses: [200], contains: ['Sign in'] },
   { path: '/', statuses: [200], contains: ['Sign in'] },
   { path: '/settings', statuses: [200], contains: ['Sign in'] },
   { path: '/bookings', statuses: [200], contains: ['Sign in'] },
@@ -37,6 +38,8 @@ const ROUTES = [
   { path: '/api/session/login', statuses: [405] },
   { path: '/api/session/logout', statuses: [405] },
   { path: '/api/session/refresh', statuses: [405] },
+  { path: '/api/session/mfa/verify', statuses: [405] },
+  { path: '/api/admin/roles', statuses: [401], contains: ['Please sign in again.'] },
   { path: '/api/admin/me', statuses: [401], contains: ['Please sign in again.'] },
   { path: '/api/admin/bookings', statuses: [401], contains: ['Please sign in again.'] },
   { path: '/api/admin/reviews', statuses: [401], contains: ['Please sign in again.'] },

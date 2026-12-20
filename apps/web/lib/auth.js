@@ -46,6 +46,17 @@ async function postSession(path, body) {
 
 export async function login(email, password) {
   const data = await postSession('/api/session/login', { email, password });
+
+  if (!data?.mfaRequired && data?.user) emitAuthChange();
+
+  return data || null;
+}
+
+export async function verifyMfa(mfaToken, code) {
+  const data = await postSession('/api/session/mfa/verify', {
+    mfaToken,
+    code,
+  });
   emitAuthChange();
   return data?.user || null;
 }

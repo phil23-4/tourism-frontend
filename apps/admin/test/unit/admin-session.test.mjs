@@ -25,8 +25,16 @@ function cookieHeader(session) {
 
 test('toAdminUser only accepts the admin role', () => {
   assert.equal(toAdminUser({ ...ADMIN, role: 'traveller' }), null);
+  assert.equal(toAdminUser({ ...ADMIN, role: 'support' }), null);
   assert.equal(toAdminUser(null), null);
   assert.deepEqual(toAdminUser(ADMIN), ADMIN);
+});
+
+test('toAdminUser carries the MFA enrollment navigation hint', () => {
+  const user = toAdminUser({ ...ADMIN, mfaEnrollmentRequired: true });
+
+  assert.equal(user.mfaEnrollmentRequired, true);
+  assert.deepEqual(toAdminUser({ ...ADMIN, mfaEnrollmentRequired: false }), ADMIN);
 });
 
 test('admin session cookies use admin-prefixed, strict, HttpOnly names', () => {

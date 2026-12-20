@@ -4,7 +4,7 @@ import Seo from '../../components/common/Seo';
 import AccountNav from '../../components/account/AccountNav';
 import ProfileSection from '../../components/account/ProfileSection';
 import NotificationPreferencesForm from '../../components/account/NotificationPreferencesForm';
-import { readSession } from '../../lib/session';
+import { isMfaEnrollmentRequired, readSession } from '../../lib/session';
 
 export async function getServerSideProps({ req }) {
   const { user, accessToken, refreshToken } = readSession(req);
@@ -13,6 +13,17 @@ export async function getServerSideProps({ req }) {
     return {
       redirect: {
         destination: '/login?next=%2Faccount%2Fnotifications',
+        permanent: false,
+      },
+    };
+  }
+
+  if (isMfaEnrollmentRequired(user)) {
+    return {
+      redirect: {
+        destination: `/mfa-setup?next=${encodeURIComponent(
+          '/account/notifications'
+        )}`,
         permanent: false,
       },
     };

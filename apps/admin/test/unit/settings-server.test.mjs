@@ -44,6 +44,7 @@ test('notification preferences load and normalize API defaults', async () => {
     reviewRequests: true,
     sms: true,
     whatsapp: false,
+    marketing: false,
   });
 });
 
