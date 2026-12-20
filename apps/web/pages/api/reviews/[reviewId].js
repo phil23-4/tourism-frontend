@@ -12,7 +12,11 @@ import {
   validateReviewUpdate,
 } from '../../../lib/reviews.js';
 import { createServerSession } from '../../../lib/server-session.js';
-import { allowMethods, requireSameOrigin } from '../../../lib/server-bff.js';
+import {
+  allowMethods,
+  requireSameOrigin,
+  sendUnauthorized,
+} from '../../../lib/server-bff.js';
 
 function firstQuery(value) {
   return Array.isArray(value) ? value[0] : value;
@@ -53,7 +57,7 @@ export default async function handler(req, res) {
       });
 
       if (!result.ok) {
-        return res.status(401).json({ ok: false, message: 'Please sign in again.' });
+        return sendUnauthorized(res, result.errorCode);
       }
 
       const review = result.data?.review || null;
@@ -77,7 +81,7 @@ export default async function handler(req, res) {
     const existing = await session.request(`/v1/reviews/${reviewId}`);
 
     if (!existing.ok) {
-      return res.status(401).json({ ok: false, message: 'Please sign in again.' });
+      return sendUnauthorized(res, existing.errorCode);
     }
 
     const existingReview = existing.data?.review || null;
@@ -98,7 +102,7 @@ export default async function handler(req, res) {
     });
 
     if (!result.ok) {
-      return res.status(401).json({ ok: false, message: 'Please sign in again.' });
+      return sendUnauthorized(res, result.errorCode);
     }
 
     let context = null;

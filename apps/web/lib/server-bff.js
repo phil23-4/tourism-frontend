@@ -20,8 +20,15 @@ export function requireSameOrigin(req, res) {
   return false;
 }
 
-export function sendUnauthorized(res) {
-  return res.status(401).json({ ok: false, message: 'Please sign in again.' });
+// The optional API error code lets the client distinguish an idle timeout
+// (SESSION_IDLE_TIMEOUT) from a session that simply expired. Never include
+// anything else from the upstream failure here.
+export function sendUnauthorized(res, errorCode) {
+  return res.status(401).json({
+    ok: false,
+    message: 'Please sign in again.',
+    ...(typeof errorCode === 'string' && errorCode ? { errorCode } : {}),
+  });
 }
 
 export function sendRateLimited(res, rate) {

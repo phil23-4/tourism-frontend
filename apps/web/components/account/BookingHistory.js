@@ -5,6 +5,10 @@ import Pagination from '../Pagination';
 import BookingCard from '../bookings/BookingCard';
 import CancelBookingButton from '../bookings/CancelBookingButton';
 import { clientRequest } from '../../lib/client-request';
+import {
+  sessionNoticeFromError,
+  signInPath,
+} from '../../lib/session-notice';
 
 export default function BookingHistory() {
   const router = useRouter();
@@ -44,7 +48,12 @@ export default function BookingHistory() {
         if (!active) return;
 
         if (requestError?.status === 401) {
-          router.replace('/login?next=%2Faccount%2Fbookings');
+          router.replace(
+            signInPath(
+              '/account/bookings',
+              sessionNoticeFromError(requestError)
+            )
+          );
           return;
         }
 

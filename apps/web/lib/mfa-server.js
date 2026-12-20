@@ -38,7 +38,14 @@ export function sendMfaError(res, error, fallback) {
   }
 
   if (error?.status === 401) {
-    return res.status(401).json({ ok: false, message: 'Please sign in again.' });
+    const errorCode =
+      typeof error?.errorCode === 'string' ? error.errorCode : undefined;
+
+    return res.status(401).json({
+      ok: false,
+      message: 'Please sign in again.',
+      ...(errorCode ? { errorCode } : {}),
+    });
   }
 
   // eslint-disable-next-line no-console

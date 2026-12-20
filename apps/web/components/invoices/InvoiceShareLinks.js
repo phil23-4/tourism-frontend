@@ -10,6 +10,10 @@ import {
   validateShareLinkInput,
 } from '../../lib/invoices';
 import { clientRequest } from '../../lib/client-request';
+import {
+  sessionNoticeFromError,
+  signInPath,
+} from '../../lib/session-notice';
 
 const STATE_LABELS = {
   active: 'Active',
@@ -41,10 +45,6 @@ export default function InvoiceShareLinks({ invoiceId }) {
   const [newLink, setNewLink] = useState(null);
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef(null);
-
-  const loginPath = `/login?next=${encodeURIComponent(
-    `/account/invoices/${invoiceId}`
-  )}`;
 
   useEffect(() => {
     let active = true;
@@ -78,7 +78,12 @@ export default function InvoiceShareLinks({ invoiceId }) {
         if (!active) return;
 
         if (requestError?.status === 401) {
-          router.replace(loginPath);
+          router.replace(
+            signInPath(
+              `/account/invoices/${invoiceId}`,
+              sessionNoticeFromError(requestError)
+            )
+          );
           return;
         }
 
@@ -95,7 +100,7 @@ export default function InvoiceShareLinks({ invoiceId }) {
     return () => {
       active = false;
     };
-  }, [invoiceId, reloadKey, router, loginPath]);
+  }, [invoiceId, reloadKey, router]);
 
   useEffect(
     () => () => {
@@ -160,7 +165,12 @@ export default function InvoiceShareLinks({ invoiceId }) {
       setNotice('Share link created. Copy it now — it will not be shown again.');
     } catch (requestError) {
       if (requestError?.status === 401) {
-        router.replace(loginPath);
+        router.replace(
+          signInPath(
+            `/account/invoices/${invoiceId}`,
+            sessionNoticeFromError(requestError)
+          )
+        );
         return;
       }
 
@@ -221,7 +231,12 @@ export default function InvoiceShareLinks({ invoiceId }) {
       setReloadKey((key) => key + 1);
     } catch (requestError) {
       if (requestError?.status === 401) {
-        router.replace(loginPath);
+        router.replace(
+          signInPath(
+            `/account/invoices/${invoiceId}`,
+            sessionNoticeFromError(requestError)
+          )
+        );
         return;
       }
 

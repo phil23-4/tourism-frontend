@@ -18,6 +18,10 @@ import ProfileSection from '../components/account/ProfileSection';
 import { useAuth } from '../hooks/useAuth';
 import { accountRequest } from '../lib/account-client';
 import { isMfaEnrollmentRequired, readSession } from '../lib/session';
+import {
+  sessionNoticeFromError,
+  signInPath,
+} from '../lib/session-notice';
 
 const ROLE_LABELS = {
   user: 'Traveller',
@@ -99,7 +103,9 @@ export default function Profile({ initialUser }) {
         if (!active) return;
 
         if (error?.status === 401) {
-          router.replace('/login?next=%2Fprofile');
+          router.replace(
+            signInPath('/profile', sessionNoticeFromError(error))
+          );
           return;
         }
 
@@ -385,6 +391,17 @@ export default function Profile({ initialUser }) {
                   description="Verify your email and choose a strong password. Changing your password signs you out on every device, including this one."
                 >
                   <div className="space-y-6">
+                    <p className="text-sm leading-6 text-ink-soft">
+                      Manage two-factor authentication and see the devices
+                      signed in to your account on the{' '}
+                      <Link
+                        href="/account/security"
+                        className="font-medium text-ink underline underline-offset-4"
+                      >
+                        Security page
+                      </Link>
+                      .
+                    </p>
                     <EmailVerificationPanel user={account} />
                     <PasswordForm />
                   </div>

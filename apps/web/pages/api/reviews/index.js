@@ -11,7 +11,11 @@ import {
   validateReviewTarget,
 } from '../../../lib/reviews.js';
 import { createServerSession } from '../../../lib/server-session.js';
-import { allowMethods, requireSameOrigin } from '../../../lib/server-bff.js';
+import {
+  allowMethods,
+  requireSameOrigin,
+  sendUnauthorized,
+} from '../../../lib/server-bff.js';
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -62,7 +66,7 @@ export default async function handler(req, res) {
     });
 
     if (!result.ok) {
-      return res.status(401).json({ ok: false, message: 'Please sign in again.' });
+      return sendUnauthorized(res, result.errorCode);
     }
 
     // The mutation already succeeded. If refreshing the target fails, still

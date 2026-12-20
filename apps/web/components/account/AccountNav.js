@@ -16,6 +16,7 @@ const ACCOUNT_LINKS = [
   { name: 'My reviews', href: '/account/reviews' },
   { name: 'Announcements', href: '/account/announcements' },
   { name: 'Notifications', href: '/account/notifications' },
+  { name: 'Security', href: '/account/security' },
   { name: 'Wishlist', href: '/saved' },
 ];
 

@@ -18,7 +18,7 @@ export default async function handler(req, res) {
   try {
     const result = await session.request('/v1/users/deactivate', { method: 'POST' });
 
-    if (!result.ok) return sendUnauthorized(res);
+    if (!result.ok) return sendUnauthorized(res, result.errorCode);
 
     clearSessionCookies(res);
     return res.status(200).json({ ok: true });

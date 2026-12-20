@@ -15,7 +15,7 @@ export default async function handler(req, res) {
     try {
       const result = await session.request('/v1/notifications/preferences');
 
-      if (!result.ok) return sendUnauthorized(res);
+      if (!result.ok) return sendUnauthorized(res, result.errorCode);
 
       return res.status(200).json({
         ok: true,
@@ -47,7 +47,7 @@ export default async function handler(req, res) {
       body: value,
     });
 
-    if (!result.ok) return sendUnauthorized(res);
+    if (!result.ok) return sendUnauthorized(res, result.errorCode);
 
     return res.status(200).json({
       ok: true,

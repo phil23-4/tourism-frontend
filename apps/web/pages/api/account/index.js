@@ -1,16 +1,13 @@
 import { validateAccountInput } from '../../../lib/account.js';
 import { isSameOriginRequest } from '../../../lib/request.js';
 import { sendAccountError } from '../../../lib/server-account.js';
+import { sendUnauthorized } from '../../../lib/server-bff.js';
 import { createServerSession } from '../../../lib/server-session.js';
 import {
   appendSessionCookies,
   clearSessionCookies,
   toPublicUser,
 } from '../../../lib/session.js';
-
-function unauthorized(res) {
-  return res.status(401).json({ ok: false, message: 'Please sign in again.' });
-}
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -30,7 +27,7 @@ export default async function handler(req, res) {
     try {
       const userResult = await session.request('/v1/users/me');
 
-      if (!userResult.ok) return unauthorized(res);
+      if (!userResult.ok) return sendUnauthorized(res, userResult.errorCode);
 
       const user = userResult.data?.user;
 
@@ -43,7 +40,9 @@ export default async function handler(req, res) {
       try {
         const profileResult = await session.request('/v1/profiles/me');
 
-        if (!profileResult.ok) return unauthorized(res);
+        if (!profileResult.ok) {
+          return sendUnauthorized(res, profileResult.errorCode);
+        }
 
         profile = profileResult.data?.data || null;
       } catch (error) {
@@ -69,7 +68,7 @@ export default async function handler(req, res) {
       if (!userId) {
         const me = await session.request('/v1/users/me');
 
-        if (!me.ok) return unauthorized(res);
+        if (!me.ok) return sendUnauthorized(res, me.errorCode);
 
         userId = me.data?.user?.id;
       }
@@ -86,7 +85,7 @@ export default async function handler(req, res) {
         }
       );
 
-      if (!result.ok) return unauthorized(res);
+      if (!result.ok) return sendUnauthorized(res, result.errorCode);
 
       clearSessionCookies(res);
       return res.status(200).json({ ok: true });
@@ -121,7 +120,7 @@ export default async function handler(req, res) {
     if (!userId) {
       const me = await session.request('/v1/users/me');
 
-      if (!me.ok) return unauthorized(res);
+      if (!me.ok) return sendUnauthorized(res, me.errorCode);
 
       userId = me.data?.user?.id;
     }
@@ -137,7 +136,7 @@ export default async function handler(req, res) {
       { method: 'PATCH', body: value }
     );
 
-    if (!result.ok) return unauthorized(res);
+    if (!result.ok) return sendUnauthorized(res, result.errorCode);
 
     const updated = toPublicUser(result.data?.user || result.data);
 

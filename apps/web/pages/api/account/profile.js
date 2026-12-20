@@ -1,11 +1,8 @@
 import { validateProfileInput } from '../../../lib/account.js';
 import { isSameOriginRequest } from '../../../lib/request.js';
 import { sendAccountError } from '../../../lib/server-account.js';
+import { sendUnauthorized } from '../../../lib/server-bff.js';
 import { createServerSession } from '../../../lib/server-session.js';
-
-function unauthorized(res) {
-  return res.status(401).json({ ok: false, message: 'Please sign in again.' });
-}
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -46,7 +43,7 @@ export default async function handler(req, res) {
         body: value,
       });
 
-      if (!result.ok) return unauthorized(res);
+      if (!result.ok) return sendUnauthorized(res, result.errorCode);
 
       profile = result.data?.data || null;
     } catch (error) {
@@ -58,7 +55,7 @@ export default async function handler(req, res) {
         body: value,
       });
 
-      if (!created.ok) return unauthorized(res);
+      if (!created.ok) return sendUnauthorized(res, created.errorCode);
 
       profile = created.data?.newProfile || null;
     }

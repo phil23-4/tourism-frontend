@@ -45,7 +45,7 @@ export default async function handler(req, res) {
     try {
       const result = await session.request(shareLinksPath);
 
-      if (!result.ok) return sendUnauthorized(res);
+      if (!result.ok) return sendUnauthorized(res, result.errorCode);
 
       return res.status(200).json({
         ok: true,
@@ -90,7 +90,7 @@ export default async function handler(req, res) {
 
     const result = await session.request(shareLinksPath, options);
 
-    if (!result.ok) return sendUnauthorized(res);
+    if (!result.ok) return sendUnauthorized(res, result.errorCode);
 
     return res.status(201).json({
       ok: true,
