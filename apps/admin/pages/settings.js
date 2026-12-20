@@ -457,6 +457,18 @@ export default function SettingsPage({ admin }) {
               </p>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                 <Link
+                  href="/reports"
+                  className="text-sm font-medium text-ink underline underline-offset-4"
+                >
+                  Open reports
+                </Link>
+                <Link
+                  href="/reports#saved-views"
+                  className="text-sm font-medium text-ink underline underline-offset-4"
+                >
+                  Saved report views
+                </Link>
+                <Link
                   href="/recovery/audit"
                   className="text-sm font-medium text-ink underline underline-offset-4"
                 >

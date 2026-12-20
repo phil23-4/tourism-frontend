@@ -23,6 +23,13 @@ announcement inbox), 9 (client support centre) and 10 (traveller invoices,
 share links and the public invoice view). The inline content-form asset picker
 is tracked separately below.
 
+**Wave 2A status (2026-12-21):** implemented bundle 1 (operational overview,
+report catalogue/runner/controls, ledger summary, saved views, period-driven
+overview performance and report links) and the admin support-management slice
+of bundle 3 (ticket list/filter/detail, thread, reply, assignment, priority and
+status transitions). Remaining bundle 3 items: notification outbox, templates,
+announcements and comms-count links.
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective
@@ -100,8 +107,7 @@ is tracked separately below.
   `invoice.share_created` / `invoice.share_revoked`.
 - [x] **Outdated settings copy:** the admin settings “Audit and reporting” text
   still says reporting periods and saved defaults are not exposed. They are now
-  exposed. Update the copy and link to Reports. (Copy updated; the Reports link
-  follows with the reporting pages in bundle 1.)
+  exposed. Update the copy and link to Reports. (Copy and the Reports link are now updated.)
 
 ## Admin panel checklist
 
@@ -148,25 +154,25 @@ is tracked separately below.
 
 ### 3. Admin overview, reporting and saved views
 
-- [ ] **P1 — operational overview:** call `GET /v1/admin/overview` and render
+- [x] **P1 — operational overview:** call `GET /v1/admin/overview` and render
   only the returned facets (approvals, support, webhooks, exports, jobs).
   Handle a permission-less caller's `403 PERMISSION_DENIED` rather than zero
   counters. Keep `GET /v1/admin/summary` for the legacy totals; the new endpoint
   is the permission-filtered operational view.
-- [ ] **P1 — report catalogue and runner:** list `GET /v1/admin/reports`, run any
+- [x] **P1 — report catalogue and runner:** list `GET /v1/admin/reports`, run any
   report from its definition, and expose the six analytics reports plus
   `ledger.summary`.
-- [ ] **P1 — report controls:** relative ranges (`7d`, `30d`, `90d`, `180d`,
+- [x] **P1 — report controls:** relative ranges (`7d`, `30d`, `90d`, `180d`,
   `365d`) or absolute `from`/`to`, timezone (default `Africa/Harare`),
   currency, limits, granularity, and display the server-resolved parameters.
-- [ ] **P1 — ledger summary:** show cash movements, promotion discounts, and
+- [x] **P1 — ledger summary:** show cash movements, promotion discounts, and
   gift-card purchases/issues/redemptions/voids/reversals/liability movement.
   Use this report instead of the legacy ledger totals for the new types.
-- [ ] **P1 — saved views:** list, create, run, update and delete; default view
+- [x] **P1 — saved views:** list, create, run, update and delete; default view
   and rename; show the `stale` flag and handle `409 REPORT_VIEW_STALE`.
-- [ ] **P1 — analytics dashboard integration:** let the overview's reporting
+- [x] **P1 — analytics dashboard integration:** let the overview's reporting
   period drive the existing KPI cards/charts; keep server defaults visible.
-- [ ] **P2 — report links:** link from overview cards to reports, ledger summary
+- [x] **P2 — report links:** link from overview cards to reports, ledger summary
   and saved views.
 
 ### 4. Operations, approvals, exports and observability
@@ -204,9 +210,9 @@ is tracked separately below.
 - [ ] **P1 — announcements:** list/create/edit/preview/send/cancel, audience
   roles/user IDs, recipient estimate, sample recipients and mandatory marketing
   opt-in notice. Sending requires `confirm=true`; support scheduled sends.
-- [ ] **P1 — support inbox:** ticket list/filter/detail with message thread,
+- [x] **P1 — support inbox:** ticket list/filter/detail with message thread,
   reply action, and the new category filter.
-- [ ] **P1 — support management:** assign/unassign, change priority and
+- [x] **P1 — support management:** assign/unassign, change priority and
   transition status on `PATCH /v1/admin/support-tickets/:ticketId` using
   `expectedStatus` for optimistic conflict handling. Enforce the allowed
   transitions and surface `409 SUPPORT_TICKET_STALE`; assignees must be active
