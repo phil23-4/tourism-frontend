@@ -81,6 +81,9 @@ tests. The overview dashboard and account, notification, security and workspace
 settings are wired as well, along with per-record audit timelines and the
 global search command palette. Its visual system is documented in
 [`admin-ui-design-guideline.md`](./admin-ui-design-guideline.md).
+See
+[`admin-client-feature-checklist.md`](./admin-client-feature-checklist.md) for
+the checklist aligning both panels with newer API features.
 
 ## Adding shared code
 
