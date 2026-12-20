@@ -190,3 +190,20 @@ test('reconciliation and accounting export pages follow their read credentials',
     false
   );
 });
+
+test('communications pages follow their read/manage credentials', () => {
+  const outbox = { permissions: ['notifications.read'], rights: [] };
+  const templates = { permissions: ['templates.read'], rights: [] };
+  const announcer = { permissions: ['announcements.manage'], rights: [] };
+
+  assert.equal(canAccessPath(outbox, '/communications/notifications'), true);
+  assert.equal(canAccessPath(outbox, '/communications/templates'), false);
+  assert.equal(canAccessPath(templates, '/communications/templates/abc'), true);
+  assert.equal(canAccessPath(templates, '/communications/announcements'), false);
+  assert.equal(canAccessPath(announcer, '/communications/announcements/abc'), true);
+  assert.equal(canAccessPath(announcer, '/communications/notifications'), false);
+  assert.equal(
+    canAccessPath({ permissions: [], rights: [] }, '/communications/notifications'),
+    false
+  );
+});
