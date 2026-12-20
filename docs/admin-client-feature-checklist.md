@@ -65,6 +65,15 @@ confirmation remains unavailable in this repo (no Stripe.js/publishable key);
 Paynow redirect + polling are supported. The bundle 3 communications remainder
 is the only Wave 2 work left.
 
+**Wave 2G status (2026-12-21):** implemented the bundle 3 communications
+remainder: notification outbox (filters, status counts, detail payload/error,
+failed-only retry), notification templates (list/preview, draft create/edit,
+publish/archive, version history, one-off resend, immutable published
+versions), and announcements (audience roles/user IDs, preview with marketing
+opt-in estimate + sample recipients, confirm-gated send, scheduling and cancel).
+Overview now links support/recovery notification counts to their workspaces.
+**Wave 2 is complete.**
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective
@@ -236,13 +245,13 @@ is the only Wave 2 work left.
 
 ### 5. Communications and support
 
-- [ ] **P1 — notification outbox:** list/filter by status/type/channel/template/
+- [x] **P1 — notification outbox:** list/filter by status/type/channel/template/
   recipient/booking/user/date, status counts, detail with payload and error,
   retry only failed deliveries.
-- [ ] **P1 — notification templates:** list/filter, versioned detail, create
+- [x] **P1 — notification templates:** list/filter, versioned detail, create
   draft, edit, publish, archive, preview with sample payload and one-off
   resend. Show immutable published/archived versions.
-- [ ] **P1 — announcements:** list/create/edit/preview/send/cancel, audience
+- [x] **P1 — announcements:** list/create/edit/preview/send/cancel, audience
   roles/user IDs, recipient estimate, sample recipients and mandatory marketing
   opt-in notice. Sending requires `confirm=true`; support scheduled sends.
 - [x] **P1 — support inbox:** ticket list/filter/detail with message thread,
@@ -252,7 +261,7 @@ is the only Wave 2 work left.
   `expectedStatus` for optimistic conflict handling. Enforce the allowed
   transitions and surface `409 SUPPORT_TICKET_STALE`; assignees must be active
   with `support.read`.
-- [ ] **P2 — customer communications visibility:** link support and notification
+- [x] **P2 — customer communications visibility:** link support and notification
   counts from the new permission-filtered overview.
 
 ### 6. Finance and ledger

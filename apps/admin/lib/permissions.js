@@ -139,6 +139,18 @@ export const ADMIN_ROUTE_PERMISSIONS = Object.freeze([
     anyOf: ['accounting.read'],
   },
   {
+    prefix: '/communications/notifications',
+    anyOf: ['notifications.read'],
+  },
+  {
+    prefix: '/communications/templates',
+    anyOf: ['templates.read'],
+  },
+  {
+    prefix: '/communications/announcements',
+    anyOf: ['announcements.manage'],
+  },
+  {
     prefix: '/recovery/restore-requests',
     anyOf: ['manageUsers'],
   },

@@ -297,7 +297,9 @@ export default function OverviewPage({ admin }) {
     {
       label: 'Failed notifications',
       count: number(notificationCounts.failed),
-      href: null,
+      href: hasPermission(admin, 'notifications.read')
+        ? '/communications/notifications?status=failed'
+        : null,
     },
   ].filter((item) => item.count > 0);
 
@@ -548,6 +550,22 @@ export default function OverviewPage({ admin }) {
                     value={notificationCounts.failed}
                   />
                 </dl>
+                {hasPermission(admin, 'notifications.read') ? (
+                  <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+                    <Link
+                      href="/communications/notifications"
+                      className="text-sm font-medium text-ink underline underline-offset-4"
+                    >
+                      Open outbox
+                    </Link>
+                    <Link
+                      href="/communications/notifications?status=failed"
+                      className="text-sm font-medium text-ink underline underline-offset-4"
+                    >
+                      Failed deliveries
+                    </Link>
+                  </div>
+                ) : null}
               </div>
             </div>
           </section>
