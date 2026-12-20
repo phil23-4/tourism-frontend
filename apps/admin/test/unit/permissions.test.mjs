@@ -161,3 +161,14 @@ test('finance promo, gift-card and deposit-schedule pages use the matching crede
   assert.equal(canAccessPath(empty, '/finance/gift-card-exceptions'), false);
   assert.equal(canAccessPath(empty, '/finance/deposit-schedules'), false);
 });
+
+test('invoice pages follow invoices.read and mutations require invoices.manage', () => {
+  const reader = { permissions: ['invoices.read'], rights: [] };
+  const manager = { permissions: ['invoices.manage'], rights: [] };
+
+  assert.equal(canAccessPath(reader, '/finance/invoices'), true);
+  assert.equal(canAccessPath(reader, '/finance/invoices/abc'), true);
+  assert.equal(hasPermission(reader, 'invoices.manage'), false);
+  assert.equal(hasPermission(manager, 'invoices.read'), false);
+  assert.equal(canAccessPath({ permissions: [], rights: [] }, '/finance/invoices'), false);
+});
