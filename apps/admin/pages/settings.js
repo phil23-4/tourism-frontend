@@ -19,7 +19,7 @@ import {
 import { adminLogout } from '../lib/admin-auth';
 import { adminRequest } from '../lib/admin-client';
 import { requireAdminPage } from '../lib/admin-page';
-import { can } from '../lib/permissions';
+import { hasPermission } from '../lib/permissions';
 import {
   roleDescription,
   userDisplayName,
@@ -60,8 +60,8 @@ function AccountSkeleton() {
 
 export default function SettingsPage({ admin }) {
   const router = useRouter();
-  const canReadSecurity = can(admin, 'security.read');
-  const canManageSecurity = can(admin, 'security.manage');
+  const canReadSecurity = hasPermission(admin, 'security.read');
+  const canManageSecurity = hasPermission(admin, 'security.manage');
   const [currentAdmin, setCurrentAdmin] = useState(admin);
   const [activeTab, setActiveTab] = useState('account');
   const [account, setAccount] = useState(null);

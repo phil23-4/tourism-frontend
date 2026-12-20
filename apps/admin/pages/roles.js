@@ -14,7 +14,7 @@ import {
 } from '../components/ui';
 import { adminRequest } from '../lib/admin-client';
 import { requireAdminPage } from '../lib/admin-page';
-import { can } from '../lib/permissions';
+import { hasPermission } from '../lib/permissions';
 import {
   normalizePermissionCatalogue,
   permissionLabel,
@@ -135,7 +135,7 @@ function RoleCard({
 
 export default function RolesPage({ admin }) {
   const router = useRouter();
-  const canManage = can(admin, 'roles.manage');
+  const canManage = hasPermission(admin, 'roles.manage');
   const [roles, setRoles] = useState([]);
   const [catalogue, setCatalogue] = useState({ groups: [], permissions: [] });
   const [status, setStatus] = useState('loading');
