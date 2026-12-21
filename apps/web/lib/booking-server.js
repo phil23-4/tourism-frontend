@@ -212,6 +212,47 @@ export async function getBookingPaymentSchedule(session, bookingId) {
   return result.data.schedule;
 }
 
+export async function createBookingPaymentSchedule(
+  session,
+  bookingId,
+  input = {},
+  actor,
+  idempotencyKey
+) {
+  if (!isObjectId(bookingId)) {
+    throw bookingError(400, 'Invalid booking id');
+  }
+
+  // Ownership is checked here as well as by the API route, matching the other
+  // traveller booking writes.
+  await getBooking(session, bookingId, actor);
+
+  const result = await session.request(
+    `/v1/bookings/${bookingId}/payment-schedule`,
+    {
+      method: 'POST',
+      body: {
+        depositPercentage: input.depositPercentage,
+        ...(input.balanceDueAt ? { balanceDueAt: input.balanceDueAt } : {}),
+      },
+      headers: { 'Idempotency-Key': idempotencyKey || randomUUID() },
+    }
+  );
+
+  if (!result.ok) {
+    throw bookingError(401, 'Please sign in again.', result.errorCode);
+  }
+
+  if (!result.data?.schedule || typeof result.data.schedule !== 'object') {
+    throw bookingError(
+      502,
+      'The API returned an unexpected payment schedule response'
+    );
+  }
+
+  return result.data.schedule;
+}
+
 export async function getBookingAvailability(tourId) {
   if (!isObjectId(tourId)) {
     throw bookingError(400, 'Invalid tour id');

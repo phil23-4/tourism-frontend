@@ -2,9 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  bookingFinancialErrorMessage,
   bookingPriceBreakdown,
   depositScheduleStatusLabel,
   depositScheduleSummary,
+  paymentScheduleEligibility,
+  validateBookingRequest,
+  validatePaymentScheduleRequest,
 } from '../../lib/bookings.js';
 
 test('bookingPriceBreakdown returns the stored full price snapshot', () => {
@@ -193,4 +197,152 @@ test('depositScheduleSummary tolerates an empty schedule', () => {
   assert.equal(summary.totalRemainingMinor, null);
   assert.equal(summary.nextInstallment, null);
   assert.equal(summary.paidPercent, 0);
+});
+
+
+const TOUR_ID = '64b7a2f0f1a2b3c4d5e6f701';
+
+test('validateBookingRequest forwards optional financial fields', () => {
+  const result = validateBookingRequest({
+    tour: TOUR_ID,
+    departureDate: '2027-02-01',
+    partySize: '2',
+    promoCode: '  welcome10 ',
+    giftCardCode: ' gift-1234 ',
+    depositPercentage: '25',
+    balanceDueAt: '2027-01-15',
+  });
+
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.value, {
+    tour: TOUR_ID,
+    departureDate: '2027-02-01',
+    partySize: 2,
+    promoCode: 'WELCOME10',
+    giftCardCode: 'GIFT-1234',
+    depositPercentage: 25,
+    balanceDueAt: '2027-01-15T23:59:59.999Z',
+  });
+});
+
+test('validateBookingRequest validates the optional financial fields', () => {
+  const base = {
+    tour: TOUR_ID,
+    departureDate: '2027-02-01',
+    partySize: 2,
+  };
+
+  assert.ok(
+    validateBookingRequest({ ...base, depositPercentage: '100' }).errors
+      .depositPercentage
+  );
+  assert.ok(
+    validateBookingRequest({ ...base, depositPercentage: '2.5' }).errors
+      .depositPercentage
+  );
+  assert.ok(
+    validateBookingRequest({ ...base, balanceDueAt: '2027-01-15' }).errors
+      .balanceDueAt
+  );
+  assert.ok(
+    validateBookingRequest({
+      ...base,
+      depositPercentage: 25,
+      balanceDueAt: '2027-02-30',
+    }).errors.balanceDueAt
+  );
+  assert.ok(
+    validateBookingRequest({ ...base, promoCode: 'x'.repeat(51) }).errors
+      .promoCode
+  );
+  assert.ok(
+    validateBookingRequest({ ...base, giftCardCode: 'x'.repeat(81) }).errors
+      .giftCardCode
+  );
+});
+
+test('validateBookingRequest keeps a balance due date out of the payload without a deposit', () => {
+  const result = validateBookingRequest({
+    tour: TOUR_ID,
+    departureDate: '2027-02-01',
+    partySize: 2,
+    balanceDueAt: '2027-01-15',
+  });
+
+  assert.equal(result.valid, false);
+  assert.equal('balanceDueAt' in result.value, false);
+});
+
+test('validatePaymentScheduleRequest validates deposit and date', () => {
+  const valid = validatePaymentScheduleRequest(
+    { depositPercentage: '25', balanceDueAt: '2027-01-15' },
+    { departureDate: '2027-02-01' }
+  );
+
+  assert.equal(valid.valid, true);
+  assert.deepEqual(valid.value, {
+    depositPercentage: 25,
+    balanceDueAt: '2027-01-15T23:59:59.999Z',
+  });
+
+  assert.equal(
+    validatePaymentScheduleRequest({ depositPercentage: '0' }).valid,
+    false
+  );
+  assert.ok(
+    validatePaymentScheduleRequest(
+      { depositPercentage: 25, balanceDueAt: '2027-03-01' },
+      { departureDate: '2027-02-01' }
+    ).errors.balanceDueAt
+  );
+  assert.ok(
+    validatePaymentScheduleRequest({ depositPercentage: 25, balanceDueAt: 'bad' })
+      .errors.balanceDueAt
+  );
+});
+
+test('paymentScheduleEligibility refuses terminal, paid and empty balances', () => {
+  const eligible = {
+    status: 'pending',
+    paymentStatus: 'unpaid',
+    amountDueMinor: 10000,
+    paidAmountMinor: 0,
+  };
+
+  assert.equal(paymentScheduleEligibility(eligible).eligible, true);
+  assert.equal(
+    paymentScheduleEligibility({ ...eligible, status: 'completed' }).eligible,
+    false
+  );
+  assert.equal(
+    paymentScheduleEligibility({ ...eligible, paymentStatus: 'paid' }).eligible,
+    false
+  );
+  assert.equal(
+    paymentScheduleEligibility({ ...eligible, paidAmountMinor: 500 }).eligible,
+    false
+  );
+  assert.equal(
+    paymentScheduleEligibility({ ...eligible, amountDueMinor: 0 }).eligible,
+    false
+  );
+});
+
+test('bookingFinancialErrorMessage maps known codes and falls back to server copy', () => {
+  assert.match(
+    bookingFinancialErrorMessage('GIFT_CARD_EXPIRED'),
+    /expired/
+  );
+  assert.equal(
+    bookingFinancialErrorMessage({ errorCode: 'DEPOSIT_SCHEDULE_EXISTS' }),
+    'This booking already has a payment schedule.'
+  );
+  assert.equal(
+    bookingFinancialErrorMessage({ errorCode: 'SOMETHING_ELSE', message: 'Server copy' }),
+    'Server copy'
+  );
+  assert.equal(
+    bookingFinancialErrorMessage({}, 'Fallback copy'),
+    'Fallback copy'
+  );
 });

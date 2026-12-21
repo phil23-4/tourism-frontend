@@ -81,6 +81,12 @@ schedule card fed by a new `GET /api/bookings/:bookingId/payment-schedule` BFF
 route. Creation fields, schedule creation, checkout and the remaining admin
 operations tracks are next.
 
+**Wave 3B status (2026-12-21):** W3-2 delivered the booking creation financial
+inputs (promotion code, gift-card code, deposit percentage, balance-due date),
+the `POST /api/bookings/:bookingId/payment-schedule` BFF + creation UI for
+eligible bookings, idempotency-key handling, and a central traveller-friendly
+error-copy map. Online checkout (W3-3) and the admin operations tracks remain.
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective
@@ -403,7 +409,7 @@ operations tracks are next.
 
 ### 6. Booking and payment financial features
 
-- [ ] **P1 — booking creation fields:** promo code, gift card code, deposit
+- [x] **P1 — booking creation fields:** promo code, gift card code, deposit
   percentage and balance-due date, validated and forwarded through the booking
   BFF.
 - [x] **P1 — price breakdown:** subtotal, promotion discount, gift-card credit,
@@ -412,17 +418,19 @@ operations tracks are next.
   status, deposit schedule and pending balance; update the “no payment collected
   online” copy when checkout is enabled. (Read-only state delivered in W3-1;
   the online-payment copy follows with the checkout slice.)
-- [ ] **P1 — payment schedule:** BFF routes and UI for
+- [x] **P1 — payment schedule:** BFF routes and UI for
   `GET/POST /bookings/:bookingId/payment-schedule` and deposit/balance
   installments. (Read-only GET BFF + schedule summary delivered in W3-1; POST
-  creation UI remains for W3-2.)
+  creation UI delivered in W3-2.)
 - [x] **P1 — gift-card redemption:** BFF/UI for
   `POST /bookings/:bookingId/gift-cards` and the resulting credit/amount due.
 - [ ] **P1 — online checkout:** the API supports full, deposit and balance
   payments; the client still has no provider checkout UI. Plan alongside
   deposit schedules and gift-card redemption.
 - [ ] **P2 — gateway error states:** map promo, gift-card, schedule and payment
-  errors to traveller-friendly copy.
+  errors to traveller-friendly copy. (Central copy map added in W3-2 and used
+  by booking creation + schedule creation; wiring the online-checkout gateway
+  states remains with W3-3.)
 
 ## API follow-ups and gaps still open
 

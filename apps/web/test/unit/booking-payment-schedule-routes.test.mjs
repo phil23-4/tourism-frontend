@@ -52,12 +52,19 @@ function makeReq({
   method = 'GET',
   query = { bookingId: BOOKING_ID },
   cookie = USER_COOKIE,
+  body,
+  headers = {},
 } = {}) {
   return {
     method,
     query,
-    body: undefined,
-    headers: { origin: 'https://app.test', host: 'app.test', cookie },
+    body,
+    headers: {
+      origin: 'https://app.test',
+      host: 'app.test',
+      cookie,
+      ...headers,
+    },
     socket: {},
   };
 }
@@ -145,16 +152,16 @@ test('GET payment-schedule passes through a missing booking error', async (t) =>
   assert.equal(res.body.errorCode, 'BOOKING_NOT_FOUND');
 });
 
-test('GET payment-schedule rejects unsupported methods', async (t) => {
+test('payment-schedule rejects unsupported methods', async (t) => {
   const fetchMock = t.mock.method(globalThis, 'fetch', async () => {
-    throw new Error('fetch should not be called for POST');
+    throw new Error('fetch should not be called for PUT');
   });
 
   const res = mockRes();
-  await scheduleHandler(makeReq({ method: 'POST' }), res);
+  await scheduleHandler(makeReq({ method: 'PUT' }), res);
 
   assert.equal(res.statusCode, 405);
-  assert.equal(res.headers.allow, 'GET');
+  assert.equal(res.headers.allow, 'GET, POST');
   assert.equal(fetchMock.mock.callCount(), 0);
 });
 
@@ -174,4 +181,145 @@ test('GET payment-schedule maps an unexpected API error to a safe 502', async (t
 
   assert.equal(res.statusCode, 502);
   assert.equal(res.body.ok, false);
+});
+
+
+test('POST payment-schedule validates the deposit percentage before calling the API', async (t) => {
+  const fetchMock = t.mock.method(globalThis, 'fetch', async () => {
+    throw new Error('fetch should not be called for invalid input');
+  });
+
+  const res = mockRes();
+  await scheduleHandler(
+    makeReq({
+      method: 'POST',
+      body: { depositPercentage: 0 },
+    }),
+    res
+  );
+
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.body.ok, false);
+  assert.ok(res.body.errors.depositPercentage);
+  assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test('POST payment-schedule enforces same-origin', async (t) => {
+  const fetchMock = t.mock.method(globalThis, 'fetch', async () => {
+    throw new Error('fetch should not be called for a cross-origin request');
+  });
+
+  const res = mockRes();
+  await scheduleHandler(
+    makeReq({
+      method: 'POST',
+      body: { depositPercentage: 25 },
+      headers: { origin: 'https://evil.test' },
+    }),
+    res
+  );
+
+  assert.equal(res.statusCode, 403);
+  assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test('POST payment-schedule checks ownership and creates with an idempotency key', async (t) => {
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, options = {}) => {
+    calls.push({ url: String(url), options });
+
+    if (
+      String(url).endsWith(`/v1/bookings/${BOOKING_ID}`) &&
+      (options.method || 'GET') === 'GET'
+    ) {
+      return apiResponse({
+        status: 'success',
+        booking: { id: BOOKING_ID, user: USER_ID },
+      });
+    }
+
+    assert.ok(String(url).endsWith(`/v1/bookings/${BOOKING_ID}/payment-schedule`));
+    assert.equal(options.method, 'POST');
+    return apiResponse({ status: 'success', schedule: SCHEDULE }, 201);
+  });
+
+  const res = mockRes();
+  await scheduleHandler(
+    makeReq({
+      method: 'POST',
+      body: { depositPercentage: '25', balanceDueAt: '2027-01-15' },
+      headers: { 'idempotency-key': 'attempt-key-12345678' },
+    }),
+    res
+  );
+
+  assert.equal(res.statusCode, 201);
+  assert.equal(res.body.ok, true);
+  assert.deepEqual(res.body.schedule, SCHEDULE);
+
+  const scheduleCall = calls.find((call) =>
+    call.url.endsWith('/payment-schedule')
+  );
+  assert.ok(scheduleCall);
+  assert.equal(scheduleCall.options.headers['Idempotency-Key'], 'attempt-key-12345678');
+  assert.deepEqual(JSON.parse(scheduleCall.options.body), {
+    depositPercentage: 25,
+    balanceDueAt: '2027-01-15T23:59:59.999Z',
+  });
+});
+
+test('POST payment-schedule generates a key when the client does not send one', async (t) => {
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, options = {}) => {
+    calls.push({ url: String(url), options });
+    if (String(url).endsWith(`/v1/bookings/${BOOKING_ID}`)) {
+      return apiResponse({
+        status: 'success',
+        booking: { id: BOOKING_ID, user: USER_ID },
+      });
+    }
+    return apiResponse({ status: 'success', schedule: SCHEDULE }, 201);
+  });
+
+  const res = mockRes();
+  await scheduleHandler(
+    makeReq({ method: 'POST', body: { depositPercentage: 25 } }),
+    res
+  );
+
+  assert.equal(res.statusCode, 201);
+  const scheduleCall = calls.find((call) =>
+    call.url.endsWith('/payment-schedule')
+  );
+  assert.match(
+    scheduleCall.options.headers['Idempotency-Key'],
+    /^[0-9a-f-]{8,128}$/i
+  );
+});
+
+test('POST payment-schedule passes upstream schedule errors through', async (t) => {
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    if (String(url).endsWith(`/v1/bookings/${BOOKING_ID}`)) {
+      return apiResponse({
+        status: 'success',
+        booking: { id: BOOKING_ID, user: USER_ID },
+      });
+    }
+    return apiResponse(
+      {
+        message: 'This booking already has a deposit schedule',
+        errorCode: 'DEPOSIT_SCHEDULE_EXISTS',
+      },
+      409
+    );
+  });
+
+  const res = mockRes();
+  await scheduleHandler(
+    makeReq({ method: 'POST', body: { depositPercentage: 25 } }),
+    res
+  );
+
+  assert.equal(res.statusCode, 409);
+  assert.equal(res.body.errorCode, 'DEPOSIT_SCHEDULE_EXISTS');
 });

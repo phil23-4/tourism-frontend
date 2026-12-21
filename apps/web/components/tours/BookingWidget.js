@@ -9,6 +9,7 @@ import { clientRequest } from '../../lib/client-request';
 import { getTourPricing } from '../../lib/pricing';
 import { formatMajorAmount } from '@visit-zimbabwe/shared/money';
 import {
+  bookingFinancialErrorMessage,
   findDeparture,
   formatBookingDate,
   getPartySizeLimit,
@@ -27,6 +28,10 @@ export default function BookingWidget({ tour }) {
   const [selectedDate, setSelectedDate] = useState('');
   const [partySize, setPartySize] = useState('2');
   const [notes, setNotes] = useState('');
+  const [promoCode, setPromoCode] = useState('');
+  const [giftCardCode, setGiftCardCode] = useState('');
+  const [depositPercentage, setDepositPercentage] = useState('');
+  const [balanceDueAt, setBalanceDueAt] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
@@ -122,6 +127,10 @@ export default function BookingWidget({ tour }) {
       departureDate: selectedDate,
       partySize,
       notes,
+      promoCode,
+      giftCardCode,
+      depositPercentage,
+      balanceDueAt,
     });
 
     if (!validation.valid) {
@@ -158,7 +167,12 @@ export default function BookingWidget({ tour }) {
         return;
       }
 
-      setSubmitError(error.message);
+      setSubmitError(
+        bookingFinancialErrorMessage(
+          error,
+          error?.message || 'We could not create your booking. Please try again.'
+        )
+      );
 
       if (
         ['BOOKING_SOLD_OUT', 'BOOKING_CAPACITY_EXCEEDED'].includes(
@@ -352,6 +366,114 @@ export default function BookingWidget({ tour }) {
                 className="field resize-y"
                 placeholder="Accessibility needs, dietary requirements or questions…"
               />
+            </div>
+
+            <div className="mt-4 rounded-2xl border border-[#ebe8e1] bg-[#fbfaf8] p-4">
+              <h3 className="text-sm font-semibold text-ink">
+                Payment options{' '}
+                <span className="font-normal text-ink-muted">(optional)</span>
+              </h3>
+              <p className="mt-1 text-xs leading-5 text-ink-muted">
+                Promotion and gift-card codes are applied when you reserve. A
+                deposit lets you pay part now and the rest by the balance due
+                date.
+              </p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor={`${fieldId}-promo`} className="label">
+                    Promotion code
+                  </label>
+                  <input
+                    id={`${fieldId}-promo`}
+                    name="promoCode"
+                    type="text"
+                    maxLength="50"
+                    autoComplete="off"
+                    value={promoCode}
+                    onChange={(event) => {
+                      setPromoCode(event.target.value.toUpperCase());
+                      setSubmitError('');
+                    }}
+                    className="field uppercase"
+                    placeholder="e.g. WELCOME10"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor={`${fieldId}-gift-card`} className="label">
+                    Gift card code
+                  </label>
+                  <input
+                    id={`${fieldId}-gift-card`}
+                    name="giftCardCode"
+                    type="text"
+                    maxLength="80"
+                    autoComplete="off"
+                    value={giftCardCode}
+                    onChange={(event) => {
+                      setGiftCardCode(event.target.value.toUpperCase());
+                      setSubmitError('');
+                    }}
+                    className="field uppercase"
+                    placeholder="GIFT-XXXX-XXXX-XXXX"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor={`${fieldId}-deposit`} className="label">
+                    Deposit percentage
+                  </label>
+                  <input
+                    id={`${fieldId}-deposit`}
+                    name="depositPercentage"
+                    type="number"
+                    min="1"
+                    max="99"
+                    step="1"
+                    inputMode="numeric"
+                    value={depositPercentage}
+                    onChange={(event) => {
+                      setDepositPercentage(event.target.value);
+                      setSubmitError('');
+                    }}
+                    className="field"
+                    placeholder="e.g. 25"
+                    aria-describedby={`${fieldId}-deposit-hint`}
+                  />
+                  <p
+                    id={`${fieldId}-deposit-hint`}
+                    className="mt-2 text-xs leading-5 text-ink-muted"
+                  >
+                    Leave blank to pay in full.
+                  </p>
+                </div>
+
+                <div>
+                  <label htmlFor={`${fieldId}-balance-due`} className="label">
+                    Balance due date
+                  </label>
+                  <input
+                    id={`${fieldId}-balance-due`}
+                    name="balanceDueAt"
+                    type="date"
+                    max={selectedDate || undefined}
+                    value={balanceDueAt}
+                    onChange={(event) => {
+                      setBalanceDueAt(event.target.value);
+                      setSubmitError('');
+                    }}
+                    className="field"
+                    aria-describedby={`${fieldId}-balance-due-hint`}
+                  />
+                  <p
+                    id={`${fieldId}-balance-due-hint`}
+                    className="mt-2 text-xs leading-5 text-ink-muted"
+                  >
+                    Requires a deposit percentage. Defaults to shortly before
+                    departure.
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div className="mt-6">
