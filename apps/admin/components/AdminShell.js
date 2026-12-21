@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
 import {
+  ArchiveBoxIcon,
   ArrowTopRightOnSquareIcon,
   ArrowDownTrayIcon,
   ArrowPathIcon,
@@ -18,6 +19,7 @@ import {
   CalendarDaysIcon,
   ChatBubbleLeftRightIcon,
   Cog6ToothIcon,
+  ClipboardDocumentCheckIcon,
   ClipboardDocumentListIcon,
   CreditCardIcon,
   DocumentTextIcon,
@@ -83,6 +85,18 @@ const NAV_SECTIONS = [
         label: 'People',
         icon: UserGroupIcon,
         anyOf: ['manageUsers', 'getUsers', 'manageUser', 'people.read'],
+      },
+      {
+        href: '/operations/approvals',
+        label: 'Approvals',
+        icon: ClipboardDocumentCheckIcon,
+        anyOf: ['approvals.read'],
+      },
+      {
+        href: '/operations/deletion-batches',
+        label: 'Deletion batches',
+        icon: ArchiveBoxIcon,
+        anyOf: ['deletionBatches.read'],
       },
     ],
   },

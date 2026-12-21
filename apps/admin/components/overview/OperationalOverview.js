@@ -192,7 +192,15 @@ export default function OperationalOverview({ reloadKey = 0 }) {
           <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {Object.prototype.hasOwnProperty.call(counters, 'approvals') ? (
               <div>
-                <h3 className="text-sm font-semibold">Approvals</h3>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-sm font-semibold">Approvals</h3>
+                  <Link
+                    href="/operations/approvals"
+                    className="text-[13px] font-medium text-ink underline underline-offset-4"
+                  >
+                    Open approvals
+                  </Link>
+                </div>
                 <dl className="mt-3 space-y-2">
                   <FacetValue
                     label="Pending"

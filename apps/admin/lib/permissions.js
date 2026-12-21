@@ -127,6 +127,14 @@ export const ADMIN_ROUTE_PERMISSIONS = Object.freeze([
     anyOf: ['managePayments'],
   },
   {
+    prefix: '/operations/approvals',
+    anyOf: ['approvals.read'],
+  },
+  {
+    prefix: '/operations/deletion-batches',
+    anyOf: ['deletionBatches.read'],
+  },
+  {
     prefix: '/finance/invoices',
     anyOf: ['invoices.read'],
   },
