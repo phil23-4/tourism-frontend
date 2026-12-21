@@ -20,7 +20,7 @@
     "@heroicons/react": "^2.2.0",
     "@visit-zimbabwe/shared": "*",
     "@visit-zimbabwe/ui": "*",
-    "next": "15.5.29",
+    "next": "16.5.3",
     "react": "19.1.10",
     "react-dom": "19.1.10"
   },
