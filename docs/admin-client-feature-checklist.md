@@ -112,6 +112,14 @@ permissions and dry-run previews, and links approval detail to its bulk
 operation. Navigation, permission mapping, smoke coverage and tests were added.
 Exports/job health (W3-6) and webhooks (W3-7) remain.
 
+**Wave 3F status (2026-12-21):** W3-6 delivered the general export centre
+(permission-filtered exporter catalogue plus create form with audit,
+accounting and `operations.*` filters, export list/filter/pagination, job
+detail and streamed download with row-limit/expired/not-ready errors) and the
+job-health surface (status summary/filter, per-job detail, last success/error,
+next expected run and lock state). Navigation, permission map, overview links,
+smoke coverage and tests were added. Webhooks remain W3-7.
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective
@@ -271,11 +279,11 @@ Exports/job health (W3-6) and webhooks (W3-7) remain.
 - [x] **P1 — deletion batches:** list/detail with root resource, cascaded
   resource counts/states, audit events and restore requests; request
   restore/purge through approval.
-- [ ] **P1 — exports:** export jobs list/detail/download, permission-filtered
+- [x] **P1 — exports:** export jobs list/detail/download, permission-filtered
   exporter choices (`GET /v1/admin/exports/exporters`), and filters for
   bookings, payments, payouts, people and reviews. Keep the accounting/audit
   export paths and row-limit errors.
-- [ ] **P1 — job health:** health summary and per-job status (`healthy`,
+- [x] **P1 — job health:** health summary and per-job status (`healthy`,
   `degraded`, `stale`, `running`, `never_run`), last success/error, next
   expected run and locks.
 - [ ] **P1 — webhooks:** list/filter/detail with attempts/error/payload state,

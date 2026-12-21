@@ -257,3 +257,31 @@ test('bulk operation pages follow operations.read', () => {
     false
   );
 });
+
+test('export centre and job health pages follow their read permissions', () => {
+  const exporter = { permissions: ['exports.read'], rights: [] };
+  const jobReader = { permissions: ['jobs.read'], rights: [] };
+
+  assert.deepEqual(requiredPermissionsForPath('/operations/exports'), ['exports.read']);
+  assert.deepEqual(
+    requiredPermissionsForPath('/operations/exports/abc'),
+    ['exports.read']
+  );
+  assert.deepEqual(requiredPermissionsForPath('/operations/jobs'), ['jobs.read']);
+  assert.deepEqual(
+    requiredPermissionsForPath('/operations/jobs/notifications%3Asend'),
+    ['jobs.read']
+  );
+  assert.equal(canAccessPath(exporter, '/operations/exports'), true);
+  assert.equal(canAccessPath(exporter, '/operations/jobs'), false);
+  assert.equal(canAccessPath(jobReader, '/operations/jobs'), true);
+  assert.equal(canAccessPath(jobReader, '/operations/exports'), false);
+  assert.equal(
+    canAccessPath({ permissions: [], rights: [] }, '/operations/exports'),
+    false
+  );
+  assert.equal(
+    canAccessPath({ permissions: [], rights: [] }, '/operations/jobs'),
+    false
+  );
+});
