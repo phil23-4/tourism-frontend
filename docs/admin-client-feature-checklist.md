@@ -104,6 +104,14 @@ requests). Restore/purge actions enter the four-eyes approval workflow. Admin
 navigation, permission map, overview link, BFF routes and smoke coverage were
 updated. Bulk operations and the action catalogue remain W3-5.
 
+**Wave 3E status (2026-12-21):** W3-5 delivered the admin bulk-operations UI:
+list/filter/detail with per-item progress and results, cancel and retry-failed
+actions, and a schema-driven create form built from the action catalogue's
+selection/options JSON Schemas. It shows approval requirements, max items,
+permissions and dry-run previews, and links approval detail to its bulk
+operation. Navigation, permission mapping, smoke coverage and tests were added.
+Exports/job health (W3-6) and webhooks (W3-7) remain.
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective
@@ -139,7 +147,7 @@ updated. Bulk operations and the action catalogue remain W3-5.
 | Notification templates | Ready | Draft/version/publish/archive/preview/resend. |
 | Announcements | Ready for admin and client | Admin send/preview/cancel; recipient inbox list and mark-read. |
 | Support tickets | Ready for admin and client | Public intake, guest token thread, signed-in thread, assignment/priority/status. |
-| Approvals and bulk operations | Partial — approvals UI ready | Approvals queue/detail and deletion-batch approvals; generic framework with only deletion-batch restore/purge actions registered. Bulk-operations UI is next. |
+| Approvals and bulk operations | Ready | Approvals queue/detail, deletion-batch approvals, schema-driven bulk-operation create, dry-run preview, detail/progress, cancel and retry. |
 | Exports | Ready | Audit, accounting and five `operations.*` exporters; exporter discovery. |
 | Job health | Ready | Heartbeats, locks and scheduled-job statuses. |
 | Webhooks | Ready | Read/filter/detail, replay failed events. |
@@ -253,9 +261,9 @@ updated. Bulk operations and the action catalogue remain W3-5.
 
 - [x] **P1 — approvals queue:** list/filter/detail, approve/reject with reason,
   four-eyes messaging and audit trail.
-- [ ] **P1 — bulk operations:** list/filter/detail, preview/dry-run, cancel and
+- [x] **P1 — bulk operations:** list/filter/detail, preview/dry-run, cancel and
   retry failed items, status states.
-- [ ] **P1 — bulk action catalogue:** fetch
+- [x] **P1 — bulk action catalogue:** fetch
   `GET /v1/admin/bulk-operations/actions`, drive the create form from
   `selectionSchema`/`optionsSchema`, and respect `requiresApproval`,
   `supportsDryRun` and `maxItems`. Only deletion-batch restore/purge actions

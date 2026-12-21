@@ -427,9 +427,20 @@ export default function ApprovalDetailPage({ admin, approvalId }) {
             </DetailItem>
             <DetailItem label="Operation">
               {approval.operation ? (
-                <span className="break-all font-mono text-[12px]">
-                  {approval.operation}
-                </span>
+                hasPermission(admin, 'operations.read') ? (
+                  <Link
+                    href={`/operations/bulk-operations/${encodeURIComponent(
+                      approval.operation
+                    )}`}
+                    className="break-all font-mono text-[12px] underline underline-offset-4"
+                  >
+                    {approval.operation}
+                  </Link>
+                ) : (
+                  <span className="break-all font-mono text-[12px]">
+                    {approval.operation}
+                  </span>
+                )
               ) : (
                 '—'
               )}
