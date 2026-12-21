@@ -346,7 +346,7 @@ export default function BookingWidget({ tour }) {
                   <span>{total != null ? formatMajorAmount(total, currency) : 'On request'}</span>
                 </div>
                 <p className="mt-2 text-xs leading-5 text-ink-muted">
-                  No payment is collected online yet.
+                  You can pay online from your booking page after you reserve.
                 </p>
               </div>
             </div>

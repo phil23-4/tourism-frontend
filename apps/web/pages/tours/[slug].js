@@ -188,7 +188,7 @@ function TourDetails({ tour, attraction, relatedTours }) {
             meta: priceLabel === 'Price on request'
               ? priceLabel
               : `From ${priceLabel} per person`,
-            note: 'No payment taken online',
+            note: 'Pay online after reserving',
             tone: 'accent',
           }}
         />
@@ -246,7 +246,7 @@ function TourDetails({ tour, attraction, relatedTours }) {
               </a>
               <p className="mt-3 text-center text-xs text-ink-muted">
                 {hasStartDates
-                  ? 'No payment taken online · Places held briefly'
+                  ? 'Pay online after reserving · Places held briefly'
                   : 'No payment taken · Email enquiry'}
               </p>
 
@@ -279,7 +279,7 @@ function TourDetails({ tour, attraction, relatedTours }) {
                   <ul className="mt-8 space-y-3 text-sm text-ink-soft">
                     <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />Real-time departure availability</li>
                     <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />Places held temporarily after you reserve</li>
-                    <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />No payment is collected online yet</li>
+                    <li className="flex gap-3"><span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />Secure online payment from your booking page</li>
                   </ul>
                 </div>
                 <div className="rounded-2xl border border-[#ebe8e1] bg-white p-6 sm:p-8">

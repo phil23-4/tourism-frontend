@@ -37,11 +37,12 @@ export default function Terms() {
             <p>
               We publish information about Zimbabwean destinations, attractions,
               tours, events and travel practicalities, with maps and guides. We
-              are not a travel agency or tour operator, and we do not process
-              payments on this site. For some tours, signed-in travellers can
-              make a reservation request online. The site records the selected
-              departure, party size and price snapshot and may hold places for a
-              short period before our team confirms the booking by email.
+              are not a travel agency or tour operator. For some tours,
+              signed-in travellers can make a reservation request online. The
+              site records the selected departure, party size and price snapshot
+              and may hold places for a short period before our team confirms
+              the booking by email. Online payments for a reservation are
+              started through a third-party payment provider.
             </p>
             <ul>
               <li>Listings, articles, maps and guide content.</li>
@@ -107,16 +108,17 @@ export default function Terms() {
               email provider. Sending an email enquiry does not create a
               booking, hold a place or fix a price. A reservation request creates
               a booking record, may hold places for a limited period and
-              records the price shown at the time you reserve. No payment is
-              processed on this site. We never ask for card numbers, passwords
-              or identity documents through the site; never send them, and
-              treat unexpected requests for money as suspicious.
+              records the price shown at the time you reserve. Online payments
+              are completed through a third-party payment provider; we do not
+              store card details. We never ask for card numbers, passwords or
+              identity documents through the site; never send them, and treat
+              unexpected requests for money as suspicious.
             </p>
             <p>
               The cancellation window and refund percentage shown in your booking
               record apply to amounts paid. Cancelling releases any held places.
-              Any payment arranged directly with our team and any resulting
-              refund are handled according to that booking record.
+              Any online payment, payment arranged directly with our team and
+              any resulting refund are handled according to that booking record.
             </p>
           </section>
 

@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import BookingStatusBadge, {
   BookingPaymentBadge,
 } from './BookingStatusBadge';
+import BookingCheckout from './BookingCheckout';
 import BookingPaymentSchedule from './BookingPaymentSchedule';
 import BookingPriceBreakdown from './BookingPriceBreakdown';
 import CancelBookingButton from './CancelBookingButton';
@@ -26,11 +27,11 @@ import { formatDate } from '../../utils/formatDate';
 
 function nextSteps(booking) {
   if (booking.status === 'pending') {
-    return 'Your places are held for a short time. Our team will email you to arrange payment and confirm your booking before the hold expires.';
+    return 'Your places are held for a short time. Pay online on this page to confirm your booking, or contact us if you need help before the hold expires.';
   }
 
   if (booking.status === 'confirmed') {
-    return 'Your booking is confirmed. Our team will email you with the remaining payment and departure details.';
+    return 'Your booking is confirmed. You can pay any remaining balance online on this page, and our team will email your departure details.';
   }
 
   if (booking.status === 'completed') {
@@ -54,6 +55,7 @@ export default function BookingDetail({ bookingId }) {
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
   const [reloadKey, setReloadKey] = useState(0);
+  const [financeKey, setFinanceKey] = useState(0);
   const [notice, setNotice] = useState('');
   const created = router.query.created === '1';
 
@@ -168,6 +170,11 @@ export default function BookingDetail({ bookingId }) {
     setReloadKey((key) => key + 1);
   };
 
+  const handlePaymentSettled = (message) => {
+    if (message) setNotice(message);
+    setReloadKey((key) => key + 1);
+  };
+
   return (
     <div>
       {created ? (
@@ -175,8 +182,8 @@ export default function BookingDetail({ bookingId }) {
           role="status"
           className="mb-5 rounded-xl bg-accent-soft px-4 py-3 text-sm text-accent-dark"
         >
-          Your booking request is in. We have emailed you a confirmation, and our
-          team will follow up about payment.
+          Your booking request is in. We have emailed you a confirmation, and
+          you can pay online on this page.
         </p>
       ) : null}
 
@@ -301,8 +308,8 @@ export default function BookingDetail({ bookingId }) {
               Later cancellations are not refundable under this policy.
             </p>
             <p className="mt-2 text-xs leading-5 text-ink-muted">
-              No payment is collected online on this site yet. If you have paid
-              our team directly, contact us about any refund.
+              Any payment you have made is shown in the price breakdown above.
+              Refunds are handled according to this policy.
             </p>
           </div>
         ) : null}
@@ -311,8 +318,16 @@ export default function BookingDetail({ bookingId }) {
       <BookingPaymentSchedule
         booking={booking}
         bookingId={bookingId}
-        refreshKey={reloadKey}
+        refreshKey={reloadKey + financeKey}
         currency={currency}
+        onScheduleCreated={() => setFinanceKey((key) => key + 1)}
+      />
+
+      <BookingCheckout
+        booking={booking}
+        bookingId={bookingId}
+        refreshKey={reloadKey + financeKey}
+        onSettled={handlePaymentSettled}
       />
 
       <GiftCardRedemption

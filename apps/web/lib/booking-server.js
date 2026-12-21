@@ -324,6 +324,14 @@ export function sendBookingError(
     });
   }
 
+  if (status === 503) {
+    return res.status(503).json({
+      ok: false,
+      message: message || 'That payment provider is temporarily unavailable.',
+      ...(errorCode ? { errorCode } : {}),
+    });
+  }
+
   captureException(error, { route: 'bookings' });
 
   return res.status(502).json({ ok: false, message: fallback });

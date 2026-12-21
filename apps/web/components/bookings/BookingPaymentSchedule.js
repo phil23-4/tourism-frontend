@@ -55,6 +55,7 @@ export default function BookingPaymentSchedule({
   bookingId,
   refreshKey = 0,
   currency = 'USD',
+  onScheduleCreated,
 }) {
   const router = useRouter();
   const [status, setStatus] = useState('loading');
@@ -158,6 +159,7 @@ export default function BookingPaymentSchedule({
       setCreateNotice('Your payment schedule has been set up.');
       setSchedule(payload?.schedule || null);
       setStatus('ready');
+      onScheduleCreated?.();
     } catch (requestError) {
       if (requestError?.status === 401) {
         router.replace(

@@ -49,7 +49,8 @@ export default function AccountBookings() {
               <h1 className="display-sm mt-4">Your bookings</h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
                 See the places you have reserved, your departure details and
-                what happens next. No payment is collected on this site yet.
+                what happens next. You can pay online from each booking’s
+                details.
               </p>
               <Link
                 href="/profile"
