@@ -87,6 +87,15 @@ the `POST /api/bookings/:bookingId/payment-schedule` BFF + creation UI for
 eligible bookings, idempotency-key handling, and a central traveller-friendly
 error-copy map. Online checkout (W3-3) and the admin operations tracks remain.
 
+**Wave 3C status (2026-12-21):** W3-3 delivered the traveller online checkout:
+BFF routes for payment create/list/get/sync/cancel, Paynow web redirect plus
+mobile-money/express instructions, full/deposit/balance amounts resolved from
+the booking and its schedule (never browser-supplied), idempotent retry,
+provider-return handling with status sync and polling, active-payment cancel,
+and updated online-payment copy throughout the site. Stripe PaymentIntent card
+confirmation remains unavailable in this repo (no Stripe.js/publishable key;
+same limitation as gift-card purchase). Admin operations tracks remain.
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective
@@ -128,7 +137,7 @@ error-copy map. Online checkout (W3-3) and the admin operations tracks remain.
 | Webhooks | Ready | Read/filter/detail, replay failed events. |
 | Deletion batches | Ready | Batch list/detail, restore/purge through approvals. |
 | Media library | Ready | Upload, attach/detach, references, orphan cleanup. |
-| Promotions, gift cards, deposits | Ready for admin; client checkout/redemption UI missing | Promo codes, gift cards, deposit schedules, public gift-card orders and balance. |
+| Promotions, gift cards, deposits | Ready for admin and travellers | Promo codes, gift cards, deposit schedules, public gift-card orders and balance, traveller full/deposit/balance checkout. |
 | Reconciliation | Ready | JSON or CSV settlement import, match runs, exceptions and resolution. |
 | Invoices and accounting | Ready for admin and travellers | Admin invoices/credit notes; owner invoice list/detail, share links, public token view; no PDF. |
 | Analytics and reporting | Ready | Six legacy analytics endpoints plus report registry, saved views and ledger summary. |
@@ -417,20 +426,21 @@ error-copy map. Online checkout (W3-3) and the admin operations tracks remain.
 - [x] **P1 — booking detail state:** `paidAmountMinor`, `fullyPaidAt`, payment
   status, deposit schedule and pending balance; update the “no payment collected
   online” copy when checkout is enabled. (Read-only state delivered in W3-1;
-  the online-payment copy follows with the checkout slice.)
+  the online-payment copy was updated with the checkout slice.)
 - [x] **P1 — payment schedule:** BFF routes and UI for
   `GET/POST /bookings/:bookingId/payment-schedule` and deposit/balance
   installments. (Read-only GET BFF + schedule summary delivered in W3-1; POST
   creation UI delivered in W3-2.)
 - [x] **P1 — gift-card redemption:** BFF/UI for
   `POST /bookings/:bookingId/gift-cards` and the resulting credit/amount due.
-- [ ] **P1 — online checkout:** the API supports full, deposit and balance
-  payments; the client still has no provider checkout UI. Plan alongside
-  deposit schedules and gift-card redemption.
-- [ ] **P2 — gateway error states:** map promo, gift-card, schedule and payment
-  errors to traveller-friendly copy. (Central copy map added in W3-2 and used
-  by booking creation + schedule creation; wiring the online-checkout gateway
-  states remains with W3-3.)
+  (Delivered in Wave 2F; linked from booking details.)
+- [x] **P1 — online checkout:** the API supports full, deposit and balance
+  payments; the traveller checkout now handles the next installment amount,
+  Paynow redirect and return/sync/polling states. Stripe card confirmation is
+  not available in this repo (no Stripe.js/publishable key).
+- [x] **P2 — gateway error states:** map promo, gift-card, schedule and payment
+  errors to traveller-friendly copy. (Delivered across W3-2/W3-3 and used by
+  booking creation, schedule creation and checkout.)
 
 ## API follow-ups and gaps still open
 

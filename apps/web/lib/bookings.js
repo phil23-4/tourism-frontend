@@ -599,6 +599,16 @@ export const BOOKING_FINANCIAL_ERROR_MESSAGES = Object.freeze({
   PAYMENT_METHOD_UNSUPPORTED:
     'That payment method is not available for this booking.',
   PAYMENT_PHONE_REQUIRED: 'Enter a mobile number for this payment method.',
+  PAYMENT_ALREADY_ACTIVE:
+    'A payment is already in progress for this booking. Check its status below.',
+  PAYMENT_AMOUNT_INVALID: 'This booking has no payable amount.',
+  BOOKING_ALREADY_PAID: 'This booking is already paid.',
+  BOOKING_HOLD_EXPIRED:
+    'The hold on this booking has expired. Please contact the team if you still want to travel.',
+  PAYMENT_NOT_FOUND: 'We could not find that payment.',
+  PAYMENT_NOT_PAYABLE: 'This payment can no longer be completed.',
+  PAYMENT_FAILED: 'The payment was not successful. Please try again.',
+  PAYMENT_CANCELLED: 'The payment attempt was cancelled.',
   IDEMPOTENCY_KEY_INVALID:
     'The payment request could not be verified. Please try again.',
   IDEMPOTENCY_KEY_REUSED:
