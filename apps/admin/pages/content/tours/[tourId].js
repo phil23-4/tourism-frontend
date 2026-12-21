@@ -39,13 +39,17 @@ export default function TourDetailPage({ admin, tourId }) {
   useEffect(() => {
     if (router.query.notice !== 'created') return;
 
-    setNotice('The tour has been created.');
+    setNotice(
+      router.query.mediaWarning === '1'
+        ? 'The tour has been created, but some library images could not be attached. Choose those images again in the form or attach them from the Media library.'
+        : 'The tour has been created.'
+    );
     router.replace(
       `/content/tours/${encodeURIComponent(tourId)}`,
       undefined,
       { shallow: true }
     );
-  }, [router, router.query.notice, tourId]);
+  }, [router, router.query.mediaWarning, router.query.notice, tourId]);
 
   useEffect(() => {
     let active = true;

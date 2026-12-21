@@ -78,7 +78,7 @@ export default function GlobalSearch() {
     ? groups.flatMap((group) =>
         group.results.map((result) => ({
           ...result,
-          href: searchResultHref(result.type, result.id),
+          href: result.href || searchResultHref(result.type, result.id),
         }))
       )
     : [];

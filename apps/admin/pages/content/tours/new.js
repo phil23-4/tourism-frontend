@@ -28,9 +28,11 @@ export default function NewTourPage({ admin }) {
 
       <div className="mt-6">
         <TourForm
-          onSaved={(tour) =>
+          onSaved={(tour, meta) =>
             router.push(
-              `/content/tours/${encodeURIComponent(tour.id)}?notice=created`
+              `/content/tours/${encodeURIComponent(tour.id)}?notice=created${
+                meta?.mediaWarning ? '&mediaWarning=1' : ''
+              }`
             )
           }
           onCancel={() => router.push('/content/tours')}

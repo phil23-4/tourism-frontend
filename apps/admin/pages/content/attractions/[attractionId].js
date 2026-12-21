@@ -39,13 +39,17 @@ export default function AttractionDetailPage({ admin, attractionId }) {
   useEffect(() => {
     if (router.query.notice !== 'created') return;
 
-    setNotice('The attraction has been created.');
+    setNotice(
+      router.query.mediaWarning === '1'
+        ? 'The attraction has been created, but some library images could not be attached. Choose those images again in the form or attach them from the Media library.'
+        : 'The attraction has been created.'
+    );
     router.replace(
       `/content/attractions/${encodeURIComponent(attractionId)}`,
       undefined,
       { shallow: true }
     );
-  }, [attractionId, router, router.query.notice]);
+  }, [attractionId, router, router.query.mediaWarning, router.query.notice]);
 
   useEffect(() => {
     let active = true;

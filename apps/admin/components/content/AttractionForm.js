@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Button, FormField, InlineMessage } from '../ui';
 import ContentImageField from './ContentImageField';
+import ContentLibraryPicker from './ContentLibraryPicker';
 import { adminRequest } from '../../lib/admin-client';
 import {
   CONTENT_UPLOAD_MAX_BYTES,
@@ -13,6 +14,11 @@ import {
   totalFilesBytes,
   validateAttractionForm,
 } from '../../lib/content';
+import { useAdminCan } from '../AdminPermissionContext';
+import {
+  attachContentLibraryAssets,
+  contentAttachWarning,
+} from '../../lib/content-media';
 
 function initialState(attraction) {
   const coordinates = attraction?.location?.coordinates || [];
@@ -62,11 +68,16 @@ export default function AttractionForm({
   onCancel,
 }) {
   const router = useRouter();
+  const canManageMedia = useAdminCan(['media.manage']);
+  const canReadMedia = useAdminCan(['media.read']);
+  const canUseMediaLibrary = canManageMedia && canReadMedia;
   const nextSpotKey = useRef(0);
   const [form, setForm] = useState(() => initialState(attraction));
   const [spots, setSpots] = useState(() => initialSpots(attraction));
   const [mainImageFiles, setMainImageFiles] = useState([]);
   const [galleryFiles, setGalleryFiles] = useState([]);
+  const [mainLibraryAssets, setMainLibraryAssets] = useState([]);
+  const [galleryLibraryAssets, setGalleryLibraryAssets] = useState([]);
   const [destinationOptions, setDestinationOptions] = useState([]);
   const [destinationLoading, setDestinationLoading] = useState(true);
   const [destinationError, setDestinationError] = useState('');
@@ -166,6 +177,23 @@ export default function AttractionForm({
       name: currentDestinationName || 'Current destination',
     });
   }
+
+  const handleMainFilesChange = (files) => {
+    setMainImageFiles(files);
+    if (files.length) setMainLibraryAssets([]);
+  };
+
+  const handleMainLibraryChange = (assets) => {
+    setMainLibraryAssets(assets);
+    if (assets.length) setMainImageFiles([]);
+  };
+
+  const handleGalleryFilesChange = (files) => {
+    setGalleryFiles(files);
+    setGalleryLibraryAssets((current) =>
+      current.slice(0, Math.max(0, 3 - files.length))
+    );
+  };
 
   const onSubmit = async (event) => {
     event.preventDefault();
@@ -291,8 +319,42 @@ export default function AttractionForm({
         ? payload.attraction.highlightSpots
         : [];
 
+      let savedAttraction = payload.attraction;
+      let mediaWarning = '';
+
+      if (
+        canUseMediaLibrary &&
+        (mainLibraryAssets.length || galleryLibraryAssets.length)
+      ) {
+        const attachResult = await attachContentLibraryAssets(adminRequest, {
+          resourceType: 'attraction',
+          resourceId: savedAttraction.id,
+          mainImageAssets: mainLibraryAssets,
+          galleryAssets: galleryLibraryAssets,
+        });
+
+        if (attachResult.failures.length) {
+          mediaWarning = contentAttachWarning(attachResult, 'attraction');
+        }
+
+        if (attachResult.attempted) {
+          try {
+            const refreshed = await adminRequest(
+              `/api/admin/attractions/${encodeURIComponent(savedAttraction.id)}`
+            );
+            if (refreshed?.attraction) {
+              savedAttraction = refreshed.attraction;
+            }
+          } catch (refreshError) {
+            if (refreshError?.status === 401) throw refreshError;
+          }
+        }
+      }
+
       setMainImageFiles([]);
       setGalleryFiles([]);
+      setMainLibraryAssets([]);
+      setGalleryLibraryAssets([]);
       setSpots((current) =>
         current.map((spot, index) => ({
           ...spot,
@@ -301,7 +363,8 @@ export default function AttractionForm({
             savedSpots[index]?.image?.[0]?.url || spot.existingImageUrl,
         }))
       );
-      onSaved?.(payload.attraction);
+      if (mediaWarning) setFormError(mediaWarning);
+      onSaved?.(savedAttraction, mediaWarning ? { mediaWarning } : undefined);
     } catch (error) {
       if (error?.status === 401) {
         await router.replace('/signin');
@@ -770,13 +833,23 @@ export default function AttractionForm({
             hint="JPEG, PNG, GIF or WebP."
             error={errors.mainImage}
             files={mainImageFiles}
-            onFilesChange={setMainImageFiles}
+            onFilesChange={handleMainFilesChange}
             existingUrls={
               imageUrl(attraction?.mainImage)
                 ? [imageUrl(attraction?.mainImage)]
                 : []
             }
           />
+          {canUseMediaLibrary ? (
+            <ContentLibraryPicker
+              id="attraction-main-library"
+              multiple={false}
+              max={1}
+              selected={mainLibraryAssets}
+              onChange={handleMainLibraryChange}
+              hint="Choose an existing library image instead of uploading a new file. Choosing one replaces the selected upload."
+            />
+          ) : null}
 
           <ContentImageField
             id="attraction-gallery-images"
@@ -785,9 +858,20 @@ export default function AttractionForm({
             error={errors.images}
             multiple
             files={galleryFiles}
-            onFilesChange={setGalleryFiles}
+            onFilesChange={handleGalleryFilesChange}
             existingUrls={galleryUrls(attraction?.images)}
           />
+          {canUseMediaLibrary ? (
+            <ContentLibraryPicker
+              id="attraction-gallery-library"
+              multiple
+              max={Math.max(1, 3 - galleryFiles.length)}
+              selected={galleryLibraryAssets}
+              onChange={setGalleryLibraryAssets}
+              disabled={galleryFiles.length >= 3}
+              hint="Library images are added to the gallery after you save."
+            />
+          ) : null}
         </div>
       </section>
 

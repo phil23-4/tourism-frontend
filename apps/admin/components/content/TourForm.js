@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Button, FormField, InlineMessage } from '../ui';
 import ContentImageField from './ContentImageField';
+import ContentLibraryPicker from './ContentLibraryPicker';
 import GuidePicker from './GuidePicker';
 import { adminRequest } from '../../lib/admin-client';
 import {
@@ -19,6 +20,11 @@ import {
   validateTourForm,
 } from '../../lib/content';
 import { userDisplayName } from '../../lib/users';
+import { useAdminCan } from '../AdminPermissionContext';
+import {
+  attachContentLibraryAssets,
+  contentAttachWarning,
+} from '../../lib/content-media';
 
 function initialLocations(tour) {
   const locations = Array.isArray(tour?.locations) ? tour.locations : [];
@@ -90,6 +96,9 @@ function initialState(tour) {
 
 export default function TourForm({ tour = null, onSaved, onCancel }) {
   const router = useRouter();
+  const canManageMedia = useAdminCan(['media.manage']);
+  const canReadMedia = useAdminCan(['media.read']);
+  const canUseMediaLibrary = canManageMedia && canReadMedia;
   const nextLocationKey = useRef(0);
   const [form, setForm] = useState(() => initialState(tour));
   const [locations, setLocations] = useState(() => initialLocations(tour));
@@ -101,6 +110,8 @@ export default function TourForm({ tour = null, onSaved, onCancel }) {
   });
   const [mainImageFiles, setMainImageFiles] = useState([]);
   const [galleryFiles, setGalleryFiles] = useState([]);
+  const [mainLibraryAssets, setMainLibraryAssets] = useState([]);
+  const [galleryLibraryAssets, setGalleryLibraryAssets] = useState([]);
   const [attractionOptions, setAttractionOptions] = useState([]);
   const [attractionLoading, setAttractionLoading] = useState(true);
   const [attractionError, setAttractionError] = useState('');
@@ -263,6 +274,23 @@ export default function TourForm({ tour = null, onSaved, onCancel }) {
     }
   }
 
+  const handleMainFilesChange = (files) => {
+    setMainImageFiles(files);
+    if (files.length) setMainLibraryAssets([]);
+  };
+
+  const handleMainLibraryChange = (assets) => {
+    setMainLibraryAssets(assets);
+    if (assets.length) setMainImageFiles([]);
+  };
+
+  const handleGalleryFilesChange = (files) => {
+    setGalleryFiles(files);
+    setGalleryLibraryAssets((current) =>
+      current.slice(0, Math.max(0, 3 - files.length))
+    );
+  };
+
   const onSubmit = async (event) => {
     event.preventDefault();
 
@@ -350,9 +378,42 @@ export default function TourForm({ tour = null, onSaved, onCancel }) {
         throw new Error('The API returned an unexpected tour response.');
       }
 
+      let savedTour = payload.tour;
+      let mediaWarning = '';
+
+      if (
+        canUseMediaLibrary &&
+        (mainLibraryAssets.length || galleryLibraryAssets.length)
+      ) {
+        const attachResult = await attachContentLibraryAssets(adminRequest, {
+          resourceType: 'tour',
+          resourceId: savedTour.id,
+          mainImageAssets: mainLibraryAssets,
+          galleryAssets: galleryLibraryAssets,
+        });
+
+        if (attachResult.failures.length) {
+          mediaWarning = contentAttachWarning(attachResult, 'tour');
+        }
+
+        if (attachResult.attempted) {
+          try {
+            const refreshed = await adminRequest(
+              `/api/admin/tours/${encodeURIComponent(savedTour.id)}`
+            );
+            if (refreshed?.tour) savedTour = refreshed.tour;
+          } catch (refreshError) {
+            if (refreshError?.status === 401) throw refreshError;
+          }
+        }
+      }
+
       setMainImageFiles([]);
       setGalleryFiles([]);
-      onSaved?.(payload.tour);
+      setMainLibraryAssets([]);
+      setGalleryLibraryAssets([]);
+      if (mediaWarning) setFormError(mediaWarning);
+      onSaved?.(savedTour, mediaWarning ? { mediaWarning } : undefined);
     } catch (error) {
       if (error?.status === 401) {
         await router.replace('/signin');
@@ -885,11 +946,21 @@ export default function TourForm({ tour = null, onSaved, onCancel }) {
             hint="JPEG, PNG, GIF or WebP."
             error={errors.mainImage}
             files={mainImageFiles}
-            onFilesChange={setMainImageFiles}
+            onFilesChange={handleMainFilesChange}
             existingUrls={
               imageUrl(tour?.mainImage) ? [imageUrl(tour?.mainImage)] : []
             }
           />
+          {canUseMediaLibrary ? (
+            <ContentLibraryPicker
+              id="tour-main-library"
+              multiple={false}
+              max={1}
+              selected={mainLibraryAssets}
+              onChange={handleMainLibraryChange}
+              hint="Choose an existing library image instead of uploading a new file. Choosing one replaces the selected upload."
+            />
+          ) : null}
           <ContentImageField
             id="tour-gallery-images"
             label="Gallery images"
@@ -897,9 +968,20 @@ export default function TourForm({ tour = null, onSaved, onCancel }) {
             error={errors.images}
             multiple
             files={galleryFiles}
-            onFilesChange={setGalleryFiles}
+            onFilesChange={handleGalleryFilesChange}
             existingUrls={galleryUrls(tour?.images)}
           />
+          {canUseMediaLibrary ? (
+            <ContentLibraryPicker
+              id="tour-gallery-library"
+              multiple
+              max={Math.max(1, 3 - galleryFiles.length)}
+              selected={galleryLibraryAssets}
+              onChange={setGalleryLibraryAssets}
+              disabled={galleryFiles.length >= 3}
+              hint="Library images are added to the gallery after you save."
+            />
+          ) : null}
         </div>
       </section>
 
