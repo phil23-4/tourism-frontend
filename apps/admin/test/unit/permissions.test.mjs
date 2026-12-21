@@ -234,3 +234,26 @@ test('operations pages follow the granular approval and deletion permission name
     false
   );
 });
+
+test('bulk operation pages follow operations.read', () => {
+  const operator = { permissions: ['operations.read'], rights: [] };
+
+  assert.deepEqual(
+    requiredPermissionsForPath('/operations/bulk-operations'),
+    ['operations.read']
+  );
+  assert.deepEqual(
+    requiredPermissionsForPath('/operations/bulk-operations/new'),
+    ['operations.read']
+  );
+  assert.deepEqual(
+    requiredPermissionsForPath('/operations/bulk-operations/abc'),
+    ['operations.read']
+  );
+  assert.equal(canAccessPath(operator, '/operations/bulk-operations'), true);
+  assert.equal(canAccessPath(operator, '/operations/approvals'), false);
+  assert.equal(
+    canAccessPath({ permissions: [], rights: [] }, '/operations/bulk-operations'),
+    false
+  );
+});
