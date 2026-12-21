@@ -249,21 +249,47 @@ export default function OperationalOverview({ reloadKey = 0 }) {
 
             {Object.prototype.hasOwnProperty.call(counters, 'exports') ? (
               <div>
-                <h3 className="text-sm font-semibold">Exports</h3>
-                <StatusCounts counts={counters.exports?.byStatus} />
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-sm font-semibold">Exports</h3>
+                  <Link
+                    href="/operations/exports"
+                    className="text-[13px] font-medium text-ink underline underline-offset-4"
+                  >
+                    Open exports
+                  </Link>
+                </div>
+                <StatusCounts
+                  counts={counters.exports?.byStatus}
+                  statusHref={(value) =>
+                    `/operations/exports?status=${encodeURIComponent(value)}`
+                  }
+                />
               </div>
             ) : null}
 
             {Object.prototype.hasOwnProperty.call(counters, 'jobs') ? (
               <div>
-                <h3 className="text-sm font-semibold">Jobs</h3>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-sm font-semibold">Jobs</h3>
+                  <Link
+                    href="/operations/jobs"
+                    className="text-[13px] font-medium text-ink underline underline-offset-4"
+                  >
+                    Open job health
+                  </Link>
+                </div>
                 <dl className="mt-3 space-y-2">
                   <FacetValue
                     label="Active locks"
                     value={counters.jobs?.activeLocks}
                   />
                 </dl>
-                <StatusCounts counts={counters.jobs?.byStatus} />
+                <StatusCounts
+                  counts={counters.jobs?.byStatus}
+                  statusHref={(value) =>
+                    `/operations/jobs?status=${encodeURIComponent(value)}`
+                  }
+                />
               </div>
             ) : null}
           </div>
