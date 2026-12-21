@@ -4,6 +4,8 @@ import { useRouter } from 'next/router';
 import BookingStatusBadge, {
   BookingPaymentBadge,
 } from './BookingStatusBadge';
+import BookingPaymentSchedule from './BookingPaymentSchedule';
+import BookingPriceBreakdown from './BookingPriceBreakdown';
 import CancelBookingButton from './CancelBookingButton';
 import GiftCardRedemption from './GiftCardRedemption';
 import HoldCountdown from './HoldCountdown';
@@ -132,21 +134,10 @@ export default function BookingDetail({ bookingId }) {
   const departure = formatBookingDate(booking.departureDate);
   const currency = booking.currency || 'USD';
   const unitPrice = formatMinorAmount(booking.unitPriceMinor, currency);
-  const total = formatMinorAmount(booking.totalPriceMinor, currency);
   const policy = booking.cancellationPolicy || {};
   const holdUntil = booking.holdExpiresAt
     ? formatBookingDateTime(booking.holdExpiresAt)
     : '';
-
-  const giftCardCredit = Number(booking.giftCardCreditMinor);
-  const amountDue = Number(booking.amountDueMinor);
-  const hasGiftCardCredit =
-    Number.isFinite(giftCardCredit) && giftCardCredit > 0;
-  const hasAmountDue =
-    booking.amountDueMinor !== null &&
-    booking.amountDueMinor !== undefined &&
-    Number.isFinite(amountDue) &&
-    (hasGiftCardCredit || amountDue !== Number(booking.totalPriceMinor));
 
   const handleCanceled = (updated) => {
     setBooking(updated);
@@ -252,28 +243,6 @@ export default function BookingDetail({ bookingId }) {
               {unitPrice || 'Price not configured'}
             </dd>
           </div>
-          <div>
-            <dt className="text-ink-muted">Total</dt>
-            <dd className="mt-1 font-medium text-ink">
-              {total || 'Price not configured'}
-            </dd>
-          </div>
-          {hasGiftCardCredit ? (
-            <div>
-              <dt className="text-ink-muted">Gift card credit</dt>
-              <dd className="mt-1 font-medium text-ink">
-                −{formatMinorAmount(giftCardCredit, currency)}
-              </dd>
-            </div>
-          ) : null}
-          {hasAmountDue ? (
-            <div>
-              <dt className="text-ink-muted">Amount due</dt>
-              <dd className="mt-1 font-medium text-ink">
-                {formatMinorAmount(amountDue, currency)}
-              </dd>
-            </div>
-          ) : null}
           {holdUntil && booking.status === 'pending' ? (
             <div>
               <dt className="text-ink-muted">Hold expires</dt>
@@ -297,6 +266,8 @@ export default function BookingDetail({ bookingId }) {
             </div>
           ) : null}
         </dl>
+
+        <BookingPriceBreakdown booking={booking} />
 
         {booking.notes ? (
           <div className="mt-6 border-t border-[#f0ede7] pt-5">
@@ -336,6 +307,12 @@ export default function BookingDetail({ bookingId }) {
           </div>
         ) : null}
       </article>
+
+      <BookingPaymentSchedule
+        bookingId={bookingId}
+        refreshKey={reloadKey}
+        currency={currency}
+      />
 
       <GiftCardRedemption
         booking={booking}

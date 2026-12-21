@@ -74,6 +74,13 @@ opt-in estimate + sample recipients, confirm-gated send, scheduling and cancel).
 Overview now links support/recovery notification counts to their workspaces.
 **Wave 2 is complete.**
 
+**Wave 3A status (2026-12-21):** W3-1 delivered the read-only booking financial
+view: price breakdown (subtotal, promotion discount, total, gift-card credit,
+amount due, paid so far, pending balance, fullyPaidAt) and a read-only payment
+schedule card fed by a new `GET /api/bookings/:bookingId/payment-schedule` BFF
+route. Creation fields, schedule creation, checkout and the remaining admin
+operations tracks are next.
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective
@@ -284,7 +291,7 @@ Overview now links support/recovery notification counts to their workspaces.
   endpoint is available.
 - [x] **P1 — accounting exports:** exporter catalogue, create/list/detail/
   download for ledger, invoices and credit notes with CSV/JSONL and filters.
-- [ ] **P1 — ledger additions:** add the p13/p14 types and build the new ledger
+- [x] **P1 — ledger additions:** add the p13/p14 types and build the new ledger
   summary report rather than relying on the legacy ledger totals.
 - [x] **P2 — finance reports:** link accounting exports and ledger summary from
   the reporting area.
@@ -399,15 +406,17 @@ Overview now links support/recovery notification counts to their workspaces.
 - [ ] **P1 — booking creation fields:** promo code, gift card code, deposit
   percentage and balance-due date, validated and forwarded through the booking
   BFF.
-- [ ] **P1 — price breakdown:** subtotal, promotion discount, gift-card credit,
+- [x] **P1 — price breakdown:** subtotal, promotion discount, gift-card credit,
   amount due, total, deposit/balance amounts and `deposit_paid` status.
-- [ ] **P1 — booking detail state:** `paidAmountMinor`, `fullyPaidAt`, payment
+- [x] **P1 — booking detail state:** `paidAmountMinor`, `fullyPaidAt`, payment
   status, deposit schedule and pending balance; update the “no payment collected
-  online” copy when checkout is enabled.
+  online” copy when checkout is enabled. (Read-only state delivered in W3-1;
+  the online-payment copy follows with the checkout slice.)
 - [ ] **P1 — payment schedule:** BFF routes and UI for
   `GET/POST /bookings/:bookingId/payment-schedule` and deposit/balance
-  installments.
-- [ ] **P1 — gift-card redemption:** BFF/UI for
+  installments. (Read-only GET BFF + schedule summary delivered in W3-1; POST
+  creation UI remains for W3-2.)
+- [x] **P1 — gift-card redemption:** BFF/UI for
   `POST /bookings/:bookingId/gift-cards` and the resulting credit/amount due.
 - [ ] **P1 — online checkout:** the API supports full, deposit and balance
   payments; the client still has no provider checkout UI. Plan alongside
