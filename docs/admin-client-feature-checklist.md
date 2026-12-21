@@ -120,6 +120,13 @@ job-health surface (status summary/filter, per-job detail, last success/error,
 next expected run and lock state). Navigation, permission map, overview links,
 smoke coverage and tests were added. Webhooks remain W3-7.
 
+**Wave 3G status (2026-12-21):** W3-7 delivered the admin webhooks surface:
+event list/filter/pagination with status summary, detail with attempts,
+errors, replay history, payment link, retained raw payload viewer, confirmation
+dialog and replay of failed events with an audit trail. Navigation, permission
+map, overview link, smoke coverage and tests were added. W3-8 (P2 cleanup) is
+the remaining Wave 3 slice.
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective
@@ -286,7 +293,7 @@ smoke coverage and tests were added. Webhooks remain W3-7.
 - [x] **P1 — job health:** health summary and per-job status (`healthy`,
   `degraded`, `stale`, `running`, `never_run`), last success/error, next
   expected run and locks.
-- [ ] **P1 — webhooks:** list/filter/detail with attempts/error/payload state,
+- [x] **P1 — webhooks:** list/filter/detail with attempts/error/payload state,
   and replay failed events with confirmation and audit trail.
 
 ### 5. Communications and support

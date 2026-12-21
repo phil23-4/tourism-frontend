@@ -147,6 +147,10 @@ export const ADMIN_ROUTE_PERMISSIONS = Object.freeze([
     anyOf: ['jobs.read'],
   },
   {
+    prefix: '/operations/webhooks',
+    anyOf: ['webhooks.read'],
+  },
+  {
     prefix: '/finance/invoices',
     anyOf: ['invoices.read'],
   },

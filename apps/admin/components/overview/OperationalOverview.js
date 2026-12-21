@@ -242,8 +242,21 @@ export default function OperationalOverview({ reloadKey = 0 }) {
 
             {Object.prototype.hasOwnProperty.call(counters, 'webhooks') ? (
               <div>
-                <h3 className="text-sm font-semibold">Webhooks</h3>
-                <StatusCounts counts={counters.webhooks?.byStatus} />
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-sm font-semibold">Webhooks</h3>
+                  <Link
+                    href="/operations/webhooks"
+                    className="text-[13px] font-medium text-ink underline underline-offset-4"
+                  >
+                    Open webhooks
+                  </Link>
+                </div>
+                <StatusCounts
+                  counts={counters.webhooks?.byStatus}
+                  statusHref={(value) =>
+                    `/operations/webhooks?status=${encodeURIComponent(value)}`
+                  }
+                />
               </div>
             ) : null}
 
