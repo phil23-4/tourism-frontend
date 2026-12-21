@@ -309,6 +309,7 @@ export default function BookingDetail({ bookingId }) {
       </article>
 
       <BookingPaymentSchedule
+        booking={booking}
         bookingId={bookingId}
         refreshKey={reloadKey}
         currency={currency}

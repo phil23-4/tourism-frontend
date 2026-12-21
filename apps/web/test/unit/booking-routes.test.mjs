@@ -351,3 +351,42 @@ test('an overlong cancellation reason is rejected before the API', async (t) => 
   assert.equal(res.statusCode, 400);
   assert.equal(fetchMock.mock.callCount(), 0);
 });
+
+test('creating a booking forwards the optional financial fields', async (t) => {
+  let post;
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (url.endsWith('/v1/bookings') && options.method === 'POST') {
+      post = options;
+      return apiResponse({ status: 'success', booking: BOOKING }, 201);
+    }
+    throw new Error(`unexpected request ${url}`);
+  });
+
+  const res = mockRes();
+  await bookingsHandler(
+    makeReq({
+      method: 'POST',
+      body: {
+        tour: TOUR_ID,
+        departureDate: '2027-02-01',
+        partySize: '2',
+        promoCode: 'save10',
+        giftCardCode: 'gift-1234',
+        depositPercentage: '25',
+        balanceDueAt: '2027-01-15',
+      },
+    }),
+    res
+  );
+
+  assert.equal(res.statusCode, 201);
+  assert.deepEqual(JSON.parse(post.body), {
+    tour: TOUR_ID,
+    departureDate: '2027-02-01',
+    partySize: 2,
+    promoCode: 'SAVE10',
+    giftCardCode: 'GIFT-1234',
+    depositPercentage: 25,
+    balanceDueAt: '2027-01-15T23:59:59.999Z',
+  });
+});

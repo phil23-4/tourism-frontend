@@ -3,8 +3,12 @@ import { useRouter } from 'next/router';
 import { formatMinorAmount } from '@visit-zimbabwe/shared/money';
 import { clientRequest } from '../../lib/client-request';
 import {
+  bookingDateKey,
+  bookingFinancialErrorMessage,
   depositScheduleSummary,
   formatBookingDateTime,
+  paymentScheduleEligibility,
+  validatePaymentScheduleRequest,
 } from '../../lib/bookings';
 import {
   sessionNoticeFromError,
@@ -47,6 +51,7 @@ function ScheduleBadge({ status, label }) {
 // create or mutate schedules; the API is always the source of the amounts and
 // dates shown here.
 export default function BookingPaymentSchedule({
+  booking,
   bookingId,
   refreshKey = 0,
   currency = 'USD',
@@ -56,6 +61,12 @@ export default function BookingPaymentSchedule({
   const [schedule, setSchedule] = useState(null);
   const [error, setError] = useState('');
   const [retryKey, setRetryKey] = useState(0);
+  const [depositPercentage, setDepositPercentage] = useState('');
+  const [balanceDueAt, setBalanceDueAt] = useState('');
+  const [creating, setCreating] = useState(false);
+  const [createError, setCreateError] = useState('');
+  const [createNotice, setCreateNotice] = useState('');
+  const [attemptKey, setAttemptKey] = useState('');
 
   useEffect(() => {
     let active = true;
@@ -104,6 +115,79 @@ export default function BookingPaymentSchedule({
     };
   }, [bookingId, refreshKey, retryKey, router]);
 
+  const handleCreate = async (event) => {
+    event.preventDefault();
+    if (creating) return;
+
+    const validation = validatePaymentScheduleRequest(
+      { depositPercentage, balanceDueAt },
+      { departureDate: booking?.departureDate }
+    );
+
+    if (!validation.valid) {
+      setCreateError(Object.values(validation.errors)[0]);
+      return;
+    }
+
+    let key = attemptKey;
+
+    if (!key) {
+      key =
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `booking-schedule-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      setAttemptKey(key);
+    }
+
+    setCreating(true);
+    setCreateError('');
+
+    try {
+      const payload = await clientRequest(
+        `/api/bookings/${encodeURIComponent(bookingId)}/payment-schedule`,
+        {
+          method: 'POST',
+          headers: { 'Idempotency-Key': key },
+          body: validation.value,
+        }
+      );
+
+      setAttemptKey('');
+      setDepositPercentage('');
+      setBalanceDueAt('');
+      setCreateNotice('Your payment schedule has been set up.');
+      setSchedule(payload?.schedule || null);
+      setStatus('ready');
+    } catch (requestError) {
+      if (requestError?.status === 401) {
+        router.replace(
+          signInPath(
+            `/account/bookings/${bookingId}`,
+            sessionNoticeFromError(requestError)
+          )
+        );
+        return;
+      }
+
+      if (
+        requestError?.status !== 0 &&
+        requestError?.errorCode !== 'NETWORK_ERROR' &&
+        requestError?.errorCode !== 'IDEMPOTENCY_IN_PROGRESS'
+      ) {
+        setAttemptKey('');
+      }
+
+      setCreateError(
+        bookingFinancialErrorMessage(
+          requestError,
+          'We could not create a payment schedule. Please try again.'
+        )
+      );
+    } finally {
+      setCreating(false);
+    }
+  };
+
   if (status === 'loading') {
     return (
       <section
@@ -144,19 +228,116 @@ export default function BookingPaymentSchedule({
   }
 
   if (!schedule) {
+    const eligibility = paymentScheduleEligibility(booking);
+    const departureKey = booking?.departureDate
+      ? bookingDateKey(booking.departureDate)
+      : '';
+
     return (
       <section
         className="mt-5 rounded-3xl border border-[#ebe8e1] bg-white p-6 sm:p-8"
-        aria-label="Payment schedule"
+        aria-labelledby="booking-payment-schedule-heading"
       >
         <p className="eyebrow">Payments</p>
-        <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em] text-ink">
+        <h3
+          id="booking-payment-schedule-heading"
+          className="mt-2 text-xl font-semibold tracking-[-0.02em] text-ink"
+        >
           Payment schedule
         </h3>
-        <p className="mt-3 text-sm leading-6 text-ink-soft">
-          No deposit schedule is set for this booking. Any payment you have
-          made is shown in the price breakdown above.
-        </p>
+
+        {!eligibility.eligible ? (
+          <p className="mt-3 text-sm leading-6 text-ink-soft">
+            {eligibility.message ||
+              'No deposit schedule is set for this booking. Any payment you have made is shown in the price breakdown above.'}
+          </p>
+        ) : (
+          <>
+            <p className="mt-3 text-sm leading-6 text-ink-soft">
+              Split the outstanding balance into a deposit paid today and a
+              balance paid by the due date you choose. No money is taken when
+              you set up the schedule.
+            </p>
+
+            <form onSubmit={handleCreate} className="mt-5 max-w-md" noValidate>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="payment-schedule-deposit" className="label">
+                    Deposit percentage
+                  </label>
+                  <input
+                    id="payment-schedule-deposit"
+                    name="depositPercentage"
+                    type="number"
+                    min="1"
+                    max="99"
+                    step="1"
+                    inputMode="numeric"
+                    value={depositPercentage}
+                    onChange={(event) => {
+                      setDepositPercentage(event.target.value);
+                      setAttemptKey('');
+                      setCreateError('');
+                    }}
+                    className="field"
+                    placeholder="e.g. 25"
+                    aria-describedby="payment-schedule-deposit-hint"
+                  />
+                  <p
+                    id="payment-schedule-deposit-hint"
+                    className="mt-2 text-xs leading-5 text-ink-muted"
+                  >
+                    Between 1% and 99% of the outstanding balance.
+                  </p>
+                </div>
+
+                <div>
+                  <label htmlFor="payment-schedule-balance" className="label">
+                    Balance due date
+                  </label>
+                  <input
+                    id="payment-schedule-balance"
+                    name="balanceDueAt"
+                    type="date"
+                    max={departureKey || undefined}
+                    value={balanceDueAt}
+                    onChange={(event) => {
+                      setBalanceDueAt(event.target.value);
+                      setAttemptKey('');
+                      setCreateError('');
+                    }}
+                    className="field"
+                    aria-describedby="payment-schedule-balance-hint"
+                  />
+                  <p
+                    id="payment-schedule-balance-hint"
+                    className="mt-2 text-xs leading-5 text-ink-muted"
+                  >
+                    Optional; choose a date on or before departure.
+                  </p>
+                </div>
+              </div>
+
+              {createError ? (
+                <p
+                  role="alert"
+                  className="mt-3 text-sm leading-6 text-red-700"
+                >
+                  {createError}
+                </p>
+              ) : null}
+
+              <button
+                type="submit"
+                className="btn-dark btn-sm mt-4"
+                disabled={creating}
+                aria-busy={creating}
+              >
+                {creating ? 'Setting up schedule…' : 'Set up payment schedule'}
+              </button>
+            </form>
+          </>
+        )}
       </section>
     );
   }
@@ -199,6 +380,15 @@ export default function BookingPaymentSchedule({
           label={summary.statusLabel}
         />
       </div>
+
+      {createNotice ? (
+        <p
+          role="status"
+          className="mt-4 rounded-xl bg-accent-soft px-4 py-3 text-sm text-accent-dark"
+        >
+          {createNotice}
+        </p>
+      ) : null}
 
       <div className="mt-5">
         <div

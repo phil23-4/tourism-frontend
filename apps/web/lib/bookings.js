@@ -50,6 +50,8 @@ export const PAYMENT_STATUS_LABELS = Object.freeze({
 
 export const BOOKING_NOTES_LIMIT = 1000;
 export const MAX_PARTY_SIZE = 100;
+export const MAX_PROMO_CODE_LENGTH = 50;
+export const MAX_GIFT_CARD_CODE_LENGTH = 80;
 
 export function bookingStatusLabel(status) {
   return BOOKING_STATUS_LABELS[status] || status || 'Booking';
@@ -146,6 +148,56 @@ export function validateBookingRequest(input = {}) {
     errors.notes = `Notes must be ${BOOKING_NOTES_LIMIT} characters or fewer`;
   } else if (hasNotes && notes) {
     value.notes = notes;
+  }
+
+  const promoCode = normalizeText(input.promoCode);
+  if (promoCode.length > MAX_PROMO_CODE_LENGTH) {
+    errors.promoCode = `Promotion codes must be ${MAX_PROMO_CODE_LENGTH} characters or fewer`;
+  } else if (promoCode) {
+    value.promoCode = promoCode.toUpperCase();
+  }
+
+  const giftCardCode = normalizeText(input.giftCardCode);
+  if (giftCardCode.length > MAX_GIFT_CARD_CODE_LENGTH) {
+    errors.giftCardCode = `Gift card codes must be ${MAX_GIFT_CARD_CODE_LENGTH} characters or fewer`;
+  } else if (giftCardCode) {
+    value.giftCardCode = giftCardCode.toUpperCase();
+  }
+
+  const depositRaw = input.depositPercentage;
+  let depositPercentage = null;
+
+  if (
+    depositRaw !== undefined &&
+    depositRaw !== null &&
+    String(depositRaw).trim() !== ''
+  ) {
+    depositPercentage = Number(depositRaw);
+
+    if (
+      !Number.isInteger(depositPercentage) ||
+      depositPercentage < 1 ||
+      depositPercentage > 99
+    ) {
+      errors.depositPercentage =
+        'Enter a deposit percentage as a whole number between 1 and 99';
+    } else {
+      value.depositPercentage = depositPercentage;
+    }
+  }
+
+  const balanceDueAt = normalizeText(input.balanceDueAt);
+  if (balanceDueAt) {
+    if (depositPercentage === null) {
+      errors.balanceDueAt =
+        'Enter a deposit percentage before setting a balance due date';
+    } else if (!parseIsoDate(balanceDueAt)) {
+      errors.balanceDueAt = 'Choose a valid balance due date';
+    } else {
+      // Send the end of the chosen day so the server's date window is not
+      // interpreted as midnight UTC in a way that could look like yesterday.
+      value.balanceDueAt = `${balanceDueAt}T23:59:59.999Z`;
+    }
   }
 
   return {
@@ -418,4 +470,155 @@ export function depositScheduleSummary(schedule = {}) {
     status: schedule.status || '',
     statusLabel: depositScheduleStatusLabel(schedule.status),
   };
+}
+
+
+// A payment schedule is created after the booking exists. The API still owns
+// every eligibility rule; this helper only decides whether showing the form is
+// useful for the current booking snapshot.
+export function paymentScheduleEligibility(booking = {}) {
+  if (!booking) {
+    return { eligible: false, message: '' };
+  }
+
+  if (!['pending', 'confirmed'].includes(booking.status)) {
+    return {
+      eligible: false,
+      message:
+        'A payment schedule can only be set up for pending or confirmed bookings.',
+    };
+  }
+
+  if (
+    ['paid', 'deposit_paid', 'partially_refunded', 'refunded'].includes(
+      booking.paymentStatus
+    )
+  ) {
+    return {
+      eligible: false,
+      message:
+        'A payment schedule can only be created before payments are recorded.',
+    };
+  }
+
+  const paid = Number(booking.paidAmountMinor);
+  if (Number.isFinite(paid) && paid > 0) {
+    return {
+      eligible: false,
+      message:
+        'A payment schedule can only be created before payments are recorded.',
+    };
+  }
+
+  const { amountDueMinor } = bookingPriceBreakdown(booking);
+  if (amountDueMinor === null || amountDueMinor < 2) {
+    return {
+      eligible: false,
+      message:
+        'This booking has no outstanding balance to split into a payment schedule.',
+    };
+  }
+
+  return { eligible: true, message: '' };
+}
+
+export function validatePaymentScheduleRequest(input = {}, { departureDate } = {}) {
+  const errors = {};
+  const value = {};
+  const depositRaw = input.depositPercentage;
+  const depositPercentage = Number(depositRaw);
+
+  if (
+    depositRaw === undefined ||
+    depositRaw === null ||
+    String(depositRaw).trim() === ''
+  ) {
+    errors.depositPercentage = 'Enter a deposit percentage between 1 and 99';
+  } else if (
+    !Number.isInteger(depositPercentage) ||
+    depositPercentage < 1 ||
+    depositPercentage > 99
+  ) {
+    errors.depositPercentage =
+      'Enter a deposit percentage as a whole number between 1 and 99';
+  } else {
+    value.depositPercentage = depositPercentage;
+  }
+
+  const balanceDueAt = normalizeText(input.balanceDueAt);
+  if (balanceDueAt) {
+    if (!parseIsoDate(balanceDueAt)) {
+      errors.balanceDueAt = 'Choose a valid balance due date';
+    } else {
+      const departureKey = departureDate ? bookingDateKey(departureDate) : '';
+      if (departureKey && balanceDueAt > departureKey) {
+        errors.balanceDueAt = 'Choose a balance due date on or before your departure';
+      } else {
+        value.balanceDueAt = `${balanceDueAt}T23:59:59.999Z`;
+      }
+    }
+  }
+
+  return {
+    valid: Object.keys(errors).length === 0,
+    errors,
+    value,
+  };
+}
+
+export const BOOKING_FINANCIAL_ERROR_MESSAGES = Object.freeze({
+  PROMO_CODE_EXHAUSTED: 'That promotion code has reached its usage limit.',
+  PROMO_CODE_USER_LIMIT: 'You have already used that promotion code.',
+  GIFT_CARD_NOT_FOUND: 'We could not find a gift card with that code.',
+  GIFT_CARD_VOID: 'That gift card has been cancelled.',
+  GIFT_CARD_NOT_ACTIVE: 'That gift card is no longer active.',
+  GIFT_CARD_EXPIRED: 'That gift card has expired.',
+  GIFT_CARD_CURRENCY_MISMATCH:
+    'That gift card is in a different currency from this booking.',
+  GIFT_CARD_DEPLETED: 'That gift card has no balance left.',
+  GIFT_CARD_BALANCE_CHANGED:
+    'That gift card balance changed. Please try again.',
+  DEPOSIT_PERCENTAGE_INVALID: 'Enter a deposit percentage between 1 and 99.',
+  DEPOSIT_DUE_DATE_INVALID:
+    'Choose a balance due date between today and your departure date.',
+  DEPOSIT_SCHEDULE_EXISTS: 'This booking already has a payment schedule.',
+  DEPOSIT_SCHEDULE_NOT_ELIGIBLE:
+    'A payment schedule can not be set up after a payment has succeeded.',
+  DEPOSIT_SCHEDULE_ACTIVE_PAYMENT:
+    'Cancel the in-progress payment before setting up a payment schedule.',
+  DEPOSIT_SCHEDULE_AMOUNT_INVALID:
+    'This booking does not have enough outstanding balance to schedule.',
+  BOOKING_NOT_PAYABLE:
+    'A payment schedule can only be set up for pending or confirmed bookings.',
+  PAYMENT_PROVIDER_ERROR:
+    'The payment provider could not start checkout. Please try again.',
+  PAYMENT_PROVIDER_NOT_CONFIGURED:
+    'Card payments are temporarily unavailable. Please choose another payment method.',
+  PAYMENT_CURRENCY_UNSUPPORTED:
+    'This payment method does not support the booking currency.',
+  PAYMENT_METHOD_UNSUPPORTED:
+    'That payment method is not available for this booking.',
+  PAYMENT_PHONE_REQUIRED: 'Enter a mobile number for this payment method.',
+  IDEMPOTENCY_KEY_INVALID:
+    'The payment request could not be verified. Please try again.',
+  IDEMPOTENCY_KEY_REUSED:
+    'That payment request was already used. Please start a new attempt.',
+  IDEMPOTENCY_IN_PROGRESS:
+    'A payment request is already in progress. Please wait a moment and try again.',
+});
+
+export function bookingFinancialErrorMessage(error, fallback = '') {
+  const code =
+    typeof error === 'string' ? error : error?.errorCode || '';
+  const mapped = code ? BOOKING_FINANCIAL_ERROR_MESSAGES[code] : null;
+
+  if (mapped) return mapped;
+
+  if (typeof error === 'string') return fallback;
+
+  return (
+    (typeof error?.message === 'string' && error.message) ||
+    fallback ||
+    'We could not complete that payment change. Please try again.'
+  );
 }
