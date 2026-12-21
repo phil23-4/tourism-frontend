@@ -28,11 +28,13 @@ export default function NewAttractionPage({ admin }) {
 
       <div className="mt-6">
         <AttractionForm
-          onSaved={(attraction) =>
+          onSaved={(attraction, meta) =>
             router.push(
               `/content/attractions/${encodeURIComponent(
                 attraction.id
-              )}?notice=created`
+              )}?notice=created${
+                meta?.mediaWarning ? '&mediaWarning=1' : ''
+              }`
             )
           }
           onCancel={() => router.push('/content/attractions')}

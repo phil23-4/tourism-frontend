@@ -29,6 +29,58 @@ import {
   roleLabel,
   userDisplayName,
 } from './users.js';
+import {
+  supportCategoryLabel,
+  supportPriorityLabel,
+  supportRequesterEmail,
+  supportRequesterName,
+  supportStatusLabel,
+  supportTicketReference,
+} from './support.js';
+import {
+  notificationChannelLabel,
+  notificationStatusLabel,
+  notificationTypeLabel,
+} from './notification-outbox.js';
+import {
+  notificationTemplateChannelLabel,
+  notificationTemplateStatusLabel,
+} from './notification-templates.js';
+import { announcementStatusLabel } from './announcements-admin.js';
+import {
+  promoCodeStatus,
+  promoCodeStatusLabel,
+} from './promo-codes.js';
+import {
+  giftCardRecipientLabel,
+  giftCardStatusLabel,
+} from './gift-cards.js';
+import {
+  exceptionCodeLabel,
+  exceptionStatusLabel,
+  normalizeReconciliationException,
+  normalizeReconciliationRun,
+  reconciliationProviderLabel,
+  runStatusLabel,
+} from './reconciliation.js';
+import {
+  invoiceStatusLabel,
+  invoiceUserLabel,
+  normalizeInvoice,
+} from './invoices.js';
+import {
+  exportFormatLabel,
+  exportKindLabel,
+  exportStatusLabel,
+  normalizeExportJob,
+} from './exports.js';
+import {
+  normalizeWebhookEvent,
+  webhookProviderLabel,
+  webhookStatusLabel,
+} from './webhooks.js';
+import { jobStatusLabel } from './jobs.js';
+import { reportLabel } from './reports.js';
 
 function validationError(errors) {
   return new AdminBffError(
@@ -61,6 +113,16 @@ async function loadList(session, path, key) {
 
     if (!pageData || !Array.isArray(pageData.results)) return null;
     return pageData.results;
+  } catch (error) {
+    if (error?.status === 401) throw error;
+    return null;
+  }
+}
+
+async function loadArray(session, path, key) {
+  try {
+    const data = await callAdminApi(session, path);
+    return Array.isArray(data?.[key]) ? data[key] : null;
   } catch (error) {
     if (error?.status === 401) throw error;
     return null;
@@ -338,6 +400,437 @@ function payoutItem(payout, userMap) {
   };
 }
 
+
+function supportTicketItem(ticket) {
+  const id = relationId(ticket);
+  const reference = supportTicketReference(ticket);
+  const requester = supportRequesterName(ticket);
+  const email = supportRequesterEmail(ticket);
+
+  return {
+    id,
+    type: 'support_ticket',
+    title:
+      truncateSearchText(ticket.subject, 80) ||
+      `Support ticket ${reference || idSuffix(id)}`,
+    subtitle: [
+      reference,
+      requester,
+      email,
+      supportStatusLabel(ticket.status),
+      supportCategoryLabel(ticket.category),
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    values: [
+      id,
+      ticket.reference,
+      ticket.subject,
+      ticket.status,
+      ticket.category,
+      ticket.priority,
+      ticket.source,
+      requester,
+      email,
+      ticket.requester,
+      ticket.user,
+    ],
+  };
+}
+
+function notificationItem(notification) {
+  const id = relationId(notification);
+
+  return {
+    id,
+    type: 'notification',
+    title: `${notificationTypeLabel(notification.type) || 'Notification'} notification`,
+    subtitle: [
+      notification.recipient,
+      notificationChannelLabel(notification.channel),
+      notificationStatusLabel(notification.status),
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    values: [
+      id,
+      notification.type,
+      notification.recipient,
+      notification.channel,
+      notification.template,
+      notification.status,
+      notification.lastError,
+      notification.user,
+      notification.booking,
+      notification.dedupeKey,
+    ],
+  };
+}
+
+function notificationTemplateItem(template) {
+  const id = relationId(template);
+
+  return {
+    id,
+    type: 'notification_template',
+    title:
+      truncateSearchText(template.subject, 80) ||
+      template.key ||
+      'Notification template',
+    subtitle: [
+      template.key,
+      notificationTemplateChannelLabel(template.channel),
+      template.locale,
+      template.version ? `v${template.version}` : '',
+      notificationTemplateStatusLabel(template.status),
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    values: [
+      id,
+      template.key,
+      template.subject,
+      template.channel,
+      template.locale,
+      template.status,
+      template.description,
+      template.publishedAt,
+    ],
+  };
+}
+
+function announcementItem(announcement) {
+  const id = relationId(announcement);
+
+  return {
+    id,
+    type: 'announcement',
+    title:
+      truncateSearchText(announcement.title, 80) ||
+      'Untitled announcement',
+    subtitle: [
+      announcementStatusLabel(announcement.status),
+      truncateSearchText(announcement.body, 90),
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    values: [
+      id,
+      announcement.title,
+      announcement.body,
+      announcement.status,
+      announcement.audience,
+      announcement.lastError,
+    ],
+  };
+}
+
+function promoCodeItem(promoCode) {
+  const id = relationId(promoCode);
+  const code = typeof promoCode.code === 'string' ? promoCode.code : '';
+  const status = promoCodeStatus(promoCode);
+
+  return {
+    id,
+    type: 'promo_code',
+    title: `Promo code ${code || idSuffix(id)}`,
+    subtitle: [
+      promoCode.description,
+      promoCodeStatusLabel(status),
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    values: [
+      id,
+      code,
+      promoCode.description,
+      promoCode.discountType,
+      promoCode.value,
+      promoCode.currency,
+      promoCode.appliesToTours,
+      promoCode.active,
+      status,
+    ],
+    href: '/finance/promo-codes',
+  };
+}
+
+function giftCardItem(giftCard) {
+  const id = relationId(giftCard);
+  const code = typeof giftCard.code === 'string' ? giftCard.code : '';
+
+  return {
+    id,
+    type: 'gift_card',
+    title: `Gift card ${code || idSuffix(id)}`,
+    subtitle: [
+      giftCardRecipientLabel(giftCard),
+      giftCardStatusLabel(giftCard.status),
+      giftCard.currency,
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    values: [
+      id,
+      code,
+      giftCard.status,
+      giftCard.currency,
+      giftCard.recipientName,
+      giftCard.recipientEmail,
+      giftCard.purchaserName,
+      giftCard.purchaserEmail,
+      giftCard.balanceMinor,
+      giftCard.initialAmountMinor,
+    ],
+  };
+}
+
+function reconciliationRunItem(raw) {
+  const run = normalizeReconciliationRun(raw);
+  const id = run.id || relationId(raw);
+  const reportId = run.reportId || relationId(raw?.report);
+  const href = reportId
+    ? `/finance/reconciliation?tab=runs&report=${encodeURIComponent(reportId)}`
+    : '/finance/reconciliation?tab=runs';
+
+  return {
+    id,
+    type: 'reconciliation_run',
+    title: `Reconciliation run ${idSuffix(id)}`,
+    subtitle: [
+      reconciliationProviderLabel(run.provider),
+      runStatusLabel(run.status),
+      run.periodStart && run.periodEnd ? 'Period covered' : '',
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    values: [
+      id,
+      reportId,
+      run.provider,
+      run.status,
+      run.periodStart,
+      run.periodEnd,
+      run.error,
+      run.totals,
+    ],
+    href,
+  };
+}
+
+function reconciliationExceptionItem(raw) {
+  const exception = normalizeReconciliationException(raw);
+  const id = exception.id || relationId(raw);
+  const runId = exception.runId || relationId(raw?.run);
+  const label =
+    exceptionCodeLabel(exception.code) ||
+    exception.description ||
+    `Exception ${idSuffix(id)}`;
+  const href = runId
+    ? `/finance/reconciliation?tab=exceptions&run=${encodeURIComponent(runId)}`
+    : '/finance/reconciliation?tab=exceptions';
+
+  return {
+    id,
+    type: 'reconciliation_exception',
+    title: truncateSearchText(`Reconciliation: ${label}`, 90),
+    subtitle: [
+      reconciliationProviderLabel(exception.provider),
+      exceptionStatusLabel(exception.status),
+      truncateSearchText(exception.description, 80),
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    values: [
+      id,
+      exception.code,
+      exception.type,
+      exception.status,
+      exception.description,
+      exception.provider,
+      exception.providerTransactionId,
+      exception.paymentId,
+      exception.refundId,
+      exception.payoutId,
+      runId,
+      exception.reportId,
+    ],
+    href,
+  };
+}
+
+function invoiceItem(raw) {
+  const invoice = normalizeInvoice(raw);
+  const id = invoice.id || relationId(raw);
+
+  return {
+    id,
+    type: 'invoice',
+    title: `Invoice ${invoice.invoiceNumber || idSuffix(id)}`,
+    subtitle: [
+      invoiceUserLabel(invoice),
+      invoiceStatusLabel(invoice.status),
+      invoice.currency,
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    values: [
+      id,
+      invoice.invoiceNumber,
+      invoice.status,
+      invoice.currency,
+      invoice.totalMinor,
+      invoice.balanceMinor,
+      invoice.billingName,
+      invoice.billingEmail,
+      invoice.user,
+      invoice.booking,
+    ],
+  };
+}
+
+function roleItem(role) {
+  const key = typeof role.key === 'string' ? role.key : '';
+  const id = key || relationId(role);
+
+  return {
+    id,
+    type: 'role',
+    title: role.name || roleLabel(key),
+    subtitle: [
+      key,
+      role.isSystem ? 'System role' : 'Custom role',
+      role.description,
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    values: [key, role.name, role.description, role.permissions, role.label],
+    href: '/roles',
+  };
+}
+
+function exportJobItem(raw) {
+  const job = normalizeExportJob(raw);
+  const id = job.id || relationId(raw);
+
+  return {
+    id,
+    type: 'export_job',
+    title: `Export ${exportKindLabel(job.kind)}`,
+    subtitle: [
+      exportStatusLabel(job.status),
+      exportFormatLabel(job.format),
+      job.fileName,
+      job.error,
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    values: [
+      id,
+      job.kind,
+      job.format,
+      job.status,
+      job.fileName,
+      job.error,
+      job.requestedBy,
+      job.requestId,
+    ],
+  };
+}
+
+function webhookEventItem(raw) {
+  const event = normalizeWebhookEvent(raw);
+  const id = event.id || relationId(raw);
+
+  return {
+    id,
+    type: 'webhook_event',
+    title: `Webhook ${event.type || 'event'}`,
+    subtitle: [
+      webhookProviderLabel(event.provider),
+      webhookStatusLabel(event.status),
+      event.eventId,
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    values: [
+      id,
+      event.provider,
+      event.eventId,
+      event.type,
+      event.status,
+      event.attempts,
+      event.error,
+      event.payment,
+    ],
+  };
+}
+
+function reportItem(report) {
+  const key = typeof report.key === 'string' ? report.key : '';
+
+  return {
+    id: key,
+    type: 'report',
+    title: report.label || reportLabel(key) || 'Report',
+    subtitle: truncateSearchText(report.description, 100),
+    values: [key, report.label, report.description, report.version],
+    href: key ? `/reports?report=${encodeURIComponent(key)}` : '/reports',
+  };
+}
+
+function reportViewItem(view) {
+  const id = relationId(view);
+  const reportKey = typeof view.reportKey === 'string' ? view.reportKey : '';
+  const href = reportKey
+    ? `/reports?report=${encodeURIComponent(reportKey)}`
+    : '/reports';
+
+  return {
+    id,
+    type: 'report_view',
+    title: truncateSearchText(view.name, 80) || 'Saved report view',
+    subtitle: [
+      reportLabel(reportKey),
+      view.isDefault ? 'Default view' : 'Saved view',
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    values: [
+      id,
+      view.name,
+      reportKey,
+      view.parameters,
+      view.definitionVersion,
+      view.isDefault,
+    ],
+    href,
+  };
+}
+
+function jobItem(job) {
+  const name = typeof job.name === 'string' ? job.name : relationId(job);
+
+  return {
+    id: name,
+    type: 'job',
+    title: name || 'Scheduled job',
+    subtitle: [
+      job.description,
+      jobStatusLabel(job.status),
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    values: [
+      name,
+      job.description,
+      job.status,
+      job.lastError,
+      job.expectedIntervalSeconds,
+    ],
+  };
+}
+
 export async function searchAdmin(session, input = {}) {
   const validation = validateSearchQuery(input);
 
@@ -346,6 +839,7 @@ export async function searchAdmin(session, input = {}) {
   const query = validation.value.q;
   const limit = SEARCH_FETCH_LIMIT;
   const fetch = (path, key) => loadList(session, path, key);
+  const fetchArray = (path, key) => loadArray(session, path, key);
   const [
     users,
     bookings,
@@ -355,6 +849,21 @@ export async function searchAdmin(session, input = {}) {
     tours,
     payments,
     payouts,
+    supportTickets,
+    notifications,
+    notificationTemplates,
+    announcements,
+    promoCodes,
+    giftCards,
+    reconciliationRuns,
+    reconciliationExceptions,
+    invoices,
+    roles,
+    exports,
+    webhooks,
+    reports,
+    reportViews,
+    jobs,
   ] = await Promise.all([
     fetch(
       `/v1/users?page=1&limit=${limit}&sortBy=username:asc`,
@@ -388,6 +897,54 @@ export async function searchAdmin(session, input = {}) {
       `/v1/payouts?page=1&limit=${limit}&sortBy=createdAt:desc`,
       'payouts'
     ),
+    fetch(
+      `/v1/admin/support-tickets?page=1&limit=${limit}`,
+      'tickets'
+    ),
+    fetch(
+      `/v1/admin/notification-outbox?page=1&limit=${limit}`,
+      'notifications'
+    ),
+    fetch(
+      `/v1/admin/notification-templates?page=1&limit=${limit}`,
+      'templates'
+    ),
+    fetch(
+      `/v1/admin/announcements?page=1&limit=${limit}`,
+      'announcements'
+    ),
+    fetch(
+      `/v1/admin/promo-codes?page=1&limit=${limit}`,
+      'promoCodes'
+    ),
+    fetch(
+      `/v1/admin/gift-cards?page=1&limit=${limit}`,
+      'giftCards'
+    ),
+    fetch(
+      `/v1/admin/reconciliation/runs?page=1&limit=${limit}`,
+      'runs'
+    ),
+    fetch(
+      `/v1/admin/reconciliation/exceptions?page=1&limit=${limit}`,
+      'exceptions'
+    ),
+    fetch(
+      `/v1/admin/invoices?page=1&limit=${limit}`,
+      'invoices'
+    ),
+    fetchArray('/v1/admin/roles', 'roles'),
+    fetch(
+      `/v1/admin/exports?page=1&limit=${limit}`,
+      'exports'
+    ),
+    fetch(
+      `/v1/admin/webhooks?page=1&limit=${limit}`,
+      'webhookEvents'
+    ),
+    fetchArray('/v1/admin/reports', 'reports'),
+    fetchArray('/v1/admin/report-views', 'views'),
+    fetchArray('/v1/admin/jobs', 'jobs'),
   ]);
 
   if (
@@ -400,6 +957,21 @@ export async function searchAdmin(session, input = {}) {
       tours,
       payments,
       payouts,
+      supportTickets,
+      notifications,
+      notificationTemplates,
+      announcements,
+      promoCodes,
+      giftCards,
+      reconciliationRuns,
+      reconciliationExceptions,
+      invoices,
+      roles,
+      exports,
+      webhooks,
+      reports,
+      reportViews,
+      jobs,
     ].every((result) => result === null)
   ) {
     throw new AdminBffError(
@@ -450,6 +1022,27 @@ export async function searchAdmin(session, input = {}) {
     payout: (payouts || []).map((payout) =>
       payoutItem(payout, userMap)
     ),
+    support_ticket: (supportTickets || []).map(supportTicketItem),
+    notification: (notifications || []).map(notificationItem),
+    notification_template: (notificationTemplates || []).map(
+      notificationTemplateItem
+    ),
+    announcement: (announcements || []).map(announcementItem),
+    promo_code: (promoCodes || []).map(promoCodeItem),
+    gift_card: (giftCards || []).map(giftCardItem),
+    reconciliation_run: (reconciliationRuns || []).map(
+      reconciliationRunItem
+    ),
+    reconciliation_exception: (reconciliationExceptions || []).map(
+      reconciliationExceptionItem
+    ),
+    invoice: (invoices || []).map(invoiceItem),
+    role: (roles || []).map(roleItem),
+    export_job: (exports || []).map(exportJobItem),
+    webhook_event: (webhooks || []).map(webhookEventItem),
+    report: (reports || []).map(reportItem),
+    report_view: (reportViews || []).map(reportViewItem),
+    job: (jobs || []).map(jobItem),
   };
 
   const groups = SEARCH_GROUPS.map((group) => {

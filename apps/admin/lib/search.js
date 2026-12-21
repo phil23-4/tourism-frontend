@@ -14,6 +14,21 @@ export const SEARCH_GROUPS = Object.freeze([
   { type: 'tour', label: 'Tours' },
   { type: 'payment', label: 'Payments' },
   { type: 'payout', label: 'Payouts' },
+  { type: 'support_ticket', label: 'Support tickets' },
+  { type: 'notification', label: 'Notification outbox' },
+  { type: 'notification_template', label: 'Notification templates' },
+  { type: 'announcement', label: 'Announcements' },
+  { type: 'promo_code', label: 'Promo codes' },
+  { type: 'gift_card', label: 'Gift cards' },
+  { type: 'reconciliation_run', label: 'Reconciliation runs' },
+  { type: 'reconciliation_exception', label: 'Reconciliation exceptions' },
+  { type: 'invoice', label: 'Invoices' },
+  { type: 'role', label: 'Roles' },
+  { type: 'export_job', label: 'Export jobs' },
+  { type: 'webhook_event', label: 'Webhook events' },
+  { type: 'report', label: 'Reports' },
+  { type: 'report_view', label: 'Saved report views' },
+  { type: 'job', label: 'Scheduled jobs' },
 ]);
 
 const RESULT_PATHS = Object.freeze({
@@ -25,6 +40,15 @@ const RESULT_PATHS = Object.freeze({
   tour: '/content/tours',
   payment: '/finance/payments',
   payout: '/finance/payouts',
+  support_ticket: '/support',
+  notification: '/communications/notifications',
+  notification_template: '/communications/templates',
+  announcement: '/communications/announcements',
+  gift_card: '/finance/gift-cards',
+  invoice: '/finance/invoices',
+  export_job: '/operations/exports',
+  webhook_event: '/operations/webhooks',
+  job: '/operations/jobs',
 });
 
 function normalizeText(value) {

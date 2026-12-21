@@ -79,3 +79,33 @@ test('search presentation helpers truncate and map routes', () => {
   );
   assert.equal(searchResultHref('destination', 'd 1'), '/content/destinations/d%201');
 });
+
+
+test('new search result routes map to their detail pages', () => {
+  assert.equal(searchResultHref('support_ticket', 't1'), '/support/t1');
+  assert.equal(
+    searchResultHref('notification', 'n1'),
+    '/communications/notifications/n1'
+  );
+  assert.equal(
+    searchResultHref('notification_template', 'tpl 1'),
+    '/communications/templates/tpl%201'
+  );
+  assert.equal(
+    searchResultHref('announcement', 'a1'),
+    '/communications/announcements/a1'
+  );
+  assert.equal(searchResultHref('gift_card', 'g1'), '/finance/gift-cards/g1');
+  assert.equal(searchResultHref('invoice', 'i1'), '/finance/invoices/i1');
+  assert.equal(searchResultHref('export_job', 'e1'), '/operations/exports/e1');
+  assert.equal(
+    searchResultHref('webhook_event', 'w1'),
+    '/operations/webhooks/w1'
+  );
+  assert.equal(
+    searchResultHref('job', 'notifications:send'),
+    '/operations/jobs/notifications%3Asend'
+  );
+  assert.ok(SEARCH_GROUPS.some((group) => group.type === 'webhook_event'));
+  assert.ok(SEARCH_GROUPS.some((group) => group.type === 'report_view'));
+});

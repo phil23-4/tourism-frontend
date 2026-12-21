@@ -127,6 +127,15 @@ dialog and replay of failed events with an audit trail. Navigation, permission
 map, overview link, smoke coverage and tests were added. W3-8 (P2 cleanup) is
 the remaining Wave 3 slice.
 
+**Wave 3H status (2026-12-21):** W3-8 completed the P2 cleanup: the
+tour/attraction content forms can pick existing media-library assets and attach
+them through the media API after the record is saved (including partial-failure
+warning carry-over after record creation); the global search now covers
+support tickets, notification outbox/templates, announcements, promo codes,
+gift cards, reconciliation runs/exceptions, invoices, roles, export jobs,
+webhook events, reports/saved views and scheduled jobs. Tests and checklist
+updates are included. Wave 3 is complete.
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective
@@ -350,13 +359,14 @@ the remaining Wave 3 slice.
 - [x] **P1 — attach/detach flows:** attach tour/attraction images, destination
   cover and profile photo; detach references; show orphan status (all via the
   Media library page).
-- [ ] **P2 — content-form asset picker:** let the tour/attraction content forms
+- [x] **P2 — content-form asset picker:** let the tour/attraction content forms
   reuse library assets inline. The API strips image JSON fields during content
-  validation, so this needs an attach after save or an API change.
+  validation, so this needs an attach after save or an API change. (Delivered in
+  W3-8 via an attach-after-save flow, including partial-failure warnings.)
 
 ### 8. Search and audit enhancements
 
-- [ ] **P2 — global search:** add new administrative entities (support tickets,
+- [x] **P2 — global search:** add new administrative entities (support tickets,
   notification outbox/templates, announcements, promo codes, gift cards,
   reconciliation runs/exceptions, invoices, roles, export jobs, webhooks,
   reports/saved views and jobs) where list endpoints support them.
