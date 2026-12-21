@@ -55,6 +55,7 @@ const ROUTES = [
   { path: '/api/account/invoices', statuses: [401] },
   { path: '/api/reviews/eligibility?type=invalid&id=x', statuses: [400] },
   { path: '/api/bookings', statuses: [401] },
+  { path: '/api/bookings/000000000000000000000001/payment-schedule', statuses: [401] },
   { path: '/api/support/tickets', statuses: [405] },
   { path: '/api/gift-cards/products', statuses: [200, 502] },
   { path: '/api/gift-cards/orders', statuses: [405] },

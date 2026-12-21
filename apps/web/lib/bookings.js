@@ -269,3 +269,153 @@ export function formatBookingDateTime(value) {
     minute: '2-digit',
   });
 }
+
+export const DEPOSIT_SCHEDULE_STATUS_LABELS = Object.freeze({
+  pending_deposit: 'Deposit pending',
+  deposit_paid: 'Deposit paid',
+  completed: 'Completed',
+  cancelled: 'Cancelled',
+});
+
+export function depositScheduleStatusLabel(status) {
+  return (
+    DEPOSIT_SCHEDULE_STATUS_LABELS[status] ||
+    (status ? String(status) : 'Payment schedule')
+  );
+}
+
+function asMinor(value) {
+  if (value === null || value === undefined || value === '') return null;
+
+  const amount = Number(value);
+
+  if (!Number.isFinite(amount) || amount < 0) return null;
+  return Math.round(amount);
+}
+
+// Read-only view of the stored booking pricing snapshot. New bookings always
+// carry subtotal/amountDue/paidAmount. Older bookings may only have
+// totalPriceMinor + paymentStatus, so derive conservative fallbacks there
+// instead of inventing paid amounts.
+export function bookingPriceBreakdown(booking = {}) {
+  const totalMinor = asMinor(booking.totalPriceMinor);
+  const promoDiscountMinor = asMinor(booking.promoDiscountMinor) || 0;
+  const giftCardCreditMinor = asMinor(booking.giftCardCreditMinor) || 0;
+
+  let subtotalMinor = asMinor(booking.subtotalMinor);
+  if (subtotalMinor === null && totalMinor !== null) {
+    subtotalMinor = totalMinor + promoDiscountMinor;
+  }
+
+  const amountDueMinor =
+    asMinor(booking.amountDueMinor) ??
+    (totalMinor !== null
+      ? Math.max(0, totalMinor - giftCardCreditMinor)
+      : null);
+
+  let paidAmountMinor = asMinor(booking.paidAmountMinor);
+
+  if (paidAmountMinor === null && amountDueMinor !== null) {
+    if (booking.paymentStatus === 'paid') {
+      paidAmountMinor = amountDueMinor;
+    } else if (
+      booking.paymentStatus === 'unpaid' ||
+      booking.paymentStatus === 'failed'
+    ) {
+      paidAmountMinor = 0;
+    }
+  }
+
+  const pendingBalanceMinor =
+    amountDueMinor !== null && paidAmountMinor !== null
+      ? Math.max(0, amountDueMinor - paidAmountMinor)
+      : null;
+
+  return {
+    subtotalMinor,
+    promoDiscountMinor,
+    totalMinor,
+    giftCardCreditMinor,
+    amountDueMinor,
+    paidAmountMinor,
+    pendingBalanceMinor,
+    hasPromoDiscount: promoDiscountMinor > 0,
+    hasGiftCardCredit: giftCardCreditMinor > 0,
+    fullyPaidAt: booking.fullyPaidAt || null,
+    paidAt: booking.paidAt || null,
+  };
+}
+
+// Derived display data for GET /bookings/:bookingId/payment-schedule. All
+// arithmetic is clamped to non-negative values; the API remains the authority
+// for the persisted schedule.
+export function depositScheduleSummary(schedule = {}) {
+  const totalMinor = asMinor(schedule.totalMinor);
+  const depositPercentage = Number(schedule.depositPercentage);
+  const depositAmountMinor = asMinor(schedule.depositAmountMinor);
+  const depositPaidMinor = asMinor(schedule.depositPaidMinor) || 0;
+  const balanceAmountMinor = asMinor(schedule.balanceAmountMinor);
+  const balancePaidMinor = asMinor(schedule.balancePaidMinor) || 0;
+
+  const depositRemainingMinor =
+    depositAmountMinor !== null
+      ? Math.max(0, depositAmountMinor - depositPaidMinor)
+      : null;
+  const balanceRemainingMinor =
+    balanceAmountMinor !== null
+      ? Math.max(0, balanceAmountMinor - balancePaidMinor)
+      : null;
+
+  const totalPaidMinor = depositPaidMinor + balancePaidMinor;
+  const totalRemainingMinor =
+    depositRemainingMinor !== null || balanceRemainingMinor !== null
+      ? (depositRemainingMinor || 0) + (balanceRemainingMinor || 0)
+      : null;
+  const paidPercent =
+    totalMinor !== null && totalMinor > 0
+      ? Math.min(100, Math.round((totalPaidMinor / totalMinor) * 100))
+      : 0;
+
+  const terminal = ['completed', 'cancelled'].includes(schedule.status);
+  let nextInstallment = null;
+
+  if (!terminal) {
+    if (depositRemainingMinor !== null && depositRemainingMinor > 0) {
+      nextInstallment = {
+        kind: 'deposit',
+        label: 'Deposit',
+        amountMinor: depositRemainingMinor,
+        dueAt: schedule.depositDueAt || null,
+      };
+    } else if (
+      balanceRemainingMinor !== null &&
+      balanceRemainingMinor > 0
+    ) {
+      nextInstallment = {
+        kind: 'balance',
+        label: 'Balance',
+        amountMinor: balanceRemainingMinor,
+        dueAt: schedule.balanceDueAt || null,
+      };
+    }
+  }
+
+  return {
+    totalMinor,
+    depositPercentage: Number.isFinite(depositPercentage)
+      ? depositPercentage
+      : null,
+    depositAmountMinor,
+    depositPaidMinor,
+    depositRemainingMinor,
+    balanceAmountMinor,
+    balancePaidMinor,
+    balanceRemainingMinor,
+    totalPaidMinor,
+    totalRemainingMinor,
+    paidPercent,
+    nextInstallment,
+    status: schedule.status || '',
+    statusLabel: depositScheduleStatusLabel(schedule.status),
+  };
+}

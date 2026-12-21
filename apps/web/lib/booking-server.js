@@ -180,6 +180,38 @@ export async function redeemBookingGiftCard(
   };
 }
 
+export async function getBookingPaymentSchedule(session, bookingId) {
+  if (!isObjectId(bookingId)) {
+    throw bookingError(400, 'Invalid booking id');
+  }
+
+  let result;
+
+  try {
+    result = await session.request(
+      `/v1/bookings/${bookingId}/payment-schedule`
+    );
+  } catch (error) {
+    // No schedule is a normal read-only state for a booking; the page should
+    // still render its price breakdown.
+    if (error?.errorCode === 'DEPOSIT_SCHEDULE_NOT_FOUND') return null;
+    throw error;
+  }
+
+  if (!result.ok) {
+    throw bookingError(401, 'Please sign in again.', result.errorCode);
+  }
+
+  if (!result.data?.schedule || typeof result.data.schedule !== 'object') {
+    throw bookingError(
+      502,
+      'The API returned an unexpected payment schedule response'
+    );
+  }
+
+  return result.data.schedule;
+}
+
 export async function getBookingAvailability(tourId) {
   if (!isObjectId(tourId)) {
     throw bookingError(400, 'Invalid tour id');
