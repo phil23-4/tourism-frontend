@@ -96,6 +96,14 @@ and updated online-payment copy throughout the site. Stripe PaymentIntent card
 confirmation remains unavailable in this repo (no Stripe.js/publishable key;
 same limitation as gift-card purchase). Admin operations tracks remain.
 
+**Wave 3D status (2026-12-21):** W3-4 delivered the admin approvals queue and
+detail (status/action/operation filters, four-eyes messaging, approve/reject
+with reason, vote history and audit trail) and deletion batches (list/filter,
+detail with root resource, cascaded counts/states, audit events and restore
+requests). Restore/purge actions enter the four-eyes approval workflow. Admin
+navigation, permission map, overview link, BFF routes and smoke coverage were
+updated. Bulk operations and the action catalogue remain W3-5.
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective
@@ -131,7 +139,7 @@ same limitation as gift-card purchase). Admin operations tracks remain.
 | Notification templates | Ready | Draft/version/publish/archive/preview/resend. |
 | Announcements | Ready for admin and client | Admin send/preview/cancel; recipient inbox list and mark-read. |
 | Support tickets | Ready for admin and client | Public intake, guest token thread, signed-in thread, assignment/priority/status. |
-| Approvals and bulk operations | Partial | Generic framework; only deletion-batch restore/purge actions registered. |
+| Approvals and bulk operations | Partial — approvals UI ready | Approvals queue/detail and deletion-batch approvals; generic framework with only deletion-batch restore/purge actions registered. Bulk-operations UI is next. |
 | Exports | Ready | Audit, accounting and five `operations.*` exporters; exporter discovery. |
 | Job health | Ready | Heartbeats, locks and scheduled-job statuses. |
 | Webhooks | Ready | Read/filter/detail, replay failed events. |
@@ -243,7 +251,7 @@ same limitation as gift-card purchase). Admin operations tracks remain.
 
 ### 4. Operations, approvals, exports and observability
 
-- [ ] **P1 — approvals queue:** list/filter/detail, approve/reject with reason,
+- [x] **P1 — approvals queue:** list/filter/detail, approve/reject with reason,
   four-eyes messaging and audit trail.
 - [ ] **P1 — bulk operations:** list/filter/detail, preview/dry-run, cancel and
   retry failed items, status states.
@@ -252,7 +260,7 @@ same limitation as gift-card purchase). Admin operations tracks remain.
   `selectionSchema`/`optionsSchema`, and respect `requiresApproval`,
   `supportsDryRun` and `maxItems`. Only deletion-batch restore/purge actions
   are registered so far.
-- [ ] **P1 — deletion batches:** list/detail with root resource, cascaded
+- [x] **P1 — deletion batches:** list/detail with root resource, cascaded
   resource counts/states, audit events and restore requests; request
   restore/purge through approval.
 - [ ] **P1 — exports:** export jobs list/detail/download, permission-filtered

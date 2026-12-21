@@ -207,3 +207,30 @@ test('communications pages follow their read/manage credentials', () => {
     false
   );
 });
+
+test('operations pages follow the granular approval and deletion permission names', () => {
+  const approver = { permissions: ['approvals.read'], rights: [] };
+  const deleter = { permissions: ['deletionBatches.read'], rights: [] };
+
+  assert.deepEqual(requiredPermissionsForPath('/operations/approvals'), ['approvals.read']);
+  assert.deepEqual(
+    requiredPermissionsForPath('/operations/approvals/abc'),
+    ['approvals.read']
+  );
+  assert.deepEqual(
+    requiredPermissionsForPath('/operations/deletion-batches/abc'),
+    ['deletionBatches.read']
+  );
+  assert.equal(canAccessPath(approver, '/operations/approvals'), true);
+  assert.equal(canAccessPath(approver, '/operations/deletion-batches'), false);
+  assert.equal(canAccessPath(deleter, '/operations/deletion-batches'), true);
+  assert.equal(canAccessPath(deleter, '/operations/approvals'), false);
+  assert.equal(
+    canAccessPath({ permissions: [], rights: [] }, '/operations/approvals'),
+    false
+  );
+  assert.equal(
+    canAccessPath({ permissions: [], rights: [] }, '/operations/deletion-batches'),
+    false
+  );
+});
