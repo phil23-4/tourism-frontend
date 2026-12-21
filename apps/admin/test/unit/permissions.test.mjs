@@ -285,3 +285,19 @@ test('export centre and job health pages follow their read permissions', () => {
     false
   );
 });
+
+test('webhook pages follow webhooks.read', () => {
+  const reader = { permissions: ['webhooks.read'], rights: [] };
+
+  assert.deepEqual(requiredPermissionsForPath('/operations/webhooks'), ['webhooks.read']);
+  assert.deepEqual(
+    requiredPermissionsForPath('/operations/webhooks/000000000000000000000001'),
+    ['webhooks.read']
+  );
+  assert.equal(canAccessPath(reader, '/operations/webhooks'), true);
+  assert.equal(canAccessPath(reader, '/operations/approvals'), false);
+  assert.equal(
+    canAccessPath({ permissions: [], rights: [] }, '/operations/webhooks'),
+    false
+  );
+});
