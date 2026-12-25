@@ -14,6 +14,7 @@ export const PAYMENT_STATUSES = Object.freeze([
   'requires_action',
   'processing',
   'requires_capture',
+  'requires_reconciliation',
   'succeeded',
   'failed',
   'cancelled',
@@ -26,6 +27,7 @@ export const PAYMENT_STATUS_LABELS = Object.freeze({
   requires_action: 'Requires action',
   processing: 'Processing',
   requires_capture: 'Requires capture',
+  requires_reconciliation: 'Needs reconciliation',
   succeeded: 'Succeeded',
   failed: 'Failed',
   cancelled: 'Cancelled',
@@ -61,6 +63,7 @@ export const PAYOUT_STATUSES = Object.freeze([
   'pending',
   'processing',
   'paid',
+  'partially_reversed',
   'failed',
 ]);
 
@@ -68,6 +71,7 @@ export const PAYOUT_STATUS_LABELS = Object.freeze({
   pending: 'Pending',
   processing: 'Processing',
   paid: 'Paid',
+  partially_reversed: 'Partially reversed',
   failed: 'Failed',
 });
 
@@ -85,12 +89,14 @@ export const PAYOUT_PROVIDER_LABELS = Object.freeze({
 
 export const REFUND_STATUSES = Object.freeze([
   'pending',
+  'requires_reconciliation',
   'succeeded',
   'failed',
 ]);
 
 export const REFUND_STATUS_LABELS = Object.freeze({
   pending: 'Pending',
+  requires_reconciliation: 'Needs reconciliation',
   succeeded: 'Succeeded',
   failed: 'Failed',
 });
@@ -114,11 +120,13 @@ export const LEDGER_TYPES = Object.freeze([
   'refund',
   'payout',
   'adjustment',
+  'provider_fee',
   'promo_discount',
   'gift_card_issue',
   'gift_card_purchase',
   'gift_card_reversal',
   'gift_card_redeem',
+  'gift_card_refund',
   'gift_card_void',
 ]);
 
@@ -127,11 +135,13 @@ export const LEDGER_TYPE_LABELS = Object.freeze({
   refund: 'Refund',
   payout: 'Payout',
   adjustment: 'Adjustment',
+  provider_fee: 'Provider fee',
   promo_discount: 'Promotion discount',
   gift_card_issue: 'Gift card issued',
   gift_card_purchase: 'Gift card purchase',
   gift_card_reversal: 'Gift card reversal',
   gift_card_redeem: 'Gift card redeemed',
+  gift_card_refund: 'Gift card refund',
   gift_card_void: 'Gift card voided',
 });
 
@@ -449,7 +459,8 @@ export function refundableMinor(payment) {
     Number(payment?.amountMinor) ||
     0;
   const refunded = Number(payment?.refundedAmountMinor) || 0;
-  return Math.max(0, received - refunded);
+  const reserved = Number(payment?.reservedRefundMinor) || 0;
+  return Math.max(0, received - refunded - reserved);
 }
 
 export function canSyncPayment(payment) {
@@ -458,6 +469,7 @@ export function canSyncPayment(payment) {
     'requires_action',
     'processing',
     'requires_capture',
+    'requires_reconciliation',
     'succeeded',
     'partially_refunded',
   ].includes(payment?.status);
@@ -497,6 +509,28 @@ export function canCompleteRefund(refund) {
       refund?.provider === 'paynow' ||
       refund?.provider === 'manual')
   );
+}
+
+export function validateRefundCompletionInput(input = {}) {
+  const evidenceReference =
+    typeof input.evidenceReference === 'string'
+      ? input.evidenceReference.trim()
+      : '';
+  const errors = {};
+
+  if (!evidenceReference) {
+    errors.evidenceReference =
+      'Enter the bank or payment-provider evidence reference';
+  } else if (evidenceReference.length > 500) {
+    errors.evidenceReference =
+      'Evidence reference must be 500 characters or fewer';
+  }
+
+  return {
+    valid: Object.keys(errors).length === 0,
+    errors,
+    value: evidenceReference ? { evidenceReference } : {},
+  };
 }
 
 export function validatePaymentListQuery(input = {}) {

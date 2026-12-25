@@ -136,6 +136,25 @@ gift cards, reconciliation runs/exceptions, invoices, roles, export jobs,
 webhook events, reports/saved views and scheduled jobs. Tests and checklist
 updates are included. Wave 3 is complete.
 
+**API hardening follow-up (2026-12-25):** re-checked the frontend against
+`phil23-4/api-tourism` after the AUTH-3/FIN-1–5/DATA-1–2 API update:
+
+- Added traveller and admin verified email-change request/status/cancel UI,
+  the public `/email-change/confirm` link handler, and BFF routes. Direct email
+  writes on `PATCH /users/:userId` are no longer attempted.
+- Added the read-only financial-integrity report and filters to the accounting
+  exports page through a permission-checked admin BFF route.
+- Added `requires_reconciliation` payment/refund states, `partially_reversed`
+  payouts, provider-fee and gift-card-refund ledger entries, refund completion
+  evidence references, reserved-refund arithmetic, and the new audit taxonomy
+  entries to the admin UI.
+- Added the new job heartbeat counts and run summary to job detail, allowed
+  admins to author reviews as the API now does, and added the API's password
+  byte limit and payment reconciliation copy.
+
+Remaining API follow-ups in the section below are still backend gaps, not
+unimplemented frontend features.
+
 ## What changed in the API since the original checklist
 
 - **Access contract:** `GET /v1/users/me/permissions` returns effective

@@ -181,9 +181,12 @@ test('refund listing, creation and completion map endpoints and idempotency', as
   const complete = createSession((path, options) => {
     assert.equal(path, `/v1/refunds/${REFUND_ID}/complete`);
     assert.equal(options.method, 'POST');
+    assert.deepEqual(options.body, { evidenceReference: 'BANK-REF-123' });
     return json({ refund: { id: REFUND_ID, status: 'succeeded' } });
   });
-  const completed = await completeAdminRefund(complete, REFUND_ID);
+  const completed = await completeAdminRefund(complete, REFUND_ID, {
+    evidenceReference: ' BANK-REF-123 ',
+  });
   assert.equal(completed.status, 'succeeded');
 
   const invalid = createSession(() => json({}));
@@ -192,6 +195,16 @@ test('refund listing, creation and completion map endpoints and idempotency', as
     (error) => error instanceof AdminBffError && error.status === 400
   );
   assert.equal(invalid.calls.length, 0);
+
+  const missingEvidence = createSession(() => json({}));
+  await assert.rejects(
+    () => completeAdminRefund(missingEvidence, REFUND_ID),
+    (error) =>
+      error instanceof AdminBffError &&
+      error.status === 400 &&
+      Boolean(error.errors?.evidenceReference)
+  );
+  assert.equal(missingEvidence.calls.length, 0);
 });
 
 test('ledger mapping keeps totals and pagination', async () => {

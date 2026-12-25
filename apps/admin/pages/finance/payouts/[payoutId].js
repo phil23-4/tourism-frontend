@@ -236,6 +236,16 @@ export default function PayoutDetailPage({ admin, payoutId }) {
                   minor
                 />
               </DetailItem>
+              {payout.status === 'partially_reversed' ||
+              Number(payout.reversedAmountMinor) > 0 ? (
+                <DetailItem label="Reversed amount">
+                  <Money
+                    amount={payout.reversedAmountMinor || 0}
+                    currency={currency}
+                    minor
+                  />
+                </DetailItem>
+              ) : null}
               <DetailItem label="Provider">
                 {payoutProviderLabel(payout.provider)}
               </DetailItem>

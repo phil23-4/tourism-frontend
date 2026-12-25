@@ -12,6 +12,7 @@ const PAYMENT_TONES = {
   requires_action: 'warning',
   processing: 'warning',
   requires_capture: 'warning',
+  requires_reconciliation: 'warning',
   succeeded: 'positive',
   failed: 'danger',
   cancelled: 'neutral',
@@ -23,11 +24,13 @@ const PAYOUT_TONES = {
   pending: 'warning',
   processing: 'warning',
   paid: 'positive',
+  partially_reversed: 'warning',
   failed: 'danger',
 };
 
 const REFUND_TONES = {
   pending: 'warning',
+  requires_reconciliation: 'warning',
   succeeded: 'positive',
   failed: 'danger',
 };

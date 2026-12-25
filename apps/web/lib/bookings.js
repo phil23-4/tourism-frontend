@@ -609,6 +609,9 @@ export const BOOKING_FINANCIAL_ERROR_MESSAGES = Object.freeze({
   PAYMENT_NOT_PAYABLE: 'This payment can no longer be completed.',
   PAYMENT_FAILED: 'The payment was not successful. Please try again.',
   PAYMENT_CANCELLED: 'The payment attempt was cancelled.',
+  PAYMENT_PROVIDER_RECONCILIATION_REQUIRED:
+    'We could not confirm whether the provider accepted this payment. Do not start another payment; use Check status or try again in a moment.',
+  DEPARTURE_IN_PAST: 'That departure date has passed. Choose an upcoming date.',
   IDEMPOTENCY_KEY_INVALID:
     'The payment request could not be verified. Please try again.',
   IDEMPOTENCY_KEY_REUSED:

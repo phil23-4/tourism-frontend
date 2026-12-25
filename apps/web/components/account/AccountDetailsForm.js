@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import { accountRequest } from '../../lib/account-client';
 import { AUTH_EVENT } from '../../lib/auth';
 import FormMessage from './FormMessage';
+import EmailChangePanel from './EmailChangePanel';
 
 export default function AccountDetailsForm({ user, onUpdated }) {
   const [values, setValues] = useState({
     username: user?.username || '',
-    email: user?.email || '',
   });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -15,9 +15,8 @@ export default function AccountDetailsForm({ user, onUpdated }) {
   useEffect(() => {
     setValues({
       username: user?.username || '',
-      email: user?.email || '',
     });
-  }, [user?.id, user?.username, user?.email]);
+  }, [user?.id, user?.username]);
 
   const updateValue = (field, value) => {
     setValues((current) => ({ ...current, [field]: value }));
@@ -54,58 +53,51 @@ export default function AccountDetailsForm({ user, onUpdated }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="account-username" className="label">
-            Username
-          </label>
-          <input
-            id="account-username"
-            name="username"
-            type="text"
-            autoComplete="username"
-            autoCapitalize="none"
-            spellCheck={false}
-            required
-            minLength={3}
-            maxLength={30}
-            className="field"
-            value={values.username}
-            onChange={(event) => updateValue('username', event.target.value)}
-          />
+    <>
+      <form onSubmit={handleSubmit}>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="account-username" className="label">
+              Username
+            </label>
+            <input
+              id="account-username"
+              name="username"
+              type="text"
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
+              required
+              minLength={3}
+              maxLength={30}
+              className="field"
+              value={values.username}
+              onChange={(event) => updateValue('username', event.target.value)}
+            />
+          </div>
+
+          <div>
+            <p className="label">Sign-in email</p>
+            <p className="break-all rounded-xl border border-[#e6e1d8] bg-[#f7f6f2] px-3 py-2.5 text-sm text-ink">
+              {user?.email || '—'}
+            </p>
+            <p className="mt-2 text-xs leading-5 text-ink-muted">
+              Your email address can only be changed after confirming a link
+              sent to the new address.
+            </p>
+          </div>
         </div>
 
-        <div>
-          <label htmlFor="account-email" className="label">
-            Sign-in email
-          </label>
-          <input
-            id="account-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            autoCapitalize="none"
-            spellCheck={false}
-            required
-            className="field"
-            value={values.email}
-            onChange={(event) => updateValue('email', event.target.value)}
-          />
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <button type="submit" className="btn-dark" disabled={saving} aria-busy={saving}>
+            {saving ? 'Saving…' : 'Save username'}
+          </button>
         </div>
-      </div>
 
-      <p className="mt-3 text-xs leading-5 text-ink-muted">
-        Use this email address and password to sign in to Visit Zimbabwe.
-      </p>
+        <FormMessage error={error} success={success} />
+      </form>
 
-      <div className="mt-6 flex flex-wrap items-center gap-3">
-        <button type="submit" className="btn-dark" disabled={saving} aria-busy={saving}>
-          {saving ? 'Saving…' : 'Save account details'}
-        </button>
-      </div>
-
-      <FormMessage error={error} success={success} />
-    </form>
+      <EmailChangePanel user={user} />
+    </>
   );
 }

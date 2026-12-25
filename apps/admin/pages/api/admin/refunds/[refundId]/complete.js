@@ -11,9 +11,13 @@ export default async function handler(req, res) {
   if (!context) return;
 
   const refundId = firstQuery(req.query.refundId);
+  const body =
+    req.body && typeof req.body === 'object' && !Array.isArray(req.body)
+      ? req.body
+      : {};
 
   try {
-    const refund = await completeAdminRefund(context.session, refundId);
+    const refund = await completeAdminRefund(context.session, refundId, body);
     return res.status(200).json({ ok: true, refund });
   } catch (error) {
     return sendAdminError(

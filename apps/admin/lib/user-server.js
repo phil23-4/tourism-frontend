@@ -13,6 +13,7 @@ import {
   userPhotoUrl,
   validateUserCreate,
   validateUserDeleteReason,
+  validateUserEmailChange,
   validateUserListQuery,
   validateUserRoleUpdate,
   validateUserUpdate,
@@ -286,6 +287,35 @@ export async function updateAdminUser(session, userId, input = {}) {
   });
 
   return userFromResponse(data);
+}
+
+export async function requestAdminUserEmailChange(
+  session,
+  userId,
+  input = {}
+) {
+  if (!isObjectId(userId)) {
+    throw new AdminBffError('Invalid user id', 400);
+  }
+
+  const validation = validateUserEmailChange(input);
+
+  if (!validation.valid) {
+    throw validationError(validation.errors);
+  }
+
+  const data = await callAdminApi(
+    session,
+    `/v1/users/${userId}/email-change`,
+    { method: 'POST', body: validation.value }
+  );
+
+  return {
+    pendingEmail:
+      typeof data?.pendingEmail === 'string' ? data.pendingEmail : null,
+    requestedAt: data?.requestedAt || null,
+    expiresAt: data?.expiresAt || null,
+  };
 }
 
 export async function updateAdminUserRole(session, userId, input = {}) {

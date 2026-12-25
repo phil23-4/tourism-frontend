@@ -13,6 +13,7 @@ import {
   validatePayoutListQuery,
   validatePayoutMarkPaidInput,
   validatePayoutFailInput,
+  validateRefundCompletionInput,
   validateRefundCreateInput,
   validateRefundListQuery,
 } from './finance.js';
@@ -244,15 +245,26 @@ export async function createAdminPaymentRefund(
   return entity(data, 'refund');
 }
 
-export async function completeAdminRefund(session, refundId) {
+export async function completeAdminRefund(session, refundId, input = {}) {
   if (!isObjectId(refundId)) {
     throw new AdminBffError('Invalid refund id', 400);
+  }
+
+  const validation = validateRefundCompletionInput(input);
+
+  if (!validation.valid) {
+    throw new AdminBffError(
+      Object.values(validation.errors)[0],
+      400,
+      'VALIDATION_ERROR',
+      validation.errors
+    );
   }
 
   const data = await callAdminApi(
     session,
     `/v1/refunds/${refundId}/complete`,
-    { method: 'POST' }
+    { method: 'POST', body: validation.value }
   );
 
   return entity(data, 'refund');

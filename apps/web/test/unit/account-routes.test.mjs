@@ -189,7 +189,6 @@ test('PATCH /api/account updates the user and refreshes the UI cookie', async (t
     return apiResponse({
       ...USER,
       username: 'tendai-new',
-      email: 'new@example.com',
     });
   });
 
@@ -197,7 +196,7 @@ test('PATCH /api/account updates the user and refreshes the UI cookie', async (t
   await accountHandler(
     makeReq({
       method: 'PATCH',
-      body: { username: ' tendai-new ', email: ' NEW@Example.com ' },
+      body: { username: ' tendai-new ' },
     }),
     res
   );
@@ -205,21 +204,20 @@ test('PATCH /api/account updates the user and refreshes the UI cookie', async (t
   assert.equal(res.statusCode, 200);
   assert.deepEqual(requestBody, {
     username: 'tendai-new',
-    email: 'new@example.com',
   });
   assert.equal(res.body.user.username, 'tendai-new');
   assert.deepEqual(findUserCookie(res), {
     id: 'u1',
     username: 'tendai-new',
-    email: 'new@example.com',
+    email: 'tendai@example.com',
     role: 'user',
   });
 });
 
-test('PATCH /api/account maps duplicate emails to a friendly 409', async (t) => {
-  t.mock.method(globalThis, 'fetch', async () =>
-    apiResponse({ message: 'Email already taken', errorCode: 'EMAIL_TAKEN' }, 409)
-  );
+test('PATCH /api/account refuses a direct email change before calling the API', async (t) => {
+  const fetchMock = t.mock.method(globalThis, 'fetch', async () => {
+    throw new Error('fetch should not be called for a direct email change');
+  });
 
   const res = mockRes();
   await accountHandler(
@@ -230,8 +228,9 @@ test('PATCH /api/account maps duplicate emails to a friendly 409', async (t) => 
     res
   );
 
-  assert.equal(res.statusCode, 409);
-  assert.match(res.body.message, /already used/);
+  assert.equal(res.statusCode, 400);
+  assert.match(res.body.message, /email-change form/);
+  assert.equal(fetchMock.mock.callCount(), 0);
 });
 
 test('PATCH /api/account maps duplicate usernames to a friendly 409', async (t) => {
@@ -243,7 +242,7 @@ test('PATCH /api/account maps duplicate usernames to a friendly 409', async (t) 
   await accountHandler(
     makeReq({
       method: 'PATCH',
-      body: { username: 'taken-username', email: 'tendai@example.com' },
+      body: { username: 'taken-username' },
     }),
     res
   );

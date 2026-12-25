@@ -10,6 +10,7 @@ import {
   listAdminGuideOptions,
   listAdminUserSessions,
   listAdminUsers,
+  requestAdminUserEmailChange,
   requestAdminUserPasswordReset,
   revokeAdminUserSession,
   revokeAdminUserSessions,
@@ -274,7 +275,6 @@ test('updateAdminUser handles the API raw-user response', async () => {
     assert.equal(options.method, 'PATCH');
     assert.deepEqual(options.body, {
       username: 'renamed',
-      email: 'renamed@example.com',
     });
     return json({
       ...USER,
@@ -286,15 +286,52 @@ test('updateAdminUser handles the API raw-user response', async () => {
 
   const updated = await updateAdminUser(session, USER_ID, {
     username: 'renamed',
-    email: 'renamed@example.com',
   });
   assert.equal(updated.username, 'renamed');
-  assert.equal(updated.isEmailVerified, false);
 
   const invalid = createSession(() => json({}));
   await assert.rejects(
     () => updateAdminUser(invalid, USER_ID, {}),
     (error) => error instanceof AdminBffError && error.status === 400
+  );
+  assert.equal(invalid.calls.length, 0);
+});
+
+test('requestAdminUserEmailChange validates and posts the verified flow', async () => {
+  const session = createSession((path, options) => {
+    assert.equal(path, `/v1/users/${USER_ID}/email-change`);
+    assert.equal(options.method, 'POST');
+    assert.deepEqual(options.body, {
+      newEmail: 'new@example.com',
+      currentPassword: 'admin-password',
+      mfaCode: '123456',
+    });
+    return json({
+      pendingEmail: 'new@example.com',
+      requestedAt: '2026-12-24T12:00:00.000Z',
+      expiresAt: '2026-12-25T12:00:00.000Z',
+    });
+  });
+
+  const pending = await requestAdminUserEmailChange(session, USER_ID, {
+    newEmail: ' NEW@Example.com ',
+    currentPassword: 'admin-password',
+    mfaCode: ' 123456 ',
+  });
+  assert.equal(pending.pendingEmail, 'new@example.com');
+  assert.equal(pending.expiresAt, '2026-12-25T12:00:00.000Z');
+
+  const invalid = createSession(() => json({}));
+  await assert.rejects(
+    () =>
+      requestAdminUserEmailChange(invalid, USER_ID, {
+        newEmail: 'bad',
+        currentPassword: '',
+      }),
+    (error) =>
+      error instanceof AdminBffError &&
+      error.status === 400 &&
+      Boolean(error.errors?.newEmail)
   );
   assert.equal(invalid.calls.length, 0);
 });

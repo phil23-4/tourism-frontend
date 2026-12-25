@@ -91,6 +91,7 @@ test('payment groups and payout rows map API counters', () => {
       ['pending', 1, 25],
       ['processing', 1, 25],
       ['paid', 2, 50],
+      ['partially_reversed', 0, 0],
       ['failed', 0, 0],
     ]
   );

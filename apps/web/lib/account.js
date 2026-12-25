@@ -15,7 +15,6 @@ const LIMITS = Object.freeze({
 export function validateAccountInput(input = {}) {
   const errors = {};
   const username = normalizeText(input.username);
-  const email = normalizeText(input.email).toLowerCase();
 
   if (!username) {
     errors.username = 'Username is required';
@@ -23,16 +22,52 @@ export function validateAccountInput(input = {}) {
     errors.username = 'Use between 3 and 30 characters for your username';
   }
 
-  if (!email) {
-    errors.email = 'Email is required';
-  } else if (!isValidEmail(email)) {
-    errors.email = 'Enter a valid email address';
+  if (Object.prototype.hasOwnProperty.call(input, 'email')) {
+    errors.email =
+      'Use the verified email-change form to change your sign-in email';
   }
 
   return {
     valid: Object.keys(errors).length === 0,
     errors,
-    value: { username, email },
+    value: { username },
+  };
+}
+
+export function validateEmailChangeRequest(input = {}) {
+  const errors = {};
+  const newEmail = normalizeText(input.newEmail).toLowerCase();
+  const currentPassword =
+    typeof input.currentPassword === 'string' ? input.currentPassword : '';
+  const mfaCode = normalizeText(input.mfaCode);
+  const value = {};
+
+  if (!newEmail) {
+    errors.newEmail = 'Enter the new email address';
+  } else if (newEmail.length > 254) {
+    errors.newEmail = 'Email must be 254 characters or fewer';
+  } else if (!isValidEmail(newEmail)) {
+    errors.newEmail = 'Enter a valid email address';
+  } else {
+    value.newEmail = newEmail;
+  }
+
+  if (!currentPassword) {
+    errors.currentPassword = 'Enter your current password';
+  } else {
+    value.currentPassword = currentPassword;
+  }
+
+  if (mfaCode.length > 64) {
+    errors.mfaCode = 'Authentication codes must be 64 characters or fewer';
+  } else if (mfaCode) {
+    value.mfaCode = mfaCode;
+  }
+
+  return {
+    valid: Object.keys(errors).length === 0,
+    errors,
+    value,
   };
 }
 

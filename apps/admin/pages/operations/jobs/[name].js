@@ -291,6 +291,48 @@ export default function JobDetailPage({ admin, name }) {
                   : 'None'}
             </DetailItem>
           </dl>
+
+          {job.lastRunAt ||
+          Number.isFinite(Number(job.itemsChecked)) ||
+          job.lastRunSummary ? (
+            <div className="mt-6 border-t border-line-soft pt-6">
+              <h3 className="text-sm font-semibold text-ink">
+                Latest recorded run
+              </h3>
+              <dl className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <DetailItem label="Run at">
+                  {formatRecoveryDateTime(job.lastRunAt) || '—'}
+                </DetailItem>
+                <DetailItem label="Run status">
+                  {job.lastRunStatus || '—'}
+                </DetailItem>
+                <DetailItem label="Items checked">
+                  {job.itemsChecked ?? '—'}
+                </DetailItem>
+                <DetailItem label="Items succeeded">
+                  {job.itemsSucceeded ?? '—'}
+                </DetailItem>
+                <DetailItem label="Items failed">
+                  {job.itemsFailed ?? '—'}
+                </DetailItem>
+                <DetailItem label="Stale work">
+                  {job.staleWorkCount ?? '—'}
+                </DetailItem>
+              </dl>
+              {job.lastRunSummary ? (
+                <details className="mt-4">
+                  <summary className="cursor-pointer text-[13px] font-medium text-ink">
+                    Run summary
+                  </summary>
+                  <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-words rounded-xl bg-surface-muted p-3 text-xs leading-[18px] text-ink-soft">
+                    {typeof job.lastRunSummary === 'string'
+                      ? job.lastRunSummary
+                      : JSON.stringify(job.lastRunSummary, null, 2)}
+                  </pre>
+                </details>
+              ) : null}
+            </div>
+          ) : null}
         </section>
 
         <section aria-label="Job locks">

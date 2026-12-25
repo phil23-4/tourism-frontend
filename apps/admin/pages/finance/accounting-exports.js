@@ -6,6 +6,7 @@ import AccountingExportDetail from '../../components/accounting-exports/Accounti
 import AccountingExportList from '../../components/accounting-exports/AccountingExportList';
 import CreateAccountingExportForm from '../../components/accounting-exports/CreateAccountingExportForm';
 import ExporterCatalogue from '../../components/accounting-exports/ExporterCatalogue';
+import AccountingIntegrityReport from '../../components/accounting-exports/AccountingIntegrityReport';
 import {
   Button,
   FilterChips,
@@ -319,6 +320,8 @@ export default function AccountingExportsPage({ admin }) {
             Ledger summary report
           </Link>
         </div>
+
+        <AccountingIntegrityReport />
 
         <ExporterCatalogue
           exporters={exporters}

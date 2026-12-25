@@ -2,6 +2,11 @@
 // unit tests cannot drift apart.
 
 export const PASSWORD_MIN_LENGTH = 8;
+export const PASSWORD_MAX_BYTES = 72;
+
+function passwordByteLength(password) {
+  return new TextEncoder().encode(password).length;
+}
 
 export function validateNewPassword(password) {
   if (typeof password !== 'string' || password.length === 0) {
@@ -12,6 +17,13 @@ export function validateNewPassword(password) {
     return {
       valid: false,
       message: 'Use at least 8 characters for your password',
+    };
+  }
+
+  if (passwordByteLength(password) > PASSWORD_MAX_BYTES) {
+    return {
+      valid: false,
+      message: `Use ${PASSWORD_MAX_BYTES} bytes or fewer for your password`,
     };
   }
 

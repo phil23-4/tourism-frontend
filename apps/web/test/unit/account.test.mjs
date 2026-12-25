@@ -3,29 +3,66 @@ import assert from 'node:assert/strict';
 
 import {
   validateAccountInput,
+  validateEmailChangeRequest,
   validatePasswordChange,
   validateProfileInput,
 } from '../../lib/account.js';
 
-test('validateAccountInput normalises username and email', () => {
+test('validateAccountInput normalises username and rejects direct email edits', () => {
   const result = validateAccountInput({
     username: '  Tendai  ',
-    email: '  Tendai@Example.COM ',
   });
 
   assert.equal(result.valid, true);
   assert.deepEqual(result.value, {
     username: 'Tendai',
-    email: 'tendai@example.com',
   });
+
+  const withEmail = validateAccountInput({
+    username: 'Tendai',
+    email: 'Tendai@Example.COM',
+  });
+  assert.equal(withEmail.valid, false);
+  assert.match(withEmail.errors.email, /email-change form/);
 });
 
-test('validateAccountInput rejects short usernames and invalid emails', () => {
+test('validateAccountInput rejects short usernames', () => {
   const result = validateAccountInput({ username: 'ti', email: 'not-an-email' });
 
   assert.equal(result.valid, false);
   assert.match(result.errors.username, /3 and 30/);
-  assert.match(result.errors.email, /valid email/);
+});
+
+test('validateEmailChangeRequest checks the new address and reauthentication fields', () => {
+  const valid = validateEmailChangeRequest({
+    newEmail: '  New@Example.com ',
+    currentPassword: 'current-password',
+    mfaCode: ' 123456 ',
+  });
+
+  assert.equal(valid.valid, true);
+  assert.deepEqual(valid.value, {
+    newEmail: 'new@example.com',
+    currentPassword: 'current-password',
+    mfaCode: '123456',
+  });
+
+  const withoutMfa = validateEmailChangeRequest({
+    newEmail: 'new@example.com',
+    currentPassword: 'current-password',
+  });
+  assert.equal(withoutMfa.valid, true);
+  assert.equal(withoutMfa.value.mfaCode, undefined);
+
+  const invalid = validateEmailChangeRequest({
+    newEmail: 'not-an-email',
+    currentPassword: '',
+    mfaCode: 'x'.repeat(65),
+  });
+  assert.equal(invalid.valid, false);
+  assert.ok(invalid.errors.newEmail);
+  assert.ok(invalid.errors.currentPassword);
+  assert.ok(invalid.errors.mfaCode);
 });
 
 test('validateProfileInput keeps the nested API shape and drops blank fields', () => {
