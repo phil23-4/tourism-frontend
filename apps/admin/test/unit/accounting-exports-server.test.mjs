@@ -10,6 +10,7 @@ import {
   createAdminAccountingExport,
   downloadAdminAccountingExport,
   getAdminAccountingExport,
+  getAdminAccountingIntegrity,
   listAdminAccountingExporters,
   listAdminAccountingExports,
   resolveAccountingIdempotencyKey,
@@ -26,6 +27,22 @@ const USER_ID = 'b'.repeat(24);
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+const INTEGRITY_REPORT = {
+  version: 1,
+  generatedAt: '2026-12-24T12:00:00.000Z',
+  currency: 'USD',
+  ok: true,
+  summary: { checksRun: 1, failedChecks: 0, issueCount: 0, checked: 2 },
+  checks: {
+    paymentTotals: {
+      ok: true,
+      checked: 2,
+      issueCount: 0,
+      issues: [],
+    },
+  },
+};
 
 const RAW_EXPORTERS = [
   {
@@ -127,6 +144,32 @@ function sessionRes() {
     },
   };
 }
+
+test('getAdminAccountingIntegrity validates filters and the report envelope', async () => {
+  const session = createSession((path) => {
+    assert.equal(path, '/v1/admin/accounting/integrity?currency=USD&limit=25');
+    return envelope({ report: INTEGRITY_REPORT });
+  });
+
+  const result = await getAdminAccountingIntegrity(session, {
+    currency: ' usd ',
+    limit: '25',
+  });
+  assert.deepEqual(result.report, INTEGRITY_REPORT);
+
+  const invalid = createSession(() => envelope({ report: INTEGRITY_REPORT }));
+  await assert.rejects(
+    () => getAdminAccountingIntegrity(invalid, { currency: 'GBP' }),
+    (error) => error instanceof AdminBffError && error.status === 400
+  );
+  assert.equal(invalid.calls.length, 0);
+
+  const malformed = createSession(() => envelope({ report: { ok: true } }));
+  await assert.rejects(
+    () => getAdminAccountingIntegrity(malformed, {}),
+    (error) => error instanceof AdminBffError && error.status === 502
+  );
+});
 
 function sessionReq() {
   return {

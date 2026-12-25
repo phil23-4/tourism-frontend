@@ -308,6 +308,13 @@ export default function PaymentDetailPage({ admin, paymentId }) {
                   minor
                 />
               </DetailItem>
+              <DetailItem label="Reserved for refunds">
+                <Money
+                  amount={payment.reservedRefundMinor || 0}
+                  currency={currency}
+                  minor
+                />
+              </DetailItem>
               <DetailItem label="Remaining refundable">
                 {['succeeded', 'partially_refunded', 'refunded'].includes(
                   payment.status

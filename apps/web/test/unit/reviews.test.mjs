@@ -146,10 +146,10 @@ test('assessReviewEligibility distinguishes booking states and activity completi
   );
 });
 
-test('client review role helpers keep management traveller-focused', () => {
+test('client review role helpers follow the API review roles', () => {
   assert.equal(canAuthorReviews('user'), true);
   assert.equal(canAuthorReviews('guide'), true);
-  assert.equal(canAuthorReviews('admin'), false);
+  assert.equal(canAuthorReviews('admin'), true);
   assert.equal(canManageReviews('guide'), false);
   assert.equal(canManageReviews('admin'), false);
   assert.match(reviewEligibilityMessage('BOOKING_REQUIRED', 'tour'), /completed booking/);

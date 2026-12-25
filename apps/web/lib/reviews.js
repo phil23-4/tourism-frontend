@@ -20,7 +20,12 @@ export const REVIEW_TARGET_LABELS = Object.freeze({
   attraction: 'Attraction',
 });
 
-export const REVIEW_AUTHOR_ROLES = Object.freeze(['user', 'guide', 'leadGuide']);
+export const REVIEW_AUTHOR_ROLES = Object.freeze([
+  'user',
+  'guide',
+  'leadGuide',
+  'admin',
+]);
 // Review moderation and other staff tools live in the admin app (apps/admin),
 // not this traveller-facing client.
 export const REVIEW_MANAGE_ROLES = Object.freeze(['user']);

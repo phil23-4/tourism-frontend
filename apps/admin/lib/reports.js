@@ -138,6 +138,7 @@ export const LEDGER_CASH_LABELS = Object.freeze({
   payoutsMinor: 'Payouts',
   adjustmentsInMinor: 'Adjustments in',
   adjustmentsOutMinor: 'Adjustments out',
+  providerFeesMinor: 'Provider fees',
   netOperatingCashMinor: 'Net operating cash',
 });
 
@@ -152,6 +153,7 @@ export const LEDGER_GIFT_CARD_LABELS = Object.freeze({
   redeemedMinor: 'Redeemed',
   voidedMinor: 'Voided',
   reversedMinor: 'Reversed',
+  restoredMinor: 'Restored',
   cashReversalsMinor: 'Cash reversals',
   netLiabilityMovementMinor: 'Net liability movement',
 });

@@ -264,6 +264,23 @@ test('sendAdminError maps statuses without leaking unexpected 5xx details', (t) 
     assert.deepEqual(res.body, entry.body);
   }
 
+  const reauthentication = createRes();
+  sendAdminError(
+    reauthentication,
+    Object.assign(new Error('Incorrect password'), {
+      status: 401,
+      errorCode: 'INVALID_PASSWORD',
+    }),
+    'Safe fallback'
+  );
+  assert.equal(reauthentication.statusCode, 400);
+  assert.deepEqual(reauthentication.body, {
+    ok: false,
+    message: 'Incorrect password.',
+    errorCode: 'INVALID_PASSWORD',
+  });
+  assert.equal(reauthentication.getHeader('set-cookie'), undefined);
+
   const unauthorised = createRes();
   sendAdminError(
     unauthorised,

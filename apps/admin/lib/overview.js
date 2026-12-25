@@ -17,6 +17,7 @@ const IN_FLIGHT_PAYMENT_STATUSES = [
   'requires_action',
   'processing',
   'requires_capture',
+  'requires_reconciliation',
 ];
 const FAILED_PAYMENT_STATUSES = ['failed', 'cancelled'];
 const ROLE_PLURALS = Object.freeze({

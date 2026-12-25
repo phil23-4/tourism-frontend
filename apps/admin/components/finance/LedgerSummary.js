@@ -57,6 +57,11 @@ export default function LedgerSummary({ totals = [] }) {
               currency={total.currency}
             />
             <TotalItem
+              label="Provider fees"
+              amount={total.providerFeesMinor}
+              currency={total.currency}
+            />
+            <TotalItem
               label="Net"
               amount={total.netMinor}
               currency={total.currency}

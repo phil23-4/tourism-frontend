@@ -18,6 +18,10 @@
 import { randomUUID } from 'node:crypto';
 import { AdminBffError, callAdminApi } from './admin-bff.js';
 import {
+  buildIntegrityQuery,
+  validateIntegrityQuery,
+} from './accounting-integrity.js';
+import {
   ACCOUNTING_EXPORT_KINDS,
   buildAccountingExportCreateBody,
   buildAccountingExportListQuery,
@@ -29,6 +33,22 @@ import {
 } from './accounting-exports.js';
 
 export const ACCOUNTING_EXPORTS_API = '/v1/admin/accounting';
+
+function isIntegrityReport(value) {
+  if (!isPlainObject(value) || typeof value.ok !== 'boolean') return false;
+  if (!isPlainObject(value.summary) || !isPlainObject(value.checks)) {
+    return false;
+  }
+
+  return Object.values(value.checks).every(
+    (check) =>
+      isPlainObject(check) &&
+      typeof check.ok === 'boolean' &&
+      Number.isInteger(check.checked) &&
+      Number.isInteger(check.issueCount) &&
+      Array.isArray(check.issues)
+  );
+}
 
 export const ACCOUNTING_IDEMPOTENCY_KEY_PATTERN =
   /^[A-Za-z0-9._:-]{8,128}$/;
@@ -123,6 +143,27 @@ export async function listAdminAccountingExporters(session) {
   }
 
   return { exporters };
+}
+
+export async function getAdminAccountingIntegrity(session, input = {}) {
+  const validation = validateIntegrityQuery(input);
+
+  if (!validation.valid) throw validationError(validation.errors);
+
+  const data = await callAdminApi(
+    session,
+    `${ACCOUNTING_EXPORTS_API}/integrity${buildIntegrityQuery(
+      validation.value
+    )}`
+  );
+  const message =
+    'The API returned an unexpected financial-integrity report.';
+
+  if (data?.status !== 'success' || !isIntegrityReport(data.report)) {
+    throw new AdminBffError(message, 502);
+  }
+
+  return { report: data.report };
 }
 
 export async function listAdminAccountingExports(session, input = {}) {

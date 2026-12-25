@@ -377,6 +377,42 @@ export default function BookingDetailPage({ admin, bookingId }) {
                   />
                 </DetailItem>
               ) : null}
+              {Number(booking.refundAllocatedMinor) > 0 ? (
+                <DetailItem label="Refund allocated">
+                  <Money
+                    amount={booking.refundAllocatedMinor}
+                    currency={currency}
+                    minor
+                  />
+                </DetailItem>
+              ) : null}
+              {Number(booking.disputeHoldMinor) > 0 ? (
+                <DetailItem label="Dispute hold">
+                  <Money
+                    amount={booking.disputeHoldMinor}
+                    currency={currency}
+                    minor
+                  />
+                </DetailItem>
+              ) : null}
+              {Number(booking.giftCardRefundDueMinor) > 0 ? (
+                <DetailItem label="Gift-card refund due">
+                  <Money
+                    amount={booking.giftCardRefundDueMinor}
+                    currency={currency}
+                    minor
+                  />
+                </DetailItem>
+              ) : null}
+              {Number(booking.giftCardRefundedMinor) > 0 ? (
+                <DetailItem label="Gift-card value restored">
+                  <Money
+                    amount={booking.giftCardRefundedMinor}
+                    currency={currency}
+                    minor
+                  />
+                </DetailItem>
+              ) : null}
               <DetailItem label="Cancellation policy">
                 {policyText}
               </DetailItem>

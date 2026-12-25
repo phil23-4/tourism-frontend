@@ -548,7 +548,11 @@ export default function BookingCheckout({
               id="booking-checkout-heading"
               className="text-xl font-semibold tracking-[-0.02em] text-ink"
             >
-              {redirecting ? 'Redirecting to payment provider…' : 'Payment in progress'}
+              {redirecting
+                ? 'Redirecting to payment provider…'
+                : attempt.status === 'requires_reconciliation'
+                  ? 'Payment needs review'
+                  : 'Payment in progress'}
             </h3>
             <p className="mt-1 text-sm leading-6 text-ink-soft">
               {attempt.reference ? `Reference ${attempt.reference} · ` : ''}
@@ -599,6 +603,14 @@ export default function BookingCheckout({
           </p>
         ) : null}
 
+        {attempt.status === 'requires_reconciliation' ? (
+          <p role="status" className="mt-4 rounded-xl bg-[#fdf3e7] px-4 py-3 text-sm leading-6 text-[#8a4b12]">
+            We could not confirm whether the provider accepted this payment.
+            Do not start another payment. Use Check status to retry the same
+            payment; our team also reconciles it automatically.
+          </p>
+        ) : null}
+
         {attempt.failureMessage ? (
           <p className="mt-4 text-sm leading-6 text-ink-soft">
             {attempt.failureMessage}
@@ -623,7 +635,7 @@ export default function BookingCheckout({
               {syncBusy ? 'Checking status…' : 'Check status'}
             </button>
 
-            {confirmingCancel ? (
+            {attempt.status === 'requires_reconciliation' ? null : confirmingCancel ? (
               <>
                 <span className="text-sm text-ink-soft">
                   Cancel this payment attempt?

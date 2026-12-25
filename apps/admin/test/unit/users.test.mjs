@@ -14,6 +14,7 @@ import {
   userProfileFullName,
   validateUserCreate,
   validateUserDeleteReason,
+  validateUserEmailChange,
   validateUserListQuery,
   validateUserRoleUpdate,
   validateUserUpdate,
@@ -89,6 +90,10 @@ test('validateUserCreate validates username, email, password and role', () => {
   assert.ok(validateUserCreate({ ...valid.value, password: 'short1' }).errors.password);
   assert.ok(validateUserCreate({ ...valid.value, password: 'onlyletters' }).errors.password);
   assert.ok(validateUserCreate({ ...valid.value, password: '12345678' }).errors.password);
+  assert.ok(
+    validateUserCreate({ ...valid.value, password: 'a1' + 'x'.repeat(71) }).errors
+      .password
+  );
   assert.ok(validateUserCreate({ ...valid.value, role: 'Bad Role' }).errors.role);
 
   const custom = validateUserCreate(
@@ -108,24 +113,42 @@ test('validateUserCreate validates username, email, password and role', () => {
   );
 });
 
-test('validateUserUpdate requires at least one identity field', () => {
-  const both = validateUserUpdate({
-    username: '  new-name ',
-    email: ' NEW@Example.com ',
-  });
-  assert.equal(both.valid, true);
-  assert.deepEqual(both.value, {
-    username: 'new-name',
-    email: 'new@example.com',
-  });
-
+test('validateUserUpdate accepts only a username', () => {
   const usernameOnly = validateUserUpdate({ username: 'new-name' });
   assert.equal(usernameOnly.valid, true);
   assert.deepEqual(usernameOnly.value, { username: 'new-name' });
 
+  const emailOnly = validateUserUpdate({ email: 'new@example.com' });
+  assert.equal(emailOnly.valid, false);
+  assert.ok(emailOnly.errors.form);
+
   const neither = validateUserUpdate({});
   assert.equal(neither.valid, false);
   assert.ok(neither.errors.form);
+});
+
+test('validateUserEmailChange validates the new address and reauthentication', () => {
+  const valid = validateUserEmailChange({
+    newEmail: ' NEW@Example.com ',
+    currentPassword: 'admin-password',
+    mfaCode: ' 123456 ',
+  });
+  assert.equal(valid.valid, true);
+  assert.deepEqual(valid.value, {
+    newEmail: 'new@example.com',
+    currentPassword: 'admin-password',
+    mfaCode: '123456',
+  });
+
+  const invalid = validateUserEmailChange({
+    newEmail: 'bad',
+    currentPassword: '',
+    mfaCode: 'x'.repeat(65),
+  });
+  assert.equal(invalid.valid, false);
+  assert.ok(invalid.errors.newEmail);
+  assert.ok(invalid.errors.currentPassword);
+  assert.ok(invalid.errors.mfaCode);
 });
 
 test('role, deletion and reason validators enforce bounds', () => {

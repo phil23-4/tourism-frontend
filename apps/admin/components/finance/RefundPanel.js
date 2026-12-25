@@ -20,6 +20,7 @@ import {
   majorToMinor,
   refundTriggerLabel,
   refundableMinor,
+  validateRefundCompletionInput,
   validateRefundCreateInput,
 } from '../../lib/finance';
 
@@ -47,6 +48,8 @@ export default function RefundPanel({ payment, refunds, onChanged }) {
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState('');
   const [pendingComplete, setPendingComplete] = useState(null);
+  const [evidenceReference, setEvidenceReference] = useState('');
+  const [completeFieldError, setCompleteFieldError] = useState('');
   const [completing, setCompleting] = useState(false);
   const [completeError, setCompleteError] = useState('');
   const canManage = useAdminCan(['managePayments']);
@@ -157,20 +160,30 @@ export default function RefundPanel({ payment, refunds, onChanged }) {
     if (completing) return;
     setPendingComplete(null);
     setCompleteError('');
+    setEvidenceReference('');
+    setCompleteFieldError('');
   };
 
   const completeRefund = async () => {
     if (!pendingComplete || completing) return;
 
+    const validation = validateRefundCompletionInput({ evidenceReference });
+
+    if (!validation.valid) {
+      setCompleteFieldError(validation.errors.evidenceReference);
+      return;
+    }
+
     setCompleting(true);
     setCompleteError('');
+    setCompleteFieldError('');
 
     try {
       const payload = await adminRequest(
         `/api/admin/refunds/${encodeURIComponent(
           pendingComplete.id
         )}/complete`,
-        { method: 'POST' }
+        { method: 'POST', body: validation.value }
       );
 
       if (!payload?.refund) {
@@ -179,6 +192,7 @@ export default function RefundPanel({ payment, refunds, onChanged }) {
 
       setCompleting(false);
       setPendingComplete(null);
+      setEvidenceReference('');
       onChanged?.('The refund has been marked complete.');
     } catch (requestError) {
       if (requestError?.status === 401) {
@@ -350,6 +364,13 @@ export default function RefundPanel({ payment, refunds, onChanged }) {
                       {formatFinanceDateTime(refund.processedAt)}
                     </RefundDetail>
                   ) : null}
+                  {refund.evidenceReference ? (
+                    <div className="sm:col-span-2">
+                      <RefundDetail label="Evidence reference">
+                        {refund.evidenceReference}
+                      </RefundDetail>
+                    </div>
+                  ) : null}
                   {refund.overridePolicy ? (
                     <RefundDetail label="Cancellation policy">
                       Overridden for this refund
@@ -378,6 +399,8 @@ export default function RefundPanel({ payment, refunds, onChanged }) {
                       size="sm"
                       onClick={() => {
                         setCompleteError('');
+                        setEvidenceReference('');
+                        setCompleteFieldError('');
                         setPendingComplete(refund);
                       }}
                     >
@@ -430,13 +453,36 @@ export default function RefundPanel({ payment, refunds, onChanged }) {
         {pendingComplete ? (
           <div className="rounded-2xl border border-line-soft bg-surface-raised p-4">
             <p className="text-sm text-ink">
-              {getRefundReference(pendingComplete)} ·{' '}
+               {getRefundReference(pendingComplete)} ·{' '}
               <Money
                 amount={pendingComplete.amountMinor}
                 currency={pendingComplete.currency || currency}
-                minor
+               minor
               />
             </p>
+            <FormField
+              id={`refund-evidence-${pendingComplete.id}`}
+              label="Bank or provider reference"
+              error={completeFieldError}
+              hint="The evidence reference for the completed manual or Paynow refund."
+            >
+              {({ id, describedBy, invalid }) => (
+                <input
+                  id={id}
+                  name="evidenceReference"
+                  type="text"
+                  autoComplete="off"
+                  value={evidenceReference}
+                  onChange={(event) => {
+                    setEvidenceReference(event.target.value);
+                    setCompleteFieldError('');
+                  }}
+                  className="admin-field"
+                  aria-invalid={invalid || undefined}
+                  aria-describedby={describedBy}
+                />
+              )}
+            </FormField>
           </div>
         ) : null}
       </ConfirmDialog>

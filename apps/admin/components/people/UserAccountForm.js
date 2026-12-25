@@ -3,11 +3,11 @@ import { useRouter } from 'next/router';
 import { Button, FormField, InlineMessage } from '../ui';
 import { adminRequest } from '../../lib/admin-client';
 import { validateUserUpdate } from '../../lib/users';
+import UserEmailChangeForm from './UserEmailChangeForm';
 
 export default function UserAccountForm({ user, onUpdated }) {
   const router = useRouter();
   const [username, setUsername] = useState(user.username || '');
-  const [email, setEmail] = useState(user.email || '');
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -17,7 +17,7 @@ export default function UserAccountForm({ user, onUpdated }) {
 
     if (saving) return;
 
-    const validation = validateUserUpdate({ username, email });
+    const validation = validateUserUpdate({ username });
 
     if (!validation.valid) {
       setErrors(validation.errors);
@@ -40,7 +40,6 @@ export default function UserAccountForm({ user, onUpdated }) {
       }
 
       setUsername(payload.user.username || '');
-      setEmail(payload.user.email || '');
       onUpdated?.(payload.user);
     } catch (error) {
       if (error?.status === 401) {
@@ -48,9 +47,7 @@ export default function UserAccountForm({ user, onUpdated }) {
         return;
       }
 
-      if (error?.errorCode === 'EMAIL_TAKEN') {
-        setErrors({ email: 'That email address is already in use.' });
-      } else if (error?.errors && typeof error.errors === 'object') {
+      if (error?.errors && typeof error.errors === 'object') {
         setErrors(error.errors);
       } else {
         setFormError(
@@ -64,8 +61,9 @@ export default function UserAccountForm({ user, onUpdated }) {
   };
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5" noValidate>
-      {formError ? <InlineMessage tone="error">{formError}</InlineMessage> : null}
+    <>
+      <form onSubmit={onSubmit} className="space-y-5" noValidate>
+        {formError ? <InlineMessage tone="error">{formError}</InlineMessage> : null}
 
       <FormField
         id={`person-username-${user.id}`}
@@ -88,30 +86,23 @@ export default function UserAccountForm({ user, onUpdated }) {
         )}
       </FormField>
 
-      <FormField
-        id={`person-email-${user.id}`}
-        label="Email"
-        error={errors.email}
-        hint="Changing the email address clears its verification status."
-      >
-        {({ id, describedBy, invalid }) => (
-          <input
-            id={id}
-            name="email"
-            type="email"
-            autoComplete="off"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            className="admin-field"
-            aria-invalid={invalid || undefined}
-            aria-describedby={describedBy}
-          />
-        )}
-      </FormField>
+        <div>
+          <p className="admin-label">Email</p>
+          <p className="mt-1 break-all text-sm text-ink">
+            {user.email || '—'}
+          </p>
+          <p className="mt-1 text-[13px] leading-[18px] text-ink-muted">
+            Changing an email requires mailbox verification. Use the separate
+            email-change form below.
+          </p>
+        </div>
 
-      <Button type="submit" loading={saving}>
-        Save changes
-      </Button>
-    </form>
+        <Button type="submit" loading={saving}>
+          Save username
+        </Button>
+      </form>
+
+      <UserEmailChangeForm user={user} />
+    </>
   );
 }

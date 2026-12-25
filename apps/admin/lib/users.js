@@ -95,6 +95,7 @@ export const USERNAME_MIN_LENGTH = 3;
 export const USERNAME_MAX_LENGTH = 30;
 export const EMAIL_MAX_LENGTH = 254;
 export const PASSWORD_MIN_LENGTH = 8;
+export const PASSWORD_MAX_BYTES = 72;
 export const USER_REASON_MAX_LENGTH = 500;
 
 const OBJECT_ID_PATTERN = /^[a-f\d]{24}$/i;
@@ -290,6 +291,10 @@ function validateEmail(value, errors) {
   return email;
 }
 
+function passwordBytes(value) {
+  return new TextEncoder().encode(value).length;
+}
+
 export function validateUserCreate(input = {}, roles = null) {
   const errors = {};
   const username = validateUsername(input.username, errors);
@@ -303,6 +308,8 @@ export function validateUserCreate(input = {}, roles = null) {
 
   if (password.length < PASSWORD_MIN_LENGTH) {
     errors.password = `Password must be at least ${PASSWORD_MIN_LENGTH} characters`;
+  } else if (passwordBytes(password) > PASSWORD_MAX_BYTES) {
+    errors.password = `Password must be ${PASSWORD_MAX_BYTES} bytes or fewer`;
   } else if (!/\d/.test(password) || !/[a-zA-Z]/.test(password)) {
     errors.password = 'Password must contain at least one letter and one number';
   }
@@ -326,12 +333,9 @@ export function validateUserUpdate(input = {}) {
   const hasUsername =
     Object.prototype.hasOwnProperty.call(input, 'username') &&
     typeof input.username === 'string';
-  const hasEmail =
-    Object.prototype.hasOwnProperty.call(input, 'email') &&
-    typeof input.email === 'string';
 
-  if (!hasUsername && !hasEmail) {
-    errors.form = 'Enter a username or email address to save';
+  if (!hasUsername) {
+    errors.form = 'Enter a username to save';
     return { valid: false, errors, value };
   }
 
@@ -340,9 +344,41 @@ export function validateUserUpdate(input = {}) {
     if (username) value.username = username;
   }
 
-  if (hasEmail) {
-    const email = validateEmail(input.email, errors);
-    if (email) value.email = email;
+  return { valid: Object.keys(errors).length === 0, errors, value };
+}
+
+export function validateUserEmailChange(input = {}) {
+  const errors = {};
+  const value = {};
+  const newEmail =
+    typeof input.newEmail === 'string'
+      ? input.newEmail.trim().toLowerCase()
+      : '';
+  const currentPassword =
+    typeof input.currentPassword === 'string' ? input.currentPassword : '';
+  const mfaCode =
+    typeof input.mfaCode === 'string' ? input.mfaCode.trim() : '';
+
+  if (!newEmail) {
+    errors.newEmail = 'Enter the new email address';
+  } else if (newEmail.length > EMAIL_MAX_LENGTH) {
+    errors.newEmail = `Email must be ${EMAIL_MAX_LENGTH} characters or fewer`;
+  } else if (!EMAIL_PATTERN.test(newEmail)) {
+    errors.newEmail = 'Enter a valid email address';
+  } else {
+    value.newEmail = newEmail;
+  }
+
+  if (!currentPassword) {
+    errors.currentPassword = 'Enter your current password';
+  } else {
+    value.currentPassword = currentPassword;
+  }
+
+  if (mfaCode.length > 64) {
+    errors.mfaCode = 'Authentication codes must be 64 characters or fewer';
+  } else if (mfaCode) {
+    value.mfaCode = mfaCode;
   }
 
   return { valid: Object.keys(errors).length === 0, errors, value };

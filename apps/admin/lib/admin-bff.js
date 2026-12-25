@@ -12,7 +12,7 @@ import {
   toAdminUser,
 } from './admin-session.js';
 import { createAdminServerSession } from './admin-server-session.js';
-import { mfaErrorMessage } from './mfa.js';
+import { MFA_AUTH_ERROR_CODES, mfaErrorMessage } from './mfa.js';
 import { isSameOriginRequest } from './request.js';
 
 export class AdminBffError extends Error {
@@ -79,6 +79,17 @@ export function sendAdminError(
     ...(errors ? { errors } : {}),
     ...(upstreamDetails ? { details: upstreamDetails } : {}),
   };
+
+  // Some step-up checks (wrong current password or MFA code) arrive as 401.
+  // They are invalid input, not an expired admin session: keep the cookies
+  // and return the credential-specific message.
+  if (status === 401 && MFA_AUTH_ERROR_CODES.has(errorCode)) {
+    return res.status(400).json({
+      ok: false,
+      message: mfaErrorMessage(errorCode, message || 'Check your credentials and try again.'),
+      errorCode,
+    });
+  }
 
   if (status === 400) {
     return res.status(400).json({
