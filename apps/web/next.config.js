@@ -26,7 +26,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline' https://api.mapbox.com",
   "img-src 'self' data: blob: https://images.unsplash.com https://res.cloudinary.com https://ui-avatars.com https://*.mapbox.com https://*.tiles.mapbox.com https://*.channel.io https://*.channel.app https://*.cdninstagram.com",
   "font-src 'self' data: https://*.channel.io https://*.channel.app",
-  "media-src 'self' blob: https://res.cloudinary.com",
+  "media-src 'self' blob: https://res.cloudinary.com https://cdn.channel.io",
   `connect-src 'self' ${API_ORIGIN} https://api.mapbox.com https://events.mapbox.com https://*.tiles.mapbox.com https://*.channel.io https://*.channel.app https://*.sentry.io wss://*.channel.io wss://*.front-ws.channel.io wss://*.desk-ws.channel.io${isDev ? ' ws: http://localhost:*' : ''}`,
   "frame-src https://*.channel.io https://*.channel.app",
   "worker-src 'self' blob:",
