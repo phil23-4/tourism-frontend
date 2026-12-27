@@ -45,7 +45,7 @@ export default function AccountSecurity() {
     <Layout>
       <Seo
         title="Security"
-        description="Manage two-factor authentication and the devices signed in to your Visit Zimbabwe account."
+        description="Manage two-factor authentication and the devices signed in to your ZivaZim account."
         noindex
       />
 

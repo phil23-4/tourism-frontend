@@ -37,7 +37,7 @@ export default function AccountReviews() {
     <Layout>
       <Seo
         title="Your reviews"
-        description="Manage the reviews you have written for Visit Zimbabwe tours and attractions."
+        description="Manage the reviews you have written for ZivaZim tours and attractions."
         noindex
       />
 

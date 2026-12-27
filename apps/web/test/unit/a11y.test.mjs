@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { auditHtml } from '../../lib/a11y.js';
 
 const GOOD = `<!DOCTYPE html><html lang="en"><head>
-  <title>Attractions | Visit Zimbabwe</title>
+  <title>Attractions | ZivaZim</title>
   <meta name="description" content="Browse attractions" />
 </head><body>
   <a href="#main">Skip</a>

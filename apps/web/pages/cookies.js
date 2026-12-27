@@ -5,7 +5,7 @@ export default function Cookies() {
   return (
     <LegalPage
       title="Cookie Policy"
-      description="The three first-party cookies Visit Zimbabwe uses to keep you signed in, how long they last, and how to manage or delete them."
+      description="The three first-party cookies ZivaZim uses to keep you signed in, how long they last, and how to manage or delete them."
       sections={[
         { id: 'what-cookies-are', label: '1. What cookies are' },
         { id: 'cookies-we-set', label: '2. Cookies we set' },

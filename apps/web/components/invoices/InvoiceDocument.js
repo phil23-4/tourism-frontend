@@ -30,7 +30,7 @@ export default function InvoiceDocument({ invoice }) {
 
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-[#ebe8e1] pb-6">
         <div className="min-w-0">
-          <p className="eyebrow">Visit Zimbabwe</p>
+          <p className="eyebrow">ZivaZim</p>
           <h2
             id="invoice-document-heading"
             className="mt-2 break-words text-2xl font-semibold tracking-[-0.02em] sm:text-3xl"

@@ -99,7 +99,7 @@ export default function SignInPage() {
   return (
     <>
       <Head>
-        <title>Sign in | Visit Zimbabwe Admin</title>
+        <title>Sign in | ZivaZim Admin</title>
       </Head>
       <main className="flex min-h-screen items-center justify-center bg-paper-warm px-5 py-12">
         <div className="w-full max-w-[448px]">
@@ -117,7 +117,7 @@ export default function SignInPage() {
             <p className="mt-2 text-sm leading-[22px] text-ink-soft">
               {challenge
                 ? 'Enter the 6-digit code from your authenticator app or a recovery code.'
-                : 'Use your Visit Zimbabwe administrator account.'}
+                : 'Use your ZivaZim administrator account.'}
             </p>
 
             {notice ? (

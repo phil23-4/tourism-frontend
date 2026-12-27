@@ -5,7 +5,7 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      description="What personal data Visit Zimbabwe collects, why we use it, who we share it with, how long we keep it and the rights you have."
+      description="What personal data ZivaZim collects, why we use it, who we share it with, how long we keep it and the rights you have."
       sections={[
         { id: 'who-we-are', label: '1. Who we are' },
         { id: 'data-we-collect', label: '2. Personal data we collect' },

@@ -23,7 +23,7 @@ const columns = [
     ],
   },
   {
-    title: 'Visit Zimbabwe',
+    title: 'ZivaZim',
     links: [
       { name: 'About us', href: '/about' },
       { name: 'Why invest', href: '/why-invest' },
@@ -122,7 +122,7 @@ export default function Footer() {
               Cookies
             </Link>
             <span className="text-xs text-ink-muted">
-              © {currentYear} Visit Zimbabwe
+              © {currentYear} ZivaZim
             </span>
           </div>
 
@@ -150,7 +150,7 @@ export default function Footer() {
           className="wrap select-none pb-10 text-[13vw] font-semibold leading-[1.15] tracking-[-0.06em] text-[#e5e0d6] sm:text-[12vw] lg:text-[10.5rem]"
           aria-hidden="true"
         >
-          Visit Zimbabwe
+          ZivaZim
         </p>
       </div>
     </footer>

@@ -42,7 +42,7 @@ export default function GiftCardsPage({ products = [] }) {
     <Layout>
       <Seo
         title="Gift cards"
-        description="Buy a Visit Zimbabwe gift card in a fixed amount and currency, pay with Stripe or Paynow, and check a gift card balance. Give the gift of a Zimbabwe escape."
+        description="Buy a ZivaZim gift card in a fixed amount and currency, pay with Stripe or Paynow, and check a gift card balance. Give the gift of a Zimbabwe escape."
         path="/gift-cards"
       />
 

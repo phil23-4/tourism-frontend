@@ -111,7 +111,7 @@ export default function SharedInvoicePage() {
     <Layout>
       <Seo
         title="Shared invoice"
-        description="View an invoice shared with you by Visit Zimbabwe."
+        description="View an invoice shared with you by ZivaZim."
         path="/invoice"
         noindex
       />
@@ -135,7 +135,7 @@ export default function SharedInvoicePage() {
                 copy of the invoice.
               </p>
               <Link href="/" className="btn-dark btn-sm mt-6">
-                Return to Visit Zimbabwe
+                Return to ZivaZim
               </Link>
             </div>
           ) : null}
@@ -156,7 +156,7 @@ export default function SharedInvoicePage() {
                   Try again
                 </button>
                 <Link href="/" className="btn-outline btn-sm">
-                  Visit Zimbabwe home
+                  ZivaZim home
                 </Link>
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function SharedInvoicePage() {
                 <div>
                   <p className="eyebrow">Shared invoice</p>
                   <h1 className="mt-2 text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
-                    Invoice from Visit Zimbabwe
+                    Invoice from ZivaZim
                   </h1>
                   <p className="mt-2 text-sm text-ink-muted">
                     {share?.expiresAt

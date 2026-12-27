@@ -258,7 +258,7 @@ export default function SupportTicket({ ticketId, signedIn = false }) {
             ? `Support ticket ${ticket.reference}`
             : 'Your support ticket'
         }
-        description="View the conversation on your Visit Zimbabwe support ticket and reply to the support team."
+        description="View the conversation on your ZivaZim support ticket and reply to the support team."
         path={`/support/tickets/${ticketId}`}
         noindex
       />
@@ -391,7 +391,7 @@ export default function SupportTicket({ ticketId, signedIn = false }) {
                             <p className="text-sm font-semibold text-ink">
                               {fromRequester
                                 ? 'You'
-                                : 'Visit Zimbabwe support'}
+                                : 'ZivaZim support'}
                             </p>
                             <p className="text-xs text-ink-muted">
                               <time dateTime={message.createdAt || undefined}>

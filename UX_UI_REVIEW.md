@@ -1,4 +1,4 @@
-# UX/UI Review — Visit Zimbabwe tourism frontend
+# UX/UI Review — ZivaZim tourism frontend
 
 **Reviewed:** 13 December 2026
 **Scope:** all public pages, the attraction/tour discovery journeys, detail pages, forms, authentication, and the shared navigation/footer.

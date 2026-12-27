@@ -1,4 +1,4 @@
-# Production Readiness Review — Visit Zimbabwe (tourism-frontend)
+# Production Readiness Review — ZivaZim (tourism-frontend)
 
 **Repo:** `phil23-4/tourism-frontend`
 **Reviewed at:** working tree `73ef663` (branch `feat/guides-homepage-cleanup`), 2026-12-13

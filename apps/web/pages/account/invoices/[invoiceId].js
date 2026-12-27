@@ -45,7 +45,7 @@ export default function InvoiceDetailsPage({ invoiceId }) {
     <Layout>
       <Seo
         title="Invoice details"
-        description="View a saved Visit Zimbabwe invoice snapshot and its share links."
+        description="View a saved ZivaZim invoice snapshot and its share links."
         noindex
       />
 

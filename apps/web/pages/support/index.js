@@ -138,7 +138,7 @@ export default function SupportCentre({ signedIn = false }) {
     <Layout>
       <Seo
         title="Support centre"
-        description="Need help with a booking, payment, account or tour? Send a private support request to the Visit Zimbabwe team and follow your ticket."
+        description="Need help with a booking, payment, account or tour? Send a private support request to the ZivaZim team and follow your ticket."
         path="/support"
       />
 
@@ -149,7 +149,7 @@ export default function SupportCentre({ signedIn = false }) {
             Help when you need it.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-ink-soft">
-            Tell us what happened and a member of the Visit Zimbabwe team will
+            Tell us what happened and a member of the ZivaZim team will
             reply by email. Questions about a booking, payment, account or tour
             all start here.
           </p>

@@ -68,7 +68,7 @@ export default function HeroSlider({ slides = [] }) {
                 preload="metadata"
                 poster={videoPoster(slide.src)}
                 className="h-full w-full object-cover"
-                aria-label="Visit Zimbabwe highlight video"
+                aria-label="ZivaZim highlight video"
               >
                 <source src={optimizedVideo(slide.src)} type="video/mp4" />
               </video>

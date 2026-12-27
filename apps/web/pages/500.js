@@ -7,7 +7,7 @@ export default function ServerError() {
   return (
     <>
       <Head>
-        <title>Something went wrong | Visit Zimbabwe</title>
+        <title>Something went wrong | ZivaZim</title>
         <meta name="robots" content="noindex, nofollow" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#ffffff" />

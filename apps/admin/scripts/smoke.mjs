@@ -14,7 +14,7 @@ const BASE_URL = `http://127.0.0.1:${PORT}`;
 const STARTUP_TIMEOUT_MS = 60_000;
 
 const ROUTES = [
-  { path: '/signin', statuses: [200], contains: ['Sign in', 'Visit Zimbabwe Admin'] },
+  { path: '/signin', statuses: [200], contains: ['Sign in', 'ZivaZim Admin'] },
   { path: '/mfa-setup', statuses: [200], contains: ['Sign in'] },
   { path: '/roles', statuses: [200], contains: ['Sign in'] },
   { path: '/', statuses: [200], contains: ['Sign in'] },

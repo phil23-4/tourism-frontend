@@ -123,15 +123,15 @@ export default {
       const result = await env.EMAIL.send({
         to: email,
         from: env.FROM_ADDRESS,
-        subject: "You're subscribed — Visit Zimbabwe",
+        subject: "You're subscribed — ZivaZim",
         html: [
-          '<h1>Welcome to Visit Zimbabwe</h1>',
+          '<h1>Welcome to ZivaZim</h1>',
           '<p>Thanks for subscribing to our newsletter. We will send you occasional',
           'travel inspiration, new destinations and offers.</p>',
           '<p>If you did not request this, you can safely ignore this email.</p>',
         ].join(''),
         text: [
-          'Welcome to Visit Zimbabwe',
+          'Welcome to ZivaZim',
           '',
           'Thanks for subscribing to our newsletter. We will send you occasional',
           'travel inspiration, new destinations and offers.',

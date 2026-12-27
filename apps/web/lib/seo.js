@@ -1,6 +1,6 @@
 // Pure SEO helpers (no Next.js imports) so they can be unit tested.
 
-export const SITE_NAME = 'Visit Zimbabwe';
+export const SITE_NAME = 'ZivaZim';
 
 const DEFAULT_SITE_URL =
   process.env.NODE_ENV === 'development'

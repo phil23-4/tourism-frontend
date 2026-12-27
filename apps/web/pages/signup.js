@@ -60,10 +60,10 @@ export default function Signup() {
   return (
     <>
       <Head>
-        <title>Create Account | Visit Zimbabwe</title>
+        <title>Create Account | ZivaZim</title>
         <meta
           name="description"
-          content="Create a Visit Zimbabwe account to save your details and send tour enquiries."
+          content="Create a ZivaZim account to save your details and send tour enquiries."
         />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="icon" href="/favicon.png" />

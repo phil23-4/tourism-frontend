@@ -1,4 +1,4 @@
-# Visit Zimbabwe Admin
+# ZivaZim Admin
 
 The admin app is a separate Next.js deployable with its own origin, session and
 security headers. It shares brand tokens, the Brand component and the

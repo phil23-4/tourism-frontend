@@ -290,7 +290,7 @@ export default function VisaInformation() {
                 <p>Harare, Zimbabwe</p>
               </address>
               <Link href="/contact" className="link-arrow mt-6">
-                Contact Visit Zimbabwe
+                Contact ZivaZim
                 <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

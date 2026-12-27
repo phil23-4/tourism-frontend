@@ -23,7 +23,7 @@ export default function Brand({ light = false, compact = false, className = '' }
             light ? 'text-white' : 'text-ink'
           }`}
         >
-          Visit Zimbabwe
+          ZivaZim
         </span>
       )}
     </span>

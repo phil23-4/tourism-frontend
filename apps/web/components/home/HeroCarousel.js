@@ -97,7 +97,7 @@ export default function HeroCarousel() {
                 preload="metadata"
                 poster={slide.poster}
                 className="h-full w-full object-cover"
-                aria-label="Visit Zimbabwe highlight video"
+                aria-label="ZivaZim highlight video"
               >
                 <source src={slide.src} type="video/mp4" />
               </video>

@@ -8,8 +8,8 @@ Root Directory explicitly — do not build from the repository root:
 
 | Vercel project | Root Directory | Example domain |
 | --- | --- | --- |
-| Visit Zimbabwe (public site) | `apps/web` | `visit-zimbabwe.com` |
-| Visit Zimbabwe Admin | `apps/admin` | `admin.visit-zimbabwe.com` |
+| ZivaZim (public site) | `apps/web` | `visit-zimbabwe.com` |
+| ZivaZim Admin | `apps/admin` | `admin.visit-zimbabwe.com` |
 
 Each project has its own environment variables, domain and deployment history.
 They must be on different origins so the admin session and cookies never overlap
@@ -35,7 +35,7 @@ for the **Production** environment (and Preview if you want working previews).
 | `SMTP_PORT` | yes | `465` | 465 = implicit TLS, 587 = STARTTLS |
 | `SMTP_USER` | yes | | |
 | `SMTP_PASS` | yes | | |
-| `SMTP_FROM` | yes | `Visit Zimbabwe <no-reply@visit-zimbabwe.com>` | Must be a verified sender |
+| `SMTP_FROM` | yes | `ZivaZim <no-reply@visit-zimbabwe.com>` | Must be a verified sender |
 | `CONTACT_EMAIL` | yes | `info@zimbabwetourism.net` | Receives contact and booking inquiries |
 | `NEWSLETTER_WEBHOOK_URL` | yes | `https://hooks.…` | HTTPS endpoint receiving `{ email, source, subscribedAt, userAgent }` |
 | `NEWSLETTER_WEBHOOK_TOKEN` | recommended | random secret | Sent as `Authorization: Bearer …`; required by the bundled Cloudflare Worker |

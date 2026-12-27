@@ -16,7 +16,7 @@ export default function GiftCardBalancePage() {
     <Layout>
       <Seo
         title="Check a gift card balance"
-        description="Check the remaining balance, status and expiry date of a Visit Zimbabwe gift card using its code and the purchaser or recipient email address."
+        description="Check the remaining balance, status and expiry date of a ZivaZim gift card using its code and the purchaser or recipient email address."
         path="/gift-cards/balance"
       />
 

@@ -98,7 +98,7 @@ export default function Home({ destinations = [], featuredTours = [] }) {
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'WebSite',
-          name: 'Visit Zimbabwe',
+          name: 'ZivaZim',
           url: SITE_URL,
           description:
             "Discover Zimbabwe's natural wonders, rich culture and unforgettable experiences.",
@@ -301,7 +301,7 @@ export default function Home({ destinations = [], featuredTours = [] }) {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/about" className="btn-dark">
-                  About Visit Zimbabwe
+                  About ZivaZim
                   <ArrowUpRightIcon className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link href="/getting-here" className="btn-outline">

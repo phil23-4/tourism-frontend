@@ -19,7 +19,7 @@ export default function AuthShell({ title, subtitle, children }) {
           aria-hidden="true"
         />
         <div className="relative z-10 flex h-full flex-col justify-between p-12 text-white xl:p-14">
-          <Link href="/" aria-label="Visit Zimbabwe — home">
+          <Link href="/" aria-label="ZivaZim — home">
             <Brand light />
           </Link>
 
@@ -34,14 +34,14 @@ export default function AuthShell({ title, subtitle, children }) {
           </div>
 
           <p className="text-xs uppercase tracking-[0.16em] text-white/50">
-            Visit Zimbabwe
+            ZivaZim
           </p>
         </div>
       </div>
 
       <div className="flex items-center justify-center px-5 py-12 sm:px-10">
         <div className="w-full max-w-sm">
-          <Link href="/" className="mb-10 inline-flex lg:hidden" aria-label="Visit Zimbabwe — home">
+          <Link href="/" className="mb-10 inline-flex lg:hidden" aria-label="ZivaZim — home">
             <Brand />
           </Link>
 
@@ -49,7 +49,7 @@ export default function AuthShell({ title, subtitle, children }) {
             href="/"
             className="text-sm text-ink-muted underline-offset-4 transition hover:text-ink hover:underline"
           >
-            ← Back to Visit Zimbabwe
+            ← Back to ZivaZim
           </Link>
 
           <h1 className="mt-6 text-3xl font-semibold tracking-[-0.035em]">{title}</h1>

@@ -45,10 +45,10 @@ export default function EmailChangeConfirm() {
   return (
     <>
       <Head>
-        <title>Confirm Email Change | Visit Zimbabwe</title>
+        <title>Confirm Email Change | ZivaZim</title>
         <meta
           name="description"
-          content="Confirm the new email address for your Visit Zimbabwe account."
+          content="Confirm the new email address for your ZivaZim account."
         />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="icon" href="/favicon.png" />

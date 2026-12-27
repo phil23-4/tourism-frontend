@@ -39,7 +39,7 @@ export default function Contact() {
   return (
     <PageTemplate
       title="Contact Us"
-      description="Get in touch with Visit Zimbabwe. We're here to help plan your perfect Zimbabwe experience."
+      description="Get in touch with ZivaZim. We're here to help plan your perfect Zimbabwe experience."
     >
       <div>
         <p className="eyebrow">Contact</p>

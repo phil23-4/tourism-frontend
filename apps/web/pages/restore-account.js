@@ -191,10 +191,10 @@ export default function RestoreAccount() {
     return (
       <>
         <Head>
-          <title>Restore Account | Visit Zimbabwe</title>
+          <title>Restore Account | ZivaZim</title>
           <meta
             name="description"
-            content="Request restoration of a deleted Visit Zimbabwe account."
+            content="Request restoration of a deleted ZivaZim account."
           />
           <meta name="robots" content="noindex, nofollow" />
         </Head>
@@ -215,10 +215,10 @@ export default function RestoreAccount() {
   return (
     <>
       <Head>
-        <title>Restore Account | Visit Zimbabwe</title>
+        <title>Restore Account | ZivaZim</title>
         <meta
           name="description"
-          content="Request restoration of a deleted Visit Zimbabwe account."
+          content="Request restoration of a deleted ZivaZim account."
         />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="icon" href="/favicon.png" />
