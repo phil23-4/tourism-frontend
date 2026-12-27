@@ -5,7 +5,7 @@ export default function Terms() {
   return (
     <LegalPage
       title="Terms & Conditions"
-      description="The rules for using Visit Zimbabwe: tourism information, enquiries and reservations, accounts, acceptable use, liability and governing law."
+      description="The rules for using ZivaZim: tourism information, enquiries and reservations, accounts, acceptable use, liability and governing law."
       sections={[
         { id: 'acceptance', label: '1. Acceptance and about us' },
         { id: 'service', label: '2. What this service is, and what it is not' },

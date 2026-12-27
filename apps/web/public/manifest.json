@@ -1,6 +1,6 @@
 {
-  "name": "Visit Zimbabwe",
-  "short_name": "Visit Zim",
+  "name": "ZivaZim",
+  "short_name": "ZivaZim",
   "description": "Discover Zimbabwe's natural wonders, rich culture, and unforgettable experiences",
   "start_url": "/",
   "display": "standalone",

@@ -1,4 +1,4 @@
-# Visit Zimbabwe Admin — UI design guideline
+# ZivaZim Admin — UI design guideline
 
 > **Status:** Canonical visual reference for the Admin application.
 >
@@ -14,7 +14,7 @@
 
 The Admin application is a separate product surface, implemented as its own app
 and deployment in this repository (`apps/admin`) rather than as routes inside
-the public site. It is still Visit Zimbabwe. It must look and feel like the
+the public site. It is still ZivaZim. It must look and feel like the
 same brand. It
 should not copy the marketing page compositions, and it should not invent a
 second visual language.
@@ -515,7 +515,7 @@ layer. It is never decorative or attention-seeking.
 ### Brand mark
 
 - The canonical brand is [Brand.js](../packages/ui/Brand.js): a 36px ink
-  circle containing the white globe mark, followed by the "Visit Zimbabwe"
+  circle containing the white globe mark, followed by the "ZivaZim"
   wordmark at roughly 18px, semibold, −0.045em.
 - The light variant uses a white circle, an ink mark, and white text. Use it
   on dark or photographic surfaces only.
@@ -1240,7 +1240,7 @@ Dashboards and reports use one shared reporting-period control per page.
   (`text-3xl`, 30px / 36px, semibold), not display type. Follow with the
   subtitle and a single-column form, max-width 384px, with one primary ink
   button. On mobile, hide the photo panel and show the brand above the form.
-- Admin sign-in should say "Visit Zimbabwe Admin" in the document title and
+- Admin sign-in should say "ZivaZim Admin" in the document title and
   should not expose public navigation.
 
 **Settings**
@@ -1392,7 +1392,7 @@ following are non-negotiable.
   dark-mode toggle. Remove unused dark-mode utilities rather than leaving
   them half-wired.
 - Admin pages should be `noindex, nofollow`. Use the document title pattern
-  `{Page} | Visit Zimbabwe Admin`.
+  `{Page} | ZivaZim Admin`.
 
 ### 12.2 Token CSS
 
@@ -1659,7 +1659,7 @@ Before shipping a new screen or component:
       understand content.
 - [ ] All actions have pending, success and failure feedback, and async
       controls use `aria-busy`.
-- [ ] The Admin app is light-only, `noindex`, and uses the Visit Zimbabwe brand
+- [ ] The Admin app is light-only, `noindex`, and uses the ZivaZim brand
       assets rather than the older public logo files.
 
 If a new need cannot be met with these patterns, extend the system

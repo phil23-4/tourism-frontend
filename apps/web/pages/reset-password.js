@@ -56,10 +56,10 @@ export default function ResetPassword() {
     return (
       <>
         <Head>
-          <title>Reset Password | Visit Zimbabwe</title>
+          <title>Reset Password | ZivaZim</title>
           <meta
             name="description"
-            content="Reset the password for your Visit Zimbabwe account."
+            content="Reset the password for your ZivaZim account."
           />
           <meta name="robots" content="noindex, nofollow" />
         </Head>
@@ -81,10 +81,10 @@ export default function ResetPassword() {
     return (
       <>
         <Head>
-          <title>Password Updated | Visit Zimbabwe</title>
+          <title>Password Updated | ZivaZim</title>
           <meta
             name="description"
-            content="Your Visit Zimbabwe password has been updated."
+            content="Your ZivaZim password has been updated."
           />
           <meta name="robots" content="noindex, nofollow" />
         </Head>
@@ -105,10 +105,10 @@ export default function ResetPassword() {
     return (
       <>
         <Head>
-          <title>Invalid Reset Link | Visit Zimbabwe</title>
+          <title>Invalid Reset Link | ZivaZim</title>
           <meta
             name="description"
-            content="Request a new password reset link for your Visit Zimbabwe account."
+            content="Request a new password reset link for your ZivaZim account."
           />
           <meta name="robots" content="noindex, nofollow" />
         </Head>
@@ -128,8 +128,8 @@ export default function ResetPassword() {
   return (
     <>
       <Head>
-        <title>Reset Password | Visit Zimbabwe</title>
-        <meta name="description" content="Choose a new password for your Visit Zimbabwe account." />
+        <title>Reset Password | ZivaZim</title>
+        <meta name="description" content="Choose a new password for your ZivaZim account." />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="icon" href="/favicon.png" />
       </Head>

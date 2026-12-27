@@ -47,7 +47,7 @@ const menuColumns = [
     ],
   },
   {
-    title: 'Visit Zimbabwe',
+    title: 'ZivaZim',
     links: [
       { name: 'About Zimbabwe', href: '/about' },
       { name: 'Special economic zones', href: '/special-economic-zones' },
@@ -62,7 +62,7 @@ function LogoLink({ light, onClick, className = '' }) {
     <Link
       href="/"
       onClick={onClick}
-      aria-label="Visit Zimbabwe — home"
+      aria-label="ZivaZim — home"
       className={`inline-flex shrink-0 items-center ${className}`}
     >
       <Brand light={light} />

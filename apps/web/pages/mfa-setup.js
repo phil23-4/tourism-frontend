@@ -184,7 +184,7 @@ export default function MfaSetupPage({ nextPath }) {
   return (
     <>
       <Head>
-        <title>Set up two-factor authentication | Visit Zimbabwe</title>
+        <title>Set up two-factor authentication | ZivaZim</title>
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 

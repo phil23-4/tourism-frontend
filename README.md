@@ -1,11 +1,11 @@
-# Visit Zimbabwe Tourism Platform
+# ZivaZim Tourism Platform
 
 A Next.js workspace monorepo with two independently deployed apps:
 
 - **`apps/web`** — the traveller-facing site: destination and tour catalogues,
   attraction maps, guides, an authenticated user area, online booking
   reservations, reviews, and email-based contact and inquiries.
-- **`apps/admin`** — the Visit Zimbabwe Admin app: its own origin, session,
+- **`apps/admin`** — the ZivaZim Admin app: its own origin, session,
   security headers and operations workspace for bookings, review moderation,
   people, content, payments, refunds, payouts, the ledger, restore requests,
   deleted records, the audit log, the overview dashboard and account settings.
@@ -13,7 +13,7 @@ A Next.js workspace monorepo with two independently deployed apps:
 Shared design tokens, UI primitives and client-safe helpers live in
 `packages/`. See [`docs/monorepo.md`](./docs/monorepo.md) for the boundaries.
 
-![Visit Zimbabwe Preview](apps/web/public/preview.png)
+![ZivaZim Preview](apps/web/public/preview.png)
 
 ## Tech stack
 

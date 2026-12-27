@@ -37,8 +37,8 @@ export default function VerifyEmail() {
   return (
     <>
       <Head>
-        <title>Verify Email | Visit Zimbabwe</title>
-        <meta name="description" content="Verify the email address on your Visit Zimbabwe account." />
+        <title>Verify Email | ZivaZim</title>
+        <meta name="description" content="Verify the email address on your ZivaZim account." />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="icon" href="/favicon.png" />
       </Head>

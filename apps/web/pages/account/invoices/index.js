@@ -37,7 +37,7 @@ export default function AccountInvoices() {
     <Layout>
       <Seo
         title="My invoices"
-        description="Review the invoices issued for your Visit Zimbabwe bookings."
+        description="Review the invoices issued for your ZivaZim bookings."
         noindex
       />
 

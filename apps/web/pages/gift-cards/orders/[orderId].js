@@ -25,7 +25,7 @@ export default function GiftCardOrderPage({ orderId }) {
     <Layout>
       <Seo
         title="Gift card order"
-        description="Follow the status of your Visit Zimbabwe gift card order and find your card code once payment is confirmed."
+        description="Follow the status of your ZivaZim gift card order and find your card code once payment is confirmed."
         noindex
       />
       <Head>

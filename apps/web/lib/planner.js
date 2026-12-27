@@ -1,6 +1,6 @@
 // Deterministic trip planner.
 //
-// The planner only uses the Visit Zimbabwe catalogue (destinations, attractions
+// The planner only uses the ZivaZim catalogue (destinations, attractions
 // and tours). It scores real catalogue entries against the traveller's
 // interests and schedules them into days with transparent rules — no LLM, no
 // randomness. The same input and catalogue always produce the same plan, and
@@ -602,7 +602,7 @@ export function planTrip(input = {}, catalogue = {}) {
   const notes = [];
 
   notes.push(
-    'Every stop comes from the Visit Zimbabwe catalogue. Opening hours, live availability, prices and travel times are not checked — confirm details before booking.'
+    'Every stop comes from the ZivaZim catalogue. Opening hours, live availability, prices and travel times are not checked — confirm details before booking.'
   );
 
   if (bases.length > 1) {

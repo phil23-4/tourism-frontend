@@ -26,7 +26,7 @@ Guard added: `scripts/check-legacy-links.mjs`, wired into `npm run verify` as `c
 - `pages/_document.js`: `<Html lang="en" className="dark">`.
 - `styles/global.css`: base body background/text, `color-scheme: dark`.
 - Muted text in the booking form, contact page, pagination, legal pages, footer newsletter and login/signup surfaces now uses dark-theme values instead of light-mode defaults.
-- Login/signup are now dark, have a “Back to Visit Zimbabwe” link, and use black text on the yellow primary button.
+- Login/signup are now dark, have a “Back to ZivaZim” link, and use black text on the yellow primary button.
 - Newsletter footer input text changed from `text-gray-900` to white.
 - Login/signup “Google” buttons and the non-functional “Remember me” control were removed rather than left as dead controls.
 - Forgot-password now distinguishes success (green) from failure (red) and has a loading state.

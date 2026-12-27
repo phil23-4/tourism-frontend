@@ -12,7 +12,7 @@ Next.js apps and three small shared packages.
 ```
 apps/
   web/        Public, traveller-facing site
-  admin/      Visit Zimbabwe Admin
+  admin/      ZivaZim Admin
 packages/
   config/     Shared Tailwind preset (design tokens)
   shared/     Client-safe API and money helpers

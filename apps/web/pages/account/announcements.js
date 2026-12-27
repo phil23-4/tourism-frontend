@@ -37,7 +37,7 @@ export default function AccountAnnouncements() {
     <Layout>
       <Seo
         title="Announcements"
-        description="Read the announcement inbox for your Visit Zimbabwe account."
+        description="Read the announcement inbox for your ZivaZim account."
         noindex
       />
 
@@ -48,7 +48,7 @@ export default function AccountAnnouncements() {
               <p className="eyebrow">Your account</p>
               <h1 className="display-sm mt-4">Announcements</h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
-                Messages sent to your account from the Visit Zimbabwe team.
+                Messages sent to your account from the ZivaZim team.
                 Only announcements delivered to you appear here.
               </p>
               <Link

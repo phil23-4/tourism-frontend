@@ -157,7 +157,7 @@ export default function Profile({ initialUser }) {
     <Layout>
       <Seo
         title="Profile settings"
-        description="Manage your Visit Zimbabwe account details, password and wishlist."
+        description="Manage your ZivaZim account details, password and wishlist."
         noindex
       />
 

@@ -109,10 +109,10 @@ export default function Login() {
   return (
     <>
       <Head>
-        <title>Login | Visit Zimbabwe</title>
+        <title>Login | ZivaZim</title>
         <meta
           name="description"
-          content="Sign in to your Visit Zimbabwe account to manage your profile and enquiries."
+          content="Sign in to your ZivaZim account to manage your profile and enquiries."
         />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="icon" href="/favicon.png" />

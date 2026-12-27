@@ -37,7 +37,7 @@ export default function AccountBookings() {
     <Layout>
       <Seo
         title="Your bookings"
-        description="Review and manage the tour bookings on your Visit Zimbabwe account."
+        description="Review and manage the tour bookings on your ZivaZim account."
         noindex
       />
 

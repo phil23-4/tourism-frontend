@@ -390,7 +390,7 @@ export default function AdminShell({ admin, title, description, actions, childre
   return (
     <>
       <Head>
-        <title>{`${title} | Visit Zimbabwe Admin`}</title>
+        <title>{`${title} | ZivaZim Admin`}</title>
       </Head>
 
       <a

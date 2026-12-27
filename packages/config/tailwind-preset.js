@@ -1,4 +1,4 @@
-// Shared design tokens for the Visit Zimbabwe apps.
+// Shared design tokens for the ZivaZim apps.
 //
 // Keep the semantic tokens here so the public site and the admin can never
 // drift; app-specific content paths, plugins and images live in each app's

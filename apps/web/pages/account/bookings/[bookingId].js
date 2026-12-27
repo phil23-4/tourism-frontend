@@ -45,7 +45,7 @@ export default function BookingDetailsPage({ bookingId }) {
     <Layout>
       <Seo
         title="Booking details"
-        description="View and manage a Visit Zimbabwe tour booking."
+        description="View and manage a ZivaZim tour booking."
         noindex
       />
 

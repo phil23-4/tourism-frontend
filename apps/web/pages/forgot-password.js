@@ -34,8 +34,8 @@ export default function ForgotPassword() {
   return (
     <>
       <Head>
-        <title>Forgot Password | Visit Zimbabwe</title>
-        <meta name="description" content="Reset the password for your Visit Zimbabwe account." />
+        <title>Forgot Password | ZivaZim</title>
+        <meta name="description" content="Reset the password for your ZivaZim account." />
         <meta name="robots" content="noindex, nofollow" />
         <link rel="icon" href="/favicon.png" />
       </Head>

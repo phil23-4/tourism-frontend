@@ -12,7 +12,7 @@ function validEnv() {
     SMTP_PORT: '465',
     SMTP_USER: 'user',
     SMTP_PASS: 'pass',
-    SMTP_FROM: 'Visit Zimbabwe <no-reply@example.com>',
+    SMTP_FROM: 'ZivaZim <no-reply@example.com>',
     CONTACT_EMAIL: 'info@example.com',
     NEWSLETTER_WEBHOOK_URL: 'https://hooks.example.com/newsletter',
     SENTRY_DSN: 'https://key@o1.ingest.sentry.io/123',

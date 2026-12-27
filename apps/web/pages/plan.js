@@ -507,7 +507,7 @@ export default function Plan({ catalogue }) {
       if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
         await navigator.share({
           title,
-          text: `My ${title} — built with the Visit Zimbabwe trip planner.`,
+          text: `My ${title} — built with the ZivaZim trip planner.`,
           url,
         });
         setShareStatus('Plan shared.');

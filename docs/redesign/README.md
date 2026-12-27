@@ -1,4 +1,4 @@
-# Visit Zimbabwe — UI redesign
+# ZivaZim — UI redesign
 
 A full light-canvas redesign inspired by [Wander](https://www.wander.com): editorial
 photography, Instrument Sans, pill controls, a central search entry point and a

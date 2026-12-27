@@ -148,7 +148,7 @@ export default function MfaSetupPage({ admin }) {
   return (
     <>
       <Head>
-        <title>Set up two-factor authentication | Visit Zimbabwe Admin</title>
+        <title>Set up two-factor authentication | ZivaZim Admin</title>
       </Head>
       <main className="flex min-h-screen items-center justify-center bg-paper-warm px-5 py-12">
         <div className="w-full max-w-[448px]">
